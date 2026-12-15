@@ -1,0 +1,247 @@
+package com.ydskelime.app.domain
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import kotlin.random.Random
+
+class GroupingTest {
+    private val ids = (1..1124).toList()
+
+    @Test fun `kelimeler 10'luk gruplara bolunur, son grup kalan kelimeleri alir`() {
+        val groups = Grouping.intoGroups(ids)
+        assertEquals(113, groups.size)
+        assertTrue(groups.dropLast(1).all { it.size == 10 })
+        assertEquals(4, groups.last().size)
+    }
+
+    @Test fun `her kelime tam olarak bir gruba girer`() {
+        val groups = Grouping.intoGroups(ids)
+        val flat = groups.flatten()
+        assertEquals(ids.size, flat.size)
+        assertEquals(ids.toSet(), flat.toSet())
+    }
+
+    @Test fun `gruplar verilen sirayi korur`() {
+        assertEquals(ids.reversed(), Grouping.intoGroups(ids.reversed()).flatten())
+    }
+
+    @Test fun `kayitli grup ve sira bilgisinden ayni gruplar kurulur`() {
+        val a = Grouping.intoGroups(ids)
+        val assign = Grouping.assignments(a)
+        // Kayıtlı (grup, sıra) bilgisinden grupları yeniden kurmak aynı sonucu verir
+        val rebuilt = assign.entries.groupBy({ it.value.first }, { it }).toSortedMap()
+            .values.map { l -> l.sortedBy { it.value.second }.map { it.key } }
+        assertEquals(a, rebuilt)
+    }
+}
+
+class LockRuleTest {
+    private val start = StudyProgress(groupCount = 113)
+
+    @Test fun `3 calisma tamamlaninca yeni calisma kilitlenir`() {
+        var p = start
+        repeat(3) { i ->
+            assertTrue("çalışma ${i + 1} başlatılabilmeli", StudyRules.canStartNewStudy(p))
+            p = StudyRules.onStudyCompleted(p, p.nextGroup)
+        }
+        assertFalse(StudyRules.canStartNewStudy(p))
+        assertTrue(StudyRules.mandatoryReviewRequired(p))
+        assertEquals(listOf(0, 1, 2), p.pendingGroups)
+        assertNotNull(StudyRules.lockReason(p))
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun `kilitliyken dorduncu calisma tamamlanamaz`() {
+        var p = start
+        repeat(3) { p = StudyRules.onStudyCompleted(p, p.nextGroup) }
+        StudyRules.onStudyCompleted(p, p.nextGroup)
+    }
+
+    @Test fun `zorunlu tekrar bitince kilit acilir ve sayac sifirlanir`() {
+        var p = start
+        repeat(3) { p = StudyRules.onStudyCompleted(p, p.nextGroup) }
+        p = StudyRules.onMandatoryReviewCompleted(p)
+        assertTrue(StudyRules.canStartNewStudy(p))
+        assertEquals(0, p.studiesSinceReview)
+        assertTrue(p.pendingGroups.isEmpty())
+        assertEquals(3, p.nextGroup)
+        assertEquals(3, p.completedStudies)
+        assertNull(StudyRules.lockReason(p))
+    }
+
+    @Test fun `calisilmis grup tekrar yeni calismaya girmez`() {
+        var p = start
+        p = StudyRules.onStudyCompleted(p, 0)
+        assertEquals(1, p.nextGroup)
+        try {
+            StudyRules.onStudyCompleted(p, 0)
+            throw AssertionError("aynı grup ikinci kez çalışılabildi")
+        } catch (_: IllegalArgumentException) { }
+    }
+
+    @Test fun `tum gruplar bitince yeni calisma baslatilamaz`() {
+        val p = StudyProgress(nextGroup = 113, groupCount = 113)
+        assertFalse(StudyRules.canStartNewStudy(p))
+        assertNotNull(StudyRules.lockReason(p))
+    }
+}
+
+class NotLearnedRuleTest {
+    private fun a(id: Int, t: QuestionType, ok: Boolean) = Answer(id, t, ok)
+
+    @Test fun `3 sorudan biri yanlissa kelime ogrenilmedi sayilir ve tekrar listesine girer`() {
+        val answers = listOf(
+            a(1, QuestionType.EN_TO_TR, true), a(1, QuestionType.TR_TO_EN, true), a(1, QuestionType.FILL_BLANK, true),
+            a(2, QuestionType.EN_TO_TR, true), a(2, QuestionType.TR_TO_EN, false), a(2, QuestionType.FILL_BLANK, true),
+            a(3, QuestionType.EN_TO_TR, false), a(3, QuestionType.TR_TO_EN, false), a(3, QuestionType.FILL_BLANK, false),
+        )
+        assertEquals(setOf(2, 3), StudyRules.notLearned(answers))
+        assertEquals(setOf(9, 2, 3), StudyRules.reviewListAfterStudy(setOf(9), answers))
+    }
+
+    @Test fun `tekrar quizinde dogru bilinen kelime listeden cikar`() {
+        val answers = listOf(a(5, QuestionType.EN_TO_TR, true), a(6, QuestionType.FILL_BLANK, false))
+        assertEquals(setOf(6, 7), StudyRules.reviewListAfterReview(setOf(5, 6, 7), answers))
+    }
+
+    @Test fun `once yanlis sonra dogru bilinen kelime de listeden cikar`() {
+        val answers = listOf(a(5, QuestionType.EN_TO_TR, false), a(5, QuestionType.TR_TO_EN, true))
+        assertEquals(emptySet<Int>(), StudyRules.reviewListAfterReview(setOf(5), answers))
+    }
+
+    @Test fun `genel tekrarda once tekrar listesi gelir ve limit uygulanir`() {
+        val studied = (1..60).toList()
+        val review = setOf(10, 20, 30)
+        val order = StudyRules.generalReviewOrder(studied, review, 20, Random(1))
+        assertEquals(20, order.size)
+        assertEquals(review, order.take(3).toSet())
+        assertEquals(60, StudyRules.generalReviewOrder(studied, review, null, Random(1)).size)
+    }
+}
+
+class MandatoryReviewTest {
+    private val words = (1..30).map { Word(it, "word$it", "anlam$it", exampleEn = "This is word$it here.", answerForm = "word$it") }
+    private val gen = QuizGenerator(words, Random(5))
+
+    @Test fun `yanlislar sona eklenir, 30 kelimenin hepsi dogru bilinince biter`() {
+        val mc = QuestionType.MULTIPLE_CHOICE
+        val run = QuizRun(words.map { gen.randomQuestion(it, mc) }, requeueWrong = true) { id ->
+            gen.randomQuestion(words.first { it.id == id }, mc)
+        }
+        val wrongOnce = setOf(3, 8, 15)
+        val seen = HashMap<Int, Int>()
+        var steps = 0
+        while (!run.isFinished) {
+            val q = run.current!!
+            val n = seen.merge(q.wordId, 1, Int::plus)!!
+            val pick = if (q.wordId in wrongOnce && n == 1) (q.correctIndex + 1) % 4 else q.correctIndex
+            run.answer(pick)
+            run.next()
+            steps++
+            // Bitmeden önce bitiş koşulu sağlanmamalı
+            if (!run.isFinished) assertFalse(steps < 30 && StudyRules.mandatoryReviewFinished(words.map { it.id }, run.allAnswers))
+        }
+        assertEquals(33, steps)                  // 30 + 3 tekrar sorusu
+        assertEquals(30, run.correctCount)
+        assertEquals(3, run.wrongCount)
+        assertEquals(listOf(3, 8, 15), run.wrongWordIds)
+        // Yanlış yapılan kelimeler 30 sorudan sonra (sonda) tekrar soruldu
+        assertTrue(StudyRules.mandatoryReviewFinished(words.map { it.id }, run.allAnswers))
+    }
+
+    @Test fun `ust uste yanlis yapilan kelime dogru bilinene kadar sorulur`() {
+        val mc = QuestionType.MULTIPLE_CHOICE
+        val run = QuizRun(words.take(2).map { gen.randomQuestion(it, mc) }, requeueWrong = true) { id ->
+            gen.randomQuestion(words.first { it.id == id }, mc)
+        }
+        var wrongLeft = 4
+        while (!run.isFinished) {
+            val q = run.current!!
+            val pick = if (q.wordId == 1 && wrongLeft-- > 0) (q.correctIndex + 1) % 4 else q.correctIndex
+            run.answer(pick); run.next()
+        }
+        assertEquals(6, run.total)
+        assertTrue(StudyRules.mandatoryReviewFinished(listOf(1, 2), run.allAnswers))
+    }
+
+    @Test fun `bir kelime hic dogru bilinmediyse bitis kosulu saglanmaz`() {
+        val answers = listOf(Answer(1, QuestionType.EN_TO_TR, true), Answer(2, QuestionType.EN_TO_TR, false))
+        assertFalse(StudyRules.mandatoryReviewFinished(listOf(1, 2), answers))
+    }
+}
+
+class QuizGeneratorTest {
+    private val pool = listOf(
+        Word(1, "abolish", "İptal Etmek, Kaldırmak", exampleEn = "They abolish the law.", answerForm = "abolish"),
+        Word(2, "abolition", "Kaldırma, Yürürlükten Kaldırma", exampleEn = "The abolition was slow.", answerForm = "abolition"),
+        Word(3, "fridge", "Buzdolabı", exampleEn = "The fridge is cold.", answerForm = "fridge"),
+        Word(4, "refrigerator", "Buzdolabı", exampleEn = "A refrigerator keeps food.", answerForm = "refrigerator"),
+        Word(5, "allocate", "Tahsis Etmek, Dağıtmak", exampleEn = "Allocate the funds.", answerForm = "Allocate"),
+        Word(6, "accumulate", "Toplamak, Biriktirmek", exampleEn = "Metals accumulate in fish.", answerForm = "accumulate"),
+        Word(7, "anticipate", "1) Öngörmek 2) Beklemek", exampleEn = "We anticipate growth.", answerForm = "anticipate"),
+        Word(8, "lorry", "Kamyon", exampleEn = "The lorry stopped.", answerForm = "lorry"),
+        Word(9, "truck", "Kamyon", exampleEn = "The truck stopped.", answerForm = "truck"),
+    )
+
+    @Test fun `her kelime icin 4 soru turu, coktan secmelide 4 sik ve dogru cevap siklarda`() {
+        val gen = QuizGenerator(pool, Random(11))
+        val qs = gen.questionsForStudy(pool.take(3))
+        assertEquals(12, qs.size)
+        assertEquals(3, qs.groupBy { it.wordId }.size)
+        assertTrue(qs.groupBy { it.wordId }.values.all { l ->
+            l.map { it.type }.toSet().let { t -> t.size == 4 && t.containsAll(QuestionType.MULTIPLE_CHOICE) && t.count { it.isTyped } == 1 }
+        })
+        qs.filter { !it.type.isTyped }.forEach { q ->
+            assertEquals(4, q.options.size)
+            assertEquals(4, q.options.toSet().size)
+            assertTrue(q.correctIndex in 0..3)
+        }
+    }
+
+    @Test fun `dinle ve yaz sorusu ingilizceyi gostermez, yazma kurallari aynidir`() {
+        val gen = QuizGenerator(pool, Random(4))
+        val q = gen.question(pool[0], QuestionType.LISTENING)
+        assertEquals("İptal Etmek, Kaldırmak", q.prompt)
+        assertFalse("abolish" in q.prompt)
+        assertEquals(listOf("abolish"), q.accepted)
+        assertTrue(QuizRun(listOf(q)).answerTyped("Abolish ", 1).learned)
+        assertFalse(QuizRun(listOf(q)).answerTyped("abolish", 2).learned)
+        // Yazma sınavında iki tür de gelir
+        val types = (1..40).map { gen.randomQuestion(pool[0], QuestionType.TYPED).type }.toSet()
+        assertEquals(QuestionType.TYPED.toSet(), types)
+    }
+
+    @Test fun `es anlamli kelime celdirici olarak gelmez`() {
+        val gen = QuizGenerator(pool, Random(2))
+        repeat(50) {
+            val q = gen.question(pool[2], QuestionType.TR_TO_EN) // fridge = Buzdolabı
+            assertFalse("refrigerator çeldirici olmamalı", "refrigerator" in q.options)
+            val q2 = gen.question(pool[7], QuestionType.TR_TO_EN) // lorry = Kamyon
+            assertFalse("truck" in q2.options)
+        }
+    }
+
+    @Test fun `bosluk doldurma kelimeyi cumleden cikarir ve buyuk harfi korur`() {
+        val gen = QuizGenerator(pool, Random(3))
+        val q = gen.question(pool[4], QuestionType.FILL_BLANK)
+        assertEquals("_____ the funds.", q.prompt)
+        assertEquals("Allocate", q.options[q.correctIndex])
+        assertTrue(q.options.all { it.first().isUpperCase() })
+    }
+
+    @Test fun `sik sirasi karisir`() {
+        val gen = QuizGenerator(pool, Random(9))
+        val positions = (1..40).map { gen.question(pool[0], QuestionType.EN_TO_TR).correctIndex }.toSet()
+        assertTrue(positions.size > 1)
+    }
+
+    @Test fun `benzer sonekli kelime daha makul celdirici puani alir`() {
+        val gen = QuizGenerator(pool, Random(1))
+        val target = pool[5] // accumulate
+        assertTrue(gen.score(target, pool[4], QuestionType.TR_TO_EN) > gen.score(target, pool[7], QuestionType.TR_TO_EN))
+    }
+}

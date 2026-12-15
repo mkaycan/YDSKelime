@@ -1,0 +1,108 @@
+# YDS Kelime — Mimari ve veri modeli (uygulama 4.0, Room v3)
+
+## Katmanlar (MVVM)
+
+```
+Listeler/*.pdf ─► tools/extract_words.py ─► data/merged_words.json + merge_report.json
+data/gen, data/gloss ─► tools/build_words.py (glosses, interlinear, grammar, pronounce, rank) ─► assets/words.json
+
+assets/words.json ─► WordImporter ─► ContentSync ─► Room (AppDatabase v3)
+                                                       │
+                      Repository (tek giriş noktası) ◄─┘
+                               │
+  domain/ (saf Kotlin, birim testli)
+    Grouping       : verilen sırayı çalışma boyutunda (10/15/20/25/30) gruplara böler
+    StudyRules     : günlük kilit, 3 çalışma kilidi, öğrenilmedi kuralı, yanlış cevap listesi
+    TypingRules    : yazma sınavı; kabul edilen yazımlar, ipucu maskesi, ipucu eşiği
+    QuizGenerator  : 3 çoktan seçmeli tür + yazma türleri (yaz / dinle ve yaz)
+    QuizRun        : quiz akışı; zorunlu tekrarda yanlışları sona ekler
+    WordKeys       : kelime eşleşmesi (küçük harf + kırpma), cümlede kelimeyi bulma
+    WordSearch     : Kelime Bul araması ve süzgeçleri
+    ReminderRules  : hatırlatma saatleri, bir sonraki tetik zamanı
+                               │
+  reminder/Reminders.kt : AlarmManager, bildirim, ReminderReceiver
+                               │
+  ui/ (Jetpack Compose + ViewModel)
+    Home · Session(kart/quiz/sonuç) · Review(3 sekme) · WordCard · GeneralReview
+    TypingExam · AddWord · MyStudies · Find · ReminderQuestion · Stats · Settings       Speaker (çevrimdışı TextToSpeech)
+    theme/ActionColors.kt : menü renklerinin tek kaynağı
+    theme/Motion.kt       : 300 ms geçişler; cihazda animasyonlar kapalıysa hepsi anlıktır
+```
+
+Bağımlılık enjeksiyonu yok: `YdsApp.repository`, `YdsApp.settings` (DataStore) ve `YdsApp.reminders`. INTERNET izni yoktur. İzinler yalnızca
+hatırlatma içindir: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`. Görsel seçimi izin gerektirmeyen sistem fotoğraf seçicisiyle yapılır.
+
+## Veri modeli (Room v3)
+
+| Tablo | Alanlar (kalın: v2'de yeni) |
+|---|---|
+| `words` | id, word, turkish, pronunciation, exampleEn, exampleTr, answerForm, imageFile, emoji, needsReview, groupIndex, position, studied, inReviewList, timesCorrect, timesWrong, **exampleGlosses, grammarNote, isFavorite, isStuck, isUser**; v3: **frequencyRank** |
+| `app_state` (tek satır) | nextGroup, studiesSinceReview, pendingGroups, completedStudies, totalAnswered, totalCorrect, groupCount, **contentVersion, lastDailyReview, pendingUserWords** |
+| `quiz_results` | id, kind, finishedAt, correct, wrong, wrongWordIds |
+| **`user_studies`** | id, name, createdAt |
+| **`user_study_words`** | studyId + wordId (anahtar), position, done |
+
+* `inReviewList` = **Yanlış Cevap Tekrarları** (v1'deki "Tekrar Listesi"nin ta kendisi; ikinci liste yok).
+* Kullanıcı kelimeleri `words` tablosundadır: `isUser = 1`, `id >= 1_000_000`, `groupIndex = -1`.
+* `exampleGlosses`: cümledeki sırayla, satır başına `İngilizce parça=karşılık` (satır altı çeviri sütunları).
+* `frequencyRank`: tahmini sıklık sırası (1 = en sık, kullanıcı kelimesinde 0). Yöntem: `docs/RAPOR.md`.
+
+### Ayarlar (DataStore "ayarlar")
+
+| Anahtar | Anlamı | Sıfırlamada |
+|---|---|---|
+| `theme` | LIGHT / DARK / SYSTEM | kalır |
+| `study_size` | bir çalışmadaki kelime sayısı (10) | 10 |
+| `reminder_times` | "08:30,20:00", en fazla 3 | silinir |
+| `reminders_on` | bildirimler açık mı | kapanır |
+| `reminder_asked` | saat sorusu cevaplandı mı | yeniden sorulur |
+
+### Geçişler (v1 → v2 → v3)
+
+`MIGRATION_1_2` yalnızca `ALTER TABLE … ADD COLUMN` ve `CREATE TABLE` çalıştırır; veri silinmez,
+yıkıcı geçiş (destructive) kullanılmaz. Geçişten sonra `contentVersion` eski kaldığı için
+`ContentSync` çalışır: ilerleme korunur, havuz kelimelerinin yazımı ve karşılığı `words.json`'dan güncellenir, öbür alanların yalnızca boşları dolar, yeni kelimeler eklenir ve
+**yalnızca çalışılmamış** kelimeler `frequencyRank` sırasıyla `nextGroup`'tan itibaren çalışma boyutuna göre gruplanır.
+Tamamlanmış grupların numaraları ve içerikleri değişmez. `MIGRATION_2_3` yalnızca `frequencyRank` sütununu ekler.
+
+## Kurallar
+
+* **Çalışma boyutu:** Ayarlar'dan 10–30. Değişince `Repository.aligned` yalnızca çalışılmamış havuz kelimelerini yeniden gruplar.
+  Süren çalışma başladığı kelimelerle biter: sonuç grup numarasına göre değil, oturumun kelimelerine (`studiedIds`) göre yazılır.
+* **Kelime Bul:** seçilenler "Benim Çalışmam" sayfası olur (`createUserStudy`) ve `USER_STUDY` oturumuyla çalışma boyutunda gruplar
+  hâlinde çalışılır. Böyle çalışılan havuz kelimesi sıradaki gruplardan çıkar (`groupIndex = -1`), ikinci kez "yeni" gelmez.
+* **Çalışma:** N kart → kelime başına 4 soru (3 çoktan seçmeli + 1 yazma; yazma sorusu rastgele "yaz" ya da "dinle ve yaz"). Örnek cümlesi olmayan
+  kullanıcı kelimelerinde boşluk doldurma sorusu atlanır.
+* **Yazma:** yazım tam doğru olmalı (büyük/küçük harf ve baş/son boşluk önemsiz).
+  `TypingRules.MAX_HINTS_FOR_LEARNED = 1`; daha çok ipucu → doğru yazılsa da "öğrenilmedi".
+* **Öğrenilmedi:** Kelimenin sorularından biri yanlışsa → Yanlış Cevap Tekrarları.
+* **Yanlış Cevap Tekrarları:** tekrar türü quizlerde (günlük, zorunlu, genel, liste, yazma sınavı) doğru
+  bilinen kelime çıkar; hiç doğru bilinmeyen yanlış kelime girer.
+* **Günlük hızlı tekrar:** Günün ilk açılışında çalışılmış kelime varsa, rastgele 10 (azsa hepsi) kelimelik
+  çoktan seçmeli tekrar bitmeden yeni çalışma kilitlidir. İlk açılışta çalışılmış kelime yoksa o gün istenmez.
+* **3 çalışma kilidi:** normal ve kullanıcı çalışmaları birlikte sayılır. Art arda 3 çalışmadan sonra
+  bu çalışmaların gerçekte kapsadığı kelimeler için (sabit 30 değil) zorunlu tekrar gerekir.
+* **Öncelik:** günlük hızlı tekrar → zorunlu tekrar → yeni çalışma.
+
+* **Ses:** normal yazma sorusunda cevaptan önce kendiliğinden çalmaz, düğmeyle dinlenebilir. "Dinle ve yaz"da soru açılınca çalar, düğmeyle
+  tekrarlanır. İki türde de cevaptan sonra doğru kelime okunur. Motor hata verir ya da susarsa sıradaki
+  ses denenir, motor bir kez yeniden başlatılır; yine olmazsa nedeni (`SpeechProblem`) uyarıyla ve "Dinle ve yaz" kartında gösterilir.
+* **Sıfırlama:** `Repository.resetProgress`. İlerleme, sonuçlar, listeler ve sayaçlar silinir; havuz sıklık sırasıyla
+  yeniden gruplanır. Kullanıcı kelimeleri ve çalışma sayfaları yalnızca istenirse silinir. Tema seçimi korunur.
+  `Reminders.reset` alarmları iptal eder ve saat sorusunu yeniden açar; soru ana ekrana dönünce gelir.
+* **Hatırlatma:** alarm tek seferliktir; çalınca bildirim gösterilir ve ertesi gün kurulur. Yeniden başlatma, uygulama güncellemesi,
+  saat/saat dilimi değişimi ve her uygulama açılışında `Reminders.sync` alarmları yeniden kurar. Kesin alarm izni yoksa
+  `setAndAllowWhileIdle` kullanılır (gecikebilir) ve bu, ekranda yazar.
+
+## Testler
+
+`gradlew testDebugUnitTest` (cihaz gerekmez; Robolectric Android'i JVM'de taklit eder) ve `python tools/test_merge.py`, `python tools/test_content.py`.
+
+* `MigrationTest`: `app/schemas/.../1.json`'dan kurulan gerçek v1 veritabanını açar, ilerlemenin korunduğunu denetler.
+* `Migration2To3Test`: aynı denetim, `2.json`'dan kurulan v2 veritabanıyla.
+* `ResetTest`: sıfırlamada neyin silinip neyin kaldığı; tema seçiminin kalıcılığı.
+* `StudySizeTest`: boyut değişimi, değişken boyda kilit, Kelime Bul seçimiyle çalışma.
+* `RemindersTest`: alarm kurma/iptal, alıcılar, izin yokken davranış (gerçek `YdsApp` ve manifest ile).
+* `ScreensTest`: ana akışları ekranda dolaşır, görüntüleri `app/build/screens` klasörüne yazar.
+* Room akışları ekranlarda `Dispatchers.Main.immediate` ile toplanır; aksi hâlde testte güncelleme kaçabiliyor.
+* Robolectric'te pencere (Dialog) içindeki metin alanı testi kilitliyor; bu yüzden "SIFIRLA" yazma adımı ekranın içindedir.

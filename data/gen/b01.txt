@@ -1,0 +1,280 @@
+1|🚫|Many countries decided to abolish the death penalty after decades of public debate.|Birçok ülke, onlarca yıl süren kamuoyu tartışmasının ardından ölüm cezasını kaldırmaya karar verdi.
+2|⛓️|The abolition of slavery transformed the economic structure of the southern states.|Köleliğin kaldırılması, güney eyaletlerinin ekonomik yapısını dönüştürdü.
+3|🧽|Plants absorb carbon dioxide from the atmosphere and release oxygen during photosynthesis.|Bitkiler fotosentez sırasında atmosferden karbondioksit emer ve oksijen salar.
+4|⚠️|The report revealed widespread abuse of public funds by local officials.|Rapor, yerel yetkililerin kamu fonlarını yaygın biçimde kötüye kullandığını ortaya koydu.
+5|🎓|Academic performance is strongly influenced by the quality of early education.|Akademik başarı, erken dönem eğitimin kalitesinden güçlü biçimde etkilenir.
+6|🚗|The driver pressed the accelerator suddenly, causing the vehicle to lose control.|Sürücü aniden gaz pedalına bastı ve aracın kontrolden çıkmasına neden oldu.
+7|🗣️|Linguists have shown that a regional accent can affect how listeners judge a speaker.|Dilbilimciler, bölgesel bir aksanın dinleyicilerin konuşmacıyı nasıl değerlendirdiğini etkileyebileceğini göstermiştir.
+8|🔑|Access to clean water remains a serious problem in many developing regions.|Temiz suya erişim, gelişmekte olan pek çok bölgede ciddi bir sorun olmaya devam etmektedir.
+9|♿|Public buildings must be made accessible to people with physical disabilities.|Kamu binaları, fiziksel engelli kişiler için erişilebilir hâle getirilmelidir.
+10|🧾|Accurate accounting is essential for any company that wishes to attract investors.|Doğru muhasebe, yatırımcı çekmek isteyen her şirket için vazgeçilmezdir.
+11|📚|Heavy metals tend to accumulate in the tissues of fish over long periods.|Ağır metaller uzun süreler boyunca balıkların dokularında birikme eğilimindedir.
+12|⚖️|The accused was released on bail until the trial began.|Sanık, dava başlayana kadar kefaletle serbest bırakıldı.
+13|🔁|Teachers try to accustom young learners to working in small groups.|Öğretmenler küçük öğrencileri küçük gruplar hâlinde çalışmaya alıştırmaya çalışır.
+14|☕|People who grow up in cold climates are accustomed to long, dark winters.|Soğuk iklimlerde büyüyen insanlar uzun ve karanlık kışlara alışkındır.
+15|🏆|Few developing nations managed to achieve rapid growth without foreign investment.|Gelişmekte olan çok az ülke, yabancı yatırım olmadan hızlı büyümeyi başarabildi.
+16|🥇|The discovery of penicillin is regarded as a major achievement of modern medicine.|Penisilinin keşfi, modern tıbbın büyük bir başarısı olarak kabul edilir.
+17|🧪|Acid rain has caused serious damage to forests and lakes across northern Europe.|Asit yağmuru, Kuzey Avrupa'daki ormanlara ve göllere ciddi zarar vermiştir.
+18|🤝|The government was finally forced to acknowledge the scale of the economic crisis.|Hükümet sonunda ekonomik krizin boyutunu kabul etmek zorunda kaldı.
+19|🧠|Children acquire their first language without any formal instruction.|Çocuklar ilk dillerini hiçbir resmî eğitim almadan edinirler.
+20|🏢|The acquisition of the smaller firm allowed the company to enter new markets.|Daha küçük firmanın satın alınması, şirketin yeni pazarlara girmesini sağladı.
+21|🚬|Every addict requires long-term support in order to avoid relapse.|Her bağımlı, nüksetmeyi önlemek için uzun süreli desteğe ihtiyaç duyar.
+22|⚓|The admiral commanded the fleet during the most decisive battle of the war.|Amiral, savaşın en belirleyici muharebesinde filoya komuta etti.
+23|🎟️|Admission to the university depends largely on the results of a national examination.|Üniversiteye giriş büyük ölçüde ulusal bir sınavın sonuçlarına bağlıdır.
+24|👪|Many companies have begun to adopt more flexible working hours.|Pek çok şirket daha esnek çalışma saatlerini benimsemeye başlamıştır.
+25|💊|The new drug was withdrawn because of its adverse effects on the liver.|Yeni ilaç, karaciğer üzerindeki olumsuz etkileri nedeniyle piyasadan çekildi.
+26|✈️|The new airport is expected to handle more than fifty million passengers a year.|Yeni havaalanının yılda elli milyondan fazla yolcuya hizmet vermesi beklenmektedir.
+27|💿|The band's latest album sold over a million copies in its first week.|Grubun son albümü ilk haftasında bir milyonun üzerinde kopya sattı.
+28|🍷|Excessive consumption of alcohol is closely associated with liver disease.|Aşırı alkol tüketimi karaciğer hastalığıyla yakından ilişkilidir.
+29|💰|Governments must allocate sufficient resources to public health services.|Hükümetler halk sağlığı hizmetlerine yeterli kaynak tahsis etmelidir.
+30|📊|The annual budget allocations for scientific research were reduced last year.|Bilimsel araştırmaya ayrılan yıllık bütçe tahsisatı geçen yıl azaltıldı.
+31|💵|Each student receives a monthly allowance to cover basic living costs.|Her öğrenci temel yaşam giderlerini karşılamak için aylık bir harçlık alır.
+32|🤝|The country remained a loyal ally of Britain throughout the conflict.|Ülke, çatışma boyunca İngiltere'nin sadık bir müttefiki olarak kaldı.
+33|🔤|The Phoenician alphabet is considered the ancestor of most modern writing systems.|Fenike alfabesi, modern yazı sistemlerinin çoğunun atası olarak kabul edilir.
+34|🔧|Even small changes in temperature can alter the behaviour of marine species.|Sıcaklıktaki küçük değişiklikler bile deniz türlerinin davranışını değiştirebilir.
+35|🔀|Solar energy offers a clean alternative to fossil fuels.|Güneş enerjisi fosil yakıtlara temiz bir alternatif sunar.
+36|🎸|Although he was only an amateur, his photographs were exhibited in national galleries.|O yalnızca bir amatör olmasına rağmen fotoğrafları ulusal galerilerde sergilendi.
+37|🚑|The ambulance arrived within minutes of the emergency call.|Ambulans acil çağrıdan birkaç dakika sonra geldi.
+38|📜|Parliament voted to amend the constitution in order to limit presidential powers.|Meclis, cumhurbaşkanlığı yetkilerini sınırlamak amacıyla anayasayı değiştirmek için oy kullandı.
+39|🌾|There is ample evidence that regular exercise reduces the risk of heart disease.|Düzenli egzersizin kalp hastalığı riskini azalttığına dair bol miktarda kanıt vardır.
+40|⚓|The crew dropped anchor in the shallow waters near the coast.|Mürettebat, kıyıya yakın sığ sularda demir attı.
+41|👼|In many cultures, an angel is believed to act as a messenger between God and humans.|Pek çok kültürde meleğin Tanrı ile insanlar arasında haberci olarak görev yaptığına inanılır.
+42|😠|Public anger grew as prices continued to rise faster than wages.|Fiyatlar ücretlerden daha hızlı artmaya devam ettikçe halkın öfkesi büyüdü.
+43|📐|The angle at which sunlight strikes the Earth determines the intensity of the seasons.|Güneş ışığının Dünya'ya çarptığı açı mevsimlerin şiddetini belirler.
+44|🔮|Economists did not anticipate the sharp decline in consumer spending.|Ekonomistler tüketici harcamalarındaki keskin düşüşü öngörmediler.
+45|🏺|The museum acquired an antique vase dating back to the second century.|Müze, ikinci yüzyıla tarihlenen antika bir vazo edindi.
+46|😟|The families waited anxiously for news about the missing miners.|Aileler kayıp madenciler hakkında haber almak için endişeyle beklediler.
+47|🏠|Rents for a small apartment in the city centre have doubled in five years.|Şehir merkezindeki küçük bir dairenin kirası beş yılda iki katına çıktı.
+48|🤔|Apparently, the decline in bee populations is linked to the use of certain pesticides.|Görünüşe göre arı popülasyonlarındaki düşüş belirli tarım ilaçlarının kullanımıyla bağlantılıdır.
+49|📑|The articles of association define the rights and duties of the company's shareholders.|Ana sözleşme, şirket hissedarlarının hak ve görevlerini tanımlar.
+50|🔍|Every aspect of the project was carefully examined before funding was approved.|Fon onaylanmadan önce projenin her yönü dikkatle incelendi.
+51|💎|A well-educated workforce is the most valuable asset a nation can have.|İyi eğitimli bir işgücü, bir ulusun sahip olabileceği en değerli varlıktır.
+52|🏛️|The medical association published new guidelines on the use of antibiotics.|Tabipler birliği antibiyotik kullanımına ilişkin yeni yönergeler yayımladı.
+53|🛡️|The minister gave an assurance that taxes would not be increased.|Bakan vergilerin artırılmayacağına dair güvence verdi.
+54|✅|The organisers wanted to assure the public that the event would be safe.|Organizatörler etkinliğin güvenli olacağı konusunda halka güvence vermek istediler.
+55|🎯|With the support of the majority, the party's victory seemed assured.|Çoğunluğun desteğiyle partinin zaferi kesin görünüyordu.
+56|📎|Infants who form a secure attachment to their parents tend to develop better social skills.|Ebeveynlerine güvenli bir bağlılık geliştiren bebekler daha iyi sosyal beceriler geliştirme eğilimindedir.
+57|🛎️|A flight attendant must be trained to deal with medical emergencies.|Bir uçuş görevlisi tıbbi acil durumlarla başa çıkmak üzere eğitilmelidir.
+58|🔨|The painting was sold at auction for a record price.|Tablo açık artırmada rekor bir fiyata satıldı.
+59|👥|The documentary attracted a large audience when it was broadcast nationally.|Belgesel ulusal yayında gösterildiğinde geniş bir izleyici kitlesi çekti.
+60|➕|The company plans to augment its workforce by hiring skilled engineers.|Şirket nitelikli mühendisler işe alarak işgücünü artırmayı planlıyor.
+61|📈|The augmentation of military spending provoked strong criticism from the opposition.|Askerî harcamaların artırılması muhalefetten sert eleştiri aldı.
+62|✍️|The author spent ten years researching the history of the Ottoman navy.|Yazar, Osmanlı donanmasının tarihini araştırmak için on yıl harcadı.
+63|👮|Local authority over education was gradually transferred to the central government.|Eğitim üzerindeki yerel yetki kademeli olarak merkezî yönetime devredildi.
+64|🏅|She received an international award for her research on renewable energy.|Yenilenebilir enerji üzerine yaptığı araştırma için uluslararası bir ödül aldı.
+65|😬|The negotiations reached an awkward stage when both sides refused to compromise.|Her iki taraf da uzlaşmayı reddedince müzakereler zor bir aşamaya geldi.
+66|🍼|Working parents often rely on a babysitter to look after their young children.|Çalışan ebeveynler küçük çocuklarına bakmak için sıklıkla bir çocuk bakıcısına güvenir.
+67|🎓|She completed her bachelor degree in economics before pursuing a career in banking.|Bankacılık kariyerine başlamadan önce ekonomi alanında lisans derecesini tamamladı.
+68|🦴|Small and medium-sized enterprises form the backbone of the national economy.|Küçük ve orta ölçekli işletmeler ulusal ekonominin bel kemiğini oluşturur.
+69|🌾|Each bale of cotton was weighed before it was loaded onto the ship.|Her pamuk balyası gemiye yüklenmeden önce tartıldı.
+70|😐|Critics dismissed the film as a banal story with predictable characters.|Eleştirmenler filmi öngörülebilir karakterlere sahip sıradan bir hikâye olarak değerlendirdi.
+71|🩹|The nurse applied a clean bandage to the wound to prevent infection.|Hemşire enfeksiyonu önlemek için yaraya temiz bir bandaj uyguladı.
+72|☠️|Many researchers believe that excessive screen time has a baneful influence on children.|Pek çok araştırmacı aşırı ekran süresinin çocuklar üzerinde zararlı bir etkisi olduğuna inanmaktadır.
+73|🏝️|The regime decided to banish political opponents to remote islands.|Rejim siyasi muhalifleri uzak adalara sürgüne göndermeye karar verdi.
+74|⚔️|Historians have condemned the barbarous treatment of prisoners during the war.|Tarihçiler savaş sırasında esirlere yapılan barbarca muameleyi kınamıştır.
+75|💈|In the nineteenth century, the barber also performed minor surgical operations.|On dokuzuncu yüzyılda berber küçük cerrahi müdahaleler de yapardı.
+76|🌊|The Amazon basin contains the largest tropical rainforest in the world.|Amazon havzası dünyanın en büyük tropikal yağmur ormanını barındırır.
+77|📉|Critics argued that the film tended to bastardize the original novel.|Eleştirmenler filmin orijinal romanın değerini düşürme eğiliminde olduğunu savundu.
+78|🔋|A lithium battery can store a large amount of energy in a small space.|Bir lityum pil küçük bir alanda büyük miktarda enerji depolayabilir.
+79|😭|The child began to bawl when his mother left the room.|Annesi odadan çıkınca çocuk avaz avaz ağlamaya başladı.
+80|⏮️|Participants were informed of the procedure beforehand to ensure their consent.|Katılımcılara onaylarını almak amacıyla prosedür önceden bildirildi.
+81|⚖️|Researchers must try to eliminate bias when selecting participants for a study.|Araştırmacılar bir çalışma için katılımcı seçerken önyargıyı ortadan kaldırmaya çalışmalıdır.
+82|🎂|The scientist celebrated her eightieth birthday by publishing her final book.|Bilim insanı sekseninci doğum gününü son kitabını yayımlayarak kutladı.
+83|🫧|Infections of the bladder are more common among women than men.|Mesane enfeksiyonları kadınlarda erkeklere göre daha yaygındır.
+84|🔪|Archaeologists found a stone blade that was used for cutting meat.|Arkeologlar et kesmek için kullanılan taş bir bıçak buldu.
+85|💧|Wearing new shoes for a long walk can easily cause a painful blister.|Uzun bir yürüyüşte yeni ayakkabı giymek kolayca acı veren bir kabarcığa neden olabilir.
+86|🚢|The naval blockade prevented food and medicine from reaching the city.|Deniz ablukası yiyecek ve ilacın şehre ulaşmasını engelledi.
+87|👚|The designer created a silk blouse inspired by traditional Anatolian patterns.|Tasarımcı, geleneksel Anadolu motiflerinden esinlenen ipek bir bluz tasarladı.
+88|🕴️|The president's bodyguard stepped in front of him when the crowd surged forward.|Kalabalık ileri atılınca cumhurbaşkanının koruması onun önüne geçti.
+89|♨️|The old boiler in the factory was replaced with a more efficient model.|Fabrikadaki eski kazan daha verimli bir modelle değiştirildi.
+90|🔩|A single loose bolt can cause the failure of an entire machine.|Tek bir gevşek cıvata bütün bir makinenin arızalanmasına neden olabilir.
+91|🚘|The mechanic opened the bonnet to check the engine.|Tamirci motoru kontrol etmek için kaputu açtı.
+92|🦴|The bony figures in the photograph showed the effects of the long famine.|Fotoğraftaki sıska bedenler uzun süren kıtlığın etkilerini gösteriyordu.
+93|📘|A short booklet explaining the new regulations was sent to every household.|Yeni düzenlemeleri açıklayan kısa bir kitapçık her haneye gönderildi.
+94|💥|The post-war economic boom led to a dramatic increase in birth rates.|Savaş sonrası ekonomik patlama doğum oranlarında çarpıcı bir artışa yol açtı.
+95|🥾|The police found the stolen documents hidden in the boot of the car.|Polis çalınan belgeleri arabanın bagajında saklanmış hâlde buldu.
+96|🥱|Many students find lectures boring when they lack practical examples.|Pek çok öğrenci pratik örneklerden yoksun dersleri sıkıcı bulur.
+97|😒|The constant noise from the construction site began to bother local residents.|İnşaat alanından gelen sürekli gürültü yerel sakinleri rahatsız etmeye başladı.
+98|🏀|Light waves bounce off smooth surfaces in a predictable manner.|Işık dalgaları pürüzsüz yüzeylerden öngörülebilir biçimde seker.
+99|🔗|Public officials are bound by strict rules concerning the acceptance of gifts.|Kamu görevlileri hediye kabulüne ilişkin katı kurallara bağlıdır.
+100|🚧|The river forms a natural boundary between the two countries.|Nehir iki ülke arasında doğal bir sınır oluşturur.
+101|🛑|The driver failed to brake in time and hit the vehicle in front.|Sürücü zamanında fren yapamadı ve öndeki araca çarptı.
+102|🌿|The bank opened a new branch in the industrial district of the city.|Banka şehrin sanayi bölgesinde yeni bir şube açtı.
+103|🏷️|Consumers often remain loyal to a brand even when cheaper alternatives exist.|Tüketiciler daha ucuz alternatifler olsa bile çoğu zaman bir markaya sadık kalır.
+104|✨|The hospital was equipped with brand-new diagnostic machines.|Hastane yepyeni teşhis cihazlarıyla donatıldı.
+105|🔧|Enzymes help to break down complex molecules into simpler compounds.|Enzimler karmaşık molekülleri daha basit bileşiklere ayrıştırmaya yardımcı olur.
+106|🏃|The break-out of the epidemic forced the authorities to close all schools.|Salgının patlak vermesi yetkilileri tüm okulları kapatmaya zorladı.
+107|🎗️|Early screening has significantly reduced deaths from breast cancer.|Erken tarama meme kanserinden kaynaklanan ölümleri önemli ölçüde azalttı.
+108|💸|The official was arrested for attempting to accept a bribe from a contractor.|Yetkili, bir müteahhitten rüşvet almaya teşebbüs ettiği için tutuklandı.
+109|👰|In traditional societies, the bride's family often paid a dowry to the groom.|Geleneksel toplumlarda gelinin ailesi sıklıkla damada çeyiz öderdi.
+110|💼|The lawyer took the documents out of her briefcase and handed them to the judge.|Avukat belgeleri iş çantasından çıkarıp hâkime verdi.
+111|💡|The young physicist was praised for her brilliant solution to a long-standing problem.|Genç fizikçi uzun süredir çözülemeyen bir soruna getirdiği parlak çözüm için övüldü.
+112|📰|The brochure provides detailed information about the university's degree programmes.|Broşür üniversitenin lisans programları hakkında ayrıntılı bilgi sunar.
+113|💔|A broken bone usually takes six to eight weeks to heal completely.|Kırık bir kemiğin tamamen iyileşmesi genellikle altı ila sekiz hafta sürer.
+114|📈|The investor asked a broker to purchase shares on his behalf.|Yatırımcı kendi adına hisse satın alması için bir komisyoncudan ricada bulundu.
+115|📌|The queen wore a diamond brooch that had belonged to her grandmother.|Kraliçe büyükannesine ait olmuş elmas bir broş taktı.
+116|👨‍👦|My brother-in-law works as an engineer at a large energy company.|Kayınbiraderim büyük bir enerji şirketinde mühendis olarak çalışıyor.
+117|🤨|The professor raised his brow in surprise at the unexpected result.|Profesör beklenmedik sonuç karşısında şaşkınlıkla kaşını kaldırdı.
+118|🪣|Villagers had to carry water in a bucket from a well two kilometres away.|Köylüler suyu iki kilometre uzaklıktaki bir kuyudan kovayla taşımak zorundaydı.
+119|🐂|In ancient Crete, the bull was considered a sacred animal.|Antik Girit'te boğa kutsal bir hayvan olarak kabul edilirdi.
+120|🔫|Forensic experts were able to identify the weapon from the bullet.|Adli uzmanlar mermiden silahı tespit edebildi.
+121|🏢|The travel bureau organised trips to the ancient sites of Anatolia.|Seyahat bürosu Anadolu'nun antik alanlarına geziler düzenledi.
+122|📋|Excessive bureaucracy discourages foreign companies from investing in the country.|Aşırı bürokrasi yabancı şirketlerin ülkeye yatırım yapmasını caydırır.
+123|💬|By the way, the results of the survey will be published next month.|Bu arada, anketin sonuçları önümüzdeki ay yayımlanacak.
+124|🥬|Cabbage is rich in vitamins and has been cultivated for thousands of years.|Lahana vitamin açısından zengindir ve binlerce yıldır yetiştirilmektedir.
+125|🛳️|The passengers were asked to remain in their cabin during the storm.|Yolculardan fırtına süresince kabinlerinde kalmaları istendi.
+126|🏛️|The prime minister announced several changes to the cabinet after the election.|Başbakan seçimden sonra kabinede çeşitli değişiklikler açıkladı.
+127|🐄|A newborn calf can usually stand within an hour of birth.|Yeni doğmuş bir buzağı genellikle doğumdan bir saat içinde ayakta durabilir.
+128|🐪|The camel can survive for long periods without drinking water.|Deve su içmeden uzun süre hayatta kalabilir.
+129|🐤|Miners once used a canary to detect dangerous gases underground.|Madenciler bir zamanlar yer altındaki tehlikeli gazları tespit etmek için kanarya kullanırdı.
+130|❌|The cancellation of the conference caused significant financial losses for the organisers.|Konferansın iptali organizatörler için önemli mali kayıplara yol açtı.
+131|💣|Each cannon on the fortress walls could fire heavy iron balls over a long distance.|Kale surlarındaki her top ağır demir gülleleri uzak mesafelere atabiliyordu.
+132|💪|Only a few engineers were capable of designing such a complex structure.|Yalnızca birkaç mühendis böylesine karmaşık bir yapıyı tasarlayabilecek yetenekteydi.
+133|📄|Before photocopiers were invented, offices relied on carbon-paper to make copies.|Fotokopi makineleri icat edilmeden önce ofisler kopya çıkarmak için karbon kâğıdına güvenirdi.
+134|🏖️|Many adults remember childhood as a carefree period of their lives.|Pek çok yetişkin çocukluğu hayatlarının kaygısız bir dönemi olarak hatırlar.
+135|🧐|A careful analysis of the data revealed several errors in the original study.|Verilerin dikkatli bir analizi, ilk çalışmadaki birkaç hatayı ortaya çıkardı.
+136|🙈|A careless mistake in the calculations led to the failure of the experiment.|Hesaplamalardaki dikkatsiz bir hata deneyin başarısız olmasına yol açtı.
+137|📦|The ship was carrying a cargo of grain to the starving population.|Gemi açlık çeken halka bir tahıl yükü taşıyordu.
+138|🦟|The mosquito is the main carrier of malaria in tropical regions.|Sivrisinek tropikal bölgelerde sıtmanın başlıca taşıyıcısıdır.
+139|🥕|The carrot was originally purple rather than orange.|Havuç başlangıçta turuncu değil mor renkliydi.
+140|🔄|The carryover of unused funds to the next financial year was approved by the board.|Kullanılmayan fonların bir sonraki mali yıla devri yönetim kurulunca onaylandı.
+141|🖨️|The printer stopped working because the ink cartridge was empty.|Mürekkep kartuşu boş olduğu için yazıcı çalışmayı durdurdu.
+142|🧾|The shop assistant counted the money in the cash register at the end of the day.|Satış görevlisi gün sonunda yazar kasadaki parayı saydı.
+143|👕|Casual clothing has become increasingly acceptable in many workplaces.|Günlük kıyafetler pek çok işyerinde giderek daha kabul edilebilir hâle gelmiştir.
+144|🐛|A caterpillar eventually transforms into a butterfly through metamorphosis.|Bir tırtıl sonunda başkalaşım yoluyla kelebeğe dönüşür.
+145|🥦|Cauliflower contains compounds that may help to protect against certain cancers.|Karnabahar belirli kanser türlerine karşı korunmaya yardımcı olabilecek bileşikler içerir.
+146|⚠️|The results should be interpreted with caution because the sample was very small.|Örneklem çok küçük olduğu için sonuçlar dikkatle yorumlanmalıdır.
+147|🕳️|Prehistoric paintings were discovered on the walls of a cave in southern France.|Güney Fransa'daki bir mağaranın duvarlarında tarih öncesi resimler keşfedildi.
+148|⏹️|The factory was ordered to cease production until safety standards were met.|Fabrikaya güvenlik standartları karşılanana kadar üretimi durdurması emredildi.
+149|🕊️|Both sides agreed to a cease-fire in order to allow humanitarian aid into the region.|Her iki taraf da insani yardımın bölgeye ulaşabilmesi için ateşkese razı oldu.
+150|🎉|The celebration marked the hundredth anniversary of the republic.|Kutlama cumhuriyetin yüzüncü yıl dönümünü işaret ediyordu.
+151|🧱|The production of cement is responsible for a significant share of global carbon emissions.|Çimento üretimi küresel karbon emisyonlarının önemli bir kısmından sorumludur.
+152|🎯|Education plays a central role in reducing social inequality.|Eğitim sosyal eşitsizliği azaltmada merkezî bir rol oynar.
+153|🏙️|The research centre focuses on the development of new vaccines.|Araştırma merkezi yeni aşıların geliştirilmesine odaklanmaktadır.
+154|🌾|Wheat is the most widely grown cereal in the world.|Buğday dünyada en yaygın yetiştirilen tahıldır.
+155|🏛️|The chamber of commerce urged the government to reduce taxes on small businesses.|Ticaret odası hükümeti küçük işletmeler üzerindeki vergileri düşürmeye çağırdı.
+156|🍾|Genuine champagne can only be produced in a specific region of France.|Gerçek şampanya yalnızca Fransa'nın belirli bir bölgesinde üretilebilir.
+157|📺|The documentary was broadcast on a national television channel.|Belgesel ulusal bir televizyon kanalında yayınlandı.
+158|📖|The first chapter of the book outlines the theoretical framework of the study.|Kitabın ilk bölümü çalışmanın kuramsal çerçevesini ana hatlarıyla ortaya koyar.
+159|❤️|The charity provides food and shelter for homeless people during the winter.|Hayır kurumu kış boyunca evsizlere yiyecek ve barınak sağlar.
+160|🎭|The so-called healer was eventually exposed as a charlatan.|Sözde şifacının sonunda bir şarlatan olduğu ortaya çıktı.
+161|📊|The chart shows a steady rise in global temperatures over the last century.|Çizelge son yüzyılda küresel sıcaklıklarda istikrarlı bir artış olduğunu göstermektedir.
+162|📜|The United Nations Charter was signed in San Francisco in 1945.|Birleşmiş Milletler Şartı 1945'te San Francisco'da imzalandı.
+163|🏃|Predators often chase their prey over long distances before catching it.|Yırtıcılar avlarını yakalamadan önce çoğu zaman uzun mesafeler boyunca kovalar.
+164|💬|Informal chat among colleagues can improve cooperation in the workplace.|Meslektaşlar arasındaki gayriresmî sohbet işyerinde iş birliğini geliştirebilir.
+165|😊|The doctor noticed a red rash on the patient's cheek.|Doktor hastanın yanağında kırmızı bir döküntü fark etti.
+166|😜|The teacher was annoyed by the cheeky reply of the student.|Öğretmen öğrencinin yüzsüzce verdiği cevaba sinirlendi.
+167|😄|Despite her illness, she remained cheerful and optimistic.|Hastalığına rağmen neşeli ve iyimser kalmaya devam etti.
+168|👨‍🍳|The chef was awarded a prize for his innovative use of local ingredients.|Şef, yerel malzemeleri yenilikçi biçimde kullanmasından dolayı ödüllendirildi.
+169|🧾|The payment was made by cheque rather than by bank transfer.|Ödeme banka havalesi yerine çekle yapıldı.
+170|🧰|Pirates were believed to hide their gold in a wooden chest.|Korsanların altınlarını tahta bir sandıkta sakladığına inanılırdı.
+171|🗄️|The old chest of drawers was restored and displayed in the museum.|Eski çekmeceli dolap restore edilerek müzede sergilendi.
+172|🌰|The chestnut tree was once common throughout the forests of North America.|Kestane ağacı bir zamanlar Kuzey Amerika ormanlarında yaygındı.
+173|🌶️|Chilli peppers contain a compound that may help to reduce pain.|Acı biberler ağrıyı azaltmaya yardımcı olabilecek bir bileşik içerir.
+174|🥶|The chilly weather forced the organisers to move the event indoors.|Soğuk hava organizatörleri etkinliği kapalı alana taşımaya zorladı.
+175|🏭|Smoke from the factory chimney polluted the air of the entire valley.|Fabrika bacasından çıkan duman bütün vadinin havasını kirletti.
+176|🍽️|Fine china was one of the most valuable goods traded along the Silk Road.|İnce porselen İpek Yolu boyunca ticareti yapılan en değerli mallardan biriydi.
+177|💾|Each chip contains billions of microscopic transistors.|Her çip milyarlarca mikroskobik transistör içerir.
+178|🍫|Dark chocolate contains antioxidants that may benefit the heart.|Bitter çikolata kalbe yararlı olabilecek antioksidanlar içerir.
+179|☑️|Consumers' choice of products is often influenced by advertising.|Tüketicilerin ürün tercihi çoğu zaman reklamlardan etkilenir.
+180|😵|Small children can easily choke on small pieces of food or toys.|Küçük çocuklar küçük yiyecek ya da oyuncak parçalarıyla kolayca boğulabilir.
+181|🪓|Farmers had to chop down trees in order to clear land for agriculture.|Çiftçiler tarım için arazi açmak amacıyla ağaçları kesmek zorunda kaldı.
+182|😆|The audience gave a quiet chuckle at the speaker's ironic remark.|Dinleyiciler konuşmacının ironik sözü üzerine hafifçe kıkırdadı.
+183|🚬|The politician was often photographed with a cigar in his hand.|Politikacı sıklıkla elinde bir puroyla fotoğraflanırdı.
+184|🔌|A short circuit in the wiring was identified as the cause of the fire.|Kablolardaki kısa devre yangının nedeni olarak belirlendi.
+185|⚖️|The claimant demanded compensation for the injuries he suffered at work.|Davacı işte uğradığı yaralanmalar için tazminat talep etti.
+186|👏|The audience began to clap as soon as the orchestra finished the symphony.|Orkestra senfoniyi bitirir bitirmez dinleyiciler alkışlamaya başladı.
+187|🏺|Ancient potters shaped clay into vessels for storing grain and oil.|Antik çömlekçiler kili tahıl ve yağ saklamaya yarayan kaplara dönüştürdü.
+188|🤵|The lawyer refused to reveal any confidential information about his client.|Avukat müvekkiline ilişkin hiçbir gizli bilgiyi açıklamayı reddetti.
+189|🌍|Climate change poses a serious threat to agricultural production worldwide.|İklim değişikliği dünya genelinde tarımsal üretime ciddi bir tehdit oluşturmaktadır.
+190|🏥|The clinic offers free medical examinations to low-income families.|Klinik düşük gelirli ailelere ücretsiz tıbbi muayene sunmaktadır.
+191|📎|The gardener used shears to clip the hedges along the road.|Bahçıvan yol kenarındaki çitleri budamak için makas kullandı.
+192|🧵|The archaeologists found a fragment of cloth that was over three thousand years old.|Arkeologlar üç bin yıldan daha eski bir kumaş parçası buldu.
+193|🤡|The clown entertained the children at the hospital every Friday.|Palyaço her cuma hastanedeki çocukları eğlendirdi.
+194|🔎|The fossil provided an important clue about the evolution of birds.|Fosil kuşların evrimi hakkında önemli bir ipucu sağladı.
+195|🚙|The driver pressed the clutch before changing gear.|Sürücü vites değiştirmeden önce debriyaja bastı.
+196|🤝|The prefix co indicates that an action is performed together with others.|Co ön eki bir eylemin başkalarıyla birlikte gerçekleştirildiğini belirtir.
+197|🤝|Neighbouring countries must co-operate in order to manage shared water resources.|Komşu ülkeler ortak su kaynaklarını yönetmek için birlikte çalışmalıdır.
+198|🏖️|Rising sea levels threaten many towns along the coast.|Yükselen deniz seviyesi kıyı boyunca pek çok kasabayı tehdit etmektedir.
+199|🐓|In rural areas, the crowing of the cock traditionally marked the start of the day.|Kırsal bölgelerde horozun ötüşü geleneksel olarak günün başlangıcını işaret ederdi.
+200|☕|Cocoa beans were used as currency by the ancient Maya.|Kakao çekirdekleri antik Mayalar tarafından para olarak kullanılırdı.
+201|💻|The genetic code determines the structure of every protein in the body.|Genetik kod vücuttaki her proteinin yapısını belirler.
+202|🏚️|The old bridge could collapse at any moment if it is not repaired.|Eski köprü onarılmazsa her an çökebilir.
+203|👔|She discussed the findings with a colleague before submitting the paper.|Makaleyi göndermeden önce bulguları bir meslektaşıyla tartıştı.
+204|📝|The union signed a collective agreement that guaranteed higher wages for workers.|Sendika işçilere daha yüksek ücret garanti eden bir toplu sözleşme imzaladı.
+205|🎖️|The colonel was responsible for the training of new recruits.|Albay yeni askerlerin eğitiminden sorumluydu.
+206|🏛️|Each column of the temple was carved from a single block of marble.|Tapınağın her sütunu tek bir mermer bloğundan oyulmuştu.
+207|🛌|The patient remained in a coma for several weeks after the accident.|Hasta kazadan sonra birkaç hafta boyunca komada kaldı.
+208|🔍|Researchers sometimes come across unexpected results that lead to new discoveries.|Araştırmacılar bazen yeni keşiflere yol açan beklenmedik sonuçlarla karşılaşır.
+209|☄️|The comet is visible from Earth only once every seventy-six years.|Kuyruklu yıldız Dünya'dan yalnızca yetmiş altı yılda bir görülebilir.
+210|🕯️|A monument was built to commemorate the soldiers who died in the war.|Savaşta ölen askerleri anmak için bir anıt inşa edildi.
+211|🏛️|The government decided to commission an independent study of the accident.|Hükümet kaza hakkında bağımsız bir çalışma yaptırmaya karar verdi.
+212|🔐|People who commit serious crimes are often victims of difficult childhoods themselves.|Ağır suç işleyen insanlar çoğu zaman kendileri de zor bir çocukluğun mağdurudur.
+213|🤞|The government reaffirmed its commitment to reducing carbon emissions.|Hükümet karbon emisyonlarını azaltma taahhüdünü yeniden teyit etti.
+214|📡|Dolphins communicate with each other by means of complex sounds.|Yunuslar birbirleriyle karmaşık sesler aracılığıyla iletişim kurar.
+215|🚆|Millions of workers commute to the city centre every morning.|Milyonlarca işçi her sabah şehir merkezine gidip gelmektedir.
+216|⚖️|Insurance companies are expected to compensate the victims of the flood.|Sigorta şirketlerinin sel mağdurlarının zararını karşılaması beklenmektedir.
+217|💶|The workers received compensation for the injuries they suffered.|İşçiler uğradıkları yaralanmalar için tazminat aldı.
+218|🧩|The relationship between diet and health is more complicated than previously thought.|Beslenme ile sağlık arasındaki ilişki daha önce düşünülenden daha karmaşıktır.
+219|⚙️|The engine consists of several components that must work together.|Motor birlikte çalışması gereken birkaç bileşenden oluşur.
+220|🎼|Mozart began to compose music when he was only five years old.|Mozart henüz beş yaşındayken müzik bestelemeye başladı.
+221|🧪|Scientists analysed the chemical composition of the meteorite.|Bilim insanları göktaşının kimyasal bileşimini analiz etti.
+222|🤝|After months of negotiation, the two parties reached a compromise.|Aylarca süren müzakerelerin ardından iki taraf bir uzlaşmaya vardı.
+223|💻|The computer has revolutionised the way scientific data are processed.|Bilgisayar bilimsel verilerin işlenme biçiminde devrim yaratmıştır.
+224|🎯|Students find it difficult to concentrate in noisy classrooms.|Öğrenciler gürültülü sınıflarda konsantre olmakta zorlanır.
+225|💭|The concept of freedom differs from culture to culture.|Özgürlük kavramı kültürden kültüre değişir.
+226|😟|There is growing concern about the impact of plastic waste on marine life.|Plastik atıkların deniz yaşamı üzerindeki etkisi konusunda artan bir endişe vardır.
+227|🏁|The committee reached the conclusion that the project was too expensive.|Komite projenin çok pahalı olduğu sonucuna vardı.
+228|👎|World leaders were quick to condemn the attack on civilians.|Dünya liderleri sivillere yönelik saldırıyı hemen kınadı.
+229|🔬|The researchers will conduct a series of experiments to test the hypothesis.|Araştırmacılar hipotezi test etmek için bir dizi deney yürütecek.
+230|🍦|A volcano typically has the shape of a cone.|Bir yanardağ tipik olarak koni şeklindedir.
+231|🎤|The international conference brought together experts from forty countries.|Uluslararası konferans kırk ülkeden uzmanları bir araya getirdi.
+232|🔒|The researchers decided to confine the study to patients over the age of sixty.|Araştırmacılar çalışmayı altmış yaş üstü hastalarla sınırlamaya karar verdi.
+233|⚔️|The conflict between the two ethnic groups lasted for several decades.|İki etnik grup arasındaki çatışma onlarca yıl sürdü.
+234|✍️|No medical procedure can be carried out without the patient's consent.|Hastanın onayı olmadan hiçbir tıbbi işlem yapılamaz.
+235|➡️|The company lost its major clients and consequently had to reduce its workforce.|Şirket başlıca müşterilerini kaybetti ve sonuç olarak işgücünü azaltmak zorunda kaldı.
+236|📦|The manufacturer decided to consign the goods to a dealer abroad.|Üretici malları satılmak üzere yurt dışındaki bir bayiye göndermeye karar verdi.
+237|📏|The results of the second experiment were consistent with those of the first.|İkinci deneyin sonuçları birincininkilerle tutarlıydı.
+238|🧱|Women constitute nearly half of the country's workforce.|Kadınlar ülkenin işgücünün neredeyse yarısını oluşturur.
+239|📜|The new constitution guaranteed freedom of speech and religion.|Yeni anayasa ifade ve din özgürlüğünü güvence altına aldı.
+240|🏗️|Engineers plan to construct a bridge that can withstand strong earthquakes.|Mühendisler şiddetli depremlere dayanabilecek bir köprü inşa etmeyi planlıyor.
+241|🍔|Developed countries consume far more energy per person than developing ones.|Gelişmiş ülkeler kişi başına gelişmekte olan ülkelerden çok daha fazla enerji tüketir.
+242|⛽|Energy consumption has increased dramatically since the Industrial Revolution.|Enerji tüketimi Sanayi Devrimi'nden bu yana çarpıcı biçimde artmıştır.
+243|📞|The virus is transmitted through direct contact with infected individuals.|Virüs enfekte bireylerle doğrudan temas yoluyla bulaşır.
+244|🏆|The architectural contest attracted designs from all over the world.|Mimari yarışma dünyanın dört bir yanından tasarımları çekti.
+245|🌍|Africa is the second largest continent in terms of both area and population.|Afrika hem yüzölçümü hem de nüfus bakımından ikinci büyük kıtadır.
+246|📝|The company signed a contract to build three new power stations.|Şirket üç yeni enerji santrali inşa etmek için bir sözleşme imzaladı.
+247|🤲|Many factors contribute to the development of heart disease.|Kalp hastalığının gelişimine pek çok etken katkıda bulunur.
+248|⛓️|The convict escaped from prison but was recaptured two days later.|Mahkûm hapishaneden kaçtı ancak iki gün sonra yeniden yakalandı.
+249|🗣️|The scientists failed to convince the public of the safety of the new vaccine.|Bilim insanları halkı yeni aşının güvenliği konusunda ikna edemedi.
+250|🧗|Many elderly people find it difficult to cope with rapid technological change.|Pek çok yaşlı insan hızlı teknolojik değişimle başa çıkmakta zorlanır.
+251|🚔|Police set up a cordon around the building after the bomb threat.|Polis bomba ihbarının ardından binanın etrafına kordon kurdu.
+252|🍾|Cork is harvested from the bark of a tree without killing the tree.|Mantar ağacı öldürmeden ağacın kabuğundan hasat edilir.
+253|⚰️|The corpse was examined by a forensic pathologist to determine the cause of death.|Ceset ölüm nedenini belirlemek için bir adli patolog tarafından incelendi.
+254|📰|The newspaper's foreign correspondent reported from the war zone.|Gazetenin yabancı muhabiri savaş bölgesinden haber yaptı.
+255|🚪|The patients waited in a long corridor outside the doctor's office.|Hastalar doktorun odasının önündeki uzun bir koridorda bekledi.
+256|💰|Corruption undermines public trust in democratic institutions.|Yolsuzluk demokratik kurumlara olan kamu güvenini zayıflatır.
+257|💄|The cosmetic industry has been criticised for testing products on animals.|Kozmetik sektörü ürünleri hayvanlar üzerinde test ettiği için eleştirilmiştir.
+258|🎭|Each actor wore a costume designed to reflect the fashions of the eighteenth century.|Her oyuncu on sekizinci yüzyıl modasını yansıtmak üzere tasarlanmış bir kostüm giydi.
+259|🏎️|The company launched a two-door coupe aimed at younger drivers.|Şirket genç sürücülere yönelik iki kapılı bir spor araba piyasaya sürdü.
+260|🎫|Customers could use the coupon to obtain a discount on their next purchase.|Müşteriler bir sonraki alışverişlerinde indirim almak için kuponu kullanabiliyordu.
+261|🍘|A cracker made from whole grains is a healthier snack than a sugary biscuit.|Tam tahıllardan yapılan bir kraker şekerli bir bisküviden daha sağlıklı bir atıştırmalıktır.
+262|🦵|The runner had to leave the race because of a severe cramp in his leg.|Koşucu bacağındaki şiddetli kramp yüzünden yarışı bırakmak zorunda kaldı.
+263|🏗️|A giant crane was used to lift the steel beams onto the roof.|Çelik kirişleri çatıya kaldırmak için dev bir vinç kullanıldı.
+264|💳|Small businesses often find it difficult to obtain credit from banks.|Küçük işletmeler çoğu zaman bankalardan kredi almakta zorlanır.
+265|📉|The financial crisis of 2008 led to a global recession.|2008 finansal krizi küresel bir resesyona yol açtı.
+266|🥔|The crisp autumn air was ideal for the outdoor experiment.|Serin ve taze sonbahar havası açık hava deneyi için idealdi.
+267|📏|Income is not the only criterion used to measure poverty.|Gelir, yoksulluğu ölçmek için kullanılan tek ölçüt değildir.
+268|❗|Critical thinking is one of the most important skills taught at university.|Eleştirel düşünme üniversitede öğretilen en önemli becerilerden biridir.
+269|🐊|The crocodile has remained almost unchanged for millions of years.|Timsah milyonlarca yıldır neredeyse hiç değişmeden kalmıştır.
+270|🧩|Solving a crossword puzzle regularly may help to keep the brain active.|Düzenli olarak çapraz bulmaca çözmek beynin aktif kalmasına yardımcı olabilir.
+271|🐦‍⬛|The crow is considered one of the most intelligent birds.|Karga en zeki kuşlardan biri olarak kabul edilir.
+272|🔑|Early diagnosis is crucial for the successful treatment of cancer.|Erken teşhis kanserin başarılı tedavisi için hayati önem taşır.
+273|🛢️|The price of crude oil fell sharply after the agreement was signed.|Anlaşma imzalandıktan sonra ham petrolün fiyatı keskin bir şekilde düştü.
+274|🍛|Curry became a popular dish in Britain during the colonial period.|Köri sömürge döneminde İngiltere'de popüler bir yemek hâline geldi.
+275|🛋️|Traditional Ottoman houses had a low cushion placed along the walls for seating.|Geleneksel Osmanlı evlerinde oturmak için duvar boyunca alçak minderler bulunurdu.
+276|🛢️|Each cylinder in the engine contains a piston that moves up and down.|Motordaki her silindir aşağı yukarı hareket eden bir piston içerir.
+277|🌼|The daisy has long been used in folk medicine to treat minor wounds.|Papatya küçük yaraları tedavi etmek için uzun süredir halk hekimliğinde kullanılmaktadır.
+278|🏚️|The earthquake caused serious damage to buildings in the old part of the city.|Deprem şehrin eski kesimindeki binalara ciddi zarar verdi.
+279|💕|He addressed his wife as "darling" in all of the letters he wrote from the front.|Cepheden yazdığı tüm mektuplarda karısına "sevgilim" diye hitap etti.
+280|📅|The exact date of the city's foundation is still debated by historians.|Şehrin kuruluşunun kesin tarihi tarihçiler tarafından hâlâ tartışılmaktadır.

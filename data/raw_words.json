@@ -1,0 +1,7870 @@
+[
+ {
+  "sn": 1,
+  "word": "abolish",
+  "pronunciation": "Eboliş",
+  "turkish": "İptal Etmek, Kaldırmak, Yürürlükten Kaldırmak",
+  "page": 3
+ },
+ {
+  "sn": 2,
+  "word": "abolition",
+  "pronunciation": "Ebılişın",
+  "turkish": "Kaldırma, Yürürlükten Kaldırma",
+  "page": 3
+ },
+ {
+  "sn": 3,
+  "word": "absorb",
+  "pronunciation": "Ibsorb",
+  "turkish": "Emmek, Karşılamak, Dengelemek",
+  "page": 3
+ },
+ {
+  "sn": 4,
+  "word": "abuse",
+  "pronunciation": "Ebyus",
+  "turkish": "Kötüye Kullanma, Suistimal Etme",
+  "page": 3
+ },
+ {
+  "sn": 5,
+  "word": "academic",
+  "pronunciation": "Ekıdemik",
+  "turkish": "Akademik",
+  "page": 3
+ },
+ {
+  "sn": 6,
+  "word": "accelerator",
+  "pronunciation": "Ekselıreytır",
+  "turkish": "Gaz Pedalı",
+  "page": 3
+ },
+ {
+  "sn": 7,
+  "word": "accent",
+  "pronunciation": "Eksınt",
+  "turkish": "Şive, Aksan",
+  "page": 3
+ },
+ {
+  "sn": 8,
+  "word": "access",
+  "pronunciation": "Ekses",
+  "turkish": "1) Erişim, Giriş 2) Yol",
+  "page": 3
+ },
+ {
+  "sn": 9,
+  "word": "accessible",
+  "pronunciation": "Eksesıbıl",
+  "turkish": "1) Erişilebilir 2) Kolay Bulunur",
+  "page": 3
+ },
+ {
+  "sn": 10,
+  "word": "accounting",
+  "pronunciation": "Ekaunting",
+  "turkish": "Muhasebe",
+  "page": 3
+ },
+ {
+  "sn": 11,
+  "word": "accumulate",
+  "pronunciation": "Ekyumyuleyt",
+  "turkish": "Toplamak, Biriktirmek",
+  "page": 3
+ },
+ {
+  "sn": 12,
+  "word": "accused",
+  "pronunciation": "Ikyuzd",
+  "turkish": "1) Sanık 2) Suçlanan",
+  "page": 3
+ },
+ {
+  "sn": 13,
+  "word": "accustom",
+  "pronunciation": "Ekastım",
+  "turkish": "Alıştırmak",
+  "page": 3
+ },
+ {
+  "sn": 14,
+  "word": "accustomed",
+  "pronunciation": "Ekastımd",
+  "turkish": "Alışık, Alışkın",
+  "page": 3
+ },
+ {
+  "sn": 15,
+  "word": "achieve",
+  "pronunciation": "Eçiv",
+  "turkish": "Üstesinden Gelmek, Başarmak",
+  "page": 3
+ },
+ {
+  "sn": 16,
+  "word": "achievement",
+  "pronunciation": "Eçivmınt",
+  "turkish": "Başarı",
+  "page": 3
+ },
+ {
+  "sn": 17,
+  "word": "acid",
+  "pronunciation": "Esid",
+  "turkish": "Asit",
+  "page": 3
+ },
+ {
+  "sn": 18,
+  "word": "acknowledge",
+  "pronunciation": "Eknolic",
+  "turkish": "Kabul Etmek, Onaylamak",
+  "page": 3
+ },
+ {
+  "sn": 19,
+  "word": "acquire",
+  "pronunciation": "İkwaır",
+  "turkish": "Edinmek",
+  "page": 3
+ },
+ {
+  "sn": 20,
+  "word": "acquisition",
+  "pronunciation": "Ekwızışın",
+  "turkish": "Edinme, Edinim, Satın Alma (Şirket)",
+  "page": 3
+ },
+ {
+  "sn": 21,
+  "word": "addict",
+  "pronunciation": "Edikt",
+  "turkish": "Bağımlı, Tiryaki, Müptela",
+  "page": 3
+ },
+ {
+  "sn": 22,
+  "word": "admiral",
+  "pronunciation": "Edmirıl",
+  "turkish": "Amiral",
+  "page": 3
+ },
+ {
+  "sn": 23,
+  "word": "admission",
+  "pronunciation": "Edmişın",
+  "turkish": "1) Kabul, İtiraf 2) Giriş",
+  "page": 3
+ },
+ {
+  "sn": 24,
+  "word": "adopt",
+  "pronunciation": "Edopt",
+  "turkish": "1) Kabul Etmek 2) Evlat Edinmek",
+  "page": 3
+ },
+ {
+  "sn": 25,
+  "word": "adverse",
+  "pronunciation": "Edvörs",
+  "turkish": "Olumsuz, Ters, Zararlı (Adverse Effects: Yan Etkiler); Zıt, Karşı",
+  "page": 3
+ },
+ {
+  "sn": 26,
+  "word": "airport",
+  "pronunciation": "Erport",
+  "turkish": "Havaalanı",
+  "page": 3
+ },
+ {
+  "sn": 27,
+  "word": "album",
+  "pronunciation": "Elbım",
+  "turkish": "Albüm",
+  "page": 3
+ },
+ {
+  "sn": 28,
+  "word": "alcohol",
+  "pronunciation": "Elkıhol",
+  "turkish": "Alkol",
+  "page": 3
+ },
+ {
+  "sn": 29,
+  "word": "allocate",
+  "pronunciation": "Elıkeyt",
+  "turkish": "Tahsis Etmek, Dağıtmak, Bölüştürmek",
+  "page": 4
+ },
+ {
+  "sn": 30,
+  "word": "allocations",
+  "pronunciation": "Elıkeyşınz",
+  "turkish": "Tahsisat",
+  "page": 4
+ },
+ {
+  "sn": 31,
+  "word": "allowance",
+  "pronunciation": "Elauıns",
+  "turkish": "Düzenli Sağlanan Para, Harçlık",
+  "page": 4
+ },
+ {
+  "sn": 32,
+  "word": "ally",
+  "pronunciation": "Elay",
+  "turkish": "Müttefik; İttifak Kurmak",
+  "page": 4
+ },
+ {
+  "sn": 33,
+  "word": "alphabet",
+  "pronunciation": "Elfıbit",
+  "turkish": "Alfabe",
+  "page": 4
+ },
+ {
+  "sn": 34,
+  "word": "alter",
+  "pronunciation": "Oltır",
+  "turkish": "Değiştirmek",
+  "page": 4
+ },
+ {
+  "sn": 35,
+  "word": "alternative",
+  "pronunciation": "Oltörnıtiv",
+  "turkish": "Alternatif, Seçenek",
+  "page": 4
+ },
+ {
+  "sn": 36,
+  "word": "amateur",
+  "pronunciation": "Emıtör",
+  "turkish": "Amatör",
+  "page": 4
+ },
+ {
+  "sn": 37,
+  "word": "ambulance",
+  "pronunciation": "Embyulıns",
+  "turkish": "Ambulans",
+  "page": 4
+ },
+ {
+  "sn": 38,
+  "word": "amend",
+  "pronunciation": "Emend",
+  "turkish": "Düzeltmek, Değiştirmek (Yasa Vb.)",
+  "page": 4
+ },
+ {
+  "sn": 39,
+  "word": "ample",
+  "pronunciation": "Empıl",
+  "turkish": "Geniş, Bol",
+  "page": 4
+ },
+ {
+  "sn": 40,
+  "word": "anchor",
+  "pronunciation": "Enkır",
+  "turkish": "1) Çapa 2) Demir Atmak (Gemi)",
+  "page": 4
+ },
+ {
+  "sn": 41,
+  "word": "angel",
+  "pronunciation": "Eyncıl",
+  "turkish": "Melek",
+  "page": 4
+ },
+ {
+  "sn": 42,
+  "word": "anger",
+  "pronunciation": "Engır",
+  "turkish": "Öfke; Kızdırmak",
+  "page": 4
+ },
+ {
+  "sn": 43,
+  "word": "angle",
+  "pronunciation": "Engıl",
+  "turkish": "Açı, Köşe",
+  "page": 4
+ },
+ {
+  "sn": 44,
+  "word": "anticipate",
+  "pronunciation": "Entisipeyt",
+  "turkish": "1) Öngörmek 2) Beklemek",
+  "page": 4
+ },
+ {
+  "sn": 45,
+  "word": "antique",
+  "pronunciation": "Entik",
+  "turkish": "Antika",
+  "page": 4
+ },
+ {
+  "sn": 46,
+  "word": "anxiously",
+  "pronunciation": "Enkşıslıy",
+  "turkish": "Endişeyle, Merakla",
+  "page": 4
+ },
+ {
+  "sn": 47,
+  "word": "apartment",
+  "pronunciation": "Epartmınt",
+  "turkish": "Apartman Dairesi",
+  "page": 4
+ },
+ {
+  "sn": 48,
+  "word": "apparently",
+  "pronunciation": "Eparıntliy",
+  "turkish": "Görünüşe Göre, Anlaşılan",
+  "page": 4
+ },
+ {
+  "sn": 49,
+  "word": "articles of association",
+  "pronunciation": "Artıkılz ıv ısosieyşın",
+  "turkish": "Ana Sözleşme",
+  "page": 4
+ },
+ {
+  "sn": 50,
+  "word": "aspect",
+  "pronunciation": "Espekt",
+  "turkish": "Görünüş, Görüş, Hâl, Çehre, Durum",
+  "page": 4
+ },
+ {
+  "sn": 51,
+  "word": "asset",
+  "pronunciation": "Eset",
+  "turkish": "Varlık",
+  "page": 4
+ },
+ {
+  "sn": 52,
+  "word": "association",
+  "pronunciation": "Isousieyşın",
+  "turkish": "Cemiyet, Birlik, İlişki, Çağrışım",
+  "page": 4
+ },
+ {
+  "sn": 53,
+  "word": "assurance",
+  "pronunciation": "Eşurıns",
+  "turkish": "Güvence, Teminat, Güven, Söz",
+  "page": 4
+ },
+ {
+  "sn": 54,
+  "word": "assure",
+  "pronunciation": "Eşur",
+  "turkish": "Temin Etmek, Söz Vermek, İkna Etmek",
+  "page": 4
+ },
+ {
+  "sn": 55,
+  "word": "assured",
+  "pronunciation": "Işurd",
+  "turkish": "1) Kesin, Garantili 2) Kendine Güvenen",
+  "page": 4
+ },
+ {
+  "sn": 56,
+  "word": "attachment",
+  "pronunciation": "Iteçmınt",
+  "turkish": "1) İlave, Ek 2) Bağlılık",
+  "page": 4
+ },
+ {
+  "sn": 57,
+  "word": "attendant",
+  "pronunciation": "Itendınt",
+  "turkish": "1) Hizmetçi, Hizmetkâr 2) Refakat Eden Kimse",
+  "page": 4
+ },
+ {
+  "sn": 58,
+  "word": "auction",
+  "pronunciation": "Okşın",
+  "turkish": "Müzayede, Mezat",
+  "page": 4
+ },
+ {
+  "sn": 59,
+  "word": "audience",
+  "pronunciation": "Odyıns",
+  "turkish": "İzleyici (Tv, Tiyatro Vb.)",
+  "page": 5
+ },
+ {
+  "sn": 60,
+  "word": "augment",
+  "pronunciation": "Ogment",
+  "turkish": "İlave Etmek, Artırmak, Zam Yapmak",
+  "page": 5
+ },
+ {
+  "sn": 61,
+  "word": "augmentation",
+  "pronunciation": "Ogmenteyşın",
+  "turkish": "Artış, Artırma, Ekleme",
+  "page": 5
+ },
+ {
+  "sn": 62,
+  "word": "author",
+  "pronunciation": "Othır",
+  "turkish": "Yazar",
+  "page": 5
+ },
+ {
+  "sn": 63,
+  "word": "authority",
+  "pronunciation": "Ithorıti",
+  "turkish": "Otorite, Yetki; Yetkili Makam",
+  "page": 5
+ },
+ {
+  "sn": 64,
+  "word": "award",
+  "pronunciation": "Iword",
+  "turkish": "Ödül, Mükâfat; Ödüllendirmek",
+  "page": 5
+ },
+ {
+  "sn": 65,
+  "word": "awkward",
+  "pronunciation": "Okvırd",
+  "turkish": "1) Acemi, Sakar 2) Kullanılması, Anlaşılması Güç",
+  "page": 5
+ },
+ {
+  "sn": 66,
+  "word": "babysitter",
+  "pronunciation": "Beybisitır",
+  "turkish": "Çocuk Bakıcısı",
+  "page": 5
+ },
+ {
+  "sn": 67,
+  "word": "bachelor",
+  "pronunciation": "Beçılır",
+  "turkish": "1) Bekâr 2) Üniversitenin İlk Derecesi",
+  "page": 5
+ },
+ {
+  "sn": 68,
+  "word": "backbone",
+  "pronunciation": "Bekbon",
+  "turkish": "1) Omurga 2) Temel Taşı, En Önemli Bölüm",
+  "page": 5
+ },
+ {
+  "sn": 69,
+  "word": "bale",
+  "pronunciation": "Beyl",
+  "turkish": "Balya (Halı, Tütün Vs.)",
+  "page": 5
+ },
+ {
+  "sn": 70,
+  "word": "banal",
+  "pronunciation": "Bınaal",
+  "turkish": "Banal, Adi",
+  "page": 5
+ },
+ {
+  "sn": 71,
+  "word": "bandage",
+  "pronunciation": "Bendıc",
+  "turkish": "Bandaj, Yara Bandı",
+  "page": 5
+ },
+ {
+  "sn": 72,
+  "word": "baneful",
+  "pronunciation": "Beynful",
+  "turkish": "Zararlı, Kötü (A Baneful Influence=Kötü Etki)",
+  "page": 5
+ },
+ {
+  "sn": 73,
+  "word": "banish",
+  "pronunciation": "Beniş",
+  "turkish": "1) Sürgüne Göndermek 2) (Aklından) Atmak, Uzaklaştırmak",
+  "page": 5
+ },
+ {
+  "sn": 74,
+  "word": "barbarous",
+  "pronunciation": "Barbırıs",
+  "turkish": "Barbar, Vahşi",
+  "page": 5
+ },
+ {
+  "sn": 75,
+  "word": "barber",
+  "pronunciation": "Barbır",
+  "turkish": "Berber",
+  "page": 5
+ },
+ {
+  "sn": 76,
+  "word": "basin",
+  "pronunciation": "Beysın",
+  "turkish": "1) Leğen 2) Leğen Dolusu 3) Havza",
+  "page": 5
+ },
+ {
+  "sn": 77,
+  "word": "bastardize",
+  "pronunciation": "Bestırdayz",
+  "turkish": "1) Değerini Düşürmek 2) Konunun Anlamını Değiştirmek",
+  "page": 5
+ },
+ {
+  "sn": 78,
+  "word": "battery",
+  "pronunciation": "Betıri",
+  "turkish": "Pil",
+  "page": 5
+ },
+ {
+  "sn": 79,
+  "word": "bawl",
+  "pronunciation": "Bol",
+  "turkish": "Bağırmak Veya Ağlamak (Seslice)",
+  "page": 5
+ },
+ {
+  "sn": 80,
+  "word": "beforehand",
+  "pronunciation": "Bifor hend",
+  "turkish": "Önceden",
+  "page": 5
+ },
+ {
+  "sn": 81,
+  "word": "bias",
+  "pronunciation": "Bayıs",
+  "turkish": "Önyargı, Eğilim",
+  "page": 5
+ },
+ {
+  "sn": 82,
+  "word": "birthday",
+  "pronunciation": "Börthdey",
+  "turkish": "Doğum Günü",
+  "page": 5
+ },
+ {
+  "sn": 83,
+  "word": "bladder",
+  "pronunciation": "Bledır",
+  "turkish": "1) Mesane, Kese 2) İç Lastik",
+  "page": 5
+ },
+ {
+  "sn": 84,
+  "word": "blade",
+  "pronunciation": "Bleyd",
+  "turkish": "Bıçak, Bıçak Ağzı, Jilet",
+  "page": 5
+ },
+ {
+  "sn": 85,
+  "word": "blister",
+  "pronunciation": "Blistır",
+  "turkish": "Kabarcık",
+  "page": 5
+ },
+ {
+  "sn": 86,
+  "word": "blockade",
+  "pronunciation": "Blokeyd",
+  "turkish": "Ablukaya Alma",
+  "page": 5
+ },
+ {
+  "sn": 87,
+  "word": "blouse",
+  "pronunciation": "Blauz",
+  "turkish": "Bluz",
+  "page": 5
+ },
+ {
+  "sn": 88,
+  "word": "bodyguard",
+  "pronunciation": "Badigard",
+  "turkish": "Koruma, Koruma Görevlisi",
+  "page": 6
+ },
+ {
+  "sn": 89,
+  "word": "boiler",
+  "pronunciation": "Boylır",
+  "turkish": "Kazan",
+  "page": 6
+ },
+ {
+  "sn": 90,
+  "word": "bolt",
+  "pronunciation": "Bolt",
+  "turkish": "1) Cıvata 2) Sürgü (Kapı) 3) Ani Kaçış (Korkuyla) 4) Yıldırım",
+  "page": 6
+ },
+ {
+  "sn": 91,
+  "word": "bonnet",
+  "pronunciation": "Bonıt",
+  "turkish": "1) Çocuk Başlığı 2) Arabanın Kaputu",
+  "page": 6
+ },
+ {
+  "sn": 92,
+  "word": "bony",
+  "pronunciation": "Boni",
+  "turkish": "Çok Zayıf",
+  "page": 6
+ },
+ {
+  "sn": 93,
+  "word": "booklet",
+  "pronunciation": "Buklıt",
+  "turkish": "Kitapçık, Broşür",
+  "page": 6
+ },
+ {
+  "sn": 94,
+  "word": "boom",
+  "pronunciation": "Buum",
+  "turkish": "1) Gürlemek, Gümbürdemek 2) Hızla Büyümek, Patlama (Ekonomik)",
+  "page": 6
+ },
+ {
+  "sn": 95,
+  "word": "boot",
+  "pronunciation": "Buut",
+  "turkish": "1) Ayakkabı, Bot 2) Bagaj",
+  "page": 6
+ },
+ {
+  "sn": 96,
+  "word": "boring",
+  "pronunciation": "Boring",
+  "turkish": "Sıkıcı (Iʼm Bored=Sıkıldım, Iʼm Boring=Sıkıcıyım)",
+  "page": 6
+ },
+ {
+  "sn": 97,
+  "word": "bother",
+  "pronunciation": "Badır",
+  "turkish": "Can Sıkmak, Üzmek",
+  "page": 6
+ },
+ {
+  "sn": 98,
+  "word": "bounce",
+  "pronunciation": "Bauns",
+  "turkish": "1) Sekmek, Zıplamak 2) Zıplatmak (Top Vs.)",
+  "page": 6
+ },
+ {
+  "sn": 99,
+  "word": "bound",
+  "pronunciation": "Baund",
+  "turkish": "1) Bağlı, Sınırlı 2) (Be Bound To) -Mek Zorunda, Kesin 3) Sıçramak",
+  "page": 6
+ },
+ {
+  "sn": 100,
+  "word": "boundary",
+  "pronunciation": "Baundri",
+  "turkish": "Sınır",
+  "page": 6
+ },
+ {
+  "sn": 101,
+  "word": "brake",
+  "pronunciation": "Breyk",
+  "turkish": "Frenlemek, Fren",
+  "page": 6
+ },
+ {
+  "sn": 102,
+  "word": "branch",
+  "pronunciation": "Brenç",
+  "turkish": "1) Dal 2) Şube, Kol",
+  "page": 6
+ },
+ {
+  "sn": 103,
+  "word": "brand",
+  "pronunciation": "Brend",
+  "turkish": "1) Marka 2) Damga; Damgalamak",
+  "page": 6
+ },
+ {
+  "sn": 104,
+  "word": "brand-new",
+  "pronunciation": "Brend nu",
+  "turkish": "Yepyeni, Hiç Kullanılmamış",
+  "page": 6
+ },
+ {
+  "sn": 105,
+  "word": "break down",
+  "pronunciation": "Breyk daun",
+  "turkish": "1) Bozulmak, Çökmek; Çöküş 2) Ayrıştırmak, Sınıflandırmak, Döküm",
+  "page": 6
+ },
+ {
+  "sn": 106,
+  "word": "break-out",
+  "pronunciation": "Breyk aut",
+  "turkish": "1) Aniden Başlama, Patlak Verme (Savaş) 2) Kaçma (Hapisten)",
+  "page": 6
+ },
+ {
+  "sn": 107,
+  "word": "breast",
+  "pronunciation": "Brest",
+  "turkish": "Göğüs",
+  "page": 6
+ },
+ {
+  "sn": 108,
+  "word": "bribe",
+  "pronunciation": "Brayb",
+  "turkish": "Rüşvet; Rüşvet Vermek",
+  "page": 6
+ },
+ {
+  "sn": 109,
+  "word": "bride",
+  "pronunciation": "Brayd",
+  "turkish": "Gelin",
+  "page": 6
+ },
+ {
+  "sn": 110,
+  "word": "briefcase",
+  "pronunciation": "Brifkeys",
+  "turkish": "İş Çantası",
+  "page": 6
+ },
+ {
+  "sn": 111,
+  "word": "brilliant",
+  "pronunciation": "Brilyınt",
+  "turkish": "Parlak, Akıllı",
+  "page": 6
+ },
+ {
+  "sn": 112,
+  "word": "brochure",
+  "pronunciation": "Brouşur",
+  "turkish": "Broşür",
+  "page": 6
+ },
+ {
+  "sn": 113,
+  "word": "broken",
+  "pronunciation": "Broukın",
+  "turkish": "Kırık",
+  "page": 6
+ },
+ {
+  "sn": 114,
+  "word": "broker",
+  "pronunciation": "Broukır",
+  "turkish": "Komisyoncu, Simsar",
+  "page": 6
+ },
+ {
+  "sn": 115,
+  "word": "brooch",
+  "pronunciation": "Brouç",
+  "turkish": "Broş, İğne",
+  "page": 6
+ },
+ {
+  "sn": 116,
+  "word": "brother-in-law",
+  "pronunciation": "Bradır in lo",
+  "turkish": "Kayınbirader, Enişte, Bacanak",
+  "page": 7
+ },
+ {
+  "sn": 117,
+  "word": "brow",
+  "pronunciation": "Brau",
+  "turkish": "Kaş; Alın",
+  "page": 7
+ },
+ {
+  "sn": 118,
+  "word": "bucket",
+  "pronunciation": "Bakıt",
+  "turkish": "Kova",
+  "page": 7
+ },
+ {
+  "sn": 119,
+  "word": "bull",
+  "pronunciation": "Bul",
+  "turkish": "Boğa",
+  "page": 7
+ },
+ {
+  "sn": 120,
+  "word": "bullet",
+  "pronunciation": "Bulıt",
+  "turkish": "Mermi",
+  "page": 7
+ },
+ {
+  "sn": 121,
+  "word": "bureau",
+  "pronunciation": "Byurou",
+  "turkish": "Büro",
+  "page": 7
+ },
+ {
+  "sn": 122,
+  "word": "bureaucracy",
+  "pronunciation": "Byurakrısi",
+  "turkish": "Bürokrasi",
+  "page": 7
+ },
+ {
+  "sn": 123,
+  "word": "by the way",
+  "pronunciation": "Bay dı vey",
+  "turkish": "Bu Arada, Aklıma Gelmişken",
+  "page": 7
+ },
+ {
+  "sn": 124,
+  "word": "cabbage",
+  "pronunciation": "Kebic",
+  "turkish": "Lahana",
+  "page": 7
+ },
+ {
+  "sn": 125,
+  "word": "cabin",
+  "pronunciation": "Kebin",
+  "turkish": "Kabin",
+  "page": 7
+ },
+ {
+  "sn": 126,
+  "word": "cabinet",
+  "pronunciation": "Kebınıt",
+  "turkish": "1) Dolap 2) Kabine (Bakanlar Kurulu)",
+  "page": 7
+ },
+ {
+  "sn": 127,
+  "word": "calf",
+  "pronunciation": "Kef",
+  "turkish": "1) Fil Veya Balina Yavrusu, Buzağı 2) Baldır",
+  "page": 7
+ },
+ {
+  "sn": 128,
+  "word": "camel",
+  "pronunciation": "Kemıl",
+  "turkish": "Deve",
+  "page": 7
+ },
+ {
+  "sn": 129,
+  "word": "canary",
+  "pronunciation": "Kıneri",
+  "turkish": "1) Kanarya Kuşu 2) Kanarya Sarısı",
+  "page": 7
+ },
+ {
+  "sn": 130,
+  "word": "cancellation",
+  "pronunciation": "Kensıleyşın",
+  "turkish": "İptal",
+  "page": 7
+ },
+ {
+  "sn": 131,
+  "word": "cannon",
+  "pronunciation": "Kenın",
+  "turkish": "Top (Silah)",
+  "page": 7
+ },
+ {
+  "sn": 132,
+  "word": "capable",
+  "pronunciation": "Keypıbıl",
+  "turkish": "Yetenekli, Muktedir, -Ebilen",
+  "page": 7
+ },
+ {
+  "sn": 133,
+  "word": "carbon-paper",
+  "pronunciation": "Karbın peypır",
+  "turkish": "Karbon Kâğıdı",
+  "page": 7
+ },
+ {
+  "sn": 134,
+  "word": "carefree",
+  "pronunciation": "Kerfri",
+  "turkish": "Kaygısız, Tasasız",
+  "page": 7
+ },
+ {
+  "sn": 135,
+  "word": "careful",
+  "pronunciation": "Kerfıl",
+  "turkish": "Dikkatli",
+  "page": 7
+ },
+ {
+  "sn": 136,
+  "word": "careless",
+  "pronunciation": "Kerlıs",
+  "turkish": "Dikkatsiz",
+  "page": 7
+ },
+ {
+  "sn": 137,
+  "word": "cargo",
+  "pronunciation": "Kargo",
+  "turkish": "Kargo",
+  "page": 7
+ },
+ {
+  "sn": 138,
+  "word": "carrier",
+  "pronunciation": "Keriyır",
+  "turkish": "Taşıyıcı",
+  "page": 7
+ },
+ {
+  "sn": 139,
+  "word": "carrot",
+  "pronunciation": "Kerıt",
+  "turkish": "Havuç",
+  "page": 7
+ },
+ {
+  "sn": 140,
+  "word": "carryover",
+  "pronunciation": "Keriovır",
+  "turkish": "Devir",
+  "page": 7
+ },
+ {
+  "sn": 141,
+  "word": "cartridge",
+  "pronunciation": "Kartric",
+  "turkish": "Kartuş, Şarjör",
+  "page": 7
+ },
+ {
+  "sn": 142,
+  "word": "cash register",
+  "pronunciation": "Keş recıstır",
+  "turkish": "Yazar Kasa",
+  "page": 7
+ },
+ {
+  "sn": 143,
+  "word": "casual",
+  "pronunciation": "Kejuıl",
+  "turkish": "1) Planlanmayan (Casual Meeting) 2) Günlük, Rahat, Sade",
+  "page": 7
+ },
+ {
+  "sn": 144,
+  "word": "caterpillar",
+  "pronunciation": "Ketırpilır",
+  "turkish": "Tırtıl",
+  "page": 7
+ },
+ {
+  "sn": 145,
+  "word": "cauliflower",
+  "pronunciation": "Koliflavır",
+  "turkish": "Karnıbahar",
+  "page": 7
+ },
+ {
+  "sn": 146,
+  "word": "caution",
+  "pronunciation": "Koşın",
+  "turkish": "Uyarı; Dikkat, İhtiyat",
+  "page": 8
+ },
+ {
+  "sn": 147,
+  "word": "cave",
+  "pronunciation": "Keyv",
+  "turkish": "Mağara",
+  "page": 8
+ },
+ {
+  "sn": 148,
+  "word": "cease",
+  "pronunciation": "Siis",
+  "turkish": "Durmak, Durdurmak, Sona Ermek",
+  "page": 8
+ },
+ {
+  "sn": 149,
+  "word": "cease-fire",
+  "pronunciation": "Siis-fayır",
+  "turkish": "Ateşkes",
+  "page": 8
+ },
+ {
+  "sn": 150,
+  "word": "celebration",
+  "pronunciation": "Selibreyşın",
+  "turkish": "Kutlama",
+  "page": 8
+ },
+ {
+  "sn": 151,
+  "word": "cement",
+  "pronunciation": "Sıment",
+  "turkish": "Çimento",
+  "page": 8
+ },
+ {
+  "sn": 152,
+  "word": "central",
+  "pronunciation": "Sentrıl",
+  "turkish": "Merkezi",
+  "page": 8
+ },
+ {
+  "sn": 153,
+  "word": "centre",
+  "pronunciation": "Sentır",
+  "turkish": "Orta, Merkez",
+  "page": 8
+ },
+ {
+  "sn": 154,
+  "word": "cereal",
+  "pronunciation": "Siriıl",
+  "turkish": "Tahıl, Tahıl Gevreği",
+  "page": 8
+ },
+ {
+  "sn": 155,
+  "word": "chamber",
+  "pronunciation": "Çeymbır",
+  "turkish": "Oda (Chamber Of Commerce = Ticaret Odası Vb.)",
+  "page": 8
+ },
+ {
+  "sn": 156,
+  "word": "champagne",
+  "pronunciation": "Şempeyn",
+  "turkish": "Şampanya",
+  "page": 8
+ },
+ {
+  "sn": 157,
+  "word": "channel",
+  "pronunciation": "Çenıl",
+  "turkish": "Kanal (Tv, Radyo Gibi.)",
+  "page": 8
+ },
+ {
+  "sn": 158,
+  "word": "chapter",
+  "pronunciation": "Çeptır",
+  "turkish": "Bölüm, Konu",
+  "page": 8
+ },
+ {
+  "sn": 159,
+  "word": "charity",
+  "pronunciation": "Çerıti",
+  "turkish": "Hayır Kurumu; Hayırseverlik, Yardımseverlik",
+  "page": 8
+ },
+ {
+  "sn": 160,
+  "word": "charlatan",
+  "pronunciation": "Şarlıtın",
+  "turkish": "Şarlatan",
+  "page": 8
+ },
+ {
+  "sn": 161,
+  "word": "chart",
+  "pronunciation": "Çart",
+  "turkish": "Tablo, Çizelge",
+  "page": 8
+ },
+ {
+  "sn": 162,
+  "word": "charter",
+  "pronunciation": "Çartır",
+  "turkish": "1) Tüzük, Berat, İmtiyaz 2) Kiralık (Uçak, Gemi Vb.); Kiralamak",
+  "page": 8
+ },
+ {
+  "sn": 163,
+  "word": "chase",
+  "pronunciation": "Çeys",
+  "turkish": "Kovalamak",
+  "page": 8
+ },
+ {
+  "sn": 164,
+  "word": "chat",
+  "pronunciation": "Çet",
+  "turkish": "Çene Çalmak, Sohbet",
+  "page": 8
+ },
+ {
+  "sn": 165,
+  "word": "cheek",
+  "pronunciation": "Çiik",
+  "turkish": "1) Yanak 2) Yüzsüzlük, Arsızlık",
+  "page": 8
+ },
+ {
+  "sn": 166,
+  "word": "cheeky",
+  "pronunciation": "Çiki",
+  "turkish": "Yüzsüz, Kaba, Kibar Olmayan",
+  "page": 8
+ },
+ {
+  "sn": 167,
+  "word": "cheerful",
+  "pronunciation": "Çiirful",
+  "turkish": "Neşeli, Şen, Mutlu",
+  "page": 8
+ },
+ {
+  "sn": 168,
+  "word": "chef",
+  "pronunciation": "Şef",
+  "turkish": "Aşçı, Şef (Yalnız Yiyecek Konusunda)",
+  "page": 8
+ },
+ {
+  "sn": 169,
+  "word": "cheque",
+  "pronunciation": "Çek",
+  "turkish": "Çek",
+  "page": 8
+ },
+ {
+  "sn": 170,
+  "word": "chest",
+  "pronunciation": "Çest",
+  "turkish": "1) Göğüs 2) Sandık",
+  "page": 8
+ },
+ {
+  "sn": 171,
+  "word": "chest of drawers",
+  "pronunciation": "Çest ıv drorz",
+  "turkish": "Çekmeceli Dolap, Konsol",
+  "page": 8
+ },
+ {
+  "sn": 172,
+  "word": "chestnut",
+  "pronunciation": "Çesnat",
+  "turkish": "Kestane",
+  "page": 8
+ },
+ {
+  "sn": 173,
+  "word": "chilli",
+  "pronunciation": "Çili",
+  "turkish": "Acı Biber",
+  "page": 8
+ },
+ {
+  "sn": 174,
+  "word": "chilly",
+  "pronunciation": "Çili",
+  "turkish": "Rahatsız Edici Soğuk",
+  "page": 8
+ },
+ {
+  "sn": 175,
+  "word": "chimney",
+  "pronunciation": "Çimni",
+  "turkish": "Baca",
+  "page": 8
+ },
+ {
+  "sn": 176,
+  "word": "china",
+  "pronunciation": "Çaynı",
+  "turkish": "1) Çin 2) Çini, Porselen Vb.",
+  "page": 9
+ },
+ {
+  "sn": 177,
+  "word": "chip",
+  "pronunciation": "Çip",
+  "turkish": "Ufak Parça, Yonga; Çip (Bilgisayar)",
+  "page": 9
+ },
+ {
+  "sn": 178,
+  "word": "chocolate",
+  "pronunciation": "Çaklıt",
+  "turkish": "Çikolata",
+  "page": 9
+ },
+ {
+  "sn": 179,
+  "word": "choice",
+  "pronunciation": "Çoys",
+  "turkish": "Seçim, İstek, Tercih",
+  "page": 9
+ },
+ {
+  "sn": 180,
+  "word": "choke",
+  "pronunciation": "Çok",
+  "turkish": "1) Boğma, Tıkama (Boğarak Öldürmek) 2) Jikle",
+  "page": 9
+ },
+ {
+  "sn": 181,
+  "word": "chop",
+  "pronunciation": "Çap",
+  "turkish": "1) Kesmek, Yarmak 2) Pirzola",
+  "page": 9
+ },
+ {
+  "sn": 182,
+  "word": "chuckle",
+  "pronunciation": "Çakıl",
+  "turkish": "Kıkırdama",
+  "page": 9
+ },
+ {
+  "sn": 183,
+  "word": "cigar",
+  "pronunciation": "Sigaar",
+  "turkish": "Puro",
+  "page": 9
+ },
+ {
+  "sn": 184,
+  "word": "circuit",
+  "pronunciation": "Sörkıt",
+  "turkish": "Devre (Closed-Circuit TV, Short Circuit=Kısa Devre Vb.)",
+  "page": 9
+ },
+ {
+  "sn": 185,
+  "word": "claimant",
+  "pronunciation": "Kleymınt",
+  "turkish": "Mahkemeden Hak Talep Eden, Davacı",
+  "page": 9
+ },
+ {
+  "sn": 186,
+  "word": "clap",
+  "pronunciation": "Klep",
+  "turkish": "Alkışlamak",
+  "page": 9
+ },
+ {
+  "sn": 187,
+  "word": "clay",
+  "pronunciation": "Kley",
+  "turkish": "Kil",
+  "page": 9
+ },
+ {
+  "sn": 188,
+  "word": "client",
+  "pronunciation": "Klaynt",
+  "turkish": "Müşteri, Müvekkil",
+  "page": 9
+ },
+ {
+  "sn": 189,
+  "word": "climate",
+  "pronunciation": "Klaymıt",
+  "turkish": "İklim",
+  "page": 9
+ },
+ {
+  "sn": 190,
+  "word": "clinic",
+  "pronunciation": "Klinik",
+  "turkish": "Klinik",
+  "page": 9
+ },
+ {
+  "sn": 191,
+  "word": "clip",
+  "pronunciation": "Klip",
+  "turkish": "Kırpmak, Kesmek, Klips (Kâğıt, Saç Vb.)",
+  "page": 9
+ },
+ {
+  "sn": 192,
+  "word": "cloth",
+  "pronunciation": "Kloth",
+  "turkish": "Kumaş, Bez (A Piece Of Cloth)",
+  "page": 9
+ },
+ {
+  "sn": 193,
+  "word": "clown",
+  "pronunciation": "Klaun",
+  "turkish": "Palyaço",
+  "page": 9
+ },
+ {
+  "sn": 194,
+  "word": "clue",
+  "pronunciation": "Klu",
+  "turkish": "İpucu",
+  "page": 9
+ },
+ {
+  "sn": 195,
+  "word": "clutch",
+  "pronunciation": "Klaç",
+  "turkish": "1) Debrijaj 2) Kavrama",
+  "page": 9
+ },
+ {
+  "sn": 196,
+  "word": "co",
+  "pronunciation": "Ko",
+  "turkish": "Beraber (Co-Operate, Co-Education)",
+  "page": 9
+ },
+ {
+  "sn": 197,
+  "word": "co-operate",
+  "pronunciation": "Kouapıreyt",
+  "turkish": "Birlikte Çalışmak",
+  "page": 9
+ },
+ {
+  "sn": 198,
+  "word": "coast",
+  "pronunciation": "Kost",
+  "turkish": "Kıyı, Sahil",
+  "page": 9
+ },
+ {
+  "sn": 199,
+  "word": "cock",
+  "pronunciation": "Kak",
+  "turkish": "1) Horoz, Erkek Kuş 2) Musluk, Vana 3) (Silahın) Horozunu Kaldırmak",
+  "page": 9
+ },
+ {
+  "sn": 200,
+  "word": "cocoa",
+  "pronunciation": "Koko",
+  "turkish": "Kakao",
+  "page": 9
+ },
+ {
+  "sn": 201,
+  "word": "code",
+  "pronunciation": "Kod",
+  "turkish": "Kod",
+  "page": 9
+ },
+ {
+  "sn": 202,
+  "word": "collapse",
+  "pronunciation": "Kıleps",
+  "turkish": "1) Çökmek 2) Katlamak",
+  "page": 9
+ },
+ {
+  "sn": 203,
+  "word": "colleague",
+  "pronunciation": "Koliig",
+  "turkish": "Meslektaş",
+  "page": 9
+ },
+ {
+  "sn": 204,
+  "word": "collective agreement",
+  "pronunciation": "Kılektiv ıgrimınt",
+  "turkish": "Toplu Sözleşme",
+  "page": 9
+ },
+ {
+  "sn": 205,
+  "word": "colonel",
+  "pronunciation": "Körnıl",
+  "turkish": "Albay",
+  "page": 10
+ },
+ {
+  "sn": 206,
+  "word": "column",
+  "pronunciation": "Kolım",
+  "turkish": "Sütun",
+  "page": 10
+ },
+ {
+  "sn": 207,
+  "word": "coma",
+  "pronunciation": "Komı",
+  "turkish": "Koma, Koma Hali",
+  "page": 10
+ },
+ {
+  "sn": 208,
+  "word": "come across",
+  "pronunciation": "Kam ekros",
+  "turkish": "Tesadüfen Karşılaşmak Veya Bulmak",
+  "page": 10
+ },
+ {
+  "sn": 209,
+  "word": "comet",
+  "pronunciation": "Kamit",
+  "turkish": "Kuyruklu Yıldız",
+  "page": 10
+ },
+ {
+  "sn": 210,
+  "word": "commemorate",
+  "pronunciation": "Kımemoreyt",
+  "turkish": "Anmak (Bir Olayı Veya Kişiyi)",
+  "page": 10
+ },
+ {
+  "sn": 211,
+  "word": "commission",
+  "pronunciation": "Kımişın",
+  "turkish": "1) Atamak, Görevlendirmek 2) Komisyon (Kurul, Ücret)",
+  "page": 10
+ },
+ {
+  "sn": 212,
+  "word": "commit",
+  "pronunciation": "Kımit",
+  "turkish": "1) (Suç) İşlemek (To Commit Murder) 2) Taahhüt Etmek, Kendini Adamak",
+  "page": 10
+ },
+ {
+  "sn": 213,
+  "word": "commitment",
+  "pronunciation": "Kımitmınt",
+  "turkish": "1) Taahhüt 2) Sorumluluk",
+  "page": 10
+ },
+ {
+  "sn": 214,
+  "word": "communicate",
+  "pronunciation": "Kımyunikeyt",
+  "turkish": "İletişim Kurmak",
+  "page": 10
+ },
+ {
+  "sn": 215,
+  "word": "commute",
+  "pronunciation": "Kımyut",
+  "turkish": "Evden İşe Her Gün Uzun Yol Gidip Gelmek",
+  "page": 10
+ },
+ {
+  "sn": 216,
+  "word": "compensate",
+  "pronunciation": "Kompınseyt",
+  "turkish": "Telafi Etmek, Karşılamak",
+  "page": 10
+ },
+ {
+  "sn": 217,
+  "word": "compensation",
+  "pronunciation": "Kompınseyşın",
+  "turkish": "Telafi, Tazminat",
+  "page": 10
+ },
+ {
+  "sn": 218,
+  "word": "complicated",
+  "pronunciation": "Komplıkeytıd",
+  "turkish": "Karışık, Komplike",
+  "page": 10
+ },
+ {
+  "sn": 219,
+  "word": "components",
+  "pronunciation": "Kımpounınts",
+  "turkish": "Bileşen, Parça, Unsur",
+  "page": 10
+ },
+ {
+  "sn": 220,
+  "word": "compose",
+  "pronunciation": "Kımpoz",
+  "turkish": "Bestelemek, Yazmak (Şiir, Şarkı, Sanat Eseri)",
+  "page": 10
+ },
+ {
+  "sn": 221,
+  "word": "composition",
+  "pronunciation": "Kompızişın",
+  "turkish": "Kompozisyon, Bileşim",
+  "page": 10
+ },
+ {
+  "sn": 222,
+  "word": "compromise",
+  "pronunciation": "Komprımayz",
+  "turkish": "1) Uzlaşma, Uzlaşmak 2) Tehlikeye Atmak, Zarar Vermek",
+  "page": 10
+ },
+ {
+  "sn": 223,
+  "word": "computer",
+  "pronunciation": "Kımpyutır",
+  "turkish": "Bilgisayar",
+  "page": 10
+ },
+ {
+  "sn": 224,
+  "word": "concentrate",
+  "pronunciation": "Konsıntreyt",
+  "turkish": "Yoğunlaşmak, Konsantre Olmak",
+  "page": 10
+ },
+ {
+  "sn": 225,
+  "word": "concept",
+  "pronunciation": "Konsept",
+  "turkish": "Kavram, Genel Fikir, Düşünce, Anlayış The concept of freedom differs from culture to culture. (Özgürlük kavramı kültürden kültüre değişir.)",
+  "page": 10
+ },
+ {
+  "sn": 226,
+  "word": "concern",
+  "pronunciation": "Kınsörn",
+  "turkish": "1) Endişe, Kaygı, Üzüntü 2) İlgi; İlgilendirmek",
+  "page": 10
+ },
+ {
+  "sn": 227,
+  "word": "conclusion",
+  "pronunciation": "Kınklujın",
+  "turkish": "Karar, Sonuç",
+  "page": 10
+ },
+ {
+  "sn": 228,
+  "word": "condemn",
+  "pronunciation": "Kındem",
+  "turkish": "1) Kınamak 2) Mahkûm Etmek (Veya Zorunlu Kılmak)",
+  "page": 10
+ },
+ {
+  "sn": 229,
+  "word": "conduct",
+  "pronunciation": "Kondakt",
+  "turkish": "1) Davranış, Tavır 2) Yürütmek, Yapmak (Araştırma Vb.), Yönetmek",
+  "page": 10
+ },
+ {
+  "sn": 230,
+  "word": "cone",
+  "pronunciation": "Kon",
+  "turkish": "1) Koni 2) Külah (Dondurma)",
+  "page": 10
+ },
+ {
+  "sn": 231,
+  "word": "conference",
+  "pronunciation": "Konfırıns",
+  "turkish": "Konferans",
+  "page": 11
+ },
+ {
+  "sn": 232,
+  "word": "confine",
+  "pronunciation": "Kınfayn",
+  "turkish": "Sınırlamak, Kapatmak, Hapsetmek",
+  "page": 11
+ },
+ {
+  "sn": 233,
+  "word": "conflict",
+  "pronunciation": "Konflıkt",
+  "turkish": "Çatışma, Çelişki",
+  "page": 11
+ },
+ {
+  "sn": 234,
+  "word": "consent",
+  "pronunciation": "Kınsent",
+  "turkish": "Kabul Etme, Onaylama",
+  "page": 11
+ },
+ {
+  "sn": 235,
+  "word": "consequently",
+  "pronunciation": "Konsikvıntly",
+  "turkish": "Bundan Dolayı, Sonuç Olarak, Sonunda",
+  "page": 11
+ },
+ {
+  "sn": 236,
+  "word": "consign",
+  "pronunciation": "Kınsayn",
+  "turkish": "1) Satış İçin Gönderme 2) Başkasına Devretme (Sorumluluk)",
+  "page": 11
+ },
+ {
+  "sn": 237,
+  "word": "consistent",
+  "pronunciation": "Kınsistınt",
+  "turkish": "Tutarlı, Uyumlu (Kişi, Yazı Vb.)",
+  "page": 11
+ },
+ {
+  "sn": 238,
+  "word": "constitute",
+  "pronunciation": "Konstituut",
+  "turkish": "Oluşturmak, Teşkil Etmek",
+  "page": 11
+ },
+ {
+  "sn": 239,
+  "word": "constitution",
+  "pronunciation": "Konstituşın",
+  "turkish": "1) Anayasa 2) Bünye, Yapı",
+  "page": 11
+ },
+ {
+  "sn": 240,
+  "word": "construct",
+  "pronunciation": "Kınstrakt",
+  "turkish": "İnşa Etmek, Yapmak",
+  "page": 11
+ },
+ {
+  "sn": 241,
+  "word": "consume",
+  "pronunciation": "Kınsuum",
+  "turkish": "Tüketmek",
+  "page": 11
+ },
+ {
+  "sn": 242,
+  "word": "consumption",
+  "pronunciation": "Kınsampşın",
+  "turkish": "Tüketim",
+  "page": 11
+ },
+ {
+  "sn": 243,
+  "word": "contact",
+  "pronunciation": "Kontekt",
+  "turkish": "Temas, Dokunma; İletişim, İletişime Geçmek",
+  "page": 11
+ },
+ {
+  "sn": 244,
+  "word": "contest",
+  "pronunciation": "Kontest",
+  "turkish": "Yarışma",
+  "page": 11
+ },
+ {
+  "sn": 245,
+  "word": "continent",
+  "pronunciation": "Kontınınt",
+  "turkish": "Kıta",
+  "page": 11
+ },
+ {
+  "sn": 246,
+  "word": "contract",
+  "pronunciation": "Kontrekt",
+  "turkish": "1) Sözleşme, Kontrat, Anlaşma 2) Büzülmek, Daralmak 3) (Hastalık) Kapmak",
+  "page": 11
+ },
+ {
+  "sn": 247,
+  "word": "contribute",
+  "pronunciation": "Kıntrıbiyut",
+  "turkish": "Katkıda Bulunmak",
+  "page": 11
+ },
+ {
+  "sn": 248,
+  "word": "convict",
+  "pronunciation": "Konvıkt",
+  "turkish": "Mahkûm, Suçlu; Mahkûm Etmek",
+  "page": 11
+ },
+ {
+  "sn": 249,
+  "word": "convince",
+  "pronunciation": "Kınvins",
+  "turkish": "İkna Etmek",
+  "page": 11
+ },
+ {
+  "sn": 250,
+  "word": "cope",
+  "pronunciation": "Kop",
+  "turkish": "Başa Çıkmak, Ayak Uydurmak",
+  "page": 11
+ },
+ {
+  "sn": 251,
+  "word": "cordon",
+  "pronunciation": "Kordın",
+  "turkish": "Kordon (Polis, Asker)",
+  "page": 11
+ },
+ {
+  "sn": 252,
+  "word": "cork",
+  "pronunciation": "Kork",
+  "turkish": "Mantar (Corkscrew: Tirbuşon, Mantar Açacağı)",
+  "page": 11
+ },
+ {
+  "sn": 253,
+  "word": "corpse",
+  "pronunciation": "Korps",
+  "turkish": "Ceset",
+  "page": 11
+ },
+ {
+  "sn": 254,
+  "word": "correspondent",
+  "pronunciation": "Korıspondınt",
+  "turkish": "1) Mektuplaşan, Mektuba Cevap Veren 2) Muhabir",
+  "page": 11
+ },
+ {
+  "sn": 255,
+  "word": "corridor",
+  "pronunciation": "Koridoor",
+  "turkish": "Koridor",
+  "page": 11
+ },
+ {
+  "sn": 256,
+  "word": "corruption",
+  "pronunciation": "Kırapşın",
+  "turkish": "Rüşvetçilik, Yolsuzluk",
+  "page": 11
+ },
+ {
+  "sn": 257,
+  "word": "cosmetic",
+  "pronunciation": "Kozmetik",
+  "turkish": "Kozmetik",
+  "page": 11
+ },
+ {
+  "sn": 258,
+  "word": "costume",
+  "pronunciation": "Kostiyum",
+  "turkish": "Kostüm",
+  "page": 11
+ },
+ {
+  "sn": 259,
+  "word": "coupe",
+  "pronunciation": "Kup",
+  "turkish": "Spor Araba",
+  "page": 11
+ },
+ {
+  "sn": 260,
+  "word": "coupon",
+  "pronunciation": "Kuupon",
+  "turkish": "Kupon",
+  "page": 12
+ },
+ {
+  "sn": 261,
+  "word": "cracker",
+  "pronunciation": "Krekır",
+  "turkish": "Kraker",
+  "page": 12
+ },
+ {
+  "sn": 262,
+  "word": "cramp",
+  "pronunciation": "Kremp",
+  "turkish": "Kramp",
+  "page": 12
+ },
+ {
+  "sn": 263,
+  "word": "crane",
+  "pronunciation": "Kreyn",
+  "turkish": "Vinç İle Kaldırmak, Vinç",
+  "page": 12
+ },
+ {
+  "sn": 264,
+  "word": "credit",
+  "pronunciation": "Kredit",
+  "turkish": "Kredi",
+  "page": 12
+ },
+ {
+  "sn": 265,
+  "word": "crisis",
+  "pronunciation": "Kraysis",
+  "turkish": "Kriz",
+  "page": 12
+ },
+ {
+  "sn": 266,
+  "word": "crisp",
+  "pronunciation": "Krisp",
+  "turkish": "1) Cips, Kızarmış Kuru Patates 2) Gevrek, Taze 3) Canlı, Net",
+  "page": 12
+ },
+ {
+  "sn": 267,
+  "word": "criterion",
+  "pronunciation": "Kraytiriın",
+  "turkish": "Ölçüt, Kriter (Çoğulu: Criteria)",
+  "page": 12
+ },
+ {
+  "sn": 268,
+  "word": "critical",
+  "pronunciation": "Kritikıl",
+  "turkish": "Kritik",
+  "page": 12
+ },
+ {
+  "sn": 269,
+  "word": "crocodile",
+  "pronunciation": "Krokıdayl",
+  "turkish": "Timsah",
+  "page": 12
+ },
+ {
+  "sn": 270,
+  "word": "crossword",
+  "pronunciation": "Krosvörd",
+  "turkish": "Çapraz Bulmaca",
+  "page": 12
+ },
+ {
+  "sn": 271,
+  "word": "crow",
+  "pronunciation": "Kro",
+  "turkish": "1) Karga 2) Horoz Ötüşü",
+  "page": 12
+ },
+ {
+  "sn": 272,
+  "word": "crucial",
+  "pronunciation": "Kruşıl",
+  "turkish": "Çok Önemli, Hayati, Kritik",
+  "page": 12
+ },
+ {
+  "sn": 273,
+  "word": "crude",
+  "pronunciation": "Krud",
+  "turkish": "Ham, İşlenmemiş (Crude Oil=Ham Petrol)",
+  "page": 12
+ },
+ {
+  "sn": 274,
+  "word": "curry",
+  "pronunciation": "Köri",
+  "turkish": "Köri (Baharat, Yemek)",
+  "page": 12
+ },
+ {
+  "sn": 275,
+  "word": "cushion",
+  "pronunciation": "Kuşın",
+  "turkish": "Minder, Yastık",
+  "page": 12
+ },
+ {
+  "sn": 276,
+  "word": "cylinder",
+  "pronunciation": "Silındır",
+  "turkish": "Silindir",
+  "page": 12
+ },
+ {
+  "sn": 277,
+  "word": "daisy",
+  "pronunciation": "Deyzi",
+  "turkish": "Papatya",
+  "page": 12
+ },
+ {
+  "sn": 278,
+  "word": "damage",
+  "pronunciation": "Demic",
+  "turkish": "Zarar, Zarar Vermek",
+  "page": 12
+ },
+ {
+  "sn": 279,
+  "word": "darling",
+  "pronunciation": "Darling",
+  "turkish": "Sevgili",
+  "page": 12
+ },
+ {
+  "sn": 280,
+  "word": "date",
+  "pronunciation": "Deyt",
+  "turkish": "1) Tarih 2) Randevu, Buluşma 3) Hurma",
+  "page": 12
+ },
+ {
+  "sn": 281,
+  "word": "deadline",
+  "pronunciation": "Dedlayn",
+  "turkish": "Mühlet, Son Teslim Tarihi",
+  "page": 12
+ },
+ {
+  "sn": 282,
+  "word": "deadlock",
+  "pronunciation": "Dedlok",
+  "turkish": "1) Çıkmaz 2) Açmaz",
+  "page": 12
+ },
+ {
+  "sn": 283,
+  "word": "deaf",
+  "pronunciation": "Def",
+  "turkish": "Sağır",
+  "page": 12
+ },
+ {
+  "sn": 284,
+  "word": "debatable",
+  "pronunciation": "Dibeytıbıl",
+  "turkish": "Tartışılabilir",
+  "page": 12
+ },
+ {
+  "sn": 285,
+  "word": "debate",
+  "pronunciation": "Dibeyt",
+  "turkish": "Tartışma",
+  "page": 12
+ },
+ {
+  "sn": 286,
+  "word": "debt",
+  "pronunciation": "Det",
+  "turkish": "Borç",
+  "page": 12
+ },
+ {
+  "sn": 287,
+  "word": "decay",
+  "pronunciation": "Dikey",
+  "turkish": "Çürümek, Bozulmak",
+  "page": 12
+ },
+ {
+  "sn": 288,
+  "word": "decent",
+  "pronunciation": "Disınt",
+  "turkish": "Düzgün, Terbiyeli, Makul",
+  "page": 12
+ },
+ {
+  "sn": 289,
+  "word": "decline",
+  "pronunciation": "Diklayn",
+  "turkish": "Azalmak, Gerilemek, Düşmek",
+  "page": 12
+ },
+ {
+  "sn": 290,
+  "word": "decrease",
+  "pronunciation": "Dikriis",
+  "turkish": "Azalmak",
+  "page": 13
+ },
+ {
+  "sn": 291,
+  "word": "default",
+  "pronunciation": "Difolt",
+  "turkish": "İfa Etmeme, Hazır Bulunmama (Default Payment=Ödememe)",
+  "page": 13
+ },
+ {
+  "sn": 292,
+  "word": "defer",
+  "pronunciation": "Diför",
+  "turkish": "Ertelemek, Geciktirmek",
+  "page": 13
+ },
+ {
+  "sn": 293,
+  "word": "deficit",
+  "pronunciation": "Defisit",
+  "turkish": "Açık (Budget Deficit=Bütçe Açığı)",
+  "page": 13
+ },
+ {
+  "sn": 294,
+  "word": "definition",
+  "pronunciation": "Definişın",
+  "turkish": "Tanım, Tanımlama",
+  "page": 13
+ },
+ {
+  "sn": 295,
+  "word": "deliberately",
+  "pronunciation": "Dilibirıtli",
+  "turkish": "Kasten, Bilerek, Bile Bile",
+  "page": 13
+ },
+ {
+  "sn": 296,
+  "word": "demoralize",
+  "pronunciation": "Dimorılayz",
+  "turkish": "Cesaretini Kırmak, Moral Bozmak",
+  "page": 13
+ },
+ {
+  "sn": 297,
+  "word": "dependent",
+  "pronunciation": "Dıpendınt",
+  "turkish": "Bağımlı (Independent: Bağımsız)",
+  "page": 13
+ },
+ {
+  "sn": 298,
+  "word": "deputation",
+  "pronunciation": "Depyuteyşın",
+  "turkish": "Heyet, Delegasyon",
+  "page": 13
+ },
+ {
+  "sn": 299,
+  "word": "deputy",
+  "pronunciation": "Depyuti",
+  "turkish": "Vekil",
+  "page": 13
+ },
+ {
+  "sn": 300,
+  "word": "desperate",
+  "pronunciation": "Despırit",
+  "turkish": "Umutsuz, Çok Ciddi",
+  "page": 13
+ },
+ {
+  "sn": 301,
+  "word": "despite",
+  "pronunciation": "Dıspayt",
+  "turkish": "Rağmen",
+  "page": 13
+ },
+ {
+  "sn": 302,
+  "word": "destination",
+  "pronunciation": "Destıneyşın",
+  "turkish": "Varış Noktası",
+  "page": 13
+ },
+ {
+  "sn": 303,
+  "word": "detach",
+  "pronunciation": "Diteç",
+  "turkish": "Ayırmak",
+  "page": 13
+ },
+ {
+  "sn": 304,
+  "word": "detective",
+  "pronunciation": "Ditektiv",
+  "turkish": "Dedektif",
+  "page": 13
+ },
+ {
+  "sn": 305,
+  "word": "dew",
+  "pronunciation": "Du",
+  "turkish": "Çiy",
+  "page": 13
+ },
+ {
+  "sn": 306,
+  "word": "diagram",
+  "pronunciation": "Dayıgrım",
+  "turkish": "Şema, Diyagram",
+  "page": 13
+ },
+ {
+  "sn": 307,
+  "word": "diameter",
+  "pronunciation": "Dayemıtır",
+  "turkish": "Çap",
+  "page": 13
+ },
+ {
+  "sn": 308,
+  "word": "dice",
+  "pronunciation": "Days",
+  "turkish": "Zarlar (Tavla)",
+  "page": 13
+ },
+ {
+  "sn": 309,
+  "word": "diet",
+  "pronunciation": "Dayıt",
+  "turkish": "Rejim, Diyet",
+  "page": 13
+ },
+ {
+  "sn": 310,
+  "word": "digest",
+  "pronunciation": "Daycest",
+  "turkish": "1) Hazmetmek 2) Olayı Kavramak 3) Özet, Derleme",
+  "page": 13
+ },
+ {
+  "sn": 311,
+  "word": "dim",
+  "pronunciation": "Dim",
+  "turkish": "Kısık, Sönük",
+  "page": 13
+ },
+ {
+  "sn": 312,
+  "word": "dip",
+  "pronunciation": "Dip",
+  "turkish": "Daldırmak",
+  "page": 13
+ },
+ {
+  "sn": 313,
+  "word": "directory",
+  "pronunciation": "Direktiri",
+  "turkish": "Rehber (Telefon Vb.)",
+  "page": 13
+ },
+ {
+  "sn": 314,
+  "word": "disaster",
+  "pronunciation": "Dizestır",
+  "turkish": "Felaket, Afet",
+  "page": 13
+ },
+ {
+  "sn": 315,
+  "word": "disclose",
+  "pronunciation": "Diskloz",
+  "turkish": "Açığa, Meydana Çıkarmak, Bilinmesini Sağlamak",
+  "page": 13
+ },
+ {
+  "sn": 316,
+  "word": "disco",
+  "pronunciation": "Disko",
+  "turkish": "Disko",
+  "page": 13
+ },
+ {
+  "sn": 317,
+  "word": "disgust",
+  "pronunciation": "Dısgast",
+  "turkish": "Tiksinti",
+  "page": 13
+ },
+ {
+  "sn": 318,
+  "word": "dismay",
+  "pronunciation": "Dismey",
+  "turkish": "1) Dehşet, Korku 2) Hayal Kırıklığı, Üzüntü",
+  "page": 13
+ },
+ {
+  "sn": 319,
+  "word": "disparity",
+  "pronunciation": "Disperıti",
+  "turkish": "Eşitsizlik, Uçurum, Fark",
+  "page": 13
+ },
+ {
+  "sn": 320,
+  "word": "dispatch",
+  "pronunciation": "Dispeç",
+  "turkish": "Sevk Etmek, Yollamak",
+  "page": 14
+ },
+ {
+  "sn": 321,
+  "word": "displace",
+  "pronunciation": "Displeys",
+  "turkish": "Yerinden Çıkarmak (Kuvvet Etkisi İle)",
+  "page": 14
+ },
+ {
+  "sn": 322,
+  "word": "distinction",
+  "pronunciation": "Distinkşın",
+  "turkish": "Ayrım, Fark; Üstünlük",
+  "page": 14
+ },
+ {
+  "sn": 323,
+  "word": "dive",
+  "pronunciation": "Dayv",
+  "turkish": "Dalmak, Dalış",
+  "page": 14
+ },
+ {
+  "sn": 324,
+  "word": "diver",
+  "pronunciation": "Dayvır",
+  "turkish": "Dalgıç",
+  "page": 14
+ },
+ {
+  "sn": 325,
+  "word": "divorce",
+  "pronunciation": "Divors",
+  "turkish": "Boşanmak",
+  "page": 14
+ },
+ {
+  "sn": 326,
+  "word": "dominate",
+  "pronunciation": "Domineyt",
+  "turkish": "Hâkim Olmak",
+  "page": 14
+ },
+ {
+  "sn": 327,
+  "word": "donate",
+  "pronunciation": "Doneyt",
+  "turkish": "Bağış Yapmak",
+  "page": 14
+ },
+ {
+  "sn": 328,
+  "word": "donation",
+  "pronunciation": "Doneyşın",
+  "turkish": "Bağış",
+  "page": 14
+ },
+ {
+  "sn": 329,
+  "word": "donor",
+  "pronunciation": "Donır",
+  "turkish": "Bağış Yapan, Bağışçı, İyiliksever (Organ, Okul Bağışı Vb.)",
+  "page": 14
+ },
+ {
+  "sn": 330,
+  "word": "doom",
+  "pronunciation": "Duum",
+  "turkish": "Kötü Kader, Kör Talih",
+  "page": 14
+ },
+ {
+  "sn": 331,
+  "word": "doomsday",
+  "pronunciation": "Duumsdey",
+  "turkish": "Kıyamet Günü",
+  "page": 14
+ },
+ {
+  "sn": 332,
+  "word": "dose",
+  "pronunciation": "Dos",
+  "turkish": "Bir Seferde Alınan İlaç Miktarı",
+  "page": 14
+ },
+ {
+  "sn": 333,
+  "word": "down payment",
+  "pronunciation": "Daun peymınt",
+  "turkish": "Peşinat, Ön Ödeme",
+  "page": 14
+ },
+ {
+  "sn": 334,
+  "word": "doze",
+  "pronunciation": "Doz",
+  "turkish": "Uyuklamak, Hafif Uyku",
+  "page": 14
+ },
+ {
+  "sn": 335,
+  "word": "dozen",
+  "pronunciation": "Dazın",
+  "turkish": "Düzine",
+  "page": 14
+ },
+ {
+  "sn": 336,
+  "word": "draft",
+  "pronunciation": "Dreft",
+  "turkish": "1) Taslak, Müsvedde 2) Banka Çeki, Ödeme Emri",
+  "page": 14
+ },
+ {
+  "sn": 337,
+  "word": "drag",
+  "pronunciation": "Dreg",
+  "turkish": "Sürüklemek",
+  "page": 14
+ },
+ {
+  "sn": 338,
+  "word": "dragon",
+  "pronunciation": "Dregın",
+  "turkish": "Ejderha",
+  "page": 14
+ },
+ {
+  "sn": 339,
+  "word": "drain",
+  "pronunciation": "Dreyn",
+  "turkish": "1) Lağım, Gider, Su Yolu 2) Boşaltmak, Akıtmak",
+  "page": 14
+ },
+ {
+  "sn": 340,
+  "word": "drama",
+  "pronunciation": "Dramı",
+  "turkish": "Dram",
+  "page": 14
+ },
+ {
+  "sn": 341,
+  "word": "draught",
+  "pronunciation": "Dreft",
+  "turkish": "Hava Akımı, Cereyan",
+  "page": 14
+ },
+ {
+  "sn": 342,
+  "word": "draughts",
+  "pronunciation": "Drefts",
+  "turkish": "Dama Oyunu",
+  "page": 14
+ },
+ {
+  "sn": 343,
+  "word": "drawer",
+  "pronunciation": "Dror",
+  "turkish": "Çekmece, Göz",
+  "page": 14
+ },
+ {
+  "sn": 344,
+  "word": "drown",
+  "pronunciation": "Draun",
+  "turkish": "Boğulmak",
+  "page": 14
+ },
+ {
+  "sn": 345,
+  "word": "drug",
+  "pronunciation": "Drag",
+  "turkish": "İlaç, Uyuşturucu Madde",
+  "page": 14
+ },
+ {
+  "sn": 346,
+  "word": "drum",
+  "pronunciation": "Dram",
+  "turkish": "1) Davul 2) Makara 3) Varil, Bidon",
+  "page": 14
+ },
+ {
+  "sn": 347,
+  "word": "duck",
+  "pronunciation": "Dak",
+  "turkish": "1) Ördek 2) Başını Eğmek",
+  "page": 14
+ },
+ {
+  "sn": 348,
+  "word": "duckling",
+  "pronunciation": "Dakling",
+  "turkish": "Küçük Ördek",
+  "page": 14
+ },
+ {
+  "sn": 349,
+  "word": "duel",
+  "pronunciation": "Duyıl",
+  "turkish": "Düello",
+  "page": 14
+ },
+ {
+  "sn": 350,
+  "word": "dustbin",
+  "pronunciation": "Dastbın",
+  "turkish": "Çöp Tenekesi",
+  "page": 15
+ },
+ {
+  "sn": 351,
+  "word": "dye",
+  "pronunciation": "Day",
+  "turkish": "Boya, Boyamak (Saç, Kâğıt Vb.)",
+  "page": 15
+ },
+ {
+  "sn": 352,
+  "word": "dynamite",
+  "pronunciation": "Daynımayt",
+  "turkish": "Dinamit",
+  "page": 15
+ },
+ {
+  "sn": 353,
+  "word": "dynamo",
+  "pronunciation": "Daynımou",
+  "turkish": "Dinamo",
+  "page": 15
+ },
+ {
+  "sn": 354,
+  "word": "dynasty",
+  "pronunciation": "Daynısti",
+  "turkish": "Hanedanlık",
+  "page": 15
+ },
+ {
+  "sn": 355,
+  "word": "eagle",
+  "pronunciation": "İgıl",
+  "turkish": "Kartal",
+  "page": 15
+ },
+ {
+  "sn": 356,
+  "word": "earthquake",
+  "pronunciation": "Örthkweyk",
+  "turkish": "Deprem",
+  "page": 15
+ },
+ {
+  "sn": 357,
+  "word": "eel",
+  "pronunciation": "İil",
+  "turkish": "Yılan Balığı",
+  "page": 15
+ },
+ {
+  "sn": 358,
+  "word": "elapse",
+  "pronunciation": "İleps",
+  "turkish": "Zamanın Geçmesi (3 Days Have Elapsed)",
+  "page": 15
+ },
+ {
+  "sn": 359,
+  "word": "embark",
+  "pronunciation": "İmbark",
+  "turkish": "1) Gemiye Ya Da Uçağa Binmek 2) Bir Şey Yapmaya Başlamak (Embark On)",
+  "page": 15
+ },
+ {
+  "sn": 360,
+  "word": "embarrassment",
+  "pronunciation": "İmberısmınt",
+  "turkish": "1) Sıkıntı 2) Utanç",
+  "page": 15
+ },
+ {
+  "sn": 361,
+  "word": "embrace",
+  "pronunciation": "İmbreys",
+  "turkish": "1) Sarılmak, Kucaklamak 2) Benimsemek, Kabul Etmek",
+  "page": 15
+ },
+ {
+  "sn": 362,
+  "word": "emotion",
+  "pronunciation": "İmoşın",
+  "turkish": "Duygu, His",
+  "page": 15
+ },
+ {
+  "sn": 363,
+  "word": "emphasis",
+  "pronunciation": "Emfisıs",
+  "turkish": "Vurgu, Önem Verme",
+  "page": 15
+ },
+ {
+  "sn": 364,
+  "word": "emphasize",
+  "pronunciation": "Emfısayz",
+  "turkish": "Vurgulamak, Üzerinde Durmak",
+  "page": 15
+ },
+ {
+  "sn": 365,
+  "word": "emphatic",
+  "pronunciation": "İmfetik",
+  "turkish": "Vurgulu, Kesin, Mutlak (Emphatic Victory=Kesin Zafer)",
+  "page": 15
+ },
+ {
+  "sn": 366,
+  "word": "empire",
+  "pronunciation": "Empayır",
+  "turkish": "İmparatorluk",
+  "page": 15
+ },
+ {
+  "sn": 367,
+  "word": "enormous",
+  "pronunciation": "İnormıs",
+  "turkish": "Kocaman, İri",
+  "page": 15
+ },
+ {
+  "sn": 368,
+  "word": "entitle",
+  "pronunciation": "İntaytıl",
+  "turkish": "Yetki Vermek, Hak Vermek",
+  "page": 15
+ },
+ {
+  "sn": 369,
+  "word": "epitaph",
+  "pronunciation": "Epıtef",
+  "turkish": "Mezar Taşı Yazısı",
+  "page": 15
+ },
+ {
+  "sn": 370,
+  "word": "equalize",
+  "pronunciation": "İkwılayz",
+  "turkish": "Eşitlemek",
+  "page": 15
+ },
+ {
+  "sn": 371,
+  "word": "equip",
+  "pronunciation": "İkvip",
+  "turkish": "Donatmak",
+  "page": 15
+ },
+ {
+  "sn": 372,
+  "word": "equipment",
+  "pronunciation": "İkvıpmınt",
+  "turkish": "Donanım, Teçhizat, Ekipman",
+  "page": 15
+ },
+ {
+  "sn": 373,
+  "word": "escort",
+  "pronunciation": "Eskort",
+  "turkish": "Refakatçi, Koruma; Eşlik Etmek, Refakat Etmek",
+  "page": 15
+ },
+ {
+  "sn": 374,
+  "word": "estate",
+  "pronunciation": "Isteyt",
+  "turkish": "1) Steyşın Araba 2) Mal, Mülk, Arsa",
+  "page": 15
+ },
+ {
+  "sn": 375,
+  "word": "evacuate",
+  "pronunciation": "İvekyueyt",
+  "turkish": "1) Boşaltmak, Tahliye Etmek 2) Tehlikeden Uzaklaştırmak",
+  "page": 15
+ },
+ {
+  "sn": 376,
+  "word": "evidence",
+  "pronunciation": "Evidıns",
+  "turkish": "Delil, Kanıt",
+  "page": 15
+ },
+ {
+  "sn": 377,
+  "word": "evolution",
+  "pronunciation": "Evıluşın",
+  "turkish": "Evrim",
+  "page": 15
+ },
+ {
+  "sn": 378,
+  "word": "ex",
+  "pronunciation": "Eks",
+  "turkish": "Sabık, Eski (Ex-Wife, Ex-President, Ex-Girlfriend)",
+  "page": 16
+ },
+ {
+  "sn": 379,
+  "word": "exceed",
+  "pronunciation": "İksid",
+  "turkish": "Aşmak, Geçmek",
+  "page": 16
+ },
+ {
+  "sn": 380,
+  "word": "exclaim",
+  "pronunciation": "İkskleym",
+  "turkish": "Bağırmak",
+  "page": 16
+ },
+ {
+  "sn": 381,
+  "word": "exclusive",
+  "pronunciation": "İksklusiiv",
+  "turkish": "Umuma Açık Olmayan, Başkalarıyla Paylaşılmayan",
+  "page": 16
+ },
+ {
+  "sn": 382,
+  "word": "execute",
+  "pronunciation": "Eksıkyut",
+  "turkish": "Yapmak, Yerine Getirmek, İnfaz Etmek, İdam Etmek",
+  "page": 16
+ },
+ {
+  "sn": 383,
+  "word": "exhaust",
+  "pronunciation": "İgzoost",
+  "turkish": "1) Tüketmek, Bitirmek; Çok Yormak 2) Egzoz",
+  "page": 16
+ },
+ {
+  "sn": 384,
+  "word": "exhibit",
+  "pronunciation": "İgzıbit",
+  "turkish": "Teşhir Etmek, Göstermek",
+  "page": 16
+ },
+ {
+  "sn": 385,
+  "word": "exhibition",
+  "pronunciation": "Ekzıbişın",
+  "turkish": "Sergi",
+  "page": 16
+ },
+ {
+  "sn": 386,
+  "word": "expand",
+  "pronunciation": "Ikspend",
+  "turkish": "1) Büyümek, Genişlemek 2) Daha Samimi Ve Konuşkan Olmak",
+  "page": 16
+ },
+ {
+  "sn": 387,
+  "word": "expansion",
+  "pronunciation": "Ikspenşın",
+  "turkish": "1) Genişleme, Büyüme 2) Genişleyen Kısım, Ek",
+  "page": 16
+ },
+ {
+  "sn": 388,
+  "word": "experiment",
+  "pronunciation": "Iksperımınt",
+  "turkish": "Deney",
+  "page": 16
+ },
+ {
+  "sn": 389,
+  "word": "expire",
+  "pronunciation": "İkspayır",
+  "turkish": "(Süresi) Dolmak, Sona Ermek",
+  "page": 16
+ },
+ {
+  "sn": 390,
+  "word": "explosive",
+  "pronunciation": "İksplousiv",
+  "turkish": "Patlayıcı Madde",
+  "page": 16
+ },
+ {
+  "sn": 391,
+  "word": "export",
+  "pronunciation": "Eksport",
+  "turkish": "İhraç Malı, İhracat",
+  "page": 16
+ },
+ {
+  "sn": 392,
+  "word": "extinguish",
+  "pronunciation": "İkstingwiş",
+  "turkish": "Işığı Veya Ateşi Söndürmek",
+  "page": 16
+ },
+ {
+  "sn": 393,
+  "word": "extreme",
+  "pronunciation": "İkstriim",
+  "turkish": "Son Derece, Aşırı",
+  "page": 16
+ },
+ {
+  "sn": 394,
+  "word": "eyebrow",
+  "pronunciation": "Aybrau",
+  "turkish": "Kaş",
+  "page": 16
+ },
+ {
+  "sn": 395,
+  "word": "eyelash",
+  "pronunciation": "Ayleş",
+  "turkish": "Kirpik",
+  "page": 16
+ },
+ {
+  "sn": 396,
+  "word": "eyelid",
+  "pronunciation": "Aylid",
+  "turkish": "Göz Kapağı",
+  "page": 16
+ },
+ {
+  "sn": 397,
+  "word": "fable",
+  "pronunciation": "Feybıl",
+  "turkish": "Masal, Efsane",
+  "page": 16
+ },
+ {
+  "sn": 398,
+  "word": "fabulous",
+  "pronunciation": "Febyılıs",
+  "turkish": "Harika, İnanılmaz",
+  "page": 16
+ },
+ {
+  "sn": 399,
+  "word": "fact",
+  "pronunciation": "Fekt",
+  "turkish": "Gerçek",
+  "page": 16
+ },
+ {
+  "sn": 400,
+  "word": "fake",
+  "pronunciation": "Feyk",
+  "turkish": "Taklit, Sahte",
+  "page": 16
+ },
+ {
+  "sn": 401,
+  "word": "fame",
+  "pronunciation": "Feym",
+  "turkish": "Şöhret, Ün",
+  "page": 16
+ },
+ {
+  "sn": 402,
+  "word": "fan",
+  "pronunciation": "Fen",
+  "turkish": "1) Vantilatör, Yelpaze 2) Taraftar",
+  "page": 16
+ },
+ {
+  "sn": 403,
+  "word": "fancy",
+  "pronunciation": "Fensi",
+  "turkish": "1) Hayal Kurma 2) Hoş Zevkli 3) Fantezi",
+  "page": 16
+ },
+ {
+  "sn": 404,
+  "word": "feature",
+  "pronunciation": "Fiiçır",
+  "turkish": "Özellik",
+  "page": 16
+ },
+ {
+  "sn": 405,
+  "word": "fed up",
+  "pronunciation": "Fedap",
+  "turkish": "Bıkmış, Bezmiş (Iʼm Fed Up: Bıktım)",
+  "page": 16
+ },
+ {
+  "sn": 406,
+  "word": "federal",
+  "pronunciation": "Fedırıl",
+  "turkish": "Federal, Federe, Grup İçinde Birleşmiş",
+  "page": 16
+ },
+ {
+  "sn": 407,
+  "word": "ferry",
+  "pronunciation": "Feri",
+  "turkish": "Feribot, Araba Vapuru",
+  "page": 17
+ },
+ {
+  "sn": 408,
+  "word": "fertile",
+  "pronunciation": "Förtıl",
+  "turkish": "1) Verimli, Bereketli 2) Üretken",
+  "page": 17
+ },
+ {
+  "sn": 409,
+  "word": "fertilize",
+  "pronunciation": "Förtılayz",
+  "turkish": "1) Gübrelemek 2) Döllemek (Bees Fertilize The Flowers)",
+  "page": 17
+ },
+ {
+  "sn": 410,
+  "word": "festival",
+  "pronunciation": "Festıvıl",
+  "turkish": "Festival",
+  "page": 17
+ },
+ {
+  "sn": 411,
+  "word": "fiance",
+  "pronunciation": "Fiansey",
+  "turkish": "Nişanlı",
+  "page": 17
+ },
+ {
+  "sn": 412,
+  "word": "fiction",
+  "pronunciation": "Fikşın",
+  "turkish": "Kurgu (Roman)",
+  "page": 17
+ },
+ {
+  "sn": 413,
+  "word": "fig",
+  "pronunciation": "Fig",
+  "turkish": "1) İncir 2) Çok Önemsiz Konu",
+  "page": 17
+ },
+ {
+  "sn": 414,
+  "word": "fire-brigade",
+  "pronunciation": "Fayır brıgeyd",
+  "turkish": "İtfaiye",
+  "page": 17
+ },
+ {
+  "sn": 415,
+  "word": "fiscal",
+  "pronunciation": "Fiskıl",
+  "turkish": "Mali (Devletin Para, Vergi, Borç İşleriyle İlgili) (Fiscal Year=Mali Yıl)",
+  "page": 17
+ },
+ {
+  "sn": 416,
+  "word": "fist",
+  "pronunciation": "Fist",
+  "turkish": "Yumruk",
+  "page": 17
+ },
+ {
+  "sn": 417,
+  "word": "flea",
+  "pronunciation": "Flii",
+  "turkish": "Pire",
+  "page": 17
+ },
+ {
+  "sn": 418,
+  "word": "flee",
+  "pronunciation": "Flii",
+  "turkish": "Kaçmak",
+  "page": 17
+ },
+ {
+  "sn": 419,
+  "word": "fleet",
+  "pronunciation": "Fliit",
+  "turkish": "Filo (Gemi Vb.)",
+  "page": 17
+ },
+ {
+  "sn": 420,
+  "word": "flipper",
+  "pronunciation": "Flipır",
+  "turkish": "1) Yüzme Paleti 2) Yüzgeç",
+  "page": 17
+ },
+ {
+  "sn": 421,
+  "word": "florist",
+  "pronunciation": "Florıst",
+  "turkish": "Çiçekçi, Çiçek Yetiştiren Kimse",
+  "page": 17
+ },
+ {
+  "sn": 422,
+  "word": "fluent",
+  "pronunciation": "Fluınt",
+  "turkish": "Akıcı",
+  "page": 17
+ },
+ {
+  "sn": 423,
+  "word": "foam",
+  "pronunciation": "Fom",
+  "turkish": "Köpük",
+  "page": 17
+ },
+ {
+  "sn": 424,
+  "word": "foam rubber",
+  "pronunciation": "Fom rabır",
+  "turkish": "Sünger",
+  "page": 17
+ },
+ {
+  "sn": 425,
+  "word": "folk",
+  "pronunciation": "Fouk",
+  "turkish": "Halk",
+  "page": 17
+ },
+ {
+  "sn": 426,
+  "word": "football",
+  "pronunciation": "Futbool",
+  "turkish": "Futbol",
+  "page": 17
+ },
+ {
+  "sn": 427,
+  "word": "footprint",
+  "pronunciation": "Futprint",
+  "turkish": "Ayak İzi",
+  "page": 17
+ },
+ {
+  "sn": 428,
+  "word": "foreman",
+  "pronunciation": "Formın",
+  "turkish": "Ustabaşı, Formen",
+  "page": 17
+ },
+ {
+  "sn": 429,
+  "word": "forever",
+  "pronunciation": "Fırevır",
+  "turkish": "Sonsuza Dek, Sonsuza Kadar",
+  "page": 17
+ },
+ {
+  "sn": 430,
+  "word": "forge",
+  "pronunciation": "Forc",
+  "turkish": "1) Sahtesini Yapmak 2) Demir Metale Şekil Vermek",
+  "page": 17
+ },
+ {
+  "sn": 431,
+  "word": "forger",
+  "pronunciation": "Forcır",
+  "turkish": "Kalpazan, Sahtekâr, Taklitçi",
+  "page": 17
+ },
+ {
+  "sn": 432,
+  "word": "formal",
+  "pronunciation": "Formıl",
+  "turkish": "Resmi, Ciddi",
+  "page": 17
+ },
+ {
+  "sn": 433,
+  "word": "forthwith",
+  "pronunciation": "Forthvith",
+  "turkish": "Derhal, Hemen",
+  "page": 17
+ },
+ {
+  "sn": 434,
+  "word": "foul",
+  "pronunciation": "Faul",
+  "turkish": "Pis, Kirli",
+  "page": 17
+ },
+ {
+  "sn": 435,
+  "word": "found",
+  "pronunciation": "Faund",
+  "turkish": "Kurmak, Tesis Etmek",
+  "page": 17
+ },
+ {
+  "sn": 436,
+  "word": "fragile",
+  "pronunciation": "Frecıl",
+  "turkish": "Kolay Kırılabilir",
+  "page": 18
+ },
+ {
+  "sn": 437,
+  "word": "frank",
+  "pronunciation": "Frenk",
+  "turkish": "Açık Sözlü, Samimi",
+  "page": 18
+ },
+ {
+  "sn": 438,
+  "word": "freight",
+  "pronunciation": "Freyt",
+  "turkish": "Hamule, Navlun",
+  "page": 18
+ },
+ {
+  "sn": 439,
+  "word": "fridge",
+  "pronunciation": "Fric",
+  "turkish": "Buzdolabı",
+  "page": 18
+ },
+ {
+  "sn": 440,
+  "word": "frontier",
+  "pronunciation": "Frantir",
+  "turkish": "Sınır",
+  "page": 18
+ },
+ {
+  "sn": 441,
+  "word": "fry",
+  "pronunciation": "Fray",
+  "turkish": "Kızartmak",
+  "page": 18
+ },
+ {
+  "sn": 442,
+  "word": "full stop",
+  "pronunciation": "Fulstop",
+  "turkish": "Nokta",
+  "page": 18
+ },
+ {
+  "sn": 443,
+  "word": "fundamental",
+  "pronunciation": "Fandımentıl",
+  "turkish": "Temel, Önemli, Çok Gerekli",
+  "page": 18
+ },
+ {
+  "sn": 444,
+  "word": "funeral",
+  "pronunciation": "Fyunırıl",
+  "turkish": "Cenaze",
+  "page": 18
+ },
+ {
+  "sn": 445,
+  "word": "furthermore",
+  "pronunciation": "Fördırmor",
+  "turkish": "Bunun Yanında, Ayrıca, Üstelik (=Moreover)",
+  "page": 18
+ },
+ {
+  "sn": 446,
+  "word": "fuse",
+  "pronunciation": "Fyuz",
+  "turkish": "Sigorta (Elektrik Vb.)",
+  "page": 18
+ },
+ {
+  "sn": 447,
+  "word": "fuss",
+  "pronunciation": "Fas",
+  "turkish": "Telaş, Telaşlanmak",
+  "page": 18
+ },
+ {
+  "sn": 448,
+  "word": "gaol",
+  "pronunciation": "Ceyl",
+  "turkish": "Hapishane",
+  "page": 18
+ },
+ {
+  "sn": 449,
+  "word": "gay",
+  "pronunciation": "Gey",
+  "turkish": "1) Mutlu, Parlak, Çok Renkli 2) Eşcinsel",
+  "page": 18
+ },
+ {
+  "sn": 450,
+  "word": "gear",
+  "pronunciation": "Giır",
+  "turkish": "Vites, Dişli; Donanım, Teçhizat",
+  "page": 18
+ },
+ {
+  "sn": 451,
+  "word": "germ",
+  "pronunciation": "Cörm",
+  "turkish": "Mikrop",
+  "page": 18
+ },
+ {
+  "sn": 452,
+  "word": "ghost",
+  "pronunciation": "Gost",
+  "turkish": "Hayalet, Hortlak",
+  "page": 18
+ },
+ {
+  "sn": 453,
+  "word": "gigolo",
+  "pronunciation": "Cigılou",
+  "turkish": "Jigolo",
+  "page": 18
+ },
+ {
+  "sn": 454,
+  "word": "ginger",
+  "pronunciation": "Cincır",
+  "turkish": "Zencefil, Kızıl (Saç Rengi)",
+  "page": 18
+ },
+ {
+  "sn": 455,
+  "word": "globe",
+  "pronunciation": "Glob",
+  "turkish": "Küre, Dünya",
+  "page": 18
+ },
+ {
+  "sn": 456,
+  "word": "glue",
+  "pronunciation": "Glu",
+  "turkish": "Yapıştırıcı",
+  "page": 18
+ },
+ {
+  "sn": 457,
+  "word": "goal",
+  "pronunciation": "Gol",
+  "turkish": "Hedef, Gaye, Gol",
+  "page": 18
+ },
+ {
+  "sn": 458,
+  "word": "gossip",
+  "pronunciation": "Gasıp",
+  "turkish": "Dedikodu Yapmak, Dedikodu",
+  "page": 18
+ },
+ {
+  "sn": 459,
+  "word": "grapefruit",
+  "pronunciation": "Greypfruut",
+  "turkish": "Greyfurt",
+  "page": 18
+ },
+ {
+  "sn": 460,
+  "word": "grateful",
+  "pronunciation": "Greytfıl",
+  "turkish": "Minnettar",
+  "page": 18
+ },
+ {
+  "sn": 461,
+  "word": "gravestone",
+  "pronunciation": "Greyvstoun",
+  "turkish": "Mezar Taşı",
+  "page": 18
+ },
+ {
+  "sn": 462,
+  "word": "graveyard",
+  "pronunciation": "Greyvyard",
+  "turkish": "Mezarlık",
+  "page": 18
+ },
+ {
+  "sn": 463,
+  "word": "greengrocer",
+  "pronunciation": "Gringrousır",
+  "turkish": "Manav",
+  "page": 18
+ },
+ {
+  "sn": 464,
+  "word": "groom",
+  "pronunciation": "Gruum",
+  "turkish": "Damat",
+  "page": 18
+ },
+ {
+  "sn": 465,
+  "word": "grumble",
+  "pronunciation": "Grambıl",
+  "turkish": "Sızlanmak, Yakınmak",
+  "page": 18
+ },
+ {
+  "sn": 466,
+  "word": "guarantee",
+  "pronunciation": "Gerıntii",
+  "turkish": "Garanti",
+  "page": 18
+ },
+ {
+  "sn": 467,
+  "word": "guided missile",
+  "pronunciation": "Gaydıd misıl",
+  "turkish": "Güdümlü Füze",
+  "page": 19
+ },
+ {
+  "sn": 468,
+  "word": "guitar",
+  "pronunciation": "Gitaar",
+  "turkish": "Gitar",
+  "page": 19
+ },
+ {
+  "sn": 469,
+  "word": "gulf",
+  "pronunciation": "Galf",
+  "turkish": "Körfez",
+  "page": 19
+ },
+ {
+  "sn": 470,
+  "word": "guy",
+  "pronunciation": "Gay",
+  "turkish": "Adam",
+  "page": 19
+ },
+ {
+  "sn": 471,
+  "word": "habitat",
+  "pronunciation": "Hebıtet",
+  "turkish": "Doğal Yuva (Hayvan, Bitki Vb. Yaşadığı Yer)",
+  "page": 19
+ },
+ {
+  "sn": 472,
+  "word": "hairdresser",
+  "pronunciation": "Herdresır",
+  "turkish": "Kuaför, Berber",
+  "page": 19
+ },
+ {
+  "sn": 473,
+  "word": "hairdryer",
+  "pronunciation": "Herdrayır",
+  "turkish": "Saç Kurutma Makinesi",
+  "page": 19
+ },
+ {
+  "sn": 474,
+  "word": "halt",
+  "pronunciation": "Holt",
+  "turkish": "Durmak, Durdurmak",
+  "page": 19
+ },
+ {
+  "sn": 475,
+  "word": "ham",
+  "pronunciation": "Hem",
+  "turkish": "Jambon (Domuz Butu)",
+  "page": 19
+ },
+ {
+  "sn": 476,
+  "word": "hand grenade",
+  "pronunciation": "Hend grıneyd",
+  "turkish": "El Bombası",
+  "page": 19
+ },
+ {
+  "sn": 477,
+  "word": "handicap",
+  "pronunciation": "Hendikep",
+  "turkish": "Engel, Dezavantaj; Sakatlık",
+  "page": 19
+ },
+ {
+  "sn": 478,
+  "word": "hang on",
+  "pronunciation": "Hengon",
+  "turkish": "1) Beklemek (Hang On!: Bekle!) 2) Sıkıca Tutunmak",
+  "page": 19
+ },
+ {
+  "sn": 479,
+  "word": "happen",
+  "pronunciation": "Hepın",
+  "turkish": "Olmak",
+  "page": 19
+ },
+ {
+  "sn": 480,
+  "word": "headquarters",
+  "pronunciation": "Hedkwortırz",
+  "turkish": "Merkez, Karargâh",
+  "page": 19
+ },
+ {
+  "sn": 481,
+  "word": "headline",
+  "pronunciation": "Hedlayn",
+  "turkish": "Başlık (Gazetede)",
+  "page": 19
+ },
+ {
+  "sn": 482,
+  "word": "headphone",
+  "pronunciation": "Hedfon",
+  "turkish": "Kulaklık",
+  "page": 19
+ },
+ {
+  "sn": 483,
+  "word": "hectare",
+  "pronunciation": "Hekter",
+  "turkish": "Hektar",
+  "page": 19
+ },
+ {
+  "sn": 484,
+  "word": "heritage",
+  "pronunciation": "Heritıc",
+  "turkish": "Miras",
+  "page": 19
+ },
+ {
+  "sn": 485,
+  "word": "hinge",
+  "pronunciation": "Hinc",
+  "turkish": "1) Menteşe 2) Dayanak Noktası, Destek, Esas",
+  "page": 19
+ },
+ {
+  "sn": 486,
+  "word": "hold on",
+  "pronunciation": "Hold on",
+  "turkish": "1) Beklemek (Hold On!: Bekle!) 2) Tutunmak, Dayanmak",
+  "page": 19
+ },
+ {
+  "sn": 487,
+  "word": "holy",
+  "pronunciation": "Holi",
+  "turkish": "Kutsal",
+  "page": 19
+ },
+ {
+  "sn": 488,
+  "word": "hook",
+  "pronunciation": "Huk",
+  "turkish": "Çengel, Kanca",
+  "page": 19
+ },
+ {
+  "sn": 489,
+  "word": "horizontal",
+  "pronunciation": "Horizantıl",
+  "turkish": "Yatay",
+  "page": 19
+ },
+ {
+  "sn": 490,
+  "word": "hose",
+  "pronunciation": "Hoz",
+  "turkish": "Hortum",
+  "page": 19
+ },
+ {
+  "sn": 491,
+  "word": "hubbub",
+  "pronunciation": "Habab",
+  "turkish": "Gürültü",
+  "page": 19
+ },
+ {
+  "sn": 492,
+  "word": "hug",
+  "pronunciation": "Hag",
+  "turkish": "Sarılmak, Kucaklamak",
+  "page": 19
+ },
+ {
+  "sn": 493,
+  "word": "huge",
+  "pronunciation": "Hyuc",
+  "turkish": "Çok Büyük",
+  "page": 19
+ },
+ {
+  "sn": 494,
+  "word": "human",
+  "pronunciation": "Hyumın",
+  "turkish": "İnsan, Beşeri",
+  "page": 19
+ },
+ {
+  "sn": 495,
+  "word": "hush",
+  "pronunciation": "Haş",
+  "turkish": "Sakinlik, Sessizlik, Sus",
+  "page": 19
+ },
+ {
+  "sn": 496,
+  "word": "hut",
+  "pronunciation": "Hat",
+  "turkish": "Kulübe, Baraka",
+  "page": 19
+ },
+ {
+  "sn": 497,
+  "word": "idiot",
+  "pronunciation": "İdyıt",
+  "turkish": "Aptal",
+  "page": 20
+ },
+ {
+  "sn": 498,
+  "word": "ignition",
+  "pronunciation": "İgnişın",
+  "turkish": "1) Tutuşma, Ateşleme, Ateş Alma 2) Ateşleme Tertibatı",
+  "page": 20
+ },
+ {
+  "sn": 499,
+  "word": "ignore",
+  "pronunciation": "İgnoor",
+  "turkish": "Önemsememek",
+  "page": 20
+ },
+ {
+  "sn": 500,
+  "word": "illustrate",
+  "pronunciation": "İlıstreyt",
+  "turkish": "Resimle Göstermek",
+  "page": 20
+ },
+ {
+  "sn": 501,
+  "word": "imagination",
+  "pronunciation": "İmecıneyşın",
+  "turkish": "Tasavvur, Hayal",
+  "page": 20
+ },
+ {
+  "sn": 502,
+  "word": "imagine",
+  "pronunciation": "İmecın",
+  "turkish": "Tasavvur Etmek, Hayal Etmek",
+  "page": 20
+ },
+ {
+  "sn": 503,
+  "word": "imitate",
+  "pronunciation": "İmiteyt",
+  "turkish": "Örnek Almak, Taklit Etmek",
+  "page": 20
+ },
+ {
+  "sn": 504,
+  "word": "imitation",
+  "pronunciation": "İmiteyşın",
+  "turkish": "Taklit",
+  "page": 20
+ },
+ {
+  "sn": 505,
+  "word": "immoral",
+  "pronunciation": "İmorıl",
+  "turkish": "Ahlaksız, Edepsiz",
+  "page": 20
+ },
+ {
+  "sn": 506,
+  "word": "impair",
+  "pronunciation": "İmper",
+  "turkish": "Bozmak, Zayıflatmak, Zarar Vermek",
+  "page": 20
+ },
+ {
+  "sn": 507,
+  "word": "implement",
+  "pronunciation": "İmplımınt",
+  "turkish": "1) Yürürlüğe Koymak 2) Alet",
+  "page": 20
+ },
+ {
+  "sn": 508,
+  "word": "imply",
+  "pronunciation": "İmplay",
+  "turkish": "İma Etmek, Dolaylı Anlatmak",
+  "page": 20
+ },
+ {
+  "sn": 509,
+  "word": "impress",
+  "pronunciation": "İmpres",
+  "turkish": "Etkilemek",
+  "page": 20
+ },
+ {
+  "sn": 510,
+  "word": "impressive",
+  "pronunciation": "İmpresiv",
+  "turkish": "Etkileyici, Göz Alıcı",
+  "page": 20
+ },
+ {
+  "sn": 511,
+  "word": "incentive",
+  "pronunciation": "İnsentiv",
+  "turkish": "Teşvik",
+  "page": 20
+ },
+ {
+  "sn": 512,
+  "word": "incidentally",
+  "pronunciation": "İnsidentli",
+  "turkish": "Bu Arada, Aklıma Gelmişken (=By The Way); Tesadüfen",
+  "page": 20
+ },
+ {
+  "sn": 513,
+  "word": "indefinite",
+  "pronunciation": "İndefinıt",
+  "turkish": "Belirsiz",
+  "page": 20
+ },
+ {
+  "sn": 514,
+  "word": "indefinitely",
+  "pronunciation": "İndefinitli",
+  "turkish": "Süresiz Olarak, Belirsiz Bir Süre",
+  "page": 20
+ },
+ {
+  "sn": 515,
+  "word": "indemnify",
+  "pronunciation": "İndemnıfay",
+  "turkish": "Tazminat Ödemek, Zararı Karşılamak, Güvence Vermek",
+  "page": 20
+ },
+ {
+  "sn": 516,
+  "word": "indemnity",
+  "pronunciation": "İndemniti",
+  "turkish": "Tazminat",
+  "page": 20
+ },
+ {
+  "sn": 517,
+  "word": "index",
+  "pronunciation": "İndeks",
+  "turkish": "İndeks, Dizin",
+  "page": 20
+ },
+ {
+  "sn": 518,
+  "word": "individual",
+  "pronunciation": "İndıvicuıl",
+  "turkish": "Ayrı, Birey, Fert, Kimse",
+  "page": 20
+ },
+ {
+  "sn": 519,
+  "word": "endorse",
+  "pronunciation": "İndors",
+  "turkish": "Onaylamak, Desteklemek; (Çeki) Cıro Etmek",
+  "page": 20
+ },
+ {
+  "sn": 520,
+  "word": "endorsement",
+  "pronunciation": "İndorsmınt",
+  "turkish": "Tasdik, Onay, Cıro",
+  "page": 20
+ },
+ {
+  "sn": 521,
+  "word": "inevitable",
+  "pronunciation": "İnevıtıbıl",
+  "turkish": "Kaçınılmaz, Mutlaka Olacak",
+  "page": 20
+ },
+ {
+  "sn": 522,
+  "word": "infinite",
+  "pronunciation": "İnfınıt",
+  "turkish": "Sonsuz",
+  "page": 20
+ },
+ {
+  "sn": 523,
+  "word": "inflammable",
+  "pronunciation": "İnflemıbıl",
+  "turkish": "Yanıcı, Kolay Tutuşur",
+  "page": 20
+ },
+ {
+  "sn": 524,
+  "word": "inflate",
+  "pronunciation": "İnfleyt",
+  "turkish": "Şişirmek",
+  "page": 20
+ },
+ {
+  "sn": 525,
+  "word": "inflation",
+  "pronunciation": "İnfleyşın",
+  "turkish": "Enflasyon",
+  "page": 20
+ },
+ {
+  "sn": 526,
+  "word": "inflexible",
+  "pronunciation": "İnfleksıbıl",
+  "turkish": "Eğilmesi Zor, Bükülmez, İnatçı",
+  "page": 21
+ },
+ {
+  "sn": 527,
+  "word": "initial",
+  "pronunciation": "İnişıl",
+  "turkish": "İlk Harf, Birinci, Baştaki, Paraf",
+  "page": 21
+ },
+ {
+  "sn": 528,
+  "word": "initiative",
+  "pronunciation": "İnişıtiv",
+  "turkish": "Girişim, İlk Adım, İnisiyatif (Take The Initiative: İnisiyatif Almak)",
+  "page": 21
+ },
+ {
+  "sn": 529,
+  "word": "inject",
+  "pronunciation": "İncekt",
+  "turkish": "Enjekte Etmek, İğne Yapmak",
+  "page": 21
+ },
+ {
+  "sn": 530,
+  "word": "innocent",
+  "pronunciation": "İnısınt",
+  "turkish": "Suçsuz, Masum",
+  "page": 21
+ },
+ {
+  "sn": 531,
+  "word": "insecure",
+  "pronunciation": "İnsikyur",
+  "turkish": "Güvensiz, Kendine Güvenmeyen; Emniyetsiz",
+  "page": 21
+ },
+ {
+  "sn": 532,
+  "word": "insolvent",
+  "pronunciation": "İnsolvınt",
+  "turkish": "Müflis",
+  "page": 21
+ },
+ {
+  "sn": 533,
+  "word": "inspire",
+  "pronunciation": "İnspayır",
+  "turkish": "İlham Vermek, Esinlemek, Teşvik Etmek",
+  "page": 21
+ },
+ {
+  "sn": 534,
+  "word": "instant",
+  "pronunciation": "İnstınt",
+  "turkish": "Ani, Anlık, Hazır (Instant Coffee: Hazır Kahve)",
+  "page": 21
+ },
+ {
+  "sn": 535,
+  "word": "insulate",
+  "pronunciation": "İnsıleyt",
+  "turkish": "İzole Etmek",
+  "page": 21
+ },
+ {
+  "sn": 536,
+  "word": "insult",
+  "pronunciation": "İnsalt",
+  "turkish": "Hakaret Etmek, Onur Kırmak; Hakaret",
+  "page": 21
+ },
+ {
+  "sn": 537,
+  "word": "intangible",
+  "pronunciation": "İntencıbıl",
+  "turkish": "Soyut, Maddi Olmayan, Manevi (Intangible Asset=Maddi Olmayan Varlık)",
+  "page": 21
+ },
+ {
+  "sn": 538,
+  "word": "intense",
+  "pronunciation": "İntens",
+  "turkish": "Yoğun, Şiddetli",
+  "page": 21
+ },
+ {
+  "sn": 539,
+  "word": "intensive",
+  "pronunciation": "İntensiv",
+  "turkish": "Yoğun (Labour-Intensive: Emek Yoğun)",
+  "page": 21
+ },
+ {
+  "sn": 540,
+  "word": "interfere",
+  "pronunciation": "İntırfir",
+  "turkish": "1) Karışmak, Müdahale Etmek 2) Parazit Yapmak (Tv, Radyo)",
+  "page": 21
+ },
+ {
+  "sn": 541,
+  "word": "intestines",
+  "pronunciation": "İntestinz",
+  "turkish": "Bağırsaklar",
+  "page": 21
+ },
+ {
+  "sn": 542,
+  "word": "invade",
+  "pronunciation": "İnveyd",
+  "turkish": "İstila Etmek",
+  "page": 21
+ },
+ {
+  "sn": 543,
+  "word": "invoice",
+  "pronunciation": "İnvoys",
+  "turkish": "Fatura",
+  "page": 21
+ },
+ {
+  "sn": 544,
+  "word": "involve",
+  "pronunciation": "İnvalv",
+  "turkish": "İçermek, Gerektirmek, Dahil Etmek, Karıştırmak",
+  "page": 21
+ },
+ {
+  "sn": 545,
+  "word": "ironically",
+  "pronunciation": "Ayronikli",
+  "turkish": "İşin Garibi, Ne Gariptir Ki, İronik Biçimde (İnadına Tatilde Yağmur Yağdı.)",
+  "page": 21
+ },
+ {
+  "sn": 546,
+  "word": "irritate",
+  "pronunciation": "İriteyt",
+  "turkish": "Kızdırmak, Sinirlendirmek, Tahriş Etmek (Deri Vb.)",
+  "page": 21
+ },
+ {
+  "sn": 547,
+  "word": "itch",
+  "pronunciation": "İç",
+  "turkish": "Kaşınmak, Kaşıntı",
+  "page": 21
+ },
+ {
+  "sn": 548,
+  "word": "item",
+  "pronunciation": "Aytım",
+  "turkish": "Madde, Parça, Öğe",
+  "page": 21
+ },
+ {
+  "sn": 549,
+  "word": "jack",
+  "pronunciation": "Cek",
+  "turkish": "1) Kriko 2) Vale (Oyun Kâğıdında) 3) (Jack Up) Krikoyla Kaldırmak; (Fiyatı) Artırmak",
+  "page": 21
+ },
+ {
+  "sn": 550,
+  "word": "jackal",
+  "pronunciation": "Cekıl",
+  "turkish": "Çakal",
+  "page": 21
+ },
+ {
+  "sn": 551,
+  "word": "jacket",
+  "pronunciation": "Cekıt",
+  "turkish": "Ceket",
+  "page": 21
+ },
+ {
+  "sn": 552,
+  "word": "jaguar",
+  "pronunciation": "Cegwar",
+  "turkish": "Jaguar",
+  "page": 21
+ },
+ {
+  "sn": 553,
+  "word": "jar",
+  "pronunciation": "Caar",
+  "turkish": "Kavanoz",
+  "page": 21
+ },
+ {
+  "sn": 554,
+  "word": "jeans",
+  "pronunciation": "Ciinz",
+  "turkish": "Jin, Kot Pantolon (Pamuklu)",
+  "page": 22
+ },
+ {
+  "sn": 555,
+  "word": "jelly",
+  "pronunciation": "Celi",
+  "turkish": "Jöle",
+  "page": 22
+ },
+ {
+  "sn": 556,
+  "word": "jellyfish",
+  "pronunciation": "Celifiş",
+  "turkish": "Denizanası, Medüz",
+  "page": 22
+ },
+ {
+  "sn": 557,
+  "word": "jockey",
+  "pronunciation": "Caki",
+  "turkish": "Jokey",
+  "page": 22
+ },
+ {
+  "sn": 558,
+  "word": "jubilee",
+  "pronunciation": "Cubılii",
+  "turkish": "Jübile",
+  "page": 22
+ },
+ {
+  "sn": 559,
+  "word": "keen",
+  "pronunciation": "Kiin",
+  "turkish": "1) İstekli, Hevesli 2) Keskin (Keen On: -E Meraklı, - Den Hoşlanmak)",
+  "page": 22
+ },
+ {
+  "sn": 560,
+  "word": "ketchup",
+  "pronunciation": "Ketçıp",
+  "turkish": "Ketçap",
+  "page": 22
+ },
+ {
+  "sn": 561,
+  "word": "kidnap",
+  "pronunciation": "Kidnep",
+  "turkish": "Zorla Kaçırmak (İnsan, Hayvan Vb.)",
+  "page": 22
+ },
+ {
+  "sn": 562,
+  "word": "kidney",
+  "pronunciation": "Kidniy",
+  "turkish": "Böbrek",
+  "page": 22
+ },
+ {
+  "sn": 563,
+  "word": "kin",
+  "pronunciation": "Kin",
+  "turkish": "Aile, Akraba",
+  "page": 22
+ },
+ {
+  "sn": 564,
+  "word": "knight",
+  "pronunciation": "Nayt",
+  "turkish": "Silahşör, Şövalye, Satrançta At",
+  "page": 22
+ },
+ {
+  "sn": 565,
+  "word": "knob",
+  "pronunciation": "Nab",
+  "turkish": "Tokmak, Tutacak",
+  "page": 22
+ },
+ {
+  "sn": 566,
+  "word": "label",
+  "pronunciation": "Leybıl",
+  "turkish": "Etiket",
+  "page": 22
+ },
+ {
+  "sn": 567,
+  "word": "laboratory",
+  "pronunciation": "Lebrıtori",
+  "turkish": "Laboratuvar",
+  "page": 22
+ },
+ {
+  "sn": 568,
+  "word": "ladle",
+  "pronunciation": "Leydıl",
+  "turkish": "Kepçe (Yemek)",
+  "page": 22
+ },
+ {
+  "sn": 569,
+  "word": "lamppost",
+  "pronunciation": "Lemppoust",
+  "turkish": "Sokak Lambası",
+  "page": 22
+ },
+ {
+  "sn": 570,
+  "word": "lampshade",
+  "pronunciation": "Lempşeyd",
+  "turkish": "Abajur",
+  "page": 22
+ },
+ {
+  "sn": 571,
+  "word": "lane",
+  "pronunciation": "Leyn",
+  "turkish": "Dar Yol, Şerit (Oto Yolda Vb.)",
+  "page": 22
+ },
+ {
+  "sn": 572,
+  "word": "lash",
+  "pronunciation": "Leş",
+  "turkish": "Kamçı, Bir Şeyi Ani Ve Hızlı Sallamak",
+  "page": 22
+ },
+ {
+  "sn": 573,
+  "word": "launch",
+  "pronunciation": "Lonç",
+  "turkish": "Bir Şeye Başlamak, Roket Fırlatmak",
+  "page": 22
+ },
+ {
+  "sn": 574,
+  "word": "laundry-basket",
+  "pronunciation": "Londri beskıt",
+  "turkish": "Çamaşır Sepeti",
+  "page": 22
+ },
+ {
+  "sn": 575,
+  "word": "league",
+  "pronunciation": "Liig",
+  "turkish": "Birlik, Lig",
+  "page": 22
+ },
+ {
+  "sn": 576,
+  "word": "leak",
+  "pronunciation": "Liik",
+  "turkish": "Sızıntı, Sızmak",
+  "page": 22
+ },
+ {
+  "sn": 577,
+  "word": "lease",
+  "pronunciation": "Liis",
+  "turkish": "Belirli Bir Zaman İçin Kiralama",
+  "page": 22
+ },
+ {
+  "sn": 578,
+  "word": "lecture",
+  "pronunciation": "Lekçır",
+  "turkish": "Ders, Konferans Vermek",
+  "page": 22
+ },
+ {
+  "sn": 579,
+  "word": "length",
+  "pronunciation": "Lenkth",
+  "turkish": "Uzunluk",
+  "page": 22
+ },
+ {
+  "sn": 580,
+  "word": "lettuce",
+  "pronunciation": "Letıs",
+  "turkish": "Marul, Kıvırcık",
+  "page": 22
+ },
+ {
+  "sn": 581,
+  "word": "lever",
+  "pronunciation": "Levır",
+  "turkish": "Kaldıraç, Manivela",
+  "page": 22
+ },
+ {
+  "sn": 582,
+  "word": "liar",
+  "pronunciation": "Layır",
+  "turkish": "Yalancı",
+  "page": 22
+ },
+ {
+  "sn": 583,
+  "word": "lick",
+  "pronunciation": "Lik",
+  "turkish": "Yalamak",
+  "page": 22
+ },
+ {
+  "sn": 584,
+  "word": "lid",
+  "pronunciation": "Lid",
+  "turkish": "Kapak",
+  "page": 23
+ },
+ {
+  "sn": 585,
+  "word": "lighter",
+  "pronunciation": "Laytır",
+  "turkish": "Çakmak",
+  "page": 23
+ },
+ {
+  "sn": 586,
+  "word": "limit",
+  "pronunciation": "Limit",
+  "turkish": "Had, Sınır, Limit",
+  "page": 23
+ },
+ {
+  "sn": 587,
+  "word": "liquidate",
+  "pronunciation": "Likvideyt",
+  "turkish": "Tasfiye Etmek, Öldürmek, Kurtulmak, Başından Atmak",
+  "page": 23
+ },
+ {
+  "sn": 588,
+  "word": "literature",
+  "pronunciation": "Litırıçır",
+  "turkish": "Edebiyat",
+  "page": 23
+ },
+ {
+  "sn": 589,
+  "word": "litter",
+  "pronunciation": "Litır",
+  "turkish": "Çöp, Dağınıklık",
+  "page": 23
+ },
+ {
+  "sn": 590,
+  "word": "liver",
+  "pronunciation": "Livır",
+  "turkish": "Karaciğer",
+  "page": 23
+ },
+ {
+  "sn": 591,
+  "word": "loaf",
+  "pronunciation": "Lof",
+  "turkish": "Bütün Ekmek, Vakti Boşa Geçirmek",
+  "page": 23
+ },
+ {
+  "sn": 592,
+  "word": "loan",
+  "pronunciation": "Lon",
+  "turkish": "Ödünç Vermek, Borç Vermek, Borç",
+  "page": 23
+ },
+ {
+  "sn": 593,
+  "word": "lobster",
+  "pronunciation": "Labstır",
+  "turkish": "İstakoz",
+  "page": 23
+ },
+ {
+  "sn": 594,
+  "word": "locate",
+  "pronunciation": "Lokeyt",
+  "turkish": "Yerini Bulmak, Yerleştirmek",
+  "page": 23
+ },
+ {
+  "sn": 595,
+  "word": "lonely",
+  "pronunciation": "Lonliy",
+  "turkish": "Yalnız, Kimsesiz",
+  "page": 23
+ },
+ {
+  "sn": 596,
+  "word": "lorry",
+  "pronunciation": "Lori",
+  "turkish": "Kamyon",
+  "page": 23
+ },
+ {
+  "sn": 597,
+  "word": "loyal",
+  "pronunciation": "Loyıl",
+  "turkish": "Sadık",
+  "page": 23
+ },
+ {
+  "sn": 598,
+  "word": "loyalty",
+  "pronunciation": "Loyıltiy",
+  "turkish": "Sadakat, Bağlılık",
+  "page": 23
+ },
+ {
+  "sn": 599,
+  "word": "magazine",
+  "pronunciation": "Megızin",
+  "turkish": "1) Dergi, Magazin 2) Silah Deposu 3) Şarjör (Silahın)",
+  "page": 23
+ },
+ {
+  "sn": 600,
+  "word": "magnet",
+  "pronunciation": "Megnıt",
+  "turkish": "Mıknatıs",
+  "page": 23
+ },
+ {
+  "sn": 601,
+  "word": "magnificent",
+  "pronunciation": "Megnıfısınt",
+  "turkish": "Muhteşem, Görkemli",
+  "page": 23
+ },
+ {
+  "sn": 602,
+  "word": "magnifying-glass",
+  "pronunciation": "Megnıfaying gles",
+  "turkish": "Büyüteç",
+  "page": 23
+ },
+ {
+  "sn": 603,
+  "word": "maid",
+  "pronunciation": "Meyd",
+  "turkish": "Kadın Hizmetçi",
+  "page": 23
+ },
+ {
+  "sn": 604,
+  "word": "maintain",
+  "pronunciation": "Meynteyn",
+  "turkish": "1) Sürdürmek, Devam Ettirmek 2) Bakımını Yapmak, Korumak 3) İddia Etmek, Savunmak",
+  "page": 23
+ },
+ {
+  "sn": 605,
+  "word": "major",
+  "pronunciation": "Meycır",
+  "turkish": "1) Büyük, Önemli 2) Binbaşı (Orduda)",
+  "page": 23
+ },
+ {
+  "sn": 606,
+  "word": "majority",
+  "pronunciation": "Mıcorıti",
+  "turkish": "Çoğunluk",
+  "page": 23
+ },
+ {
+  "sn": 607,
+  "word": "maniac",
+  "pronunciation": "Meyniek",
+  "turkish": "Manyak",
+  "page": 23
+ },
+ {
+  "sn": 608,
+  "word": "manual",
+  "pronunciation": "Menyuıl",
+  "turkish": "El İle Yapılan, Elle Çalışan; Kullanım Kılavuzu",
+  "page": 23
+ },
+ {
+  "sn": 609,
+  "word": "manufacture",
+  "pronunciation": "Menyıfekçır",
+  "turkish": "Üretmek (Fab. Vb)",
+  "page": 23
+ },
+ {
+  "sn": 610,
+  "word": "margin",
+  "pronunciation": "Marcın",
+  "turkish": "Marj, Kenar Boşluğu, Pay",
+  "page": 23
+ },
+ {
+  "sn": 611,
+  "word": "marmalade",
+  "pronunciation": "Marmıleyd",
+  "turkish": "Marmelat",
+  "page": 23
+ },
+ {
+  "sn": 612,
+  "word": "massacre",
+  "pronunciation": "Mesıkır",
+  "turkish": "Katliam, Katliam Yapmak",
+  "page": 24
+ },
+ {
+  "sn": 613,
+  "word": "massive",
+  "pronunciation": "Mesiv",
+  "turkish": "Çok Büyük Ve Ağır",
+  "page": 24
+ },
+ {
+  "sn": 614,
+  "word": "mat",
+  "pronunciation": "Met",
+  "turkish": "Hasır, Paspas",
+  "page": 24
+ },
+ {
+  "sn": 615,
+  "word": "mate",
+  "pronunciation": "Meyt",
+  "turkish": "Arkadaş",
+  "page": 24
+ },
+ {
+  "sn": 616,
+  "word": "mathematics",
+  "pronunciation": "Methımetiks",
+  "turkish": "Matematik",
+  "page": 24
+ },
+ {
+  "sn": 617,
+  "word": "mattress",
+  "pronunciation": "Metrıs",
+  "turkish": "Şilte, Yatak",
+  "page": 24
+ },
+ {
+  "sn": 618,
+  "word": "mature",
+  "pronunciation": "Mıçur",
+  "turkish": "1) Olgun, Ergin (Hayvan, Meyve, İnsan) 2) Vadesi Gelen (Ödeme)",
+  "page": 24
+ },
+ {
+  "sn": 619,
+  "word": "maturity",
+  "pronunciation": "Mıçurıti",
+  "turkish": "Olgunluk Zamanı, Vade Zamanı",
+  "page": 24
+ },
+ {
+  "sn": 620,
+  "word": "maximum",
+  "pronunciation": "Meksımım",
+  "turkish": "Maksimum, Azami",
+  "page": 24
+ },
+ {
+  "sn": 621,
+  "word": "meadow",
+  "pronunciation": "Medo",
+  "turkish": "Çayır, Mera",
+  "page": 24
+ },
+ {
+  "sn": 622,
+  "word": "mechanic",
+  "pronunciation": "Mikenik",
+  "turkish": "1) Tamirci, Makine Ustası 2) El Sanatlarına Ait 3) Mekanik",
+  "page": 24
+ },
+ {
+  "sn": 623,
+  "word": "medical",
+  "pronunciation": "Medıkıl",
+  "turkish": "Tıbbi",
+  "page": 24
+ },
+ {
+  "sn": 624,
+  "word": "merely",
+  "pronunciation": "Mirli",
+  "turkish": "Sadece, Ancak",
+  "page": 24
+ },
+ {
+  "sn": 625,
+  "word": "merge",
+  "pronunciation": "Mörc",
+  "turkish": "Birleşmek, Birleştirmek, Konsolidasyon (Şirket, Devlet)",
+  "page": 24
+ },
+ {
+  "sn": 626,
+  "word": "merit",
+  "pronunciation": "Merit",
+  "turkish": "Hak Etmek, Değmek; Değer, Liyakat",
+  "page": 24
+ },
+ {
+  "sn": 627,
+  "word": "might",
+  "pronunciation": "Mayt",
+  "turkish": "1) Kuvvet, Kudret 2) Belki (Might Be:Az İhtimalli.)",
+  "page": 24
+ },
+ {
+  "sn": 628,
+  "word": "mike",
+  "pronunciation": "Mayk",
+  "turkish": "Mikrofon",
+  "page": 24
+ },
+ {
+  "sn": 629,
+  "word": "mild",
+  "pronunciation": "Mayld",
+  "turkish": "1) Hafif 2) Yumuşak 3) Ilık",
+  "page": 24
+ },
+ {
+  "sn": 630,
+  "word": "millet",
+  "pronunciation": "Milıt",
+  "turkish": "Darı",
+  "page": 24
+ },
+ {
+  "sn": 631,
+  "word": "millionaire",
+  "pronunciation": "Milyıner",
+  "turkish": "Milyoner",
+  "page": 24
+ },
+ {
+  "sn": 632,
+  "word": "mince",
+  "pronunciation": "Mins",
+  "turkish": "Kıyma (Et Vb.), Kıymak",
+  "page": 24
+ },
+ {
+  "sn": 633,
+  "word": "miracle",
+  "pronunciation": "Mirıkıl",
+  "turkish": "Mucize",
+  "page": 24
+ },
+ {
+  "sn": 634,
+  "word": "miser",
+  "pronunciation": "Mayzır",
+  "turkish": "Hasis, Cimri",
+  "page": 24
+ },
+ {
+  "sn": 635,
+  "word": "miserable",
+  "pronunciation": "Mizrıbıl",
+  "turkish": "Sefil, Perişan, Çok Mutsuz",
+  "page": 24
+ },
+ {
+  "sn": 636,
+  "word": "misery",
+  "pronunciation": "Mizıri",
+  "turkish": "Sefalet",
+  "page": 24
+ },
+ {
+  "sn": 637,
+  "word": "mislay",
+  "pronunciation": "Misley",
+  "turkish": "Nereye Koyduğunu Unutmak",
+  "page": 24
+ },
+ {
+  "sn": 638,
+  "word": "mobile",
+  "pronunciation": "Moubıl",
+  "turkish": "Oynak, Hareketli, Seyyar",
+  "page": 24
+ },
+ {
+  "sn": 639,
+  "word": "moisture",
+  "pronunciation": "Moysçır",
+  "turkish": "Nem",
+  "page": 24
+ },
+ {
+  "sn": 640,
+  "word": "mole",
+  "pronunciation": "Mol",
+  "turkish": "1) Köstebek 2) Vücuttaki Ben",
+  "page": 24
+ },
+ {
+  "sn": 641,
+  "word": "monument",
+  "pronunciation": "Manyumınt",
+  "turkish": "Anıt, Abide",
+  "page": 25
+ },
+ {
+  "sn": 642,
+  "word": "mood",
+  "pronunciation": "Muud",
+  "turkish": "Mizaç, Ruh Hali",
+  "page": 25
+ },
+ {
+  "sn": 643,
+  "word": "moral",
+  "pronunciation": "Morıl",
+  "turkish": "Ahlaki; Kıssadan Hisse",
+  "page": 25
+ },
+ {
+  "sn": 644,
+  "word": "morale",
+  "pronunciation": "Mırel",
+  "turkish": "Moral",
+  "page": 25
+ },
+ {
+  "sn": 645,
+  "word": "mortgage",
+  "pronunciation": "Morgic",
+  "turkish": "İpotek",
+  "page": 25
+ },
+ {
+  "sn": 646,
+  "word": "mosquito",
+  "pronunciation": "Mıskiito",
+  "turkish": "Sivrisinek",
+  "page": 25
+ },
+ {
+  "sn": 647,
+  "word": "moss",
+  "pronunciation": "Mos",
+  "turkish": "Yosun (Nemli Yerlerde Oluşan)",
+  "page": 25
+ },
+ {
+  "sn": 648,
+  "word": "motion",
+  "pronunciation": "Moşın",
+  "turkish": "Hareket, Önerge",
+  "page": 25
+ },
+ {
+  "sn": 649,
+  "word": "motive",
+  "pronunciation": "Motiv",
+  "turkish": "1) Neden, Sebep 2) Güdü",
+  "page": 25
+ },
+ {
+  "sn": 650,
+  "word": "mud-guard",
+  "pronunciation": "Madgard",
+  "turkish": "Çamurluk",
+  "page": 25
+ },
+ {
+  "sn": 651,
+  "word": "multiply",
+  "pronunciation": "Maltıplay",
+  "turkish": "Çarpmak, Çoğalmak",
+  "page": 25
+ },
+ {
+  "sn": 652,
+  "word": "murmur",
+  "pronunciation": "Mörmır",
+  "turkish": "Mırıldanmak, Uğultu",
+  "page": 25
+ },
+ {
+  "sn": 653,
+  "word": "muscle",
+  "pronunciation": "Masıl",
+  "turkish": "Pazu, Kas",
+  "page": 25
+ },
+ {
+  "sn": 654,
+  "word": "museum",
+  "pronunciation": "Myuziım",
+  "turkish": "Müze",
+  "page": 25
+ },
+ {
+  "sn": 655,
+  "word": "mushroom",
+  "pronunciation": "Maşrum",
+  "turkish": "Mantar",
+  "page": 25
+ },
+ {
+  "sn": 656,
+  "word": "muslim",
+  "pronunciation": "Mazlım",
+  "turkish": "Müslüman",
+  "page": 25
+ },
+ {
+  "sn": 657,
+  "word": "mustard",
+  "pronunciation": "Mastırd",
+  "turkish": "Hardal",
+  "page": 25
+ },
+ {
+  "sn": 658,
+  "word": "mute",
+  "pronunciation": "Myut",
+  "turkish": "1) Sessiz 2) Dilsiz",
+  "page": 25
+ },
+ {
+  "sn": 659,
+  "word": "mutter",
+  "pronunciation": "Matır",
+  "turkish": "Mırıldanmak, Kısık Sesle Söylenmek",
+  "page": 25
+ },
+ {
+  "sn": 660,
+  "word": "mutual",
+  "pronunciation": "Myuçuıl",
+  "turkish": "Karşılıklı, Müşterek, İki Taraflı (Mutual Friend = Ortak Arkadaş)",
+  "page": 25
+ },
+ {
+  "sn": 661,
+  "word": "napkin",
+  "pronunciation": "Nepkin",
+  "turkish": "Peçete",
+  "page": 25
+ },
+ {
+  "sn": 662,
+  "word": "narrate",
+  "pronunciation": "Nereyt",
+  "turkish": "Anlatmak, Söylemek",
+  "page": 25
+ },
+ {
+  "sn": 663,
+  "word": "nasty",
+  "pronunciation": "Nesti",
+  "turkish": "Pis, Kötü Kokulu, Hoş Olmayan",
+  "page": 25
+ },
+ {
+  "sn": 664,
+  "word": "naughty",
+  "pronunciation": "Noti",
+  "turkish": "Yaramaz (Naughty Child = Yaramaz Çocuk)",
+  "page": 25
+ },
+ {
+  "sn": 665,
+  "word": "needless",
+  "pronunciation": "Nidlıs",
+  "turkish": "Lüzumsuz",
+  "page": 25
+ },
+ {
+  "sn": 666,
+  "word": "negotiate",
+  "pronunciation": "Nigoşıeyt",
+  "turkish": "Görüşmek, Müzakere Etmek",
+  "page": 25
+ },
+ {
+  "sn": 667,
+  "word": "network",
+  "pronunciation": "Netwörk",
+  "turkish": "Ağ, Şebeke",
+  "page": 25
+ },
+ {
+  "sn": 668,
+  "word": "nickname",
+  "pronunciation": "Nikneym",
+  "turkish": "Takılmış Ad, Lakap",
+  "page": 25
+ },
+ {
+  "sn": 669,
+  "word": "nightmare",
+  "pronunciation": "Naytmeyr",
+  "turkish": "Kabus",
+  "page": 25
+ },
+ {
+  "sn": 670,
+  "word": "nominate",
+  "pronunciation": "Namıneyt",
+  "turkish": "1) Aday Göstermek (Başkan Vb.) 2) Atamak, Görevlendirmek",
+  "page": 26
+ },
+ {
+  "sn": 671,
+  "word": "nonsense",
+  "pronunciation": "Nansens",
+  "turkish": "Saçma",
+  "page": 26
+ },
+ {
+  "sn": 672,
+  "word": "notorious",
+  "pronunciation": "Noutoriıs",
+  "turkish": "Kötü Ünlü, Adı Çıkmış",
+  "page": 26
+ },
+ {
+  "sn": 673,
+  "word": "novel",
+  "pronunciation": "Navıl",
+  "turkish": "1) Roman 2) Yeni, Alışılmamış, Özgün",
+  "page": 26
+ },
+ {
+  "sn": 674,
+  "word": "nude",
+  "pronunciation": "Nud",
+  "turkish": "Çıplak",
+  "page": 26
+ },
+ {
+  "sn": 675,
+  "word": "nylon",
+  "pronunciation": "Naylon",
+  "turkish": "Naylon",
+  "page": 26
+ },
+ {
+  "sn": 676,
+  "word": "oar",
+  "pronunciation": "Or",
+  "turkish": "Kürek",
+  "page": 26
+ },
+ {
+  "sn": 677,
+  "word": "oasis",
+  "pronunciation": "Oueysis",
+  "turkish": "Vaha",
+  "page": 26
+ },
+ {
+  "sn": 678,
+  "word": "oblige",
+  "pronunciation": "Iblayc",
+  "turkish": "1) Zorunlu Kılmak 2) Minnettar Kılmak 3) İyilik Yapmak, Lütfetmek",
+  "page": 26
+ },
+ {
+  "sn": 679,
+  "word": "occur",
+  "pronunciation": "Ikör",
+  "turkish": "Meydana Gelmek, Olmak",
+  "page": 26
+ },
+ {
+  "sn": 680,
+  "word": "odd",
+  "pronunciation": "Ad",
+  "turkish": "1) Tuhaf, Acayip 2) Tek (Sayı)",
+  "page": 26
+ },
+ {
+  "sn": 681,
+  "word": "okay (ok)",
+  "pronunciation": "Okey",
+  "turkish": "Peki, Tamam",
+  "page": 26
+ },
+ {
+  "sn": 682,
+  "word": "old-fashioned",
+  "pronunciation": "Old feyşınd",
+  "turkish": "Eski Moda",
+  "page": 26
+ },
+ {
+  "sn": 683,
+  "word": "omelette",
+  "pronunciation": "Omlıt",
+  "turkish": "Omlet",
+  "page": 26
+ },
+ {
+  "sn": 684,
+  "word": "omit",
+  "pronunciation": "Imit",
+  "turkish": "Atlamak, Hariç Bırakmak",
+  "page": 26
+ },
+ {
+  "sn": 685,
+  "word": "onion",
+  "pronunciation": "Anyın",
+  "turkish": "Soğan",
+  "page": 26
+ },
+ {
+  "sn": 686,
+  "word": "option",
+  "pronunciation": "Opşın",
+  "turkish": "Seçme, Seçenek, Opsiyon",
+  "page": 26
+ },
+ {
+  "sn": 687,
+  "word": "oral",
+  "pronunciation": "Orıl",
+  "turkish": "Sözlü",
+  "page": 26
+ },
+ {
+  "sn": 688,
+  "word": "orbit",
+  "pronunciation": "Orbit",
+  "turkish": "Yörünge",
+  "page": 26
+ },
+ {
+  "sn": 689,
+  "word": "orchard",
+  "pronunciation": "Orçırd",
+  "turkish": "Meyve Bahçesi",
+  "page": 26
+ },
+ {
+  "sn": 690,
+  "word": "original",
+  "pronunciation": "Iricınıl",
+  "turkish": "Orijinal, İlk, Özgün",
+  "page": 26
+ },
+ {
+  "sn": 691,
+  "word": "oval",
+  "pronunciation": "Ovıl",
+  "turkish": "Oval",
+  "page": 26
+ },
+ {
+  "sn": 692,
+  "word": "overdo",
+  "pronunciation": "Ovırdu",
+  "turkish": "Fazla Pişirmek, Fazla Yapmak",
+  "page": 26
+ },
+ {
+  "sn": 693,
+  "word": "overdue",
+  "pronunciation": "Ovırdu",
+  "turkish": "Vadesi Geçmiş",
+  "page": 26
+ },
+ {
+  "sn": 694,
+  "word": "overtake",
+  "pronunciation": "Ovırteyk",
+  "turkish": "Geçmek, Sollamak",
+  "page": 26
+ },
+ {
+  "sn": 695,
+  "word": "overtime",
+  "pronunciation": "Ovırtaym",
+  "turkish": "Fazla Mesai",
+  "page": 26
+ },
+ {
+  "sn": 696,
+  "word": "overwork",
+  "pronunciation": "Ovırvörk",
+  "turkish": "Fazla Çalışmak, Aşırı Çalışmak",
+  "page": 26
+ },
+ {
+  "sn": 697,
+  "word": "owl",
+  "pronunciation": "Aul",
+  "turkish": "Baykuş",
+  "page": 26
+ },
+ {
+  "sn": 698,
+  "word": "oxygen",
+  "pronunciation": "Oksıcın",
+  "turkish": "Oksijen",
+  "page": 26
+ },
+ {
+  "sn": 699,
+  "word": "oyster",
+  "pronunciation": "Oystır",
+  "turkish": "İstiridye",
+  "page": 27
+ },
+ {
+  "sn": 700,
+  "word": "packed",
+  "pronunciation": "Pekt",
+  "turkish": "Kalabalık, Tıka Basa Dolu; Paketlenmiş",
+  "page": 27
+ },
+ {
+  "sn": 701,
+  "word": "palm",
+  "pronunciation": "Pam",
+  "turkish": "1) Avuç 2) Palmiye Ağacı",
+  "page": 27
+ },
+ {
+  "sn": 702,
+  "word": "panel",
+  "pronunciation": "Penıl",
+  "turkish": "Panel",
+  "page": 27
+ },
+ {
+  "sn": 703,
+  "word": "pants",
+  "pronunciation": "Pents",
+  "turkish": "1) Don 2) Pantolon (AmE)",
+  "page": 27
+ },
+ {
+  "sn": 704,
+  "word": "parachute",
+  "pronunciation": "Perışut",
+  "turkish": "Paraşüt",
+  "page": 27
+ },
+ {
+  "sn": 705,
+  "word": "parade",
+  "pronunciation": "Pıreyd",
+  "turkish": "Resmi Geçit",
+  "page": 27
+ },
+ {
+  "sn": 706,
+  "word": "participate",
+  "pronunciation": "Partısipeyt",
+  "turkish": "Katılmak, İştirak Etmek, Yer Almak",
+  "page": 27
+ },
+ {
+  "sn": 707,
+  "word": "passive",
+  "pronunciation": "Pesiv",
+  "turkish": "Pasif, Eylemsiz",
+  "page": 27
+ },
+ {
+  "sn": 708,
+  "word": "pasta",
+  "pronunciation": "Pastı",
+  "turkish": "Makarna (Hamurdan Yapılan Şeyler)",
+  "page": 27
+ },
+ {
+  "sn": 709,
+  "word": "paste",
+  "pronunciation": "Peyst",
+  "turkish": "Beyaz Tutkal, Macun, Hamur",
+  "page": 27
+ },
+ {
+  "sn": 710,
+  "word": "pastime",
+  "pronunciation": "Pestaym",
+  "turkish": "Eğlence, Hobi",
+  "page": 27
+ },
+ {
+  "sn": 711,
+  "word": "path",
+  "pronunciation": "Peth",
+  "turkish": "Patika, Küçük Yol",
+  "page": 27
+ },
+ {
+  "sn": 712,
+  "word": "patrol",
+  "pronunciation": "Pıtroul",
+  "turkish": "Devriye",
+  "page": 27
+ },
+ {
+  "sn": 713,
+  "word": "patron",
+  "pronunciation": "Peytrın",
+  "turkish": "1) Destekleyici Kişi 2) Devamlı Müşteri",
+  "page": 27
+ },
+ {
+  "sn": 714,
+  "word": "pause",
+  "pronunciation": "Poz",
+  "turkish": "Mola, Ara",
+  "page": 27
+ },
+ {
+  "sn": 715,
+  "word": "paw",
+  "pronunciation": "Poo",
+  "turkish": "Hayvan Pençesi",
+  "page": 27
+ },
+ {
+  "sn": 716,
+  "word": "pea",
+  "pronunciation": "Pii",
+  "turkish": "Bezelye",
+  "page": 27
+ },
+ {
+  "sn": 717,
+  "word": "peach",
+  "pronunciation": "Piiç",
+  "turkish": "Şeftali",
+  "page": 27
+ },
+ {
+  "sn": 718,
+  "word": "peak",
+  "pronunciation": "Pik",
+  "turkish": "Zirve, Tepe",
+  "page": 27
+ },
+ {
+  "sn": 719,
+  "word": "peanut",
+  "pronunciation": "Pinat",
+  "turkish": "Yer Fıstığı",
+  "page": 27
+ },
+ {
+  "sn": 720,
+  "word": "pearl",
+  "pronunciation": "Pörl",
+  "turkish": "İnci",
+  "page": 27
+ },
+ {
+  "sn": 721,
+  "word": "peasant",
+  "pronunciation": "Pezınt",
+  "turkish": "Çiftçi, Köylü",
+  "page": 27
+ },
+ {
+  "sn": 722,
+  "word": "pedal",
+  "pronunciation": "Pedıl",
+  "turkish": "Pedal",
+  "page": 27
+ },
+ {
+  "sn": 723,
+  "word": "pedestrian",
+  "pronunciation": "Pidestriın",
+  "turkish": "Yaya",
+  "page": 27
+ },
+ {
+  "sn": 724,
+  "word": "peel",
+  "pronunciation": "Piil",
+  "turkish": "Kabuk Soymak (Meyve)",
+  "page": 27
+ },
+ {
+  "sn": 725,
+  "word": "penknife",
+  "pronunciation": "Pen nayf",
+  "turkish": "Çakı",
+  "page": 27
+ },
+ {
+  "sn": 726,
+  "word": "pension",
+  "pronunciation": "Penşın",
+  "turkish": "Emekli Maaşı",
+  "page": 27
+ },
+ {
+  "sn": 727,
+  "word": "perfume",
+  "pronunciation": "Pörfyum",
+  "turkish": "Parfüm",
+  "page": 27
+ },
+ {
+  "sn": 728,
+  "word": "peril",
+  "pronunciation": "Peril",
+  "turkish": "Büyük Tehlike",
+  "page": 27
+ },
+ {
+  "sn": 729,
+  "word": "period",
+  "pronunciation": "Piriıd",
+  "turkish": "1) Çağ, Devir, Dönem 2) Âdet (Hâli)",
+  "page": 27
+ },
+ {
+  "sn": 730,
+  "word": "permanent",
+  "pronunciation": "Pörmınınt",
+  "turkish": "Devamlı, Sürekli",
+  "page": 28
+ },
+ {
+  "sn": 731,
+  "word": "persist",
+  "pronunciation": "Pırsist",
+  "turkish": "Israr Etmek, Devam Etmek, Sürmek",
+  "page": 28
+ },
+ {
+  "sn": 732,
+  "word": "pessimist",
+  "pronunciation": "Pesimist",
+  "turkish": "Kötümser",
+  "page": 28
+ },
+ {
+  "sn": 733,
+  "word": "petrol station",
+  "pronunciation": "Petrıl steyşın",
+  "turkish": "Benzinci",
+  "page": 28
+ },
+ {
+  "sn": 734,
+  "word": "philosophy",
+  "pronunciation": "Fılosıfi",
+  "turkish": "Felsefe",
+  "page": 28
+ },
+ {
+  "sn": 735,
+  "word": "physical",
+  "pronunciation": "Fizıkıl",
+  "turkish": "Fiziksel",
+  "page": 28
+ },
+ {
+  "sn": 736,
+  "word": "picket",
+  "pronunciation": "Pikıt",
+  "turkish": "Grev Gözcüsü, Fabrika Önünde Bekleme",
+  "page": 28
+ },
+ {
+  "sn": 737,
+  "word": "pickle",
+  "pronunciation": "Pikıl",
+  "turkish": "Turşu",
+  "page": 28
+ },
+ {
+  "sn": 738,
+  "word": "pillow",
+  "pronunciation": "Pilou",
+  "turkish": "Yastık",
+  "page": 28
+ },
+ {
+  "sn": 739,
+  "word": "pillowcase",
+  "pronunciation": "Pilokeys",
+  "turkish": "Yastık Kılıfı",
+  "page": 28
+ },
+ {
+  "sn": 740,
+  "word": "pinch",
+  "pronunciation": "Pinç",
+  "turkish": "Çimdiklemek, Sıkıştırmak (Kapıya Vb.)",
+  "page": 28
+ },
+ {
+  "sn": 741,
+  "word": "pincers",
+  "pronunciation": "Pinsırz",
+  "turkish": "1) Kerpeten 2) Kıskaç (Yengecin V.B.)",
+  "page": 28
+ },
+ {
+  "sn": 742,
+  "word": "pioneer",
+  "pronunciation": "Payınir",
+  "turkish": "Öncü",
+  "page": 28
+ },
+ {
+  "sn": 743,
+  "word": "pistol",
+  "pronunciation": "Pistıl",
+  "turkish": "Tabanca",
+  "page": 28
+ },
+ {
+  "sn": 744,
+  "word": "pity",
+  "pronunciation": "Piti",
+  "turkish": "Acımak (What A Pity: Ne Yazık)",
+  "page": 28
+ },
+ {
+  "sn": 745,
+  "word": "plastic",
+  "pronunciation": "Plestik",
+  "turkish": "Plastik",
+  "page": 28
+ },
+ {
+  "sn": 746,
+  "word": "platform",
+  "pronunciation": "Pletform",
+  "turkish": "1) Platform, Yüksekçe Yer, Kürsü 2) Peron",
+  "page": 28
+ },
+ {
+  "sn": 747,
+  "word": "playground",
+  "pronunciation": "Pleygraund",
+  "turkish": "Oyun Sahası",
+  "page": 28
+ },
+ {
+  "sn": 748,
+  "word": "plum",
+  "pronunciation": "Plam",
+  "turkish": "1) Erik 2) Bonbon Şekeri",
+  "page": 28
+ },
+ {
+  "sn": 749,
+  "word": "plumber",
+  "pronunciation": "Plamır",
+  "turkish": "Tesisatçı",
+  "page": 28
+ },
+ {
+  "sn": 750,
+  "word": "pole",
+  "pronunciation": "Pol",
+  "turkish": "1) Kutup 2) Direk, Kazık",
+  "page": 28
+ },
+ {
+  "sn": 751,
+  "word": "porcelain",
+  "pronunciation": "Porsılın",
+  "turkish": "Porselen",
+  "page": 28
+ },
+ {
+  "sn": 752,
+  "word": "porter",
+  "pronunciation": "Portır",
+  "turkish": "1) Hamal 2) Kapıcı",
+  "page": 28
+ },
+ {
+  "sn": 753,
+  "word": "postage",
+  "pronunciation": "Poustic",
+  "turkish": "Posta Ücreti",
+  "page": 28
+ },
+ {
+  "sn": 754,
+  "word": "poverty",
+  "pronunciation": "Pavırti",
+  "turkish": "Fakirlik",
+  "page": 28
+ },
+ {
+  "sn": 755,
+  "word": "power of attorney",
+  "pronunciation": "Pauır ıv ıtörni",
+  "turkish": "Vekâletname",
+  "page": 28
+ },
+ {
+  "sn": 756,
+  "word": "power-house",
+  "pronunciation": "Pauwırhaus",
+  "turkish": "1) Elektrik Santrali 2) Olağanüstü Enerjiye Sahip Şey",
+  "page": 28
+ },
+ {
+  "sn": 757,
+  "word": "precious",
+  "pronunciation": "Preşıs",
+  "turkish": "Kıymetli, Çok Sevilen",
+  "page": 28
+ },
+ {
+  "sn": 758,
+  "word": "precisely",
+  "pronunciation": "Prısaysli",
+  "turkish": "Kesinlikle, Tam Manasıyla",
+  "page": 28
+ },
+ {
+  "sn": 759,
+  "word": "prescription",
+  "pronunciation": "Priskrıpşın",
+  "turkish": "Reçete",
+  "page": 28
+ },
+ {
+  "sn": 760,
+  "word": "preserve",
+  "pronunciation": "Prizörv",
+  "turkish": "Korumak, Konserve Yapmak",
+  "page": 29
+ },
+ {
+  "sn": 761,
+  "word": "primarily",
+  "pronunciation": "Praymerıli",
+  "turkish": "Başlıca, Esas Olarak",
+  "page": 29
+ },
+ {
+  "sn": 762,
+  "word": "primary",
+  "pronunciation": "Praymeri",
+  "turkish": "1) Birincil, Öncelikli 2) Ana, Baş (Primary Cause = Ana Neden) 3) İlkokul",
+  "page": 29
+ },
+ {
+  "sn": 763,
+  "word": "primitive",
+  "pronunciation": "Primitiv",
+  "turkish": "1) İlkel 2) Basit, Modası Geçmiş",
+  "page": 29
+ },
+ {
+  "sn": 764,
+  "word": "priority",
+  "pronunciation": "Prayorıti",
+  "turkish": "Öncelik",
+  "page": 29
+ },
+ {
+  "sn": 765,
+  "word": "privilege",
+  "pronunciation": "Privılic",
+  "turkish": "İmtiyaz",
+  "page": 29
+ },
+ {
+  "sn": 766,
+  "word": "process",
+  "pronunciation": "Prases",
+  "turkish": "Süreç, İşlem",
+  "page": 29
+ },
+ {
+  "sn": 767,
+  "word": "prohibit",
+  "pronunciation": "Prıhibit",
+  "turkish": "Yasaklamak",
+  "page": 29
+ },
+ {
+  "sn": 768,
+  "word": "promote",
+  "pronunciation": "Prımot",
+  "turkish": "1) Terfi Ettirmek 2) Teşvik Etmek, Desteklemek 3) Tanıtımını Yapmak (Ürün Vb. Satış İçin)",
+  "page": 29
+ },
+ {
+  "sn": 769,
+  "word": "promotion",
+  "pronunciation": "Prımouşın",
+  "turkish": "Terfi",
+  "page": 29
+ },
+ {
+  "sn": 770,
+  "word": "propeller",
+  "pronunciation": "Prıpelır",
+  "turkish": "1) İleriye Yürüten Şey 2) Vapur Veya Uçak Pervanesi",
+  "page": 29
+ },
+ {
+  "sn": 771,
+  "word": "proportion",
+  "pronunciation": "Prıporşın",
+  "turkish": "Orantı",
+  "page": 29
+ },
+ {
+  "sn": 772,
+  "word": "prosecute",
+  "pronunciation": "Prasıkyut",
+  "turkish": "Takip Etmek, Kovuşturmak, Dava Açmak, Suçlamak",
+  "page": 29
+ },
+ {
+  "sn": 773,
+  "word": "prostitution",
+  "pronunciation": "Prostıtuşın",
+  "turkish": "Fuhuş",
+  "page": 29
+ },
+ {
+  "sn": 774,
+  "word": "proverb",
+  "pronunciation": "Provörb",
+  "turkish": "Atasözü",
+  "page": 29
+ },
+ {
+  "sn": 775,
+  "word": "provocation",
+  "pronunciation": "Prıvıkeyşın",
+  "turkish": "Kışkırtma",
+  "page": 29
+ },
+ {
+  "sn": 776,
+  "word": "provoke",
+  "pronunciation": "Prıvok",
+  "turkish": "Kışkırtmak, Kızdırmaya Neden Olmak",
+  "page": 29
+ },
+ {
+  "sn": 777,
+  "word": "publicity",
+  "pronunciation": "Pablısiti",
+  "turkish": "İlan, Reklam, Yayınlama",
+  "page": 29
+ },
+ {
+  "sn": 778,
+  "word": "pull up",
+  "pronunciation": "Pul ap",
+  "turkish": "Aracı Durdurmak",
+  "page": 29
+ },
+ {
+  "sn": 779,
+  "word": "pulse",
+  "pronunciation": "Pals",
+  "turkish": "Nabız, Vuruş",
+  "page": 29
+ },
+ {
+  "sn": 780,
+  "word": "pumpkin",
+  "pronunciation": "Pampkin",
+  "turkish": "Kabak",
+  "page": 29
+ },
+ {
+  "sn": 781,
+  "word": "punctual",
+  "pronunciation": "Pankçuıl",
+  "turkish": "Tam Zamanında",
+  "page": 29
+ },
+ {
+  "sn": 782,
+  "word": "pure",
+  "pronunciation": "Pyur",
+  "turkish": "Saf, Temiz",
+  "page": 29
+ },
+ {
+  "sn": 783,
+  "word": "purse",
+  "pronunciation": "Pörs",
+  "turkish": "Küçük El Çantası",
+  "page": 29
+ },
+ {
+  "sn": 784,
+  "word": "pyramid",
+  "pronunciation": "Pirımid",
+  "turkish": "Piramit",
+  "page": 29
+ },
+ {
+  "sn": 785,
+  "word": "qualified",
+  "pronunciation": "Kwalıfayd",
+  "turkish": "Ehliyetli, Kalifiye",
+  "page": 29
+ },
+ {
+  "sn": 786,
+  "word": "quota",
+  "pronunciation": "Kwotı",
+  "turkish": "Kota, Kontenjan",
+  "page": 29
+ },
+ {
+  "sn": 787,
+  "word": "quote",
+  "pronunciation": "Kwot",
+  "turkish": "Alıntı Yapmak, Aktarmak",
+  "page": 29
+ },
+ {
+  "sn": 788,
+  "word": "racket",
+  "pronunciation": "Rekit",
+  "turkish": "Raket",
+  "page": 30
+ },
+ {
+  "sn": 789,
+  "word": "radar",
+  "pronunciation": "Reydır",
+  "turkish": "Radar",
+  "page": 30
+ },
+ {
+  "sn": 790,
+  "word": "railing",
+  "pronunciation": "Reyling",
+  "turkish": "Bahçe Parmaklıkları",
+  "page": 30
+ },
+ {
+  "sn": 791,
+  "word": "ram",
+  "pronunciation": "Rem",
+  "turkish": "1) Koç 2) Vurmak, Toslamak",
+  "page": 30
+ },
+ {
+  "sn": 792,
+  "word": "rash",
+  "pronunciation": "Reş",
+  "turkish": "1) Hızlı, Acele 2) Kızarıklık, İsilik",
+  "page": 30
+ },
+ {
+  "sn": 793,
+  "word": "rat",
+  "pronunciation": "Ret",
+  "turkish": "Sıçan",
+  "page": 30
+ },
+ {
+  "sn": 794,
+  "word": "rear",
+  "pronunciation": "Rir",
+  "turkish": "1) Yetiştirmek (İnsan, Kuş, Bitki) 2) Arka, Arka Taraf",
+  "page": 30
+ },
+ {
+  "sn": 795,
+  "word": "recession",
+  "pronunciation": "Riseşın",
+  "turkish": "Duraklama, Gerileme, Ekonomide Durgunluk",
+  "page": 30
+ },
+ {
+  "sn": 796,
+  "word": "recipe",
+  "pronunciation": "Resipi",
+  "turkish": "Yemek Tarifi",
+  "page": 30
+ },
+ {
+  "sn": 797,
+  "word": "recollect",
+  "pronunciation": "Rekılekt",
+  "turkish": "Hatırlamak",
+  "page": 30
+ },
+ {
+  "sn": 798,
+  "word": "reconcile",
+  "pronunciation": "Rekınsayl",
+  "turkish": "Uzlaştırmak, Barıştırmak",
+  "page": 30
+ },
+ {
+  "sn": 799,
+  "word": "reconciliation",
+  "pronunciation": "Rekınsilieyşın",
+  "turkish": "Uzlaşma",
+  "page": 30
+ },
+ {
+  "sn": 800,
+  "word": "referee",
+  "pronunciation": "Refiri",
+  "turkish": "Hakem",
+  "page": 30
+ },
+ {
+  "sn": 801,
+  "word": "referendum",
+  "pronunciation": "Refırendum",
+  "turkish": "Referandum, Halk Oylaması",
+  "page": 30
+ },
+ {
+  "sn": 802,
+  "word": "refill",
+  "pronunciation": "Rifıl",
+  "turkish": "Yeniden Doldurmak; Yedek (Kartuş, Dolum Vb.)",
+  "page": 30
+ },
+ {
+  "sn": 803,
+  "word": "refreshments",
+  "pronunciation": "Rıfreşmınts",
+  "turkish": "İkram, Hafif Yiyecek Ve İçecekler",
+  "page": 30
+ },
+ {
+  "sn": 804,
+  "word": "refrigerator",
+  "pronunciation": "Rifricıreytır",
+  "turkish": "Buzdolabı",
+  "page": 30
+ },
+ {
+  "sn": 805,
+  "word": "region",
+  "pronunciation": "Ricın",
+  "turkish": "Bölge",
+  "page": 30
+ },
+ {
+  "sn": 806,
+  "word": "register",
+  "pronunciation": "Recıstır",
+  "turkish": "1) Kütük, Sicil, Kayıt 2) Kaydolmak, Kaydetmek (Registered Post = Taahhütlü Mektup)",
+  "page": 30
+ },
+ {
+  "sn": 807,
+  "word": "regulation",
+  "pronunciation": "Regyıleyşın",
+  "turkish": "Yönetmelik, Yasa",
+  "page": 30
+ },
+ {
+  "sn": 808,
+  "word": "relate",
+  "pronunciation": "Rileyt",
+  "turkish": "1) İlişkilendirmek, İlgili Olmak (Relate To) 2) Anlatmak, Nakletmek (Formal: Tell)",
+  "page": 30
+ },
+ {
+  "sn": 809,
+  "word": "relevant",
+  "pronunciation": "Relıvınt",
+  "turkish": "Bağıntılı, Konuyla İlişkili",
+  "page": 30
+ },
+ {
+  "sn": 810,
+  "word": "reliable",
+  "pronunciation": "Rilaybıl",
+  "turkish": "Güvenilir",
+  "page": 30
+ },
+ {
+  "sn": 811,
+  "word": "reluctant",
+  "pronunciation": "Rilaktınt",
+  "turkish": "İsteksiz, Gönülsüz",
+  "page": 30
+ },
+ {
+  "sn": 812,
+  "word": "remedy",
+  "pronunciation": "Remidi",
+  "turkish": "Çare",
+  "page": 30
+ },
+ {
+  "sn": 813,
+  "word": "remit",
+  "pronunciation": "Rimit",
+  "turkish": "1) Affetmek, Bağışlamak 2) Postayla Para Yollama- Havale",
+  "page": 30
+ },
+ {
+  "sn": 814,
+  "word": "remittance",
+  "pronunciation": "Rimitıns",
+  "turkish": "Havale (Para)",
+  "page": 30
+ },
+ {
+  "sn": 815,
+  "word": "reputation",
+  "pronunciation": "Repyuteyşın",
+  "turkish": "İtibar, Ün",
+  "page": 30
+ },
+ {
+  "sn": 816,
+  "word": "research",
+  "pronunciation": "Risörç",
+  "turkish": "Araştırma",
+  "page": 31
+ },
+ {
+  "sn": 817,
+  "word": "resent",
+  "pronunciation": "Rizent",
+  "turkish": "İçerlemek, Gücenmek, Kızmak",
+  "page": 31
+ },
+ {
+  "sn": 818,
+  "word": "reside",
+  "pronunciation": "Rizayd",
+  "turkish": "Oturmak, İkamet Etmek",
+  "page": 31
+ },
+ {
+  "sn": 819,
+  "word": "resident",
+  "pronunciation": "Rezıdınt",
+  "turkish": "Bölgede Yaşayan, Oturan",
+  "page": 31
+ },
+ {
+  "sn": 820,
+  "word": "respond",
+  "pronunciation": "Rispond",
+  "turkish": "Cevap Vermek",
+  "page": 31
+ },
+ {
+  "sn": 821,
+  "word": "restore",
+  "pronunciation": "Ristor",
+  "turkish": "1) Eski Haline Getirmek, Geri Vermek 2) Onarmak, Restore Etmek",
+  "page": 31
+ },
+ {
+  "sn": 822,
+  "word": "restrict",
+  "pronunciation": "Rıstrikt",
+  "turkish": "Sınırlamak",
+  "page": 31
+ },
+ {
+  "sn": 823,
+  "word": "resume",
+  "pronunciation": "Rızuum",
+  "turkish": "Yeniden Başlamak",
+  "page": 31
+ },
+ {
+  "sn": 824,
+  "word": "retail",
+  "pronunciation": "Riteyl",
+  "turkish": "Perakende, Perakende Satış",
+  "page": 31
+ },
+ {
+  "sn": 825,
+  "word": "retaliation",
+  "pronunciation": "Ritelieyşın",
+  "turkish": "İntikam, Tepki, Misilleme",
+  "page": 31
+ },
+ {
+  "sn": 826,
+  "word": "revenue",
+  "pronunciation": "Revınu",
+  "turkish": "Gelir",
+  "page": 31
+ },
+ {
+  "sn": 827,
+  "word": "reverse",
+  "pronunciation": "Rivörs",
+  "turkish": "Ters, Arka (Reverse Gear = Geri Vites)",
+  "page": 31
+ },
+ {
+  "sn": 828,
+  "word": "revise",
+  "pronunciation": "Rıvayz",
+  "turkish": "Tekrar Gözden Geçirip Düzeltmek",
+  "page": 31
+ },
+ {
+  "sn": 829,
+  "word": "revolution",
+  "pronunciation": "Revıluşın",
+  "turkish": "Devrim",
+  "page": 31
+ },
+ {
+  "sn": 830,
+  "word": "rid",
+  "pronunciation": "Rid",
+  "turkish": "Kurtarmak, Temizlemek (To Get Rid Of:Başından Atmak)",
+  "page": 31
+ },
+ {
+  "sn": 831,
+  "word": "rifle",
+  "pronunciation": "Rayfıl",
+  "turkish": "Tüfek",
+  "page": 31
+ },
+ {
+  "sn": 832,
+  "word": "rocket",
+  "pronunciation": "Rokıt",
+  "turkish": "Roket",
+  "page": 31
+ },
+ {
+  "sn": 833,
+  "word": "roundabout",
+  "pronunciation": "Raundıbaut",
+  "turkish": "1) Dolambaçlı, Dolaylı 2) Ada-Trafikte 3) Yaklaşık Olarak",
+  "page": 31
+ },
+ {
+  "sn": 834,
+  "word": "route",
+  "pronunciation": "Ruut",
+  "turkish": "Rota",
+  "page": 31
+ },
+ {
+  "sn": 835,
+  "word": "rubber",
+  "pronunciation": "Rabır",
+  "turkish": "1) Lastik, Kauçuk 2) Silgi",
+  "page": 31
+ },
+ {
+  "sn": 836,
+  "word": "rug",
+  "pronunciation": "Rag",
+  "turkish": "Küçük Halı, Kilim",
+  "page": 31
+ },
+ {
+  "sn": 837,
+  "word": "ruin",
+  "pronunciation": "Ruin",
+  "turkish": "Harabe, Yıkım, Mahvetme",
+  "page": 31
+ },
+ {
+  "sn": 838,
+  "word": "rust",
+  "pronunciation": "Rast",
+  "turkish": "Pas",
+  "page": 31
+ },
+ {
+  "sn": 839,
+  "word": "sacrifice",
+  "pronunciation": "Sekrıfays",
+  "turkish": "Kurban, Fedakârlık",
+  "page": 31
+ },
+ {
+  "sn": 840,
+  "word": "safari",
+  "pronunciation": "Sıfari",
+  "turkish": "Safari, Hayvan Avlama Yolculuğu",
+  "page": 31
+ },
+ {
+  "sn": 841,
+  "word": "safety-belt",
+  "pronunciation": "Seyftibelt",
+  "turkish": "Emniyet Kemeri",
+  "page": 31
+ },
+ {
+  "sn": 842,
+  "word": "safety-pin",
+  "pronunciation": "Seyftipin",
+  "turkish": "Çengelli İğne",
+  "page": 31
+ },
+ {
+  "sn": 843,
+  "word": "salmon",
+  "pronunciation": "Semın",
+  "turkish": "1) Som Balığı 2) Sarımsı Pembe Renk (Somon Rengi)",
+  "page": 31
+ },
+ {
+  "sn": 844,
+  "word": "saloon",
+  "pronunciation": "Sıluun",
+  "turkish": "1) Saloon Car = Normal Araba 2) Salon 3) Gemi Salonu",
+  "page": 32
+ },
+ {
+  "sn": 845,
+  "word": "salute",
+  "pronunciation": "Sılut",
+  "turkish": "Selam Vermek (Asker)",
+  "page": 32
+ },
+ {
+  "sn": 846,
+  "word": "sample",
+  "pronunciation": "Sempıl",
+  "turkish": "Örnek, Numune",
+  "page": 32
+ },
+ {
+  "sn": 847,
+  "word": "sandpaper",
+  "pronunciation": "Sendpeypır",
+  "turkish": "1) Zımpara Kâğıdı 2) Zımparalamak",
+  "page": 32
+ },
+ {
+  "sn": 848,
+  "word": "sardine",
+  "pronunciation": "Sardin",
+  "turkish": "Sardalya",
+  "page": 32
+ },
+ {
+  "sn": 849,
+  "word": "satellite",
+  "pronunciation": "Setilayt",
+  "turkish": "Uydu",
+  "page": 32
+ },
+ {
+  "sn": 850,
+  "word": "satin",
+  "pronunciation": "Setin",
+  "turkish": "Saten, Atlas",
+  "page": 32
+ },
+ {
+  "sn": 851,
+  "word": "sauce",
+  "pronunciation": "Sos",
+  "turkish": "Salça, Sos",
+  "page": 32
+ },
+ {
+  "sn": 852,
+  "word": "saucepan",
+  "pronunciation": "Sospen",
+  "turkish": "Saplı Tencere",
+  "page": 32
+ },
+ {
+  "sn": 853,
+  "word": "saucer",
+  "pronunciation": "Sosır",
+  "turkish": "Fincan Tabağı",
+  "page": 32
+ },
+ {
+  "sn": 854,
+  "word": "sausage",
+  "pronunciation": "Sosic",
+  "turkish": "Sosis",
+  "page": 32
+ },
+ {
+  "sn": 855,
+  "word": "savage",
+  "pronunciation": "Sevic",
+  "turkish": "Vahşi, Yabani, Yırtıcı",
+  "page": 32
+ },
+ {
+  "sn": 856,
+  "word": "savour",
+  "pronunciation": "Seyvır",
+  "turkish": "Tat, Lezzet, Çeşni; Tadını Çıkarmak",
+  "page": 32
+ },
+ {
+  "sn": 857,
+  "word": "saw",
+  "pronunciation": "Soo",
+  "turkish": "1) Testere 2) Görmek (Seeʼnin Past Tenseʼi)",
+  "page": 32
+ },
+ {
+  "sn": 858,
+  "word": "saxophone",
+  "pronunciation": "Seksıfoun",
+  "turkish": "Saksofon",
+  "page": 32
+ },
+ {
+  "sn": 859,
+  "word": "scandal",
+  "pronunciation": "Skendıl",
+  "turkish": "Skandal",
+  "page": 32
+ },
+ {
+  "sn": 860,
+  "word": "scare",
+  "pronunciation": "Sker",
+  "turkish": "Korkutmak",
+  "page": 32
+ },
+ {
+  "sn": 861,
+  "word": "scarf",
+  "pronunciation": "Skarf",
+  "turkish": "Atkı",
+  "page": 32
+ },
+ {
+  "sn": 862,
+  "word": "scene",
+  "pronunciation": "Siin",
+  "turkish": "Olayın Geçtiği Yer, Manzara, Tiyatronun Bir Sahnesi",
+  "page": 32
+ },
+ {
+  "sn": 863,
+  "word": "scheme",
+  "pronunciation": "Skiim",
+  "turkish": "Plan, Proje",
+  "page": 32
+ },
+ {
+  "sn": 864,
+  "word": "scholarship",
+  "pronunciation": "Skalırşip",
+  "turkish": "Burs",
+  "page": 32
+ },
+ {
+  "sn": 865,
+  "word": "scone",
+  "pronunciation": "Skon",
+  "turkish": "Bir Çeşit Küçük Çörek",
+  "page": 32
+ },
+ {
+  "sn": 866,
+  "word": "scorpion",
+  "pronunciation": "Skorpiın",
+  "turkish": "Akrep",
+  "page": 32
+ },
+ {
+  "sn": 867,
+  "word": "scramble",
+  "pronunciation": "Skrembıl",
+  "turkish": "1) Çırpmak 2) Hızlı Hareket Veya Tırmanış",
+  "page": 32
+ },
+ {
+  "sn": 868,
+  "word": "scruff",
+  "pronunciation": "Skraf",
+  "turkish": "1) Ense 2) Kirli, Pasaklı İnsan",
+  "page": 32
+ },
+ {
+  "sn": 869,
+  "word": "seal",
+  "pronunciation": "Siil",
+  "turkish": "1) Mühürlemek, Kapatmak (Kutu, Mektup, Kapı Vb.) 2) Fok Balığı",
+  "page": 32
+ },
+ {
+  "sn": 870,
+  "word": "seaside",
+  "pronunciation": "Sisayd",
+  "turkish": "Deniz Kenarı",
+  "page": 32
+ },
+ {
+  "sn": 871,
+  "word": "seat-belt",
+  "pronunciation": "Sit belt",
+  "turkish": "Emniyet Kemeri",
+  "page": 32
+ },
+ {
+  "sn": 872,
+  "word": "second-rate",
+  "pronunciation": "Sekınd reyt",
+  "turkish": "İkinci Sınıf, Kalitesiz",
+  "page": 32
+ },
+ {
+  "sn": 873,
+  "word": "secure",
+  "pronunciation": "Sikyur",
+  "turkish": "Emniyetli, Sağlam",
+  "page": 33
+ },
+ {
+  "sn": 874,
+  "word": "see over",
+  "pronunciation": "Siovır",
+  "turkish": "İncelemek, Kontrol Etmek",
+  "page": 33
+ },
+ {
+  "sn": 875,
+  "word": "segment",
+  "pronunciation": "Segmınt",
+  "turkish": "Dilim (Pasta, Portakal), Dilimlemek, Bölmek",
+  "page": 33
+ },
+ {
+  "sn": 876,
+  "word": "senate",
+  "pronunciation": "Senit",
+  "turkish": "Senato",
+  "page": 33
+ },
+ {
+  "sn": 877,
+  "word": "senior",
+  "pronunciation": "Sinyır",
+  "turkish": "Yaşça Veya Kıdemce Büyük",
+  "page": 33
+ },
+ {
+  "sn": 878,
+  "word": "sergeant",
+  "pronunciation": "Sarcınt",
+  "turkish": "Çavuş",
+  "page": 33
+ },
+ {
+  "sn": 879,
+  "word": "serviette",
+  "pronunciation": "Sörviyet",
+  "turkish": "Peçete",
+  "page": 33
+ },
+ {
+  "sn": 880,
+  "word": "set off, out",
+  "pronunciation": "Set of, set aut",
+  "turkish": "Seyahate Başlamak, Yola Çıkmak",
+  "page": 33
+ },
+ {
+  "sn": 881,
+  "word": "set on",
+  "pronunciation": "Set on",
+  "turkish": "Saldırmak, Üzerine Saldırtmak",
+  "page": 33
+ },
+ {
+  "sn": 882,
+  "word": "sex",
+  "pronunciation": "Seks",
+  "turkish": "Cinsiyet, Cins",
+  "page": 33
+ },
+ {
+  "sn": 883,
+  "word": "shallow",
+  "pronunciation": "Şelou",
+  "turkish": "Sığ",
+  "page": 33
+ },
+ {
+  "sn": 884,
+  "word": "shampoo",
+  "pronunciation": "Şempuu",
+  "turkish": "Şampuan, Baş Yıkamak",
+  "page": 33
+ },
+ {
+  "sn": 885,
+  "word": "shark",
+  "pronunciation": "Şark",
+  "turkish": "Köpek Balığı",
+  "page": 33
+ },
+ {
+  "sn": 886,
+  "word": "sharpshooter",
+  "pronunciation": "Şarpşutır",
+  "turkish": "Keskin Nişancı",
+  "page": 33
+ },
+ {
+  "sn": 887,
+  "word": "shave",
+  "pronunciation": "Şeyv",
+  "turkish": "Tıraş Olmak, Tıraş Etmek",
+  "page": 33
+ },
+ {
+  "sn": 888,
+  "word": "shelf",
+  "pronunciation": "Şelf",
+  "turkish": "Raf",
+  "page": 33
+ },
+ {
+  "sn": 889,
+  "word": "shield",
+  "pronunciation": "Şiild",
+  "turkish": "Kalkan, Kılıf",
+  "page": 33
+ },
+ {
+  "sn": 890,
+  "word": "shift",
+  "pronunciation": "Şift",
+  "turkish": "1) Değiştirme 2) Vardiya",
+  "page": 33
+ },
+ {
+  "sn": 891,
+  "word": "shoelace",
+  "pronunciation": "Şuu leys",
+  "turkish": "Ayakkabı Bağı",
+  "page": 33
+ },
+ {
+  "sn": 892,
+  "word": "shoot down",
+  "pronunciation": "Şut daun",
+  "turkish": "Düşürmek (Uçak); Reddetmek",
+  "page": 33
+ },
+ {
+  "sn": 893,
+  "word": "shortcut",
+  "pronunciation": "Şortkat",
+  "turkish": "Kestirme",
+  "page": 33
+ },
+ {
+  "sn": 894,
+  "word": "shortage",
+  "pronunciation": "Şortıc",
+  "turkish": "Yokluk, Kıtlık",
+  "page": 33
+ },
+ {
+  "sn": 895,
+  "word": "shrink",
+  "pronunciation": "Şringk",
+  "turkish": "Çekmek, Küçülmek",
+  "page": 33
+ },
+ {
+  "sn": 896,
+  "word": "significant",
+  "pronunciation": "Signifıkınt",
+  "turkish": "Manalı, Önemli",
+  "page": 33
+ },
+ {
+  "sn": 897,
+  "word": "signpost",
+  "pronunciation": "Saynpost",
+  "turkish": "İşaret Direği",
+  "page": 33
+ },
+ {
+  "sn": 898,
+  "word": "silly",
+  "pronunciation": "Sili",
+  "turkish": "Budala, Aptal",
+  "page": 33
+ },
+ {
+  "sn": 899,
+  "word": "silo",
+  "pronunciation": "Saylo",
+  "turkish": "Silo, Depo",
+  "page": 33
+ },
+ {
+  "sn": 900,
+  "word": "sincere",
+  "pronunciation": "Sinsir",
+  "turkish": "İçten, Samimi, Sahte Olmayan",
+  "page": 33
+ },
+ {
+  "sn": 901,
+  "word": "singular",
+  "pronunciation": "Singyılır",
+  "turkish": "Acayip, Tek, Eşsiz; Tekil (Dil Bilgisi)",
+  "page": 33
+ },
+ {
+  "sn": 902,
+  "word": "siren",
+  "pronunciation": "Sayrın",
+  "turkish": "Siren",
+  "page": 33
+ },
+ {
+  "sn": 903,
+  "word": "skim",
+  "pronunciation": "Skim",
+  "turkish": "Köpüğünü, Yağını Almak (Süt, Yoğurt), Ana Fikri Almak",
+  "page": 34
+ },
+ {
+  "sn": 904,
+  "word": "skull",
+  "pronunciation": "Skal",
+  "turkish": "Kafatası",
+  "page": 34
+ },
+ {
+  "sn": 905,
+  "word": "slice",
+  "pronunciation": "Slays",
+  "turkish": "Dilim, Dilimlemek",
+  "page": 34
+ },
+ {
+  "sn": 906,
+  "word": "slipper",
+  "pronunciation": "Slipır",
+  "turkish": "Terlik",
+  "page": 34
+ },
+ {
+  "sn": 907,
+  "word": "slot",
+  "pronunciation": "Slot",
+  "turkish": "Uzun, Düz Delik, Boşluk, Jeton Koyma Yeri Vb.",
+  "page": 34
+ },
+ {
+  "sn": 908,
+  "word": "smart",
+  "pronunciation": "Smart",
+  "turkish": "1) Akıllı 2) Açıkgöz 3) Şık",
+  "page": 34
+ },
+ {
+  "sn": 909,
+  "word": "smuggle",
+  "pronunciation": "Smagıl",
+  "turkish": "Kaçakçılık Yapmak, Kaçırmak (Gümrük, İçki, Esrar Vb.)",
+  "page": 34
+ },
+ {
+  "sn": 910,
+  "word": "snack",
+  "pronunciation": "Snek",
+  "turkish": "Atıştırmalık, Hafif Yemek",
+  "page": 34
+ },
+ {
+  "sn": 911,
+  "word": "snag",
+  "pronunciation": "Sneg",
+  "turkish": "Pürüz",
+  "page": 34
+ },
+ {
+  "sn": 912,
+  "word": "snub",
+  "pronunciation": "Snab",
+  "turkish": "Küçümsemek, Hakir Görmek",
+  "page": 34
+ },
+ {
+  "sn": 913,
+  "word": "so far",
+  "pronunciation": "So far",
+  "turkish": "Şimdiye Kadar (=Up To Now)",
+  "page": 34
+ },
+ {
+  "sn": 914,
+  "word": "soak",
+  "pronunciation": "Souk",
+  "turkish": "Islatmak",
+  "page": 34
+ },
+ {
+  "sn": 915,
+  "word": "soccer",
+  "pronunciation": "Sakır",
+  "turkish": "Futbol",
+  "page": 34
+ },
+ {
+  "sn": 916,
+  "word": "social",
+  "pronunciation": "Soşıl",
+  "turkish": "Sosyal",
+  "page": 34
+ },
+ {
+  "sn": 917,
+  "word": "sock",
+  "pronunciation": "Sak",
+  "turkish": "1) Çorap 2) Vurmak, Kırmak 3) Put A Sock In It = Susmak",
+  "page": 34
+ },
+ {
+  "sn": 918,
+  "word": "solidarity",
+  "pronunciation": "Salıderıti",
+  "turkish": "Dayanışma",
+  "page": 34
+ },
+ {
+  "sn": 919,
+  "word": "sophisticated",
+  "pronunciation": "Sıfistıkeytıd",
+  "turkish": "Kültürlü, Görmüş Geçirmiş; Gelişmiş, Karmaşık",
+  "page": 34
+ },
+ {
+  "sn": 920,
+  "word": "souvenir",
+  "pronunciation": "Suvınir",
+  "turkish": "Hatıra",
+  "page": 34
+ },
+ {
+  "sn": 921,
+  "word": "span",
+  "pronunciation": "Spen",
+  "turkish": "1) Süre, Aralık (İki Sınır Arasındaki Zaman, Mesafe Vb.) 2) Karış",
+  "page": 34
+ },
+ {
+  "sn": 922,
+  "word": "spanner",
+  "pronunciation": "Spenır",
+  "turkish": "Somun Sıkma Aleti (Adjustable Spanner = İngiliz Anahtarı)",
+  "page": 34
+ },
+ {
+  "sn": 923,
+  "word": "spectacular",
+  "pronunciation": "Spektekyılır",
+  "turkish": "Görülmeye Değer",
+  "page": 34
+ },
+ {
+  "sn": 924,
+  "word": "spectator",
+  "pronunciation": "Spekteytır",
+  "turkish": "İzleyici (Maç Vb.)",
+  "page": 34
+ },
+ {
+  "sn": 925,
+  "word": "speedometer",
+  "pronunciation": "Spidamıtır",
+  "turkish": "Hızölçer",
+  "page": 34
+ },
+ {
+  "sn": 926,
+  "word": "spice",
+  "pronunciation": "Spays",
+  "turkish": "Baharat",
+  "page": 34
+ },
+ {
+  "sn": 927,
+  "word": "spider",
+  "pronunciation": "Spaydır",
+  "turkish": "Örümcek",
+  "page": 34
+ },
+ {
+  "sn": 928,
+  "word": "spill",
+  "pronunciation": "Spil",
+  "turkish": "Dökmek, Saçmak (Sıvı)",
+  "page": 34
+ },
+ {
+  "sn": 929,
+  "word": "spiral",
+  "pronunciation": "Spayrıl",
+  "turkish": "Spiral",
+  "page": 34
+ },
+ {
+  "sn": 930,
+  "word": "spit",
+  "pronunciation": "Spit",
+  "turkish": "Tükürmek",
+  "page": 34
+ },
+ {
+  "sn": 931,
+  "word": "splash",
+  "pronunciation": "Splaş",
+  "turkish": "Sıçratma",
+  "page": 35
+ },
+ {
+  "sn": 932,
+  "word": "squash",
+  "pronunciation": "Skwaş",
+  "turkish": "1) Bir Çeşit Oyun 2) Ezmek",
+  "page": 35
+ },
+ {
+  "sn": 933,
+  "word": "squeeze",
+  "pronunciation": "Skwiiz",
+  "turkish": "Sıkışmak, Sıkıştırmak, Sıkmak",
+  "page": 35
+ },
+ {
+  "sn": 934,
+  "word": "stabilize",
+  "pronunciation": "Steybılayz",
+  "turkish": "Dengelemek, İstikrara Kavuşturmak",
+  "page": 35
+ },
+ {
+  "sn": 935,
+  "word": "stable",
+  "pronunciation": "Steybıl",
+  "turkish": "1) Ahır 2) İstikrarlı (Stable Government)",
+  "page": 35
+ },
+ {
+  "sn": 936,
+  "word": "stadium",
+  "pronunciation": "Steydiım",
+  "turkish": "Stadyum",
+  "page": 35
+ },
+ {
+  "sn": 937,
+  "word": "stall",
+  "pronunciation": "Stol",
+  "turkish": "1) Küçük Dükkân, Tezgâh 2) Vakit Kazanma",
+  "page": 35
+ },
+ {
+  "sn": 938,
+  "word": "stapler",
+  "pronunciation": "Steyplır",
+  "turkish": "Zımba (Tel)",
+  "page": 35
+ },
+ {
+  "sn": 939,
+  "word": "stationery",
+  "pronunciation": "Steyşıneri",
+  "turkish": "Kırtasiye",
+  "page": 35
+ },
+ {
+  "sn": 940,
+  "word": "statue",
+  "pronunciation": "Steçu",
+  "turkish": "Heykel",
+  "page": 35
+ },
+ {
+  "sn": 941,
+  "word": "steak",
+  "pronunciation": "Steyk",
+  "turkish": "Biftek",
+  "page": 35
+ },
+ {
+  "sn": 942,
+  "word": "steel",
+  "pronunciation": "Stiil",
+  "turkish": "1) Çelik 2) Büyük Güç",
+  "page": 35
+ },
+ {
+  "sn": 943,
+  "word": "steep",
+  "pronunciation": "Stiip",
+  "turkish": "1) Dik, Sarp 2) Hızlı Yükselme Veya Düşme 3) Fahiş, Çok Fazla (Fiyat)",
+  "page": 35
+ },
+ {
+  "sn": 944,
+  "word": "stepchild",
+  "pronunciation": "Step çayld",
+  "turkish": "Üvey Çocuk",
+  "page": 35
+ },
+ {
+  "sn": 945,
+  "word": "sterile",
+  "pronunciation": "Sterıl",
+  "turkish": "1) Kısır 2) Steril, Mikropsuz",
+  "page": 35
+ },
+ {
+  "sn": 946,
+  "word": "sterilize",
+  "pronunciation": "Sterilayz",
+  "turkish": "Kısırlaştırmak, Sterilize Etmek, Mikroplardan Arındırmak",
+  "page": 35
+ },
+ {
+  "sn": 947,
+  "word": "stethoscope",
+  "pronunciation": "Stethıskop",
+  "turkish": "Göğüs Dinleme Cihazı, Stetoskop",
+  "page": 35
+ },
+ {
+  "sn": 948,
+  "word": "steward",
+  "pronunciation": "Stuırd",
+  "turkish": "1) Erkek Hostes 2) Kâhya (Çiftlik Vb.)",
+  "page": 35
+ },
+ {
+  "sn": 949,
+  "word": "stock certificate",
+  "pronunciation": "Stak sırtifıkıt",
+  "turkish": "Hisse Senedi",
+  "page": 35
+ },
+ {
+  "sn": 950,
+  "word": "stool",
+  "pronunciation": "Stuul",
+  "turkish": "Tabure",
+  "page": 35
+ },
+ {
+  "sn": 951,
+  "word": "storm",
+  "pronunciation": "Storm",
+  "turkish": "Fırtına",
+  "page": 35
+ },
+ {
+  "sn": 952,
+  "word": "strain",
+  "pronunciation": "Streyn",
+  "turkish": "Germek, Süzmek, İncitmek, Çok Güç, Zor",
+  "page": 35
+ },
+ {
+  "sn": 953,
+  "word": "strainer",
+  "pronunciation": "Streynır",
+  "turkish": "Süzgeç",
+  "page": 35
+ },
+ {
+  "sn": 954,
+  "word": "strap",
+  "pronunciation": "Strep",
+  "turkish": "Tutacak, Askı (Elbise, Ayakkabı)",
+  "page": 35
+ },
+ {
+  "sn": 955,
+  "word": "stretcher",
+  "pronunciation": "Streçır",
+  "turkish": "Sedye",
+  "page": 35
+ },
+ {
+  "sn": 956,
+  "word": "structure",
+  "pronunciation": "Strakçır",
+  "turkish": "Yapı",
+  "page": 35
+ },
+ {
+  "sn": 957,
+  "word": "studio",
+  "pronunciation": "Studiou",
+  "turkish": "Stüdyo",
+  "page": 35
+ },
+ {
+  "sn": 958,
+  "word": "stutter",
+  "pronunciation": "Statır",
+  "turkish": "Kekelemek, Kekeme",
+  "page": 35
+ },
+ {
+  "sn": 959,
+  "word": "style",
+  "pronunciation": "Stayl",
+  "turkish": "Stil, Üslup",
+  "page": 35
+ },
+ {
+  "sn": 960,
+  "word": "submit",
+  "pronunciation": "Sıbmit",
+  "turkish": "1) Sunmak, Onaya Sunmak 2) Teslim Olma, Boyun Eğme",
+  "page": 36
+ },
+ {
+  "sn": 961,
+  "word": "subscribe",
+  "pronunciation": "Sıbskrayb",
+  "turkish": "1) Abone Olmak 2) Düzenli Bağış Yapmak 3) Katılmak, Benimsemek (Subscribe To A View)",
+  "page": 36
+ },
+ {
+  "sn": 962,
+  "word": "subsidize",
+  "pronunciation": "Sabsidayz",
+  "turkish": "Sübvanse Etmek (At School You Can Buy Subsidized Meals)",
+  "page": 36
+ },
+ {
+  "sn": 963,
+  "word": "subsidy",
+  "pronunciation": "Sabsidiy",
+  "turkish": "Yardım, Sübvansiyon (Devletten)",
+  "page": 36
+ },
+ {
+  "sn": 964,
+  "word": "substance",
+  "pronunciation": "Sabstıns",
+  "turkish": "Madde, Cevher",
+  "page": 36
+ },
+ {
+  "sn": 965,
+  "word": "substitute",
+  "pronunciation": "Sabstıtut",
+  "turkish": "Yerine Koymak, Yerine Geçmek; Yedek, İkame",
+  "page": 36
+ },
+ {
+  "sn": 966,
+  "word": "subtract",
+  "pronunciation": "Sabtrekt",
+  "turkish": "Çıkarmak (6-3=3)",
+  "page": 36
+ },
+ {
+  "sn": 967,
+  "word": "sufficient",
+  "pronunciation": "Sıfişınt",
+  "turkish": "Yeterli",
+  "page": 36
+ },
+ {
+  "sn": 968,
+  "word": "suicide",
+  "pronunciation": "Suisayd",
+  "turkish": "İntihar (Commit Suicide: İntihar Etmek)",
+  "page": 36
+ },
+ {
+  "sn": 969,
+  "word": "suitcase",
+  "pronunciation": "Sutkeys",
+  "turkish": "Bavul (Elbise İçin)",
+  "page": 36
+ },
+ {
+  "sn": 970,
+  "word": "summary",
+  "pronunciation": "Samiri",
+  "turkish": "Özet",
+  "page": 36
+ },
+ {
+  "sn": 971,
+  "word": "summit",
+  "pronunciation": "Samit",
+  "turkish": "Zirve",
+  "page": 36
+ },
+ {
+  "sn": 972,
+  "word": "sunset",
+  "pronunciation": "Sanset",
+  "turkish": "Güneşin Batışı",
+  "page": 36
+ },
+ {
+  "sn": 973,
+  "word": "superior",
+  "pronunciation": "Supiriır",
+  "turkish": "Daha İyi, Üstün; Amir",
+  "page": 36
+ },
+ {
+  "sn": 974,
+  "word": "supervise",
+  "pronunciation": "Supırvayz",
+  "turkish": "Denetlemek, Gözetmek",
+  "page": 36
+ },
+ {
+  "sn": 975,
+  "word": "supplies",
+  "pronunciation": "Sıplayz",
+  "turkish": "Erzak, Malzemeler",
+  "page": 36
+ },
+ {
+  "sn": 976,
+  "word": "suppress",
+  "pronunciation": "Sıpres",
+  "turkish": "1) Baskı Altına Alma, Sindirme 2) Yayınlanmasını Önleme",
+  "page": 36
+ },
+ {
+  "sn": 977,
+  "word": "supreme",
+  "pronunciation": "Suprim",
+  "turkish": "Yüce, Üstün",
+  "page": 36
+ },
+ {
+  "sn": 978,
+  "word": "surgeon",
+  "pronunciation": "Sörcın",
+  "turkish": "Cerrah",
+  "page": 36
+ },
+ {
+  "sn": 979,
+  "word": "surgery",
+  "pronunciation": "Sörcıri",
+  "turkish": "Ameliyat",
+  "page": 36
+ },
+ {
+  "sn": 980,
+  "word": "surrender",
+  "pronunciation": "Sırendır",
+  "turkish": "Teslim Olmak (To Yield)",
+  "page": 36
+ },
+ {
+  "sn": 981,
+  "word": "suspend",
+  "pronunciation": "Sıspend",
+  "turkish": "Askıya Almak, Durdurmak",
+  "page": 36
+ },
+ {
+  "sn": 982,
+  "word": "suspension",
+  "pronunciation": "Sıspenşın",
+  "turkish": "1) Asma, Asılma (Suspension Bridge: Asma Köprü) 2) Askıya Alma, Uzaklaştırma",
+  "page": 36
+ },
+ {
+  "sn": 983,
+  "word": "suspicion",
+  "pronunciation": "Sıspişın",
+  "turkish": "Şüphe",
+  "page": 36
+ },
+ {
+  "sn": 984,
+  "word": "swan",
+  "pronunciation": "Swan",
+  "turkish": "Kuğu",
+  "page": 36
+ },
+ {
+  "sn": 985,
+  "word": "sweat",
+  "pronunciation": "Swet",
+  "turkish": "Ter, Terlemek",
+  "page": 36
+ },
+ {
+  "sn": 986,
+  "word": "sweater",
+  "pronunciation": "Swetır",
+  "turkish": "Süveter",
+  "page": 36
+ },
+ {
+  "sn": 987,
+  "word": "swollen",
+  "pronunciation": "Swolın",
+  "turkish": "Şişmiş",
+  "page": 36
+ },
+ {
+  "sn": 988,
+  "word": "syrup",
+  "pronunciation": "Sirıp",
+  "turkish": "Şurup",
+  "page": 37
+ },
+ {
+  "sn": 989,
+  "word": "tablet",
+  "pronunciation": "Teblit",
+  "turkish": "Tablet",
+  "page": 37
+ },
+ {
+  "sn": 990,
+  "word": "taboo",
+  "pronunciation": "Tıbu",
+  "turkish": "Ayıp, Yasak, Tabu",
+  "page": 37
+ },
+ {
+  "sn": 991,
+  "word": "talent",
+  "pronunciation": "Telınt",
+  "turkish": "Yetenek, Kabiliyet (Üstün)",
+  "page": 37
+ },
+ {
+  "sn": 992,
+  "word": "tan",
+  "pronunciation": "Ten",
+  "turkish": "Bronz Ten, Bronzlaşmak",
+  "page": 37
+ },
+ {
+  "sn": 993,
+  "word": "tangerine",
+  "pronunciation": "Tencırin",
+  "turkish": "Mandalina",
+  "page": 37
+ },
+ {
+  "sn": 994,
+  "word": "tape-measure",
+  "pronunciation": "Teyp mejır",
+  "turkish": "Mezura",
+  "page": 37
+ },
+ {
+  "sn": 995,
+  "word": "target",
+  "pronunciation": "Targıt",
+  "turkish": "Hedef",
+  "page": 37
+ },
+ {
+  "sn": 996,
+  "word": "tariff",
+  "pronunciation": "Terif",
+  "turkish": "Gümrük Vergisi, Tarife, Fiyat Listesi",
+  "page": 37
+ },
+ {
+  "sn": 997,
+  "word": "tart",
+  "pronunciation": "Tart",
+  "turkish": "1) Turta, Tart, Pasta 2) Ekşi",
+  "page": 37
+ },
+ {
+  "sn": 998,
+  "word": "tease",
+  "pronunciation": "Tiiz",
+  "turkish": "1) Takılmak, Kızdırmak, Alay Etmek 2) Kabartmak (Saç)",
+  "page": 37
+ },
+ {
+  "sn": 999,
+  "word": "technique",
+  "pronunciation": "Tekniik",
+  "turkish": "Teknik",
+  "page": 37
+ },
+ {
+  "sn": 1000,
+  "word": "teenager",
+  "pronunciation": "Tiineycır",
+  "turkish": "Ergen, Genç (13-19 Yaş Arası)",
+  "page": 37
+ },
+ {
+  "sn": 1001,
+  "word": "temple",
+  "pronunciation": "Tempıl",
+  "turkish": "Tapınak",
+  "page": 37
+ },
+ {
+  "sn": 1002,
+  "word": "temporary",
+  "pronunciation": "Temprıri",
+  "turkish": "Geçici",
+  "page": 37
+ },
+ {
+  "sn": 1003,
+  "word": "tempt",
+  "pronunciation": "Tempt",
+  "turkish": "Cezbetmek, Şeytana Uydurmak",
+  "page": 37
+ },
+ {
+  "sn": 1004,
+  "word": "tenant",
+  "pronunciation": "Tenınt",
+  "turkish": "Kiracı",
+  "page": 37
+ },
+ {
+  "sn": 1005,
+  "word": "tend",
+  "pronunciation": "Tend",
+  "turkish": "Eğiliminde Olmak, Meyilli Olmak; Bakmak, İlgilenmek",
+  "page": 37
+ },
+ {
+  "sn": 1006,
+  "word": "tent",
+  "pronunciation": "Tent",
+  "turkish": "Çadır",
+  "page": 37
+ },
+ {
+  "sn": 1007,
+  "word": "terminal",
+  "pronunciation": "Törmınıl",
+  "turkish": "Terminal",
+  "page": 37
+ },
+ {
+  "sn": 1008,
+  "word": "terrace",
+  "pronunciation": "Terıs",
+  "turkish": "Teras, Sıra Evler",
+  "page": 37
+ },
+ {
+  "sn": 1009,
+  "word": "terrify",
+  "pronunciation": "Terifay",
+  "turkish": "Korkutmak",
+  "page": 37
+ },
+ {
+  "sn": 1010,
+  "word": "territory",
+  "pronunciation": "Terıtori",
+  "turkish": "Bölge, Toprak",
+  "page": 37
+ },
+ {
+  "sn": 1011,
+  "word": "theme",
+  "pronunciation": "Thiim",
+  "turkish": "Tema, Konu",
+  "page": 37
+ },
+ {
+  "sn": 1012,
+  "word": "theory",
+  "pronunciation": "Thiori",
+  "turkish": "Teori",
+  "page": 37
+ },
+ {
+  "sn": 1013,
+  "word": "thermometer",
+  "pronunciation": "Thırmamıtır",
+  "turkish": "Termometre",
+  "page": 37
+ },
+ {
+  "sn": 1014,
+  "word": "third",
+  "pronunciation": "Thörd",
+  "turkish": "Üçüncü",
+  "page": 37
+ },
+ {
+  "sn": 1015,
+  "word": "thirteenth",
+  "pronunciation": "Thörtiinth",
+  "turkish": "On Üçüncü",
+  "page": 37
+ },
+ {
+  "sn": 1016,
+  "word": "thirtieth",
+  "pronunciation": "Thörtiıth",
+  "turkish": "Otuzuncu",
+  "page": 37
+ },
+ {
+  "sn": 1017,
+  "word": "thoroughly",
+  "pronunciation": "Thöröli",
+  "turkish": "Tamamıyla, Bütün İnce Detaylarıyla",
+  "page": 38
+ },
+ {
+  "sn": 1018,
+  "word": "thoughtful",
+  "pronunciation": "Thootful",
+  "turkish": "Düşünceli, Başkalarını Düşünen",
+  "page": 38
+ },
+ {
+  "sn": 1019,
+  "word": "thoughtless",
+  "pronunciation": "Thootlıs",
+  "turkish": "Düşüncesiz",
+  "page": 38
+ },
+ {
+  "sn": 1020,
+  "word": "thumb",
+  "pronunciation": "Tham",
+  "turkish": "Başparmak",
+  "page": 38
+ },
+ {
+  "sn": 1021,
+  "word": "tick",
+  "pronunciation": "Tik",
+  "turkish": "Saat Sesi, Onay İşareti",
+  "page": 38
+ },
+ {
+  "sn": 1022,
+  "word": "tide",
+  "pronunciation": "Tayd",
+  "turkish": "Gel-Git Olayı",
+  "page": 38
+ },
+ {
+  "sn": 1023,
+  "word": "tiger",
+  "pronunciation": "Taygır",
+  "turkish": "Kaplan",
+  "page": 38
+ },
+ {
+  "sn": 1024,
+  "word": "tiny",
+  "pronunciation": "Tayni",
+  "turkish": "Çok Küçük",
+  "page": 38
+ },
+ {
+  "sn": 1025,
+  "word": "toilet",
+  "pronunciation": "Toylıt",
+  "turkish": "Tuvalet",
+  "page": 38
+ },
+ {
+  "sn": 1026,
+  "word": "token",
+  "pronunciation": "Tokın",
+  "turkish": "1) İşaret 2) Jeton",
+  "page": 38
+ },
+ {
+  "sn": 1027,
+  "word": "tomato",
+  "pronunciation": "Tımeytou",
+  "turkish": "Domates",
+  "page": 38
+ },
+ {
+  "sn": 1028,
+  "word": "ton",
+  "pronunciation": "Tan",
+  "turkish": "Ton (1000 Kg.)",
+  "page": 38
+ },
+ {
+  "sn": 1029,
+  "word": "tone",
+  "pronunciation": "Ton",
+  "turkish": "Ton (Ses, Işık Vs.)",
+  "page": 38
+ },
+ {
+  "sn": 1030,
+  "word": "tool",
+  "pronunciation": "Tuul",
+  "turkish": "Alet (Çekiç, Balta Vb.)",
+  "page": 38
+ },
+ {
+  "sn": 1031,
+  "word": "toothpick",
+  "pronunciation": "Tuuth pik",
+  "turkish": "Kürdan",
+  "page": 38
+ },
+ {
+  "sn": 1032,
+  "word": "torch",
+  "pronunciation": "Torç",
+  "turkish": "1) Meşale 2) El Feneri",
+  "page": 38
+ },
+ {
+  "sn": 1033,
+  "word": "torpedo",
+  "pronunciation": "Torpiido",
+  "turkish": "Torpil",
+  "page": 38
+ },
+ {
+  "sn": 1034,
+  "word": "tortoise",
+  "pronunciation": "Tortıs",
+  "turkish": "Kaplumbağa",
+  "page": 38
+ },
+ {
+  "sn": 1035,
+  "word": "torture",
+  "pronunciation": "Torçır",
+  "turkish": "İşkence, İşkence Etmek",
+  "page": 38
+ },
+ {
+  "sn": 1036,
+  "word": "tough",
+  "pronunciation": "Taf",
+  "turkish": "Zor, Güç, Sert",
+  "page": 38
+ },
+ {
+  "sn": 1037,
+  "word": "tournament",
+  "pronunciation": "Törnımınt",
+  "turkish": "Turnuva",
+  "page": 38
+ },
+ {
+  "sn": 1038,
+  "word": "tradition",
+  "pronunciation": "Trıdişın",
+  "turkish": "Gelenek",
+  "page": 38
+ },
+ {
+  "sn": 1039,
+  "word": "tragedy",
+  "pronunciation": "Trecıdi",
+  "turkish": "Trajedi",
+  "page": 38
+ },
+ {
+  "sn": 1040,
+  "word": "transform",
+  "pronunciation": "Trensform",
+  "turkish": "Dönüştürmek, Bir Şeyin Şeklini Değiştirmek",
+  "page": 38
+ },
+ {
+  "sn": 1041,
+  "word": "transparent",
+  "pronunciation": "Trensperınt",
+  "turkish": "Saydam",
+  "page": 38
+ },
+ {
+  "sn": 1042,
+  "word": "trap",
+  "pronunciation": "Trep",
+  "turkish": "Tuzak, Kapan, Yakalamak",
+  "page": 38
+ },
+ {
+  "sn": 1043,
+  "word": "tremendous",
+  "pronunciation": "Trimendıs",
+  "turkish": "Çok Büyük, Harika",
+  "page": 38
+ },
+ {
+  "sn": 1044,
+  "word": "trigger",
+  "pronunciation": "Trigır",
+  "turkish": "1) Tetik (Who Pulled The Trigger?) 2) Tetiklemek, Yol Açmak",
+  "page": 38
+ },
+ {
+  "sn": 1045,
+  "word": "tripod",
+  "pronunciation": "Traypod",
+  "turkish": "Üç Ayaklı Sehpa, Fotoğraf Sehpası",
+  "page": 38
+ },
+ {
+  "sn": 1046,
+  "word": "troop",
+  "pronunciation": "Trup",
+  "turkish": "İnsan Veya Hayvan Grubu, Sürü",
+  "page": 38
+ },
+ {
+  "sn": 1047,
+  "word": "troops",
+  "pronunciation": "Trups",
+  "turkish": "Askerler",
+  "page": 39
+ },
+ {
+  "sn": 1048,
+  "word": "truck",
+  "pronunciation": "Trak",
+  "turkish": "Kamyon",
+  "page": 39
+ },
+ {
+  "sn": 1049,
+  "word": "tuition",
+  "pronunciation": "Tuişın",
+  "turkish": "Öğretim, Özel Ders; Okul Ücreti",
+  "page": 39
+ },
+ {
+  "sn": 1050,
+  "word": "tulip",
+  "pronunciation": "Tulip",
+  "turkish": "Lale, Lale Fidanı",
+  "page": 39
+ },
+ {
+  "sn": 1051,
+  "word": "tummy",
+  "pronunciation": "Tami",
+  "turkish": "Karın, Mide",
+  "page": 39
+ },
+ {
+  "sn": 1052,
+  "word": "turban",
+  "pronunciation": "Törbın",
+  "turkish": "Sarık",
+  "page": 39
+ },
+ {
+  "sn": 1053,
+  "word": "turnkey",
+  "pronunciation": "Törnkiy",
+  "turkish": "Anahtar Teslim (Proje Vb.)",
+  "page": 39
+ },
+ {
+  "sn": 1054,
+  "word": "turnover",
+  "pronunciation": "Törnovır",
+  "turkish": "Ciro (Satış)",
+  "page": 39
+ },
+ {
+  "sn": 1055,
+  "word": "typist",
+  "pronunciation": "Taypist",
+  "turkish": "Daktiloda Yazı Yazan Kimse",
+  "page": 39
+ },
+ {
+  "sn": 1056,
+  "word": "tyre",
+  "pronunciation": "Tayr",
+  "turkish": "Lastik",
+  "page": 39
+ },
+ {
+  "sn": 1057,
+  "word": "ufo",
+  "pronunciation": "Yu ef ou",
+  "turkish": "Unidentified Flying Object: Tanımlanmamış Uçan Cisim",
+  "page": 39
+ },
+ {
+  "sn": 1058,
+  "word": "undergo",
+  "pronunciation": "Andırgo",
+  "turkish": "Geçirmek (Ameliyat, Değişim Vb.), Maruz Kalmak, Katlanmak",
+  "page": 39
+ },
+ {
+  "sn": 1059,
+  "word": "underline",
+  "pronunciation": "Andırlayn",
+  "turkish": "Yazının, Kelimenin Altını Çizmek",
+  "page": 39
+ },
+ {
+  "sn": 1060,
+  "word": "unfair",
+  "pronunciation": "Anfer",
+  "turkish": "Adil Olmayan",
+  "page": 39
+ },
+ {
+  "sn": 1061,
+  "word": "unit",
+  "pronunciation": "Yunıt",
+  "turkish": "Birim, Ünite, Bölüm (Units: Birler Basamağı)",
+  "page": 39
+ },
+ {
+  "sn": 1062,
+  "word": "up to you",
+  "pronunciation": "Ap tu yu",
+  "turkish": "Sana Kalmış, Nasıl İstersen (Itʼs Up To You)",
+  "page": 39
+ },
+ {
+  "sn": 1063,
+  "word": "upon",
+  "pronunciation": "Ipon",
+  "turkish": "Üstünde",
+  "page": 39
+ },
+ {
+  "sn": 1064,
+  "word": "upside-down",
+  "pronunciation": "Apsayd daun",
+  "turkish": "Tepe Taklak, Baş Aşağı, Ters",
+  "page": 39
+ },
+ {
+  "sn": 1065,
+  "word": "urban",
+  "pronunciation": "Örbın",
+  "turkish": "Şehirsel, Kente Ait (Urban Life: Şehirsel Yaşam)",
+  "page": 39
+ },
+ {
+  "sn": 1066,
+  "word": "v.i.p.",
+  "pronunciation": "Viaypi",
+  "turkish": "(Very Important Person), Çok Önemli Kişi",
+  "page": 39
+ },
+ {
+  "sn": 1067,
+  "word": "vacation",
+  "pronunciation": "Veykeyşın",
+  "turkish": "Tatil",
+  "page": 39
+ },
+ {
+  "sn": 1068,
+  "word": "vacuum cleaner",
+  "pronunciation": "Vekyuım klinır",
+  "turkish": "Elektrik Süpürgesi",
+  "page": 39
+ },
+ {
+  "sn": 1069,
+  "word": "van",
+  "pronunciation": "Ven",
+  "turkish": "Kamyonet, Minibüs",
+  "page": 39
+ },
+ {
+  "sn": 1070,
+  "word": "vanilla",
+  "pronunciation": "Vınilı",
+  "turkish": "Vanilya",
+  "page": 39
+ },
+ {
+  "sn": 1071,
+  "word": "vaporize",
+  "pronunciation": "Veypırayz",
+  "turkish": "Buharlaşmak",
+  "page": 39
+ },
+ {
+  "sn": 1072,
+  "word": "vase",
+  "pronunciation": "Veys",
+  "turkish": "Vazo",
+  "page": 39
+ },
+ {
+  "sn": 1073,
+  "word": "veil",
+  "pronunciation": "Veyl",
+  "turkish": "Peçe, Duvak, Örtü",
+  "page": 39
+ },
+ {
+  "sn": 1074,
+  "word": "vein",
+  "pronunciation": "Veyn",
+  "turkish": "Damar",
+  "page": 39
+ },
+ {
+  "sn": 1075,
+  "word": "velvet",
+  "pronunciation": "Velvıt",
+  "turkish": "Kadife",
+  "page": 39
+ },
+ {
+  "sn": 1076,
+  "word": "venture",
+  "pronunciation": "Vençır",
+  "turkish": "Girişim, Riskli Teşebbüs (Genelde İş Hayatında)",
+  "page": 40
+ },
+ {
+  "sn": 1077,
+  "word": "verb",
+  "pronunciation": "Vörb",
+  "turkish": "Fiil",
+  "page": 40
+ },
+ {
+  "sn": 1078,
+  "word": "verdict",
+  "pronunciation": "Vördikt",
+  "turkish": "Hüküm",
+  "page": 40
+ },
+ {
+  "sn": 1079,
+  "word": "vertical",
+  "pronunciation": "Vörtıkıl",
+  "turkish": "Dikey",
+  "page": 40
+ },
+ {
+  "sn": 1080,
+  "word": "vest",
+  "pronunciation": "Vest",
+  "turkish": "1) Atlet, Fanila (BrE) 2) Yelek (AmE)",
+  "page": 40
+ },
+ {
+  "sn": 1081,
+  "word": "vet",
+  "pronunciation": "Vet",
+  "turkish": "Veteriner",
+  "page": 40
+ },
+ {
+  "sn": 1082,
+  "word": "via",
+  "pronunciation": "Vayı",
+  "turkish": "Yoluyla, Üzerinden, Aracılığıyla (We Go From London To Van Via Paris.)",
+  "page": 40
+ },
+ {
+  "sn": 1083,
+  "word": "viable",
+  "pronunciation": "Vayıbıl",
+  "turkish": "Uygulanabilir (But In Practice It Wouldnʼt Be Viable)",
+  "page": 40
+ },
+ {
+  "sn": 1084,
+  "word": "vice",
+  "pronunciation": "Vays",
+  "turkish": "1) Yardımcı, Liderin Yardımcısı 2) Mengene 3) Kötü Alışkanlık, Ahlaki Kusur",
+  "page": 40
+ },
+ {
+  "sn": 1085,
+  "word": "vicious circle",
+  "pronunciation": "Vişıs sörkıl",
+  "turkish": "Kısır Döngü",
+  "page": 40
+ },
+ {
+  "sn": 1086,
+  "word": "victimize",
+  "pronunciation": "Viktımayz",
+  "turkish": "Mağdur Etmek, Haksızlığa Uğratmak (Grubun Suçunu Bir Kişiye Yüklemek)",
+  "page": 40
+ },
+ {
+  "sn": 1087,
+  "word": "vinegar",
+  "pronunciation": "Vinıgır",
+  "turkish": "Sirke",
+  "page": 40
+ },
+ {
+  "sn": 1088,
+  "word": "violin",
+  "pronunciation": "Vayılin",
+  "turkish": "Keman",
+  "page": 40
+ },
+ {
+  "sn": 1089,
+  "word": "vital",
+  "pronunciation": "Vaytıl",
+  "turkish": "Çok Önemli, Hayati",
+  "page": 40
+ },
+ {
+  "sn": 1090,
+  "word": "volcano",
+  "pronunciation": "Valkeynou",
+  "turkish": "Volkan, Yanardağ",
+  "page": 40
+ },
+ {
+  "sn": 1091,
+  "word": "volleyball",
+  "pronunciation": "Valibol",
+  "turkish": "Voleybol",
+  "page": 40
+ },
+ {
+  "sn": 1092,
+  "word": "voluntary",
+  "pronunciation": "Valınteri",
+  "turkish": "Gönüllü",
+  "page": 40
+ },
+ {
+  "sn": 1093,
+  "word": "vomit",
+  "pronunciation": "Vamit",
+  "turkish": "Kusmak",
+  "page": 40
+ },
+ {
+  "sn": 1094,
+  "word": "vowel",
+  "pronunciation": "Vauıl",
+  "turkish": "Sesli Harf (A, E, İ)",
+  "page": 40
+ },
+ {
+  "sn": 1095,
+  "word": "vulnerable",
+  "pronunciation": "Valnırıbıl",
+  "turkish": "Savunmasız, Korunmasız, Zayıf",
+  "page": 40
+ },
+ {
+  "sn": 1096,
+  "word": "vulture",
+  "pronunciation": "Valçır",
+  "turkish": "1) Akbaba 2) Haris Kimse",
+  "page": 40
+ },
+ {
+  "sn": 1097,
+  "word": "wager",
+  "pronunciation": "Weycır",
+  "turkish": "İddiaya Girmek",
+  "page": 40
+ },
+ {
+  "sn": 1098,
+  "word": "wagon",
+  "pronunciation": "Wegın",
+  "turkish": "Yük Vagonu, At Arabası",
+  "page": 40
+ },
+ {
+  "sn": 1099,
+  "word": "waist",
+  "pronunciation": "Weyst",
+  "turkish": "Bel",
+  "page": 40
+ },
+ {
+  "sn": 1100,
+  "word": "waistcoat",
+  "pronunciation": "Weystkot",
+  "turkish": "Yelek",
+  "page": 40
+ },
+ {
+  "sn": 1101,
+  "word": "wallet",
+  "pronunciation": "Walıt",
+  "turkish": "Cüzdan",
+  "page": 40
+ },
+ {
+  "sn": 1102,
+  "word": "walnut",
+  "pronunciation": "Wolnat",
+  "turkish": "Ceviz",
+  "page": 40
+ },
+ {
+  "sn": 1103,
+  "word": "warder",
+  "pronunciation": "Wordır",
+  "turkish": "1) Bekçi, Muhafız 2) Gardiyan",
+  "page": 40
+ },
+ {
+  "sn": 1104,
+  "word": "wardrobe",
+  "pronunciation": "Wordroub",
+  "turkish": "Gardırop, Büyük Dolap",
+  "page": 41
+ },
+ {
+  "sn": 1105,
+  "word": "ware",
+  "pronunciation": "Wer",
+  "turkish": "Eşya (Kitchen Ware Vb.)",
+  "page": 41
+ },
+ {
+  "sn": 1106,
+  "word": "warehouse",
+  "pronunciation": "Werhaus",
+  "turkish": "Depo",
+  "page": 41
+ },
+ {
+  "sn": 1107,
+  "word": "warrant",
+  "pronunciation": "Worınt",
+  "turkish": "Yetki Belgesi, Müzekkere; Garanti",
+  "page": 41
+ },
+ {
+  "sn": 1108,
+  "word": "wasp",
+  "pronunciation": "Wasp",
+  "turkish": "Eşek Arısı",
+  "page": 41
+ },
+ {
+  "sn": 1109,
+  "word": "waterproof",
+  "pronunciation": "Wotır pruf",
+  "turkish": "Su Geçirmeyen",
+  "page": 41
+ },
+ {
+  "sn": 1110,
+  "word": "water-colours",
+  "pronunciation": "Wotır kalırz",
+  "turkish": "Sulu Boya",
+  "page": 41
+ },
+ {
+  "sn": 1111,
+  "word": "whale",
+  "pronunciation": "Weyl",
+  "turkish": "Balina",
+  "page": 41
+ },
+ {
+  "sn": 1112,
+  "word": "what if",
+  "pronunciation": "Wat if",
+  "turkish": "Ya ... Olursa?, Ne Olurdu?",
+  "page": 41
+ },
+ {
+  "sn": 1113,
+  "word": "whatʼs its (his/her) name",
+  "pronunciation": "Wats its neym",
+  "turkish": "Bilmem Kim (Birisinin Adını Unutma)",
+  "page": 41
+ },
+ {
+  "sn": 1114,
+  "word": "whatʼs more",
+  "pronunciation": "Wats mor",
+  "turkish": "Bunun Yanı Sıra, Üstelik",
+  "page": 41
+ },
+ {
+  "sn": 1115,
+  "word": "wheel",
+  "pronunciation": "Wiil",
+  "turkish": "Tekerlek, Çark, Tekerlekli Bir Şeyi Elle İtmek",
+  "page": 41
+ },
+ {
+  "sn": 1116,
+  "word": "whim",
+  "pronunciation": "Wim",
+  "turkish": "Kapris",
+  "page": 41
+ },
+ {
+  "sn": 1117,
+  "word": "whisper",
+  "pronunciation": "Wispır",
+  "turkish": "Fısıldamak, Fısıldaşmak",
+  "page": 41
+ },
+ {
+  "sn": 1118,
+  "word": "windscreen",
+  "pronunciation": "Wind skriin",
+  "turkish": "Araba Ön Camı",
+  "page": 41
+ },
+ {
+  "sn": 1119,
+  "word": "windpipe",
+  "pronunciation": "Windpayp",
+  "turkish": "Nefes Borusu",
+  "page": 41
+ },
+ {
+  "sn": 1120,
+  "word": "wing",
+  "pronunciation": "Wing",
+  "turkish": "Kanat (Kuş, Uçak) (Left Wing: Sol Kesimi Destekleyenler)",
+  "page": 41
+ },
+ {
+  "sn": 1121,
+  "word": "wisdom",
+  "pronunciation": "Wizdım",
+  "turkish": "Bilgelik, Akıl",
+  "page": 41
+ },
+ {
+  "sn": 1122,
+  "word": "worship",
+  "pronunciation": "Wörşip",
+  "turkish": "1) Tapmak, Tapınmak, İbadet 2) Hayranlık, Saygı",
+  "page": 41
+ },
+ {
+  "sn": 1123,
+  "word": "wrist",
+  "pronunciation": "Rist",
+  "turkish": "Bilek",
+  "page": 41
+ },
+ {
+  "sn": 1124,
+  "word": "zoom",
+  "pronunciation": "Zum",
+  "turkish": "Yaklaştırmak",
+  "page": 41
+ }
+]

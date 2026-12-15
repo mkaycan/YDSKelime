@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Durum çubuğu simgesi: açık kitap (tek renk). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M11,6.5C9.2,5.3 6.6,4.8 3,5L3,17.5C6.6,17.3 9.2,17.9 11,19.2Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M13,6.5C14.8,5.3 17.4,4.8 21,5L21,17.5C17.4,17.3 14.8,17.9 13,19.2Z" />
+</vector>

@@ -1,0 +1,576 @@
+1125|🏚️|The villagers had to abandon their homes when the river flooded.|Nehir taşınca köylüler evlerini terk etmek zorunda kaldı.
+1126|🙅|Patients should abstain from alcohol while they are taking this medicine.|Hastalar bu ilacı alırken alkolden uzak durmalıdır.
+1127|⏩|Higher temperatures accelerate the melting of mountain glaciers.|Daha yüksek sıcaklıklar dağ buzullarının erimesini hızlandırır.
+1128|🏨|The new dormitory can accommodate more than five hundred students.|Yeni yurt beş yüzden fazla öğrenciyi barındırabilir.
+1129|👫|A nurse will accompany the patients who cannot travel alone.|Yalnız seyahat edemeyen hastalara bir hemşire eşlik edecek.
+1130|🏁|The team could not accomplish its mission without international support.|Ekip, uluslararası destek olmadan görevini başaramazdı.
+1131|🧮|Renewable sources account for nearly a third of the country's electricity.|Yenilenebilir kaynaklar ülkenin elektriğinin yaklaşık üçte birini oluşturur.
+1132|👉|Opposition leaders often accuse the government of ignoring rural areas.|Muhalefet liderleri hükümeti sık sık kırsal bölgeleri görmezden gelmekle suçlar.
+1133|🦎|Species that cannot adapt to new conditions may disappear.|Yeni koşullara uyum sağlayamayan türler yok olabilir.
+1134|📢|The report fails to address the real causes of child poverty.|Rapor, çocuk yoksulluğunun gerçek nedenlerini ele almıyor.
+1135|📎|All laboratories must adhere to strict safety rules.|Tüm laboratuvarlar katı güvenlik kurallarına uymak zorundadır.
+1136|🎛️|It takes several weeks for the eyes to adjust to new lenses.|Gözlerin yeni lenslere uyum sağlaması birkaç hafta sürer.
+1137|💉|Only trained staff are allowed to administer the vaccine.|Yalnızca eğitimli personelin aşıyı uygulamasına izin verilir.
+1138|🙋|The company refused to admit that its product was dangerous.|Şirket, ürününün tehlikeli olduğunu kabul etmeyi reddetti.
+1139|📣|Many experts advocate a ban on single-use plastics.|Pek çok uzman tek kullanımlık plastiklerin yasaklanmasını savunuyor.
+1140|🎯|Noise pollution can affect both sleep and concentration.|Gürültü kirliliği hem uykuyu hem de konsantrasyonu etkileyebilir.
+1141|💰|Most families in the region cannot afford private health care.|Bölgedeki çoğu ailenin özel sağlık hizmetine gücü yetmez.
+1142|📛|Smoking can aggravate the symptoms of asthma.|Sigara içmek astım belirtilerini kötüleştirebilir.
+1143|🚨|Sensors alert the engineers when the pressure becomes too high.|Basınç çok yükseldiğinde sensörler mühendisleri uyarır.
+1144|🗯️|Former employees allege that the factory hid the accident.|Eski çalışanlar fabrikanın kazayı gizlediğini iddia ediyor.
+1145|💆|Simple breathing exercises may alleviate stress before an exam.|Basit nefes egzersizleri sınav öncesi stresi hafifletebilir.
+1146|🔊|The shape of the valley tends to amplify the sound of the wind.|Vadinin şekli rüzgârın sesini güçlendirme eğilimindedir.
+1147|📈|Scientists analyse ice samples in order to understand past climates.|Bilim insanları geçmiş iklimleri anlamak için buz örneklerini analiz eder.
+1148|🙏|The lawyers decided to appeal against the decision of the court.|Avukatlar mahkemenin kararına itiraz başvurusunda bulunmaya karar verdi.
+1149|💐|Visitors rarely appreciate how old the monument really is.|Ziyaretçiler anıtın gerçekte ne kadar eski olduğunu nadiren takdir eder.
+1150|👍|The committee is expected to approve the budget next week.|Komitenin bütçeyi gelecek hafta onaylaması bekleniyor.
+1151|🌅|New problems may arise if the instructions are not followed.|Talimatlara uyulmazsa yeni sorunlar ortaya çıkabilir.
+1152|⏰|The unusual results are likely to arouse the interest of other researchers.|Sıra dışı sonuçların diğer araştırmacıların ilgisini uyandırması muhtemeldir.
+1153|🔍|Investigators are still trying to ascertain the cause of the fire.|Araştırmacılar hâlâ yangının nedenini kesin olarak öğrenmeye çalışıyor.
+1154|🧩|Robots can assemble a car in less than a day.|Robotlar bir arabayı bir günden kısa sürede birleştirebilir.
+1155|✊|Small nations must be free to assert their independence.|Küçük uluslar bağımsızlıklarını ileri sürmekte özgür olmalıdır.
+1156|📋|Teachers use short tests to assess what students have learned.|Öğretmenler öğrencilerin ne öğrendiğini değerlendirmek için kısa testler kullanır.
+1157|📌|The director will assign a different task to each member.|Müdür her üyeye farklı bir görev verecek.
+1158|🧬|Immigrants who speak the local language assimilate more quickly.|Yerel dili konuşan göçmenler daha hızlı asimile olur.
+1159|🆘|Volunteers arrived to assist the victims of the earthquake.|Gönüllüler depremzedelere yardım etmek için geldi.
+1160|🤔|We should not assume that all bacteria are harmful.|Tüm bakterilerin zararlı olduğunu varsaymamalıyız.
+1161|📎|Please attach a recent photograph to the application form.|Lütfen başvuru formuna yakın tarihli bir fotoğraf ekleyin.
+1162|🏔️|Few athletes attain this level of success at such a young age.|Çok az sporcu bu kadar genç yaşta bu başarı düzeyine ulaşır.
+1163|🧗|The climbers will attempt to reach the summit before noon.|Dağcılar öğleden önce zirveye ulaşmayı deneyecek.
+1164|🔗|Some historians attribute to Leonardo inventions that he never made.|Bazı tarihçiler Leonardo'ya hiç yapmadığı icatlar atfeder.
+1165|🛑|Quick action by the pilot helped to avert a disaster.|Pilotun hızlı müdahalesi bir felaketi önlemeye yardımcı oldu.
+1166|🚀|Lower interest rates may boost consumer spending.|Daha düşük faiz oranları tüketici harcamalarını artırabilir.
+1167|🐄|Sea turtles return to the same beach to breed.|Deniz kaplumbağaları üremek için aynı kumsala döner.
+1168|🌐|Studying abroad can broaden a student's view of the world.|Yurt dışında okumak öğrencinin dünya görüşünü genişletebilir.
+1169|🧮|Engineers must calculate the weight that the bridge will carry.|Mühendisler köprünün taşıyacağı ağırlığı hesaplamalıdır.
+1170|🥊|Recent discoveries challenge our ideas about early humans.|Son keşifler ilk insanlar hakkındaki fikirlerimizi sorguluyor.
+1171|🔄|Fans are used to circulate fresh air through the building.|Binada temiz havayı dolaştırmak için vantilatörler kullanılır.
+1172|📑|The authors cite more than two hundred sources in their book.|Yazarlar kitaplarında iki yüzden fazla kaynağı gösterir.
+1173|🗣️|Some doctors claim that the diet has no scientific basis.|Bazı doktorlar diyetin bilimsel bir temeli olmadığını iddia ediyor.
+1174|💡|The minister was asked to clarify the new tax rules.|Bakandan yeni vergi kurallarını açıklığa kavuşturması istendi.
+1175|🗂️|Biologists classify animals according to their shared features.|Biyologlar hayvanları ortak özelliklerine göre sınıflandırır.
+1176|📆|The festival was planned to coincide with the national holiday.|Festival ulusal bayramla aynı zamana denk gelecek şekilde planlandı.
+1177|🤝|The two universities collaborate on cancer research.|İki üniversite kanser araştırmalarında iş birliği yapıyor.
+1178|🛡️|New measures were introduced to combat air pollution.|Hava kirliliğiyle mücadele etmek için yeni önlemler getirildi.
+1179|▶️|Construction will commence as soon as permission is granted.|İzin verilir verilmez inşaat başlayacak.
+1180|⛓️|No law can compel people to change their beliefs.|Hiçbir yasa insanları inançlarını değiştirmeye zorlayamaz.
+1181|🏃|Small shops find it hard to compete with large supermarkets.|Küçük dükkânlar büyük süpermarketlerle rekabet etmekte zorlanır.
+1182|📚|It took the team ten years to compile the dictionary.|Ekibin sözlüğü derlemesi on yıl sürdü.
+1183|🧩|Online lessons can complement traditional teaching, but they cannot replace it.|Çevrim içi dersler geleneksel öğretimi tamamlayabilir ama onun yerini alamaz.
+1184|📏|Firms that do not comply with the regulations will be fined.|Yönetmeliklere uymayan firmalara para cezası verilecek.
+1185|🧠|It is hard to comprehend how large the universe is.|Evrenin ne kadar büyük olduğunu kavramak zordur.
+1186|🧱|Seven small islands comprise the entire country.|Ülkenin tamamını yedi küçük ada oluşturur.
+1187|🙈|Some insects conceal their eggs under leaves.|Bazı böcekler yumurtalarını yaprakların altına gizler.
+1188|🏳️|The manager had to concede that mistakes had been made.|Yönetici hatalar yapıldığını kabul etmek zorunda kaldı.
+1189|💭|It is difficult to conceive of a world without antibiotics.|Antibiyotiklerin olmadığı bir dünyayı düşünmek zordur.
+1190|🏁|The authors conclude that more evidence is needed.|Yazarlar daha fazla kanıta ihtiyaç olduğu sonucuna varıyor.
+1191|🎖️|The constitution does not confer unlimited power on the president.|Anayasa cumhurbaşkanına sınırsız yetki vermez.
+1192|✅|Further tests are required to confirm the diagnosis.|Teşhisi doğrulamak için ek testler gereklidir.
+1193|📐|All toys sold in the country must conform to European standards.|Ülkede satılan tüm oyuncaklar Avrupa standartlarına uygun olmalıdır.
+1194|🥊|Sooner or later, society will have to confront this problem.|Toplum er ya da geç bu sorunla yüzleşmek zorunda kalacak.
+1195|💧|Desert plants conserve water by closing their pores during the day.|Çöl bitkileri gün boyunca gözeneklerini kapatarak suyu korur.
+1196|🧱|The new leader tried to consolidate his power before the election.|Yeni lider seçimden önce gücünü sağlamlaştırmaya çalıştı.
+1197|🪢|Limited budgets constrain what small hospitals can do.|Kısıtlı bütçeler küçük hastanelerin yapabileceklerini kısıtlar.
+1198|👩‍⚕️|Travellers should consult a doctor before visiting tropical areas.|Gezginler tropikal bölgeleri ziyaret etmeden önce bir doktora danışmalıdır.
+1199|☣️|Chemicals from the factory may contaminate the drinking water.|Fabrikadan gelen kimyasallar içme suyunu kirletebilir.
+1200|🤔|The artist liked to contemplate the sea for hours.|Sanatçı saatlerce denizi düşünceyle izlemeyi severdi.
+1201|🗣️|Some scholars contend that the letter is not genuine.|Bazı bilginler mektubun gerçek olmadığını iddia ediyor.
+1202|↔️|The new findings contradict the results of earlier studies.|Yeni bulgular önceki çalışmaların sonuçlarıyla çelişiyor.
+1203|🔄|Solar panels convert sunlight into electricity.|Güneş panelleri güneş ışığını elektriğe dönüştürür.
+1204|✉️|A good map can convey a lot of information at a glance.|İyi bir harita bir bakışta çok fazla bilgi aktarabilir.
+1205|🤝|Wolves cooperate when they hunt large animals.|Kurtlar büyük hayvanları avlarken iş birliği yapar.
+1206|🗓️|A special office was set up to coordinate the rescue work.|Kurtarma çalışmalarını koordine etmek için özel bir büro kuruldu.
+1207|🧗|Counselling helps students cope with exam pressure.|Danışmanlık öğrencilerin sınav baskısıyla başa çıkmasına yardımcı olur.
+1208|📈|Income levels often correlate with years of education.|Gelir düzeyleri çoğu zaman eğitim süresiyle ilişkilidir.
+1209|✉️|The numbers in the table do not correspond to those in the text.|Tablodaki sayılar metindekilerle uyuşmuyor.
+1210|🛡️|The government launched a campaign to counter false information.|Hükümet yanlış bilgiye karşı koymak için bir kampanya başlattı.
+1211|🌱|Farmers in the valley cultivate olives and grapes.|Vadideki çiftçiler zeytin ve üzüm yetiştirir.
+1212|🐎|Higher taxes on tobacco may curb smoking among teenagers.|Tütüne konan daha yüksek vergiler gençler arasında sigara kullanımını dizginleyebilir.
+1213|💊|Scientists have not yet found a way to cure the disease.|Bilim insanları hastalığı tedavi etmenin bir yolunu henüz bulamadı.
+1214|💧|Bad weather did not dampen the enthusiasm of the crowd.|Kötü hava kalabalığın coşkusunu azaltmadı.
+1215|🎭|Some plants deceive insects by imitating the smell of food.|Bazı bitkiler yiyecek kokusunu taklit ederek böcekleri aldatır.
+1216|💝|She decided to dedicate her life to helping orphans.|Hayatını yetimlere yardım etmeye adamaya karar verdi.
+1217|🕵️|From the tracks, researchers can deduce the size of the animal.|Araştırmacılar izlerden hayvanın boyutunu çıkarabilir.
+1218|🧐|Doctors may deem the operation unnecessary.|Doktorlar ameliyatı gereksiz sayabilir.
+1219|🏆|The small army managed to defeat a much larger force.|Küçük ordu çok daha büyük bir kuvveti yenmeyi başardı.
+1220|🛡️|Every citizen has the right to defend himself in court.|Her vatandaşın mahkemede kendini savunma hakkı vardır.
+1221|📖|Philosophers have long tried to define happiness.|Filozoflar uzun zamandır mutluluğu tanımlamaya çalışmaktadır.
+1222|📉|Intensive farming can degrade the quality of the soil.|Yoğun tarım toprağın kalitesini bozabilir.
+1223|⏳|Heavy snow may delay the departure of the train.|Yoğun kar trenin kalkışını geciktirebilir.
+1224|📤|Good managers know how to delegate responsibility.|İyi yöneticiler sorumluluk devretmeyi bilir.
+1225|📦|Drones are being used to deliver medicine to remote villages.|Ücra köylere ilaç teslim etmek için insansız hava araçları kullanılıyor.
+1226|🏚️|The council plans to demolish the old stadium next year.|Belediye eski stadyumu gelecek yıl yıkmayı planlıyor.
+1227|👨‍🏫|These experiments demonstrate that plants respond to sound.|Bu deneyler bitkilerin sese tepki verdiğini göstermektedir.
+1228|🔣|On this map, red lines denote main roads.|Bu haritada kırmızı çizgiler ana yolları gösterir.
+1229|🙅|The minister did not deny that a meeting had taken place.|Bakan bir toplantının yapıldığını inkâr etmedi.
+1230|🖼️|Many of his paintings depict scenes from village life.|Tablolarının çoğu köy yaşamından sahneler tasvir eder.
+1231|🪫|If we continue at this rate, we will deplete our water reserves.|Bu hızla devam edersek su rezervlerimizi tüketeceğiz.
+1232|🪖|The country decided to deploy more soldiers along the border.|Ülke sınır boyunca daha fazla asker konuşlandırmaya karar verdi.
+1233|🚫|Long working hours deprive many parents of time with their children.|Uzun çalışma saatleri pek çok ebeveyni çocuklarıyla geçirecekleri zamandan yoksun bırakır.|deprive
+1234|🌿|Many modern medicines derive from tropical plants.|Pek çok modern ilaç tropikal bitkilerden elde edilir.
+1235|⬇️|The path begins to descend steeply after the waterfall.|Patika şelaleden sonra dik bir şekilde inmeye başlar.
+1236|🏷️|The authorities may designate the forest as a national park.|Yetkililer ormanı milli park olarak belirleyebilir.
+1237|📡|Dogs can be trained to detect certain diseases by smell.|Köpekler bazı hastalıkları kokuyla tespit etmek üzere eğitilebilir.
+1238|🚧|Heavy fines are intended to deter drivers from speeding.|Ağır para cezaları sürücüleri hız yapmaktan caydırmayı amaçlar.
+1239|🥀|The patient's condition began to deteriorate after the operation.|Hastanın durumu ameliyattan sonra kötüleşmeye başladı.
+1240|🧭|Genes partly determine how tall a child will be.|Genler bir çocuğun ne kadar uzun olacağını kısmen belirler.
+1241|🌪️|A single storm can devastate an entire harvest.|Tek bir fırtına bütün bir hasadı mahvedebilir.
+1242|↪️|The ship was forced to deviate from its planned route.|Gemi planlanan rotasından sapmak zorunda kaldı.
+1243|🛠️|Researchers hope to devise a cheaper way of cleaning water.|Araştırmacılar suyu temizlemenin daha ucuz bir yolunu tasarlamayı umuyor.
+1244|⏱️|Teachers should devote more time to speaking activities.|Öğretmenler konuşma etkinliklerine daha fazla zaman ayırmalıdır.
+1245|🩺|Doctors can now diagnose the illness with a simple blood test.|Doktorlar artık hastalığı basit bir kan testiyle teşhis edebiliyor.
+1246|🎙️|Local conditions dictate which crops can be grown.|Hangi ürünlerin yetiştirilebileceğini yerel koşullar belirler.
+1247|⚖️|Newborn babies can differentiate their mother's voice from others.|Yeni doğan bebekler annelerinin sesini diğerlerinden ayırt edebilir.
+1248|💨|Thin curtains diffuse the light and make the room softer.|İnce perdeler ışığı dağıtır ve odayı yumuşatır.
+1249|💧|You should dilute the acid with water before using it.|Asidi kullanmadan önce suyla seyreltmelisiniz.
+1250|📉|The effect of the drug will diminish over time.|İlacın etkisi zamanla azalacak.
+1251|🗑️|Many households discard food that is still safe to eat.|Pek çok hane hâlâ yenebilir durumdaki yiyecekleri atar.
+1252|👀|Experts can discern small differences between the two paintings.|Uzmanlar iki tablo arasındaki küçük farkları ayırt edebilir.
+1253|🏥|The hospital will discharge the patient when her fever falls.|Hastane, ateşi düştüğünde hastayı taburcu edecek.
+1254|👎|High prices discourage people from buying electric cars.|Yüksek fiyatlar insanları elektrikli araba almaktan caydırır.
+1255|🙅|It would be a mistake to dismiss these warnings.|Bu uyarıları göz ardı etmek hata olurdu.
+1256|🌬️|The wind helps plants to disperse their seeds.|Rüzgâr bitkilerin tohumlarını dağıtmasına yardımcı olur.
+1257|🗑️|Hospitals must dispose of medical waste safely.|Hastaneler tıbbi atıkları güvenli bir şekilde imha etmelidir.
+1258|🙉|Drivers who disregard the speed limit endanger everyone.|Hız sınırını önemsemeyen sürücüler herkesi tehlikeye atar.
+1259|⛔|Strikes may disrupt public transport in the capital.|Grevler başkentte toplu taşımayı sekteye uğratabilir.
+1260|🫧|Salt and sugar dissolve easily in hot water.|Tuz ve şeker sıcak suda kolayca çözünür.
+1261|🔎|Young children cannot always distinguish fact from fantasy.|Küçük çocuklar gerçeği hayalden her zaman ayırt edemez.
+1262|🪞|Headlines sometimes distort the meaning of scientific studies.|Manşetler bazen bilimsel çalışmaların anlamını çarpıtır.
+1263|📱|Mobile phones easily distract students during lessons.|Cep telefonları ders sırasında öğrencilerin dikkatini kolayca dağıtır.
+1264|📦|Aid workers began to distribute blankets among the survivors.|Yardım görevlileri hayatta kalanlara battaniye dağıtmaya başladı.
+1265|🔕|Visitors are asked not to disturb the nesting birds.|Ziyaretçilerden yuva yapan kuşları rahatsız etmemeleri istenir.
+1266|🔀|The two languages began to diverge about a thousand years ago.|İki dil yaklaşık bin yıl önce ayrılmaya başladı.
+1267|🚧|Workers had to divert the river while the dam was being built.|Baraj inşa edilirken işçiler nehri başka yöne çevirmek zorunda kaldı.
+1268|🏠|Several rare species dwell in the caves of this region.|Bu bölgenin mağaralarında birkaç nadir tür yaşar.
+1269|📝|The speaker was invited to elaborate on his proposal.|Konuşmacıdan önerisini ayrıntılandırması istendi.
+1270|⬆️|Certain foods can elevate blood pressure.|Bazı yiyecekler kan basıncını yükseltebilir.
+1271|🎣|The interviewer used open questions to elicit detailed answers.|Görüşmeci ayrıntılı yanıtlar almak için açık uçlu sorular kullandı.
+1272|❌|It is impossible to eliminate all risks from surgery.|Ameliyattaki tüm riskleri ortadan kaldırmak imkânsızdır.
+1273|🚢|The university will embark on a major building project.|Üniversite büyük bir inşaat projesine başlayacak.
+1274|🗽|The heroes of the novel embody the values of their age.|Romanın kahramanları çağlarının değerlerini temsil eder.
+1275|🐣|A clear pattern began to emerge from the data.|Verilerden net bir örüntü ortaya çıkmaya başladı.
+1276|🧳|Poverty forced thousands of farmers to emigrate to America.|Yoksulluk binlerce çiftçiyi Amerika'ya göç etmeye zorladı.
+1277|🏭|Electric buses emit no harmful gases.|Elektrikli otobüsler zararlı gaz yaymaz.
+1278|👷|Archaeologists employ modern techniques to date ancient objects.|Arkeologlar antik nesneleri tarihlendirmek için modern teknikler kullanır.
+1279|🔓|Strong wings enable the bird to fly across oceans.|Güçlü kanatlar kuşun okyanusları aşmasını sağlar.
+1280|📜|Parliament may enact a new law on data protection.|Meclis veri koruması konusunda yeni bir yasa çıkarabilir.
+1281|🌐|The course will encompass both theory and practice.|Ders hem teoriyi hem de uygulamayı kapsayacak.
+1282|⚡|Explorers often encounter unexpected dangers in the jungle.|Kâşifler ormanda sık sık beklenmedik tehlikelerle karşılaşır.
+1283|📣|Parents should encourage their children to read every day.|Ebeveynler çocuklarını her gün okumaya teşvik etmelidir.
+1284|⚠️|Careless tourists may endanger local wildlife.|Dikkatsiz turistler yerel yaban hayatını tehlikeye atabilir.
+1285|💪|The staff will endeavour to answer all questions within a day.|Personel tüm soruları bir gün içinde yanıtlamaya çalışacak.
+1286|🏜️|Camels can endure extreme heat for many days.|Develer aşırı sıcağa günlerce dayanabilir.
+1287|👮|The police do not have enough officers to enforce the ban.|Polisin yasağı uygulamak için yeterli memuru yok.
+1288|🤹|Older people who engage in social activities tend to live longer.|Sosyal etkinliklere katılan yaşlılar daha uzun yaşama eğilimindedir.
+1289|✨|Good lighting can enhance the beauty of a building.|İyi aydınlatma bir binanın güzelliğini artırabilir.
+1290|🔎|The museum is planning to enlarge its exhibition area.|Müze sergi alanını genişletmeyi planlıyor.
+1291|💎|Organic waste can be used to enrich poor soil.|Organik atıklar verimsiz toprağı zenginleştirmek için kullanılabilir.
+1292|🛡️|Regular checks ensure that the equipment works properly.|Düzenli kontroller ekipmanın düzgün çalışmasını sağlar.
+1293|📋|Moving to a new country may entail certain difficulties.|Yeni bir ülkeye taşınmak bazı zorlukları içerebilir.
+1294|🔢|The guide will enumerate the advantages of each method.|Rehber her yöntemin avantajlarını sıralayacak.
+1295|🔮|Planners envisage a city without private cars.|Planlamacılar özel arabaların olmadığı bir şehir öngörüyor.
+1296|🧹|Vaccination helped to eradicate smallpox completely.|Aşılama çiçek hastalığını tamamen yok etmeye yardımcı oldu.
+1297|🏞️|Strong waves slowly erode the rocks along the shore.|Güçlü dalgalar kıyıdaki kayaları yavaşça aşındırır.
+1298|🌋|Scientists warned that the volcano might erupt again.|Bilim insanları yanardağın yeniden patlayabileceği konusunda uyardı.
+1299|📈|The dispute could escalate into a full war.|Anlaşmazlık tam bir savaşa tırmanabilir.
+1300|🏛️|The scientists managed to establish a link between diet and mood.|Bilim insanları beslenme ile ruh hâli arasında bir bağ kurmayı başardı.
+1301|📏|Geologists estimate that the rock is three billion years old.|Jeologlar kayanın üç milyar yaşında olduğunu tahmin ediyor.
+1302|🏃|Some companies use legal tricks to evade taxes.|Bazı şirketler vergiden kaçmak için yasal hilelere başvurur.
+1303|📊|An independent group will evaluate the success of the programme.|Bağımsız bir grup programın başarısını değerlendirecek.
+1304|♨️|Small pools of water evaporate quickly in the sun.|Küçük su birikintileri güneşte hızla buharlaşır.
+1305|🌸|Certain smells can evoke strong childhood memories.|Bazı kokular güçlü çocukluk anılarını uyandırabilir.
+1306|🧬|Languages evolve as the needs of their speakers change.|Diller, konuşurlarının ihtiyaçları değiştikçe gelişir.
+1307|🔥|Cutting the budget now would exacerbate the crisis.|Bütçeyi şimdi kısmak krizi kötüleştirir.
+1308|🐘|Advertisements often exaggerate the benefits of a product.|Reklamlar bir ürünün faydalarını sıklıkla abartır.
+1309|🚷|The study had to exclude patients with heart problems.|Çalışma, kalp sorunu olan hastaları hariç tutmak zorundaydı.
+1310|💪|Large companies exert great influence on politics.|Büyük şirketler siyaset üzerinde büyük etki uygular.
+1311|🚪|The school may expel students who cheat repeatedly.|Okul tekrar tekrar kopya çeken öğrencileri atabilir.
+1312|⛏️|Some employers exploit workers who have no legal protection.|Bazı işverenler yasal koruması olmayan işçileri sömürür.
+1313|🧭|The robot was sent to explore the surface of Mars.|Robot Mars'ın yüzeyini keşfetmek için gönderildi.
+1314|☀️|Parents should not expose babies to direct sunlight.|Ebeveynler bebekleri doğrudan güneş ışığına maruz bırakmamalıdır.
+1315|📏|The bank agreed to extend the repayment period.|Banka geri ödeme süresini uzatmayı kabul etti.
+1316|⛏️|Modern machines extract oil from deep under the sea.|Modern makineler denizin derinliklerinden petrol çıkarır.
+1317|🎭|A journalist who tries to fabricate a story will lose all credibility.|Haber uydurmaya çalışan bir gazeteci tüm güvenilirliğini kaybeder.
+1318|🛤️|The new bridge will facilitate trade between the two regions.|Yeni köprü iki bölge arasındaki ticareti kolaylaştıracak.
+1319|🌫️|Bright colours fade when they are exposed to the sun.|Parlak renkler güneşe maruz kaldığında solar.
+1320|🌺|The arts began to flourish during the reign of Süleyman.|Sanat, Süleyman'ın hükümdarlığı döneminde gelişmeye başladı.
+1321|〰️|Oil prices fluctuate according to global demand.|Petrol fiyatları küresel talebe göre dalgalanır.
+1322|🚫|Many religions forbid the eating of certain animals.|Pek çok din bazı hayvanların yenmesini yasaklar.
+1323|🌦️|Computers help scientists forecast the weather more accurately.|Bilgisayarlar bilim insanlarının havayı daha doğru tahmin etmesine yardımcı olur.
+1324|🧪|Before collecting data, you must formulate a clear question.|Veri toplamadan önce net bir soru oluşturmalısınız.
+1325|🌱|Group projects foster a sense of responsibility.|Grup projeleri sorumluluk duygusunu besler.
+1326|✅|The contractor failed to fulfil the terms of the agreement.|Müteahhit anlaşmanın şartlarını yerine getirmedi.
+1327|⚡|Wind turbines generate electricity without burning fuel.|Rüzgâr türbinleri yakıt yakmadan elektrik üretir.
+1328|👑|Different laws govern the use of water in each state.|Her eyalette su kullanımını farklı yasalar düzenler.
+1329|🎁|The king refused to grant the nobles more rights.|Kral soylulara daha fazla hak vermeyi reddetti.
+1330|🧱|Thick fog continued to hamper the search for the missing plane.|Yoğun sis kayıp uçağın aranmasını engellemeye devam etti.
+1331|🐎|Engineers have learned to harness the power of the tides.|Mühendisler gelgitlerin gücünden yararlanmayı öğrendi.
+1332|❤️‍🩹|Deep wounds heal more slowly in elderly patients.|Derin yaralar yaşlı hastalarda daha yavaş iyileşir.
+1333|🖍️|The figures highlight the need for better housing.|Rakamlar daha iyi konut ihtiyacını vurguluyor.
+1334|🚧|A lack of funds may hinder the progress of the research.|Fon eksikliği araştırmanın ilerlemesini engelleyebilir.
+1335|🧠|Astronomers hypothesize that water once covered the planet.|Gök bilimciler bir zamanlar gezegeni suyun kapladığını varsayıyor.
+1336|🪪|Witnesses were unable to identify the driver of the car.|Tanıklar arabanın sürücüsünü teşhis edemedi.
+1337|🔥|A single spark can ignite the dry grass.|Tek bir kıvılcım kuru otları tutuşturabilir.
+1338|💡|Hundreds of lamps illuminate the bridge at night.|Geceleri yüzlerce lamba köprüyü aydınlatır.
+1339|🤿|To learn quickly, immerse yourself in the language.|Hızlı öğrenmek için kendinizi dile kaptırın.
+1340|🚧|Fallen trees continued to impede the rescue teams.|Devrilmiş ağaçlar kurtarma ekiplerini engellemeye devam etti.
+1341|⚖️|The government decided to impose a tax on sugary drinks.|Hükümet şekerli içeceklere vergi koymaya karar verdi.
+1342|📈|Regular sleep can improve both memory and mood.|Düzenli uyku hem hafızayı hem de ruh hâlini iyileştirebilir.
+1343|🧩|Architects incorporate natural light into their designs.|Mimarlar doğal ışığı tasarımlarına dahil eder.
+1344|👉|The results indicate that the drug is safe for children.|Sonuçlar ilacın çocuklar için güvenli olduğunu gösteriyor.
+1345|🧲|Some medicines induce sleep within a few minutes.|Bazı ilaçlar birkaç dakika içinde uykuya neden olur.
+1346|🍫|On holidays, many people indulge in sweet food.|Tatillerde pek çok insan kendini tatlı yiyeceklere kaptırır.
+1347|🦠|The virus can infect people of all ages.|Virüs her yaştan insanı enfekte edebilir.
+1348|🕵️|Readers must infer the author's opinion from the examples.|Okurlar yazarın görüşünü örneklerden çıkarmalıdır.
+1349|🤕|Locusts can inflict serious damage on crops.|Çekirgeler ekinlere ciddi zarar verebilir.
+1350|🧲|Early experiences influence how the brain develops.|Erken dönem deneyimler beynin nasıl geliştiğini etkiler.
+1351|🏡|More than two hundred bird species inhabit the wetland.|Sulak alanda iki yüzden fazla kuş türü yaşar.
+1352|💰|Children inherit half of their genes from each parent.|Çocuklar genlerinin yarısını her bir ebeveynden miras alır.
+1353|✋|High salt levels inhibit the growth of plants.|Yüksek tuz düzeyleri bitkilerin büyümesini engeller.
+1354|🟢|The president wanted to initiate talks with the rebels.|Başkan isyancılarla görüşmeler başlatmak istedi.
+1355|💡|Companies that fail to innovate soon lose their customers.|Yenilik yapmayan şirketler kısa sürede müşterilerini kaybeder.
+1356|❓|Reporters called the ministry to inquire about the accident.|Muhabirler kazayı sormak için bakanlığı aradı.
+1357|🔌|The surgeon had to insert a metal plate into the bone.|Cerrah kemiğe metal bir plaka yerleştirmek zorunda kaldı.
+1358|☝️|Experts insist that the dam should be repaired immediately.|Uzmanlar barajın derhal onarılması gerektiği konusunda ısrar ediyor.
+1359|🔍|Officials inspect every restaurant twice a year.|Yetkililer her restoranı yılda iki kez denetler.
+1360|🔧|The school is going to install solar panels on the roof.|Okul çatıya güneş panelleri kuracak.
+1361|👩‍🏫|Nurses instruct new mothers on how to care for a baby.|Hemşireler yeni annelere bebek bakımı konusunda talimat verir.
+1362|🧩|The aim is to integrate disabled children into normal schools.|Amaç engelli çocukları normal okullara bütünleştirmektir.
+1363|🎯|The authors intend to repeat the study with a larger group.|Yazarlar çalışmayı daha büyük bir grupla tekrarlamaya niyetleniyor.
+1364|🌡️|Both countries agreed to intensify their efforts for peace.|İki ülke barış çabalarını yoğunlaştırma konusunda anlaştı.
+1365|💬|Children learn social rules when they interact with others.|Çocuklar başkalarıyla etkileşime girdiklerinde sosyal kuralları öğrenir.
+1366|🛑|The navy tried to intercept the boat before it reached the coast.|Donanma tekneyi kıyıya ulaşmadan önce yolunu keserek durdurmaya çalıştı.
+1367|🔮|Different readers may interpret the poem in different ways.|Farklı okurlar şiiri farklı biçimlerde yorumlayabilir.
+1368|✋|Please do not interrupt the speaker during the presentation.|Lütfen sunum sırasında konuşmacının sözünü kesmeyin.
+1369|🕊️|The United Nations was asked to intervene in the conflict.|Birleşmiş Milletler'den çatışmaya müdahale etmesi istendi.
+1370|👋|The company will introduce a new model in the spring.|Şirket ilkbaharda yeni bir model tanıtacak.
+1371|💹|Governments should invest more in early education.|Hükümetler erken eğitime daha fazla yatırım yapmalıdır.
+1372|🕵️|A team of experts will investigate the causes of the crash.|Bir uzman ekibi kazanın nedenlerini araştıracak.
+1373|📜|The lawyer chose to invoke an old law in his defence.|Avukat savunmasında eski bir yasaya başvurmayı seçti.
+1374|🚿|Farmers irrigate their fields with water from the river.|Çiftçiler tarlalarını nehirden gelen suyla sular.
+1375|🏝️|Doctors had to isolate the infected patients.|Doktorlar enfekte hastaları izole etmek zorunda kaldı.
+1376|⚖️|Nothing can justify violence against children.|Hiçbir şey çocuklara yönelik şiddeti haklı çıkaramaz.
+1377|🏛️|It is difficult to legislate against false news.|Yalan habere karşı yasa çıkarmak zordur.
+1378|🕊️|The army entered the city to liberate the prisoners.|Ordu, esirleri özgürleştirmek için şehre girdi.
+1379|⏳|The smell of smoke may linger in a room for days.|Duman kokusu bir odada günlerce kalabilir.
+1380|🌡️|The illness may manifest itself in several ways.|Hastalık kendini çeşitli biçimlerde gösterebilir.
+1381|🎛️|Politicians sometimes manipulate statistics to support their views.|Politikacılar bazen görüşlerini desteklemek için istatistikleri manipüle eder.
+1382|🔝|Factories try to maximize production at the lowest cost.|Fabrikalar üretimi en düşük maliyetle en üst düzeye çıkarmaya çalışır.
+1383|🤝|A neutral country offered to mediate between the two sides.|Tarafsız bir ülke iki taraf arasında arabuluculuk yapmayı teklif etti.
+1384|🦅|Many birds migrate south before the winter begins.|Pek çok kuş kış başlamadan önce güneye göç eder.
+1385|🔽|Careful planning can minimize the environmental damage.|Dikkatli planlama çevreye verilen zararı en aza indirebilir.
+1386|🌳|Planting trees helps to mitigate the effects of climate change.|Ağaç dikmek iklim değişikliğinin etkilerini hafifletmeye yardımcı olur.
+1387|🔧|The engineers had to modify the design several times.|Mühendisler tasarımı birkaç kez değiştirmek zorunda kaldı.
+1388|🖥️|Nurses monitor the patient's heart rate throughout the night.|Hemşireler gece boyunca hastanın kalp atış hızını izler.
+1389|🔥|Praise can motivate students more than punishment.|Övgü öğrencileri cezadan daha çok motive edebilir.
+1390|🧬|Viruses mutate quickly, which makes them hard to treat.|Virüsler hızla mutasyona uğrar, bu da tedavilerini zorlaştırır.
+1391|🥀|Busy people often neglect their own health.|Meşgul insanlar sıklıkla kendi sağlıklarını ihmal eder.
+1392|⚗️|A weak base can be used to neutralize the acid.|Asidi etkisiz hâle getirmek için zayıf bir baz kullanılabilir.
+1393|🍲|Breast milk contains everything needed to nourish a baby.|Anne sütü bir bebeği beslemek için gereken her şeyi içerir.
+1394|🌱|Good schools nurture the natural curiosity of children.|İyi okullar çocukların doğal merakını besler.
+1395|🫡|Soldiers are trained to obey orders without question.|Askerler emirlere sorgulamadan uymak üzere eğitilir.
+1396|🌫️|Thick clouds obscure the top of the mountain most of the year.|Kalın bulutlar yılın büyük bölümünde dağın zirvesini gizler.
+1397|🔭|Astronomers observe distant stars with powerful telescopes.|Gök bilimciler uzak yıldızları güçlü teleskoplarla gözlemler.
+1398|🚧|Parked cars must not obstruct the entrance of the hospital.|Park edilmiş arabalar hastanenin girişini engellememelidir.
+1399|🎁|Students can obtain a visa at the embassy.|Öğrenciler büyükelçilikten vize alabilir.
+1400|🪖|Enemy troops continued to occupy the northern provinces.|Düşman birlikleri kuzey illerini işgal etmeyi sürdürdü.
+1401|⚖️|Planting forests will not fully offset these emissions.|Orman dikmek bu salımları tam olarak dengelemeyecek.
+1402|✋|Most residents oppose the construction of a new airport.|Sakinlerin çoğu yeni bir havaalanı inşasına karşı çıkıyor.
+1403|⚙️|New software helps farmers optimize their use of water.|Yeni yazılım çiftçilerin su kullanımını en uygun hâle getirmesine yardımcı olur.
+1404|🌱|Many folk tales originate in Central Asia.|Pek çok halk masalı Orta Asya'dan kaynaklanır.
+1405|📝|In the first chapter, the authors outline the history of the region.|Yazarlar ilk bölümde bölgenin tarihini ana hatlarıyla anlatır.
+1406|👥|Women now outnumber men at many universities.|Artık pek çok üniversitede kadınlar sayıca erkeklerden fazladır.
+1407|⚖️|For most patients, the benefits outweigh the risks.|Çoğu hasta için faydalar risklerden ağır basar.
+1408|🧗|With proper treatment, most patients overcome the disease.|Doğru tedaviyle hastaların çoğu hastalığın üstesinden gelir.
+1409|📊|People tend to overestimate their own abilities.|İnsanlar kendi yeteneklerini olduğundan fazla tahmin etme eğilimindedir.
+1410|🔁|The duties of the two departments often overlap.|İki bölümün görevleri sıklıkla örtüşür.
+1411|🙈|It is easy to overlook small errors in a long text.|Uzun bir metinde küçük hataları gözden kaçırmak kolaydır.
+1412|🌊|Too much information can overwhelm the reader.|Çok fazla bilgi okuru bunaltabilir.
+1413|👁️|Cats perceive movement better than colour.|Kediler hareketi renkten daha iyi algılar.
+1414|🎭|The surgeon will perform the operation tomorrow morning.|Cerrah ameliyatı yarın sabah gerçekleştirecek.
+1415|🗣️|The campaign aims to persuade smokers to quit.|Kampanya sigara içenleri bırakmaya ikna etmeyi amaçlıyor.
+1416|📎|Please send us all documents that pertain to the case.|Lütfen davayla ilgili tüm belgeleri bize gönderin.
+1417|🌫️|A sense of fear seemed to pervade the whole city.|Bir korku hissi bütün şehri sarmış gibiydi.
+1418|⚠️|Plastic bags pose a serious threat to sea animals.|Plastik poşetler deniz hayvanları için ciddi bir tehdit oluşturur.
+1419|🗝️|Only a few countries possess nuclear weapons.|Yalnızca birkaç ülke nükleer silaha sahiptir.
+1420|📅|The organisers had to postpone the match because of the storm.|Organizatörler fırtına nedeniyle maçı ertelemek zorunda kaldı.
+1421|⏮️|Small tremors often precede a major earthquake.|Küçük sarsıntılar çoğu zaman büyük bir depremden önce gelir.
+1422|🔮|No one can predict the future with certainty.|Hiç kimse geleceği kesin olarak tahmin edemez.
+1423|👑|Pine trees predominate in the northern forests.|Kuzey ormanlarında çam ağaçları baskındır.
+1424|💊|Doctors should not prescribe antibiotics for a common cold.|Doktorlar basit soğuk algınlığı için antibiyotik yazmamalıdır.
+1425|🤔|Historians presume that the letter was never sent.|Tarihçiler mektubun hiç gönderilmediğini varsayıyor.
+1426|🏆|In the end, common sense will prevail.|Sonunda sağduyu galip gelecek.
+1427|🛑|Washing your hands can prevent many infections.|Ellerinizi yıkamak pek çok enfeksiyonu önleyebilir.
+1428|➡️|The project can proceed once the permit has been issued.|İzin verildikten sonra proje ilerleyebilir.
+1429|📯|The rebels planned to proclaim a new republic.|İsyancılar yeni bir cumhuriyet ilan etmeyi planladı.
+1430|⏳|Modern treatments can prolong the lives of cancer patients.|Modern tedaviler kanser hastalarının yaşamını uzatabilir.
+1431|👉|The scandal may prompt the minister to resign.|Skandal bakanı istifa etmeye itebilir.
+1432|🌿|Gardeners propagate roses by cutting small branches.|Bahçıvanlar küçük dallar keserek gül çoğaltır.
+1433|💡|The scientists propose a new model of the early universe.|Bilim insanları erken evren için yeni bir model öneriyor.
+1434|💰|Businesses prosper when the economy is stable.|Ekonomi istikrarlı olduğunda işletmeler gelişir.
+1435|🛡️|Strict laws are needed to protect endangered species.|Nesli tükenmekte olan türleri korumak için katı yasalar gereklidir.
+1436|📰|The journal will publish the article in its next issue.|Dergi makaleyi bir sonraki sayısında yayımlayacak.
+1437|🏃|She left her job to pursue a career in science.|Bilimde kariyer yapmak için işinden ayrıldı.
+1438|🔢|It is hard to quantify the value of friendship.|Arkadaşlığın değerini ölçmek zordur.
+1439|✍️|Several countries refused to ratify the treaty.|Birkaç ülke antlaşmayı onaylamayı reddetti.
+1440|⚗️|Some metals react violently with water.|Bazı metaller suyla şiddetli tepkimeye girer.
+1441|🧠|Most adults cannot recall events from their first two years.|Yetişkinlerin çoğu ilk iki yılındaki olayları hatırlayamaz.
+1442|🌊|The flood waters finally began to recede.|Sel suları sonunda çekilmeye başladı.
+1443|💪|It may take months to recover from a serious illness.|Ciddi bir hastalıktan iyileşmek aylar sürebilir.
+1444|🧑‍💼|Hospitals are struggling to recruit experienced nurses.|Hastaneler deneyimli hemşireleri işe almakta zorlanıyor.
+1445|✏️|The company promised to rectify the fault free of charge.|Şirket arızayı ücretsiz gidermeye söz verdi.
+1446|📉|Wearing a helmet can reduce the risk of head injury.|Kask takmak kafa yaralanması riskini azaltabilir.
+1447|⚗️|Researchers continue to refine the method.|Araştırmacılar yöntemi iyileştirmeye devam ediyor.
+1448|🪞|Snow and ice reflect most of the sunlight that reaches them.|Kar ve buz kendilerine ulaşan güneş ışığının çoğunu yansıtır.
+1449|🤐|Passengers are asked to refrain from smoking.|Yolculardan sigara içmekten kaçınmaları istenir.
+1450|❌|No one has been able to refute his argument.|Hiç kimse onun savını çürütemedi.
+1451|🔄|After the accident, it took her a year to regain her strength.|Kazadan sonra gücünü yeniden kazanması bir yıl sürdü.
+1452|🎚️|Hormones regulate the growth of the body.|Hormonlar vücudun büyümesini düzenler.
+1453|🧱|These findings reinforce the view that diet matters.|Bu bulgular beslenmenin önemli olduğu görüşünü güçlendiriyor.
+1454|🙅|The body may reject a transplanted organ.|Vücut nakledilen bir organı reddedebilir.
+1455|🕊️|Forests release large amounts of water into the air.|Ormanlar havaya büyük miktarda su salar.
+1456|😌|This cream will relieve the pain for several hours.|Bu krem ağrıyı birkaç saat hafifletecek.
+1457|🚚|Rising sea levels may force whole villages to relocate.|Yükselen deniz seviyesi bütün köyleri yer değiştirmeye zorlayabilir.
+1458|🤝|Bats rely on sound to find their way in the dark.|Yarasalar karanlıkta yollarını bulmak için sese güvenir.
+1459|⏸️|Many questions about the disease remain unanswered.|Hastalıkla ilgili pek çok soru yanıtsız kalmaktadır.
+1460|🎨|One mistake could render the whole experiment useless.|Tek bir hata bütün deneyi işe yaramaz kılabilir.
+1461|🔄|You must renew your passport every ten years.|Pasaportunuzu on yılda bir yenilemelisiniz.
+1462|🔁|Machines may never completely replace human teachers.|Makineler insan öğretmenlerin yerini asla tamamen alamayabilir.
+1463|🫗|Heavy rains helped to replenish the empty reservoirs.|Şiddetli yağmurlar boş su depolarının yeniden dolmasına yardımcı oldu.
+1464|📑|Other laboratories were unable to replicate the results.|Diğer laboratuvarlar sonuçları tekrarlayamadı.
+1465|🏳️|The colours on the flag represent the country's history.|Bayraktaki renkler ülkenin tarihini temsil eder.
+1466|🐇|Rabbits reproduce much faster than most mammals.|Tavşanlar çoğu memeliden çok daha hızlı ürer.
+1467|📋|Large animals require enormous amounts of food.|Büyük hayvanlar muazzam miktarda yiyecek gerektirir.
+1468|👯|The two sisters resemble each other closely.|İki kız kardeş birbirine çok benzer.
+1469|📤|The president had to resign after the scandal.|Başkan skandalın ardından istifa etmek zorunda kaldı.
+1470|🛡️|Some bacteria can resist even the strongest antibiotics.|Bazı bakteriler en güçlü antibiyotiklere bile direnebilir.
+1471|🔑|The leaders met to resolve the border dispute.|Liderler sınır anlaşmazlığını çözmek için bir araya geldi.
+1472|🪢|The central bank acted to restrain inflation.|Merkez bankası enflasyonu dizginlemek için harekete geçti.
+1473|🧲|Clay soils retain water longer than sandy ones.|Killi topraklar suyu kumlu olanlardan daha uzun süre tutar.
+1474|🏖️|Most teachers retire at the age of sixty-five.|Öğretmenlerin çoğu altmış beş yaşında emekli olur.
+1475|💾|The police were able to retrieve the stolen data.|Polis çalınan verileri geri almayı başardı.
+1476|🎁|X-rays reveal details that the eye cannot see.|Röntgen, gözün göremediği ayrıntıları ortaya çıkarır.
+1477|⚡|The new railway helped to revive the local economy.|Yeni demiryolu yerel ekonomiyi canlandırmaya yardımcı oldu.
+1478|🏅|The firm decided to reward workers who saved energy.|Firma enerji tasarrufu yapan işçileri ödüllendirmeye karar verdi.
+1479|😊|The answer did not satisfy the members of the committee.|Yanıt komite üyelerini tatmin etmedi.
+1480|🌾|In the past, farmers used to scatter seeds by hand.|Geçmişte çiftçiler tohumları elle saçardı.
+1481|🔬|Auditors will scrutinize every detail of the accounts.|Denetçiler hesapların her ayrıntısını inceleyecek.
+1482|✊|The rebels tried to seize control of the capital.|İsyancılar başkentin kontrolünü ele geçirmeye çalıştı.
+1483|☑️|Computers randomly select the numbers for the lottery.|Bilgisayarlar piyango numaralarını rastgele seçer.
+1484|🏘️|Many immigrants chose to settle near the coast.|Pek çok göçmen kıyıya yakın yerleşmeyi tercih etti.
+1485|🏺|Childhood experiences shape our personality.|Çocukluk deneyimleri kişiliğimizi şekillendirir.
+1486|🍂|Most of these trees shed their leaves in autumn.|Bu ağaçların çoğu sonbaharda yapraklarını döker.
+1487|🔣|Dark clouds usually signify that rain is coming.|Koyu bulutlar genellikle yağmurun geldiği anlamına gelir.
+1488|🕹️|Pilots use machines that simulate real flight conditions.|Pilotlar gerçek uçuş koşullarını benzeten makineler kullanır.
+1489|🦅|House prices continued to soar despite the new tax.|Yeni vergiye rağmen ev fiyatları fırlamaya devam etti.
+1490|📌|The contract does not specify when the work must end.|Sözleşme işin ne zaman bitmesi gerektiğini belirtmiyor.
+1491|💭|Scientists can only speculate about how life began.|Bilim insanları yaşamın nasıl başladığı konusunda yalnızca tahmin yürütebilir.
+1492|⚡|Bright colours stimulate the brains of young babies.|Parlak renkler küçük bebeklerin beynini uyarır.
+1493|📜|The rules stipulate that all members must vote.|Kurallar tüm üyelerin oy kullanmasını şart koşar.
+1494|🏋️|Regular walking can strengthen the heart.|Düzenli yürüyüş kalbi güçlendirebilir.
+1495|🧗|Schools should strive to treat every child equally.|Okullar her çocuğa eşit davranmaya çabalamalıdır.
+1496|🏆|Only one in ten new restaurants will succeed.|On yeni restorandan yalnızca biri başarılı olacak.
+1497|🥀|Weak animals quickly succumb to disease in winter.|Zayıf hayvanlar kışın hastalığa hızla yenik düşer.
+1498|😣|Millions of people suffer from back pain.|Milyonlarca insan sırt ağrısından muzdariptir.
+1499|🥇|This year's exports are likely to surpass all expectations.|Bu yılki ihracatın tüm beklentileri aşması muhtemeldir.
+1500|⭕|High walls surround the old part of the city.|Yüksek duvarlar şehrin eski bölümünü çevreler.
+1501|🏝️|Few plants can survive without sunlight.|Çok az bitki güneş ışığı olmadan hayatta kalabilir.
+1502|♻️|The planet cannot sustain such rapid population growth.|Gezegen bu kadar hızlı nüfus artışını sürdüremez.
+1503|🏈|The city must tackle its traffic problem urgently.|Şehir trafik sorununu acilen ele almalıdır.
+1504|⏹️|Either side may terminate the contract at any time.|Taraflardan her biri sözleşmeyi istediği zaman sona erdirebilir.
+1505|🌵|Certain bacteria thrive in very hot water.|Bazı bakteriler çok sıcak suda gelişir.
+1506|😤|Some patients cannot tolerate strong medicines.|Bazı hastalar güçlü ilaçları tolere edemez.
+1507|👣|Scientists used DNA to trace the origin of the virus.|Bilim insanları virüsün kökeninin izini sürmek için DNA kullandı.
+1508|🔁|The bank will transfer the money within two days.|Banka parayı iki gün içinde aktaracak.
+1509|📡|Mosquitoes transmit several dangerous diseases.|Sivrisinekler birkaç tehlikeli hastalığı bulaştırır.
+1510|📉|We should not underestimate the power of music.|Müziğin gücünü hafife almamalıyız.
+1511|⛏️|Constant criticism can undermine a child's confidence.|Sürekli eleştiri bir çocuğun özgüvenini zayıflatabilir.
+1512|💼|The museum agreed to undertake the restoration work.|Müze restorasyon işini üstlenmeyi kabul etti.
+1513|🔗|The new leader hoped to unify the divided nation.|Yeni lider bölünmüş ulusu birleştirmeyi umuyordu.
+1514|⚖️|Judges have a duty to uphold the law.|Hâkimlerin yasayı koruma görevi vardır.
+1515|🛠️|Modern farms utilize satellites to monitor crops.|Modern çiftlikler ekinleri izlemek için uydulardan yararlanır.
+1516|💨|If nothing is done, these glaciers will vanish by 2050.|Hiçbir şey yapılmazsa bu buzullar 2050'ye kadar yok olacak.
+1517|🎨|Wedding customs vary from region to region.|Düğün gelenekleri bölgeden bölgeye değişir.
+1518|✔️|Journalists must verify information before publishing it.|Gazeteciler bilgiyi yayımlamadan önce doğrulamalıdır.
+1519|🚫|Companies that violate the law should be punished.|Yasayı ihlal eden şirketler cezalandırılmalıdır.
+1520|📉|Lack of exercise can weaken the muscles.|Egzersiz eksikliği kasları zayıflatabilir.
+1521|↩️|The general decided to withdraw his troops from the city.|General birliklerini şehirden geri çekmeye karar verdi.
+1522|🏯|The tower was built to withstand strong winds.|Kule güçlü rüzgârlara dayanacak şekilde inşa edildi.
+1523|🌾|These trees yield fruit twice a year.|Bu ağaçlar yılda iki kez meyve verir.
+1524|⚡|The abrupt change in temperature damaged the crops.|Sıcaklıktaki ani değişim ekinlere zarar verdi.
+1525|🤪|It would be absurd to blame teachers for every problem.|Her sorun için öğretmenleri suçlamak saçma olurdu.
+1526|🌽|Fish are abundant in the cold waters of the north.|Kuzeyin soğuk sularında balık boldur.
+1527|🎯|Accurate measurements are vital in chemistry.|Kimyada doğru ölçümler hayati önem taşır.
+1528|🔺|The region suffers from an acute shortage of water.|Bölge şiddetli bir su kıtlığı çekiyor.
+1529|👌|Not all children receive adequate nutrition.|Her çocuk yeterli beslenme alamıyor.
+1530|🏘️|The library is adjacent to the main building.|Kütüphane ana binaya bitişiktir.
+1531|💎|Affluent families can choose better schools for their children.|Varlıklı aileler çocukları için daha iyi okullar seçebilir.
+1532|❓|The wording of the law is ambiguous and confusing.|Yasanın ifadesi belirsiz ve kafa karıştırıcıdır.
+1533|🎯|The government has set an ambitious target for clean energy.|Hükümet temiz enerji için iddialı bir hedef belirledi.
+1534|🏛️|Ancient people used the stars to find their way.|Eski insanlar yollarını bulmak için yıldızları kullanırdı.
+1535|👀|The reason for the delay soon became apparent.|Gecikmenin nedeni kısa sürede belli oldu.
+1536|👔|Teachers should choose texts that are appropriate for the students' age.|Öğretmenler öğrencilerin yaşına uygun metinler seçmelidir.
+1537|📏|The approximate age of the skeleton is four thousand years.|İskeletin yaklaşık yaşı dört bin yıldır.
+1538|🎲|The choice of these three cities was completely arbitrary.|Bu üç şehrin seçimi tamamen rastgeleydi.
+1539|🏜️|Very few crops can grow in such an arid climate.|Böyle kurak bir iklimde çok az ürün yetişebilir.
+1540|🤖|Artificial light can disturb the sleep of animals.|Yapay ışık hayvanların uykusunu bozabilir.
+1541|📜|Experts proved that the manuscript was authentic.|Uzmanlar el yazmasının otantik olduğunu kanıtladı.
+1542|🛒|The vaccine is now available in most countries.|Aşı artık çoğu ülkede mevcuttur.
+1543|💡|Few users are aware of the dangers of sharing personal data.|Çok az kullanıcı kişisel veri paylaşmanın tehlikelerinin farkındadır.
+1544|🌿|Some insects are beneficial to farmers because they eat pests.|Bazı böcekler zararlıları yedikleri için çiftçilere faydalıdır.
+1545|🦑|Deep-sea fish often have a bizarre appearance.|Derin deniz balıkları çoğu zaman tuhaf bir görünüme sahiptir.
+1546|🔨|The victim was struck with a blunt object.|Kurban kör bir cisimle vurulmuştu.
+1547|⏱️|After a brief introduction, the professor showed a film.|Profesör kısa bir girişten sonra bir film gösterdi.
+1548|🦴|Bones become brittle as people grow older.|İnsanlar yaşlandıkça kemikler kırılgan hâle gelir.
+1549|💪|Some parrots are capable of learning hundreds of words.|Bazı papağanlar yüzlerce kelime öğrenebilir.
+1550|🚸|Investors have become more cautious since the crisis.|Yatırımcılar krizden bu yana daha temkinli hâle geldi.
+1551|🩺|Diabetes is a chronic disease that requires constant care.|Diyabet sürekli bakım gerektiren kronik bir hastalıktır.
+1552|🧵|A good essay presents a coherent argument.|İyi bir makale tutarlı bir sav sunar.
+1553|🔌|The new program is not compatible with older computers.|Yeni program eski bilgisayarlarla uyumlu değildir.
+1554|🎓|Patients deserve to be treated by competent doctors.|Hastalar yetkin doktorlarca tedavi edilmeyi hak eder.
+1555|🧠|The human brain is the most complex organ in the body.|İnsan beyni vücuttaki en karmaşık organdır.
+1556|📚|The book offers a comprehensive history of medicine.|Kitap tıbbın kapsamlı bir tarihini sunuyor.
+1557|❗|Education is compulsory until the age of sixteen.|Eğitim on altı yaşına kadar zorunludur.
+1558|💭|The doctors tried every conceivable treatment.|Doktorlar akla gelebilecek her tedaviyi denedi.
+1559|✂️|Scientific abstracts should be clear and concise.|Bilimsel özetler açık ve kısa olmalıdır.
+1560|✅|There is no conclusive proof that the theory is correct.|Teorinin doğru olduğuna dair kesin bir kanıt yoktur.
+1561|🧱|Young learners need concrete examples rather than abstract rules.|Küçük öğrenciler soyut kurallardan çok somut örneklere ihtiyaç duyar.
+1562|🔢|Prices fell for the third consecutive month.|Fiyatlar art arda üçüncü ay düştü.
+1563|📊|The storm caused considerable damage to the harbour.|Fırtına limanda hatırı sayılır hasara yol açtı.
+1564|🦚|The male bird has conspicuous red feathers.|Erkek kuşun göze çarpan kırmızı tüyleri vardır.
+1565|♾️|The laboratory is kept at a constant temperature.|Laboratuvar sabit bir sıcaklıkta tutulur.
+1566|🏙️|The gallery displays the works of contemporary artists.|Galeri çağdaş sanatçıların eserlerini sergiliyor.
+1567|↩️|Contrary to popular belief, bats are not blind.|Yaygın inanışın aksine yarasalar kör değildir.
+1568|💬|Animal testing remains a highly controversial issue.|Hayvan deneyleri son derece tartışmalı bir konu olmaya devam ediyor.
+1569|🏺|Many patients prefer conventional medicine to herbal remedies.|Pek çok hasta geleneksel tıbbı bitkisel çarelere tercih eder.
+1570|➕|The cumulative effect of small changes can be huge.|Küçük değişikliklerin birikimli etkisi çok büyük olabilir.
+1571|📅|The current system does not meet the needs of patients.|Mevcut sistem hastaların ihtiyaçlarını karşılamıyor.
+1572|🏁|The battle was a decisive moment in the war.|Muharebe, savaşın belirleyici bir anıydı.
+1573|🥕|Diets that are deficient in iron can cause tiredness.|Demir bakımından yetersiz beslenme yorgunluğa neden olabilir.
+1574|🎯|The fire was a deliberate attempt to destroy evidence.|Yangın kanıtları yok etmeye yönelik kasıtlı bir girişimdi.
+1575|🌲|Very little light reaches the ground in a dense forest.|Sık bir ormanda yere çok az ışık ulaşır.
+1576|🔗|Young birds are completely dependent on their parents.|Yavru kuşlar tamamen ebeveynlerine bağımlıdır.
+1577|☠️|Too much sugar is detrimental to health.|Çok fazla şeker sağlığa zararlıdır.
+1578|🕳️|The surface of the moon is devoid of life.|Ay'ın yüzeyi yaşamdan yoksundur.
+1579|🐜|Diligent students usually review their notes after class.|Çalışkan öğrenciler genellikle dersten sonra notlarını gözden geçirir.
+1580|🧩|The process can be divided into four discrete stages.|Süreç dört ayrı aşamaya bölünebilir.
+1581|🔀|The island has two distinct seasons.|Adanın iki belirgin mevsimi vardır.
+1582|🦓|The distinctive smell of the plant keeps insects away.|Bitkinin ayırt edici kokusu böcekleri uzak tutar.
+1583|🌈|Istanbul has always had a diverse population.|İstanbul'un her zaman çeşitlilik gösteren bir nüfusu olmuştur.
+1584|🏠|Domestic demand for steel has fallen sharply.|Çeliğe yönelik iç talep keskin biçimde düştü.
+1585|🦁|English is the dominant language of science.|İngilizce bilimin baskın dilidir.
+1586|⚡|Drastic measures were taken to stop the epidemic.|Salgını durdurmak için sert önlemler alındı.
+1587|🤨|The website sells medicines of dubious quality.|İnternet sitesi şüpheli kalitede ilaçlar satıyor.
+1588|🧱|Bronze is a hard and durable metal.|Bronz sert ve dayanıklı bir metaldir.
+1589|🌀|A city is a dynamic system that never stops changing.|Şehir, değişmeyi hiç bırakmayan dinamik bir sistemdir.
+1590|🤩|The children were eager to see the dinosaur bones.|Çocuklar dinozor kemiklerini görmeye hevesliydi.
+1591|💶|Small cars are more economical than large ones.|Küçük arabalar büyüklerden daha ekonomiktir.
+1592|💊|The treatment is effective only if it begins early.|Tedavi yalnızca erken başlarsa etkilidir.
+1593|⚙️|Efficient engines use less fuel and cause less pollution.|Verimli motorlar daha az yakıt kullanır ve daha az kirliliğe yol açar.
+1594|👵|Elderly people need more protection in cold weather.|Yaşlı insanların soğuk havada daha fazla korunmaya ihtiyacı vardır.
+1595|📝|Only citizens over eighteen are eligible to vote.|Yalnızca on sekiz yaşını geçmiş vatandaşlar oy kullanmaya uygundur.
+1596|🎓|The prize was awarded to an eminent historian.|Ödül seçkin bir tarihçiye verildi.
+1597|🔬|The theory is supported by a large body of empirical evidence.|Teori çok sayıda deneysel kanıtla destekleniyor.
+1598|🐼|The centre breeds endangered birds in safe conditions.|Merkez nesli tükenmekte olan kuşları güvenli koşullarda yetiştirir.
+1599|🌕|The disease destroyed the entire potato harvest.|Hastalık bütün patates hasadını yok etti.
+1600|🟰|One dog year is said to be equivalent to seven human years.|Bir köpek yılının yedi insan yılına eşdeğer olduğu söylenir.
+1601|❌|The newspaper apologised for the erroneous report.|Gazete hatalı haber için özür diledi.
+1602|🔑|Trust is essential in the relationship between doctor and patient.|Doktor ile hasta arasındaki ilişkide güven esastır.
+1603|🏁|Nobody could have predicted the eventual winner.|Nihai kazananı kimse tahmin edemezdi.
+1604|👁️|It is evident that the old system has failed.|Eski sistemin başarısız olduğu açıktır.
+1605|🌟|Exceptional students may finish the course in two years.|Olağanüstü öğrenciler bölümü iki yılda bitirebilir.
+1606|🍔|Excessive use of antibiotics creates resistant bacteria.|Aşırı antibiyotik kullanımı dirençli bakteriler oluşturur.
+1607|📢|The teacher gave explicit instructions before the exam.|Öğretmen sınavdan önce açık talimatlar verdi.
+1608|🗺️|The earthquake caused extensive damage in the city centre.|Deprem şehir merkezinde geniş çaplı hasara neden oldu.
+1609|🚪|External factors such as weather may influence the results.|Hava gibi dış etkenler sonuçları etkileyebilir.
+1610|🦖|Dinosaurs became extinct about sixty-six million years ago.|Dinozorların soyu yaklaşık altmış altı milyon yıl önce tükendi.
+1611|✨|The dancers showed extraordinary skill and strength.|Dansçılar olağanüstü beceri ve güç sergiledi.
+1612|☠️|The disease can be fatal if it is not treated in time.|Hastalık zamanında tedavi edilmezse ölümcül olabilir.
+1613|🌤️|Grapes grow best under favourable weather conditions.|Üzüm en iyi elverişli hava koşullarında yetişir.
+1614|🛠️|The plan is interesting, but it is not economically feasible.|Plan ilginç ama ekonomik olarak uygulanabilir değil.
+1615|⌛|The Earth's supply of fossil fuels is finite.|Dünya'nın fosil yakıt kaynağı sınırlıdır.
+1616|🤸|Employees prefer companies that offer flexible hours.|Çalışanlar esnek saatler sunan şirketleri tercih eder.
+1617|🔁|Frequent travel can be tiring for young children.|Sık seyahat küçük çocuklar için yorucu olabilir.
+1618|💎|The ring contains a genuine diamond.|Yüzük gerçek bir elmas içeriyor.
+1619|🌍|Global temperatures have risen since the last century.|Küresel sıcaklıklar geçen yüzyıldan beri yükselmiştir.
+1620|🪜|Doctors noticed a gradual improvement in her condition.|Doktorlar durumunda kademeli bir iyileşme fark etti.
+1621|☣️|The sun's harmful rays can damage the skin.|Güneşin zararlı ışınları cilde zarar verebilir.
+1622|⚠️|Workers must wear gloves when handling hazardous materials.|İşçiler tehlikeli maddelerle çalışırken eldiven takmalıdır.
+1623|😠|The soldiers entered a hostile country without a guide.|Askerler düşman bir ülkeye rehbersiz girdi.
+1624|💭|The teacher asked the class to discuss a hypothetical situation.|Öğretmen sınıftan varsayımsal bir durumu tartışmasını istedi.
+1625|👯|The two samples look identical under the microscope.|İki örnek mikroskop altında aynı görünüyor.
+1626|🌌|The immense size of the desert surprised the travellers.|Çölün muazzam büyüklüğü gezginleri şaşırttı.
+1627|⏰|Residents were told that a storm was imminent.|Sakinlere bir fırtınanın çok yakın olduğu söylendi.
+1628|💉|People who have had the disease are usually immune to it.|Hastalığı geçirenler genellikle ona karşı bağışıktır.
+1629|⚖️|A judge must remain impartial at all times.|Bir hâkim her zaman tarafsız kalmalıdır.
+1630|❗|It is imperative that the patient be operated on immediately.|Hastanın derhal ameliyat edilmesi şarttır.
+1631|🤫|There was an implicit threat in the general's words.|Generalin sözlerinde üstü kapalı bir tehdit vardı.
+1632|📉|Many old buildings have inadequate fire protection.|Pek çok eski binanın yangın koruması yetersizdir.
+1633|🧩|Their political views were completely incompatible.|Siyasi görüşleri tamamen bağdaşmazdı.
+1634|🔀|The witness gave inconsistent answers to the police.|Tanık polise tutarsız yanıtlar verdi.
+1635|🤯|The cheetah can run at an incredible speed.|Çita inanılmaz bir hızla koşabilir.
+1636|🔑|Water is an indispensable part of all living things.|Su tüm canlıların vazgeçilmez bir parçasıdır.
+1637|🦠|Measles is a highly infectious disease.|Kızamık son derece bulaşıcı bir hastalıktır.
+1638|👎|The company was accused of selling inferior goods.|Şirket düşük kaliteli mal satmakla suçlandı.
+1639|🧬|Every medical operation has certain inherent risks.|Her tıbbi operasyonun doğasında bazı riskler vardır.
+1640|👶|Some linguists believe that language ability is innate.|Bazı dil bilimciler dil yeteneğinin doğuştan olduğuna inanır.
+1641|💡|The firm won a prize for its innovative design.|Firma yenilikçi tasarımıyla ödül kazandı.
+1642|🪫|The trial was stopped because of insufficient evidence.|Dava, yetersiz kanıt nedeniyle durduruldu.
+1643|🏺|The vase was found intact after two thousand years.|Vazo iki bin yıl sonra sağlam bulundu.
+1644|🧩|Music is an integral part of every culture.|Müzik her kültürün ayrılmaz bir parçasıdır.
+1645|🌦️|Intermittent rain is expected throughout the day.|Gün boyunca aralıklı yağmur bekleniyor.
+1646|🕸️|The walls are covered with intricate patterns.|Duvarlar girift desenlerle kaplıdır.
+1647|💎|Gold has little intrinsic use, yet people value it highly.|Altının öz kullanım değeri azdır, yine de insanlar ona çok değer verir.
+1648|💎|The old diaries are an invaluable source for historians.|Eski günlükler tarihçiler için paha biçilmez bir kaynaktır.
+1649|🚯|The judge rejected questions that were irrelevant to the case.|Hâkim davayla ilgisiz soruları reddetti.
+1650|🚫|Scientists fear that the damage may be irreversible.|Bilim insanları hasarın geri döndürülemez olabileceğinden korkuyor.
+1651|📜|The people no longer saw him as their legitimate ruler.|Halk artık onu meşru hükümdarı olarak görmüyordu.
+1652|☠️|A lethal dose of the poison acts within minutes.|Zehrin ölümcül bir dozu dakikalar içinde etki eder.
+1653|💰|The trade in spices was once extremely lucrative.|Baharat ticareti bir zamanlar son derece kârlıydı.
+1654|❗|The use of seat belts is mandatory in all vehicles.|Emniyet kemeri kullanımı tüm araçlarda zorunludur.
+1655|📏|The new rules had only a marginal effect on prices.|Yeni kuralların fiyatlar üzerinde yalnızca önemsiz bir etkisi oldu.
+1656|☝️|A mere two percent of the population owns most of the land.|Nüfusun yalnızca yüzde ikisi toprağın çoğuna sahiptir.
+1657|🔽|The building suffered minimal damage in the fire.|Bina yangında çok az hasar gördü.
+1658|🌡️|Moderate exercise is better than no exercise at all.|Orta düzeyde egzersiz hiç egzersiz yapmamaktan iyidir.
+1659|🙂|The family lived in a modest house near the port.|Aile limana yakın mütevazı bir evde yaşıyordu.
+1660|🐣|It would be naive to expect an immediate solution.|Hemen bir çözüm beklemek saflık olurdu.
+1661|🔬|The difference between the two groups was negligible.|İki grup arasındaki fark ihmal edilebilir düzeydeydi.
+1662|🏳️|Switzerland remained neutral during both world wars.|İsviçre her iki dünya savaşında da tarafsız kaldı.
+1663|⭐|The most notable feature of the city is its old bridge.|Şehrin en dikkate değer özelliği eski köprüsüdür.
+1664|🔢|Numerous studies have shown that reading reduces stress.|Çok sayıda çalışma okumanın stresi azalttığını göstermiştir.
+1665|📼|Many machines become obsolete within a few years.|Pek çok makine birkaç yıl içinde eskimiş hâle gelir.
+1666|👀|The benefits of clean air are obvious to everyone.|Temiz havanın faydaları herkes için açıktır.
+1667|🎯|Seeds need optimal conditions in order to grow.|Tohumların büyümek için en uygun koşullara ihtiyacı vardır.
+1668|🧍|The novel describes the lives of ordinary people.|Roman sıradan insanların yaşamlarını anlatır.
+1669|🌊|There is overwhelming evidence that the climate is changing.|İklimin değiştiğine dair ezici kanıtlar vardır.
+1670|🔝|In aviation, safety is of paramount importance.|Havacılıkta güvenlik en büyük öneme sahiptir.
+1671|🌓|The treatment led to only a partial recovery.|Tedavi yalnızca kısmi bir iyileşme sağladı.
+1672|🤔|The cheese has a peculiar taste that some people dislike.|Peynirin bazı insanların sevmediği kendine özgü bir tadı vardır.
+1673|🔁|A persistent cough may be a sign of a serious disease.|Geçmeyen bir öksürük ciddi bir hastalığın belirtisi olabilir.
+1674|🤓|The scientist offered a plausible explanation for the results.|Bilim insanı sonuçlar için akla yatkın bir açıklama sundu.
+1675|🔋|Engineers identified several potential problems in the design.|Mühendisler tasarımda birkaç olası sorun belirledi.
+1676|🧰|The course combines theory with practical experience.|Ders teoriyi pratik deneyimle birleştirir.
+1677|📐|The precise cause of the accident is still unknown.|Kazanın kesin nedeni hâlâ bilinmiyor.
+1678|👑|Agriculture is the predominant activity in the region.|Tarım bölgedeki ağır basan faaliyettir.
+1679|1️⃣|Preliminary results suggest that the vaccine works.|Ön sonuçlar aşının işe yaradığını düşündürüyor.
+1680|⏰|Smoking is a major cause of premature death.|Sigara erken ölümün başlıca nedenlerinden biridir.
+1681|🌐|Malaria is still prevalent in many tropical countries.|Sıtma pek çok tropikal ülkede hâlâ yaygındır.
+1682|⏮️|The new law is stricter than the previous one.|Yeni yasa öncekinden daha katıdır.
+1683|⏪|All equipment must be cleaned prior to use.|Tüm ekipman kullanımdan önce temizlenmelidir.
+1684|💹|The airline became profitable after ten difficult years.|Havayolu şirketi on zor yılın ardından kârlı hâle geldi.
+1685|🌊|The invention of printing had a profound effect on society.|Matbaanın icadı toplum üzerinde derin bir etki yaptı.
+1686|⏳|Prolonged exposure to noise can cause hearing loss.|Gürültüye uzun süre maruz kalmak işitme kaybına neden olabilir.
+1687|⭐|She was a prominent figure in the women's movement.|Kadın hareketinin önde gelen bir ismiydi.
+1688|↘️|The coastal area is prone to flooding in winter.|Kıyı bölgesi kışın su baskınına eğilimlidir.
+1689|🏦|The town grew prosperous through the silk trade.|Kasaba ipek ticareti sayesinde zenginleşti.
+1690|🔄|The crisis led to a radical change in economic policy.|Kriz ekonomi politikasında köklü bir değişikliğe yol açtı.
+1691|🎲|The participants were divided into two random groups.|Katılımcılar rastgele iki gruba ayrıldı.
+1692|⚡|The rapid spread of the virus surprised even the experts.|Virüsün hızlı yayılması uzmanları bile şaşırttı.
+1693|🧠|Fear can prevent people from making rational decisions.|Korku insanların mantıklı kararlar almasını engelleyebilir.
+1694|🗑️|New technology has made many jobs redundant.|Yeni teknoloji pek çok işi gereksiz hâle getirdi.
+1695|🌟|The patient made a remarkable recovery.|Hasta dikkate değer bir iyileşme gösterdi.
+1696|🏔️|Doctors rarely visit the remote villages of the north.|Doktorlar kuzeyin ücra köylerini nadiren ziyaret eder.
+1697|♻️|Wind is one of the cheapest forms of renewable energy.|Rüzgâr yenilenebilir enerjinin en ucuz biçimlerinden biridir.
+1698|🌱|Children are often more resilient than adults expect.|Çocuklar çoğu zaman yetişkinlerin beklediğinden daha dirençlidir.
+1699|🧱|The rigid structure of the company prevented change.|Şirketin katı yapısı değişimi engelledi.
+1700|🔬|New medicines must pass rigorous tests before they are sold.|Yeni ilaçlar satılmadan önce titiz testlerden geçmelidir.

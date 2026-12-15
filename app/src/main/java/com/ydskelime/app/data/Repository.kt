@@ -1,0 +1,426 @@
+package com.ydskelime.app.data
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Matrix
+import android.media.ExifInterface
+import android.net.Uri
+import androidx.room.withTransaction
+import com.ydskelime.app.domain.Answer
+import com.ydskelime.app.domain.Grouping
+import com.ydskelime.app.domain.QuizKind
+import com.ydskelime.app.domain.StudyGate
+import com.ydskelime.app.domain.StudyProgress
+import com.ydskelime.app.domain.StudyRules
+import com.ydskelime.app.domain.Word
+import com.ydskelime.app.domain.WordKeys
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.UUID
+
+data class Stats(
+    val learned: Int,
+    val studied: Int,
+    val completedStudies: Int,
+    val totalAnswered: Int,
+    val totalCorrect: Int,
+    val reviewListSize: Int,
+    val totalWords: Int,
+) {
+    val accuracy: Double get() = if (totalAnswered == 0) 0.0 else totalCorrect.toDouble() / totalAnswered
+}
+
+/** Tekrar bölümünün üç listesi. */
+data class ReviewLists(
+    val stuck: List<Word> = emptyList(),
+    val favorite: List<Word> = emptyList(),
+    val wrong: List<Word> = emptyList(),
+)
+
+data class StudyStatus(
+    val progress: StudyProgress = StudyProgress(),
+    val gate: StudyGate = StudyGate.OPEN,
+    /** Kullanıcı çalışmaları için engel ("tüm kelimeler çalışıldı" burada engel değildir). */
+    val userGate: StudyGate = StudyGate.OPEN,
+)
+
+sealed interface SaveResult {
+    data class Saved(val id: Int) : SaveResult
+    data class Duplicate(val existing: Word) : SaveResult
+    data object MissingFields : SaveResult
+}
+
+class Repository(
+    private val context: Context,
+    private val db: AppDatabase,
+    /** Bir çalışmadaki kelime sayısı (ayar). */
+    val studySize: Flow<Int> = flowOf(Grouping.DEFAULT_SIZE),
+    private val today: () -> String = { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()) },
+) {
+    private val words = db.words()
+    private val state = db.state()
+    private val studies = db.userStudies()
+    private val initLock = Mutex()
+    @Volatile private var initialized = false
+    @Volatile private var poolCache: List<Word>? = null
+    private val day = MutableStateFlow(today())
+
+    /**
+     * İlk açılışta words.json'u Room'a aktarır; uygulama güncellendiyse yeni içeriği mevcut
+     * ilerlemeyi bozmadan birleştirir. Ardından günün ilk açılışını işler.
+     */
+    suspend fun ensureInitialized() {
+        initLock.withLock {
+            if (!initialized) {
+                withContext(Dispatchers.IO) { syncContent() }
+                alignGroups()
+                initialized = true
+            }
+        }
+        onAppOpened()
+    }
+
+    private suspend fun syncContent() {
+        val st = state.get()
+        if (st != null && st.contentVersion >= WordImporter.CONTENT_VERSION && words.count() > 0) return
+        val raw = WordImporter.parse(WordImporter.readAsset(context))
+        val size = studySize.first()
+        db.withTransaction {
+            val current = state.get() ?: AppStateEntity()
+            val plan = ContentSync.plan(words.all(), raw, current.nextGroup, size)
+            words.insertAll(plan.words)
+            state.put(current.copy(groupCount = plan.groupCount, contentVersion = WordImporter.CONTENT_VERSION))
+        }
+        poolCache = null
+    }
+
+    /** Ayarlar'da kelime sayısı değişince çağrılır. */
+    suspend fun applyStudySize() {
+        ensureInitialized()
+        alignGroups()
+    }
+
+    /** Sıradaki gruplar ayardaki kelime sayısına uymuyorsa yeniden böler. */
+    private suspend fun alignGroups() {
+        val size = studySize.first()
+        db.withTransaction {
+            val st = state.get() ?: return@withTransaction
+            val next = aligned(st, size)
+            if (next != st) state.put(next)
+        }
+    }
+
+    /**
+     * Çalışılmamış havuz kelimeleri [AppStateEntity.nextGroup]'tan başlayarak [size]'lık gruplarda değilse yeniden
+     * gruplar. Çalışılmış kelimelere ve zorunlu tekrarı bekleyen gruplara dokunmaz.
+     */
+    private suspend fun aligned(st: AppStateEntity, size: Int): AppStateEntity {
+        val open = words.openPool()
+        val groups = Grouping.intoGroups(ContentSync.byFrequency(open), size)
+        val pos = Grouping.assignments(groups)
+        val moved = open.mapNotNull { w ->
+            val (g, p) = pos.getValue(w.id)
+            w.copy(groupIndex = st.nextGroup + g, position = p).takeIf { it != w }
+        }
+        if (moved.isNotEmpty()) words.insertAll(moved)
+        return st.copy(groupCount = st.nextGroup + groups.size)
+    }
+
+    /** Uygulama her öne geldiğinde çağrılır; gün değiştiyse günlük kilit yeniden hesaplanır. */
+    suspend fun onAppOpened() {
+        val now = today()
+        db.withTransaction {
+            val st = state.get() ?: return@withTransaction
+            // Günün ilk açılışında çalışılmış kelime yoksa o gün hızlı tekrar istenmez.
+            if (st.lastDailyReview != now && words.studiedIds().isEmpty()) state.put(st.copy(lastDailyReview = now))
+        }
+        day.value = now
+    }
+
+    suspend fun pool(): List<Word> = poolCache ?: words.all().map { it.toDomain() }
+        .sortedBy { it.id }.also { poolCache = it }
+
+    fun statusFlow(): Flow<StudyStatus> =
+        combine(state.flow(), words.studiedCountFlow(), day) { st, studied, d -> status(st, studied, d) }
+
+    suspend fun status(): StudyStatus = status(state.get(), words.studiedIds().size, today())
+
+    private fun status(st: AppStateEntity?, studied: Int, d: String): StudyStatus {
+        val s = st ?: AppStateEntity()
+        val p = s.toProgress()
+        val daily = StudyRules.dailyReviewRequired(d, s.lastDailyReview, studied)
+        return StudyStatus(p, StudyRules.gate(p, daily), StudyRules.gate(p, daily, userStudy = true))
+    }
+
+    fun reviewListsFlow(): Flow<ReviewLists> =
+        combine(words.stuckFlow(), words.favoriteFlow(), words.reviewListFlow()) { s, f, w ->
+            ReviewLists(s.map { it.toDomain() }, f.map { it.toDomain() }, w.map { it.toDomain() })
+        }
+
+    /** Bütün havuz (hazır + kullanıcının kelimeleri), güncel ilerlemesiyle. */
+    fun allWordsFlow(): Flow<List<Word>> =
+        words.allFlow().map { l -> l.map { it.toDomain() } }.flowOn(Dispatchers.Default)
+
+    fun wordFlow(id: Int): Flow<Word?> = words.byIdFlow(id).map { it?.toDomain() }
+
+    suspend fun setFavorite(id: Int, on: Boolean) = words.setFavorite(id, on)
+    suspend fun setStuck(id: Int, on: Boolean) = words.setStuck(id, on)
+
+    fun statsFlow(): Flow<Stats> = combine(
+        words.learnedCountFlow(), words.studiedCountFlow(), state.flow(), words.reviewListFlow(),
+        words.countFlow(),
+    ) { learned, studied, st, review, total ->
+        val s = st ?: AppStateEntity()
+        Stats(learned, studied, s.completedStudies, s.totalAnswered, s.totalCorrect, review.size, total)
+    }
+
+    // ---------------------------------------------------------------- oturum kelimeleri
+
+    suspend fun nextStudyWords(): Pair<Int, List<Word>>? {
+        alignGroups()
+        val s = status()
+        if (s.gate != StudyGate.OPEN) return null
+        return s.progress.nextGroup to words.group(s.progress.nextGroup).map { it.toDomain() }
+    }
+
+    suspend fun nextUserStudyWords(studyId: Long): List<Word>? {
+        if (status().userGate != StudyGate.OPEN) return null
+        return studies.nextWords(studyId, studySize.first()).map { it.toDomain() }
+    }
+
+    /** Kullanıcı çalışmasında henüz çalışılmamış kelime sayısı. */
+    suspend fun openInUserStudy(studyId: Long): Int = studies.openCount(studyId)
+
+    suspend fun mandatoryReviewWords(): List<Word> {
+        val p = status().progress
+        return (words.groups(p.pendingGroups).map { it.toDomain() } + byIds(p.pendingUserWords)).distinctBy { it.id }
+    }
+
+    suspend fun studiedWordIds(): List<Int> = words.studiedIds()
+    suspend fun reviewListIds(): Set<Int> = words.reviewListIds().toSet()
+
+    suspend fun byIds(ids: List<Int>): List<Word> {
+        val map = ids.chunked(500).flatMap { words.byIds(it) }.associateBy { it.id }
+        return ids.mapNotNull { map[it]?.toDomain() }
+    }
+
+    /**
+     * Quiz sonucunu kaydeder ve kurallara göre ilerlemeyi günceller. Tek transaction.
+     * [studiedIds]: çalışmanın kelimeleri; verilmezse cevaplanan kelimelerdir. Grup numarasından okunmaz, çünkü
+     * kelime sayısı ayarı çalışma sürerken değişmiş olabilir.
+     */
+    suspend fun finishQuiz(
+        kind: QuizKind,
+        group: Int?,
+        answers: List<Answer>,
+        wrongIds: List<Int>,
+        userStudyId: Long? = null,
+        studiedIds: List<Int> = answers.map { it.wordId }.distinct(),
+    ) {
+        val size = studySize.first()
+        db.withTransaction {
+            val st = state.get() ?: AppStateEntity()
+            var progress = st.toProgress()
+            var lastDaily = st.lastDailyReview
+            val current = words.reviewListIds().toSet()
+
+            val newList = if (kind.isStudy) StudyRules.reviewListAfterStudy(current, answers)
+            else StudyRules.reviewListAfterReview(current, answers)
+            when (kind) {
+                QuizKind.STUDY -> {
+                    words.markStudiedAs(requireNotNull(group), studiedIds)
+                    progress = StudyRules.onStudyCompleted(progress, group)
+                }
+                QuizKind.USER_STUDY -> {
+                    words.markStudied(studiedIds)
+                    words.leaveGroups(progress.nextGroup, studiedIds)
+                    studies.markDone(requireNotNull(userStudyId), studiedIds)
+                    progress = StudyRules.onUserStudyCompleted(progress, studiedIds)
+                }
+                QuizKind.MANDATORY_REVIEW -> progress = StudyRules.onMandatoryReviewCompleted(progress)
+                QuizKind.DAILY_REVIEW -> lastDaily = today()
+                else -> Unit
+            }
+            words.clearReviewList()
+            newList.toList().chunked(500).forEach { words.markInReviewList(it) }
+            answers.forEach { if (it.correct) words.incCorrect(it.wordId) else words.incWrong(it.wordId) }
+
+            val next = st.withProgress(progress).copy(
+                totalAnswered = st.totalAnswered + answers.size,
+                totalCorrect = st.totalCorrect + answers.count { it.correct },
+                lastDailyReview = lastDaily,
+            )
+            state.put(if (kind.isStudy) aligned(next, size) else next)
+            db.results().insert(
+                QuizResultEntity(
+                    kind = kind.name,
+                    finishedAt = System.currentTimeMillis(),
+                    correct = answers.count { it.correct },
+                    wrong = answers.count { !it.correct },
+                    wrongWordIds = wrongIds.joinToString(","),
+                )
+            )
+        }
+    }
+
+    /**
+     * "Çalışmaları sıfırla": çalışmalar, quiz sonuçları, üç liste, istatistikler ve kilit sayaçları temizlenir.
+     * Kelime havuzu kalır ve sıklık sırasıyla yeniden gruplanır. Kullanıcının kelimeleri ve çalışma sayfaları
+     * yalnızca [deleteUserWords] true ise silinir; kalırlarsa sayfalar "çalışılmadı" durumuna döner.
+     */
+    suspend fun resetProgress(deleteUserWords: Boolean) {
+        ensureInitialized()
+        val size = studySize.first()
+        val images = db.withTransaction {
+            val mine = if (deleteUserWords) words.all().filter { it.isUser } else emptyList()
+            words.clearProgress()
+            db.results().deleteAll()
+            studies.clearDone()
+            if (deleteUserWords) {
+                words.deleteAllUserWords()
+                studies.deleteAllWords()
+                studies.deleteAll()
+            }
+            state.put(
+                aligned(AppStateEntity(contentVersion = WordImporter.CONTENT_VERSION, lastDailyReview = today()), size)
+            )
+            mine.mapNotNull { it.imageFile }
+        }
+        images.forEach { deleteImage(it) }
+        poolCache = null
+    }
+
+    // ---------------------------------------------------------------- kullanıcı kelimeleri
+
+    fun userWordsFlow(): Flow<List<Word>> = words.userWordsFlow().map { l -> l.map { it.toDomain() } }
+
+    /** [id] null ise yeni kelime ekler, değilse o kullanıcı kelimesini günceller. */
+    suspend fun saveUserWord(
+        id: Int?, word: String, turkish: String, example: String, imagePath: String?,
+        pronunciation: String = "",
+    ): SaveResult {
+        val w = word.trim().replace(Regex("\\s+"), " ")
+        val tr = turkish.trim()
+        val ex = example.trim()
+        if (w.isEmpty() || tr.isEmpty()) return SaveResult.MissingFields
+        var oldImage: String? = null
+        val result = db.withTransaction {
+            val all = words.all()
+            WordKeys.findDuplicate(w, all.map { it.toDomain() }, exceptId = id)
+                ?.let { return@withTransaction SaveResult.Duplicate(it) }
+            val old = id?.let { i -> all.firstOrNull { it.id == i && it.isUser } }
+            val entity = (old ?: WordEntity(
+                id = maxOf(WordEntity.FIRST_USER_ID, (words.maxUserId() ?: 0) + 1),
+                word = w, turkish = tr, pronunciation = "", exampleEn = "", exampleTr = "", answerForm = "",
+                imageFile = null, emoji = null, needsReview = false,
+                groupIndex = WordEntity.NO_GROUP, position = 0, isUser = true,
+            )).copy(
+                word = w, turkish = tr, pronunciation = pronunciation.trim(), exampleEn = ex,
+                answerForm = WordKeys.answerFormIn(ex, w), imageFile = imagePath,
+            )
+            if (old != null) {
+                oldImage = old.imageFile.takeIf { it != imagePath }
+                words.update(entity)
+            } else {
+                words.insert(entity)
+            }
+            SaveResult.Saved(entity.id)
+        }
+        oldImage?.let { deleteImage(it) }
+        if (result is SaveResult.Saved) poolCache = null
+        return result
+    }
+
+    suspend fun deleteUserWord(id: Int) {
+        val image = words.byIds(listOf(id)).firstOrNull { it.isUser }?.imageFile
+        db.withTransaction {
+            words.deleteUserWord(id)
+            studies.removeWord(id)
+            state.get()?.let { state.put(it.withProgress(StudyRules.onUserWordDeleted(it.toProgress(), id))) }
+        }
+        image?.let { deleteImage(it) }
+        poolCache = null
+    }
+
+    /** Galeriden seçilen görseli küçültüp uygulamanın kendi klasörüne kopyalar; okunamazsa null. */
+    suspend fun importImage(uri: Uri): String? = withContext(Dispatchers.IO) {
+        runCatching {
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
+            var sample = 1
+            while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= MAX_IMAGE_PX) sample *= 2
+            val decoded = context.contentResolver.openInputStream(uri)?.use {
+                BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample })
+            } ?: return@runCatching null
+            val bitmap = upright(decoded, uri)
+            val file = File(imageDir().apply { mkdirs() }, "${UUID.randomUUID()}.jpg")
+            file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.JPEG, 85, it) }
+            file.absolutePath
+        }.getOrNull()
+    }
+
+    /** Telefon fotoğraflarında yön bilgisi EXIF'te durur; kopyada kaybolmasın diye görsel döndürülür. */
+    private fun upright(bitmap: Bitmap, uri: Uri): Bitmap {
+        val orientation = runCatching {
+            context.contentResolver.openInputStream(uri)?.use {
+                ExifInterface(it).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
+            }
+        }.getOrNull()
+        val degrees = when (orientation) {
+            ExifInterface.ORIENTATION_ROTATE_90 -> 90f
+            ExifInterface.ORIENTATION_ROTATE_180 -> 180f
+            ExifInterface.ORIENTATION_ROTATE_270 -> 270f
+            else -> return bitmap
+        }
+        val matrix = Matrix().apply { postRotate(degrees) }
+        return Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
+    }
+
+    /** Kaydedilmeden vazgeçilen görsel kopyasını da temizler. Yalnızca kendi klasörümüzdeki dosya silinir. */
+    fun deleteImage(path: String) {
+        val file = File(path)
+        if (file.parentFile == imageDir()) file.delete()
+    }
+
+    private fun imageDir() = File(context.filesDir, "user_images")
+
+    // ---------------------------------------------------------------- Benim Çalışmam
+
+    fun userStudiesFlow(): Flow<List<UserStudySummary>> = studies.summaries()
+
+    suspend fun createUserStudy(name: String, wordIds: List<Int>): Long? {
+        if (wordIds.isEmpty()) return null
+        return db.withTransaction {
+            val id = studies.insert(
+                UserStudyEntity(name = name.trim().ifEmpty { "Benim Çalışmam" }, createdAt = System.currentTimeMillis()),
+            )
+            studies.insertWords(
+                wordIds.distinct().shuffled().mapIndexed { i, w -> UserStudyWordEntity(id, w, position = i) },
+            )
+            id
+        }
+    }
+
+    suspend fun deleteUserStudy(id: Long) = db.withTransaction {
+        studies.removeWordsOf(id)
+        studies.delete(id)
+    }
+
+    private companion object {
+        const val MAX_IMAGE_PX = 800
+    }
+}

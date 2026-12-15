@@ -1,0 +1,127 @@
+package com.ydskelime.app.data
+
+import androidx.room.ColumnInfo
+import androidx.room.Entity
+import androidx.room.Index
+import androidx.room.PrimaryKey
+import com.ydskelime.app.domain.StudyProgress
+import com.ydskelime.app.domain.Word
+
+@Entity(tableName = "words", indices = [Index("groupIndex"), Index("inReviewList")])
+data class WordEntity(
+    @PrimaryKey val id: Int,
+    val word: String,
+    val turkish: String,
+    val pronunciation: String,
+    val exampleEn: String,
+    val exampleTr: String,
+    val answerForm: String,
+    val imageFile: String?,
+    val emoji: String?,
+    val needsReview: Boolean,
+    // --- kullanıcı ilerlemesi ---
+    val groupIndex: Int,
+    val position: Int,
+    val studied: Boolean = false,
+    val inReviewList: Boolean = false,
+    val timesCorrect: Int = 0,
+    val timesWrong: Int = 0,
+    // --- v2 ---
+    /** Satır başına "kelime=karşılık". */
+    @ColumnInfo(defaultValue = "") val exampleGlosses: String = "",
+    @ColumnInfo(defaultValue = "") val grammarNote: String = "",
+    @ColumnInfo(defaultValue = "0") val isFavorite: Boolean = false,
+    @ColumnInfo(defaultValue = "0") val isStuck: Boolean = false,
+    /** Kullanıcının eklediği kelime: id >= [FIRST_USER_ID], groupIndex = [NO_GROUP]. */
+    @ColumnInfo(defaultValue = "0") val isUser: Boolean = false,
+    // --- v3 ---
+    /** Tahmini YDS sıklık sırası (1 = en sık); kullanıcı kelimelerinde 0. */
+    @ColumnInfo(defaultValue = "0") val frequencyRank: Int = 0,
+) {
+    fun toDomain() = Word(
+        id, word, turkish, pronunciation, exampleEn, exampleTr, answerForm, imageFile, emoji, needsReview,
+        grammarNote, exampleGlosses, isFavorite, isStuck, isUser, studied, inReviewList,
+    )
+
+    companion object {
+        const val FIRST_USER_ID = 1_000_000
+        const val NO_GROUP = -1
+    }
+}
+
+@Entity(tableName = "app_state")
+data class AppStateEntity(
+    @PrimaryKey val id: Int = 1,
+    val nextGroup: Int = 0,
+    val studiesSinceReview: Int = 0,
+    /** Virgülle ayrılmış grup numaraları. */
+    val pendingGroups: String = "",
+    val completedStudies: Int = 0,
+    val totalAnswered: Int = 0,
+    val totalCorrect: Int = 0,
+    val groupCount: Int = 0,
+    // --- v2 ---
+    /** Veritabanına işlenmiş words.json sürümü. */
+    @ColumnInfo(defaultValue = "1") val contentVersion: Int = 1,
+    /** Günlük hızlı tekrarın son tamamlandığı (ya da gerekmediği) gün: yyyy-MM-dd. */
+    val lastDailyReview: String? = null,
+    /** Zorunlu tekrarı bekleyen kullanıcı kelimeleri, virgülle ayrılmış. */
+    @ColumnInfo(defaultValue = "") val pendingUserWords: String = "",
+) {
+    fun toProgress() = StudyProgress(
+        nextGroup = nextGroup,
+        studiesSinceReview = studiesSinceReview,
+        pendingGroups = ints(pendingGroups),
+        completedStudies = completedStudies,
+        groupCount = groupCount,
+        pendingUserWords = ints(pendingUserWords),
+    )
+
+    private fun ints(csv: String) = csv.split(',').mapNotNull { it.trim().toIntOrNull() }
+
+    fun withProgress(p: StudyProgress) = copy(
+        nextGroup = p.nextGroup,
+        studiesSinceReview = p.studiesSinceReview,
+        pendingGroups = p.pendingGroups.joinToString(","),
+        completedStudies = p.completedStudies,
+        groupCount = p.groupCount,
+        pendingUserWords = p.pendingUserWords.joinToString(","),
+    )
+}
+
+/** Kullanıcının çalışma sayfası. */
+@Entity(tableName = "user_studies")
+data class UserStudyEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val name: String,
+    val createdAt: Long,
+)
+
+@Entity(tableName = "user_study_words", primaryKeys = ["studyId", "wordId"], indices = [Index("wordId")])
+data class UserStudyWordEntity(
+    val studyId: Long,
+    val wordId: Int,
+    val position: Int,
+    val done: Boolean = false,
+)
+
+data class UserStudySummary(
+    val id: Long,
+    val name: String,
+    val createdAt: Long,
+    val total: Int,
+    val done: Int,
+) {
+    val finished: Boolean get() = done >= total
+}
+
+@Entity(tableName = "quiz_results")
+data class QuizResultEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val kind: String,
+    val finishedAt: Long,
+    val correct: Int,
+    val wrong: Int,
+    /** Virgülle ayrılmış yanlış kelime kimlikleri. */
+    val wrongWordIds: String,
+)

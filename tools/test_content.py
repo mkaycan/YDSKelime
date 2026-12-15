@@ -1,0 +1,75 @@
+"""Okunuş, sıklık sırası ve satır altı çeviri testleri:  python tools/test_content.py"""
+import json
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_words  # noqa: E402
+import interlinear  # noqa: E402
+import pronounce  # noqa: E402
+import rank  # noqa: E402
+
+ROOT = pronounce.ROOT if hasattr(pronounce, "ROOT") else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+load = lambda *p: json.load(open(os.path.join(ROOT, *p), encoding="utf-8"))  # noqa: E731
+
+
+class ContentTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.words = load("app", "src", "main", "assets", "words.json")
+        cls.raw = load("data", "merged_words.json")
+
+    def test_filled_pronunciations_are_untouched_and_blanks_are_filled(self):
+        by_id = {w["id"]: w["pronunciation_tr"] for w in self.words}
+        filled = [r for r in self.raw if r["pronunciation"]]
+        self.assertEqual(len(filled), 1124)
+        for r in filled:
+            self.assertEqual(by_id[r["sn"]], r["pronunciation"])
+        self.assertTrue(all(p.strip() for p in by_id.values()))
+
+    def test_same_word_always_gets_the_same_reading(self):
+        lex = pronounce.load(ROOT)
+        for w in ("alleviate", "carry out", "thorough"):
+            self.assertEqual(pronounce.pronounce(0, w, *lex), pronounce.pronounce(0, w, *lex))
+
+    def test_rank_keeps_every_word_once(self):
+        self.assertEqual(len(self.words), len(self.raw))
+        self.assertEqual(sorted(w["frequency_rank"] for w in self.words), list(range(1, len(self.raw) + 1)))
+
+    def test_words_in_several_lists_are_all_in_the_first_thousand(self):
+        order = {w["id"]: w["frequency_rank"] for w in self.words}
+        multi = [order[r["sn"]] for r in self.raw if len(set(r["sources"])) > 1]
+        self.assertEqual(sorted(multi), list(range(1, len(multi) + 1)))
+        self.assertLessEqual(len(multi), rank.TOP)
+
+    def test_estimate_only_names_words_of_the_pool(self):
+        self.assertEqual(rank.load_estimate() - {r["word"].lower() for r in self.raw}, set())
+
+    def test_segments_cover_the_sentence_in_order(self):
+        for w in self.words:
+            self.assertEqual("".join(a for a, _ in w["example_glosses"]).replace(" ", ""),
+                             w["example_en"].replace(" ", ""), w["id"])
+            self.assertTrue(all(b for _, b in w["example_glosses"]), w["id"])
+
+    def test_corrections_are_applied_and_nothing_waits_for_review(self):
+        by_id = {w["id"]: w for w in self.words}
+        for sn, (turkish, why) in build_words.load_fixes().items():
+            self.assertEqual(by_id[sn]["turkish"], turkish)
+            self.assertTrue(why)
+        self.assertEqual([w["id"] for w in self.words if w["needs_review"]], [])
+
+    def test_there_is_becomes_one_column(self):
+        for text, gloss in (("There is", "var"), ("There is no", "yok"), ("There were", "vardı"), ("There was no", "yoktu")):
+            out, _ = interlinear.segments(0, text + " proof.", {"proof": "kanıt"}, "Kanıt.", {}, {})
+            self.assertEqual(out, [[text, gloss], ["proof.", "kanıt"]])
+
+    def test_sense_is_chosen_from_the_fluent_translation(self):
+        out, missing = interlinear.segments(0, "The bank failed in 1929.", {"bank": "kıyı, banka", "failed": "batmak", "in": "-de"},
+                                            "Banka 1929'da battı.", {}, {})
+        self.assertEqual(out, [["The", "(belirli)"], ["bank", "banka"], ["failed", "batmak"], ["in", "-de"], ["1929.", "1929"]])
+        self.assertEqual(missing, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

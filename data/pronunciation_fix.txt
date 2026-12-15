@@ -1,0 +1,33 @@
+# id|okunuş[|neden]   neden yazılırsa kayıt needs_review olur. Kelimenin buradaki anlamına göre (fiil/isim) seçildi.
+1134|ıdres
+1139|edvıkeyt
+1164|ıtribyut tu
+1195|kınsörv
+1206|kouordıneyt
+1248|difyuz
+1301|estımeyt
+1312|iksployt
+1316|ikstrekt
+1354|inişieyt
+1428|prısid
+1510|andırestımeyt
+1570|kyumyılıtiv
+1680|primıçur
+1777|kantrıvörsi
+1957|vörçuıli
+2073|prisipıteyt
+2115|sırveylıns
+2141|antrıprınör
+2148|ıfilieyt wid
+2181|ribel ıgenst
+2192|ısouşieyt wid
+2309|invelid
+2371|mörçındayz
+2407|segrıgeyt
+2448|ept tu
+2468|kınsoul
+2575|midiivıl
+1140|ıfekt
+2341|dizört
+2492|ıbcekt
+2631|törn wanz bek an

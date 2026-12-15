@@ -1,0 +1,161 @@
+package com.ydskelime.app.ui
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.ydskelime.app.data.Repository
+import com.ydskelime.app.data.SettingsStore
+import com.ydskelime.app.domain.QuizKind
+import com.ydskelime.app.reminder.Reminders
+import com.ydskelime.app.ui.theme.ActionColor
+import com.ydskelime.app.ui.theme.LocalAnimationsOn
+import com.ydskelime.app.ui.theme.enterScreen
+import com.ydskelime.app.ui.theme.exitScreen
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
+
+object Routes {
+    const val HOME = "home"
+    const val SESSION = "session/{kind}?limit={limit}&study={study}"
+    const val REVIEW = "review/{tab}"
+    const val WORD = "word/{id}"
+    const val GENERAL = "general"
+    const val TYPING = "typing"
+    const val WORD_FORM = "wordForm?id={id}"
+    const val MY_STUDIES = "myStudies"
+    const val CREATE_STUDY = "createStudy"
+    const val FIND = "find"
+    const val REMINDER_QUESTION = "reminderQuestion"
+    const val STATS = "stats"
+    const val SETTINGS = "settings"
+
+    fun session(kind: QuizKind, limit: Int? = null, study: Long? = null) =
+        "session/${kind.name}?limit=${limit ?: -1}&study=${study ?: -1L}"
+    fun review(tab: ReviewTab) = "review/${tab.name}"
+    fun word(id: Int) = "word/$id"
+    fun wordForm(id: Int? = null) = "wordForm?id=${id ?: -1}"
+}
+
+@Composable
+fun AppNav(repo: Repository, settings: SettingsStore) {
+    CompositionLocalProvider(LocalSpeaker provides rememberSpeaker()) { AppNavHost(repo, settings) }
+}
+
+@Composable
+private fun AppNavHost(repo: Repository, settings: SettingsStore) {
+    val animate = LocalAnimationsOn.current
+    val context = LocalContext.current.applicationContext
+    val reminders = remember { Reminders(context, settings) }
+    val nav = rememberNavController()
+    val goHome: () -> Unit = { nav.popBackStack(Routes.HOME, inclusive = false) }
+    val goBack: () -> Unit = { if (nav.previousBackStackEntry != null) nav.popBackStack() }
+    val openCard: (Int) -> Unit = { id -> nav.navigate(Routes.word(id)) { launchSingleTop = true } }
+    fun start(kind: QuizKind, limit: Int? = null, study: Long? = null) =
+        nav.navigate(Routes.session(kind, limit, study)) { popUpTo(Routes.HOME) }
+
+    // Saat sorusu: ilk açılışta ve sıfırlamadan sonra, ana ekrana gelindiğinde.
+    val atHome = nav.currentBackStackEntryAsState().value?.destination?.route == Routes.HOME
+    LaunchedEffect(atHome) {
+        if (atHome) withContext(Dispatchers.Main) {
+            settings.reminderAsked.first { asked -> !asked }
+            nav.navigate(Routes.REMINDER_QUESTION) { launchSingleTop = true }
+        }
+    }
+
+    NavHost(
+        navController = nav, startDestination = Routes.HOME,
+        enterTransition = { enterScreen(animate) }, exitTransition = { exitScreen(animate) },
+    ) {
+        composable(Routes.HOME) {
+            val vm: HomeViewModel = viewModel(factory = viewModelFactory { initializer { HomeViewModel(repo) } })
+            HomeScreen(
+                vm = vm,
+                onStart = { start(it) },
+                onFind = { nav.navigate(Routes.FIND) },
+                onMyStudies = { nav.navigate(Routes.MY_STUDIES) },
+                onTypingExam = { nav.navigate(Routes.TYPING) },
+                onReview = { nav.navigate(Routes.review(it)) },
+                onGeneralReview = { nav.navigate(Routes.GENERAL) },
+                onAddWord = { nav.navigate(Routes.wordForm()) },
+                onStats = { nav.navigate(Routes.STATS) },
+                onSettings = { nav.navigate(Routes.SETTINGS) },
+            )
+        }
+        composable(
+            Routes.SESSION,
+            arguments = listOf(
+                navArgument("kind") { type = NavType.StringType },
+                navArgument("limit") { type = NavType.IntType; defaultValue = -1 },
+                navArgument("study") { type = NavType.LongType; defaultValue = -1L },
+            ),
+        ) { entry ->
+            val kind = QuizKind.valueOf(entry.arguments?.getString("kind") ?: QuizKind.STUDY.name)
+            val limit = entry.arguments?.getInt("limit")?.takeIf { it > 0 }
+            val study = entry.arguments?.getLong("study")?.takeIf { it > 0 }
+            val vm: SessionViewModel = viewModel(
+                factory = viewModelFactory { initializer { SessionViewModel(repo, kind, limit, study) } },
+            )
+            SessionScreen(
+                repo, vm, onHome = goHome, onStart = { start(it) },
+                onContinue = { start(QuizKind.USER_STUDY, study = study) }, onOpenCard = openCard,
+            )
+        }
+        composable(Routes.REVIEW, arguments = listOf(navArgument("tab") { type = NavType.StringType })) { entry ->
+            val tab = ReviewTab.valueOf(entry.arguments?.getString("tab") ?: ReviewTab.STUCK.name)
+            ReviewScreen(repo, tab, onBack = goBack, onStart = { start(it) }, onOpenCard = openCard)
+        }
+        composable(Routes.WORD, arguments = listOf(navArgument("id") { type = NavType.IntType })) { entry ->
+            WordCardScreen(repo, entry.arguments?.getInt("id") ?: 0, onBack = goBack)
+        }
+        composable(Routes.GENERAL) {
+            CountPickerScreen(
+                repo, "Genel Tekrar", "Çalıştığın tüm kelimelerden karışık türde sorular gelir.",
+                ActionColor.GENERAL_REVIEW, onBack = goBack, onStart = { start(QuizKind.GENERAL_REVIEW, it) },
+            )
+        }
+        composable(Routes.TYPING) {
+            CountPickerScreen(
+                repo, "Yazma Sınavı", "Türkçesi verilen ya da seslendirilen kelimenin İngilizcesini yazarsın.",
+                ActionColor.EXAM, onBack = goBack, onStart = { start(QuizKind.TYPING_EXAM, it) },
+            )
+        }
+        composable(
+            Routes.WORD_FORM,
+            arguments = listOf(navArgument("id") { type = NavType.IntType; defaultValue = -1 }),
+        ) { entry ->
+            val id = entry.arguments?.getInt("id")?.takeIf { it > 0 }
+            val vm: WordFormViewModel = viewModel(
+                factory = viewModelFactory { initializer { WordFormViewModel(repo, id) } },
+            )
+            AddWordScreen(vm, onBack = goBack, onEdit = { nav.navigate(Routes.wordForm(it)) }, onOpenCard = openCard)
+        }
+        composable(Routes.MY_STUDIES) {
+            MyStudiesScreen(
+                repo, onBack = goBack,
+                onCreate = { nav.navigate(Routes.CREATE_STUDY) },
+                onAddWord = { nav.navigate(Routes.wordForm()) },
+                onStudy = { start(QuizKind.USER_STUDY, study = it) },
+                onStart = { start(it) },
+            )
+        }
+        composable(Routes.CREATE_STUDY) { CreateStudyScreen(repo, onBack = goBack) }
+        composable(Routes.FIND) {
+            FindScreen(repo, onBack = goBack, onOpenCard = openCard, onStudy = { start(QuizKind.USER_STUDY, study = it) })
+        }
+        composable(Routes.REMINDER_QUESTION) { ReminderQuestionScreen(reminders, onDone = goBack) }
+        composable(Routes.SETTINGS) { SettingsScreen(repo, settings, reminders, onBack = goBack, onReset = goHome) }
+        composable(Routes.STATS) { StatsScreen(repo, onBack = goBack) }
+    }
+}

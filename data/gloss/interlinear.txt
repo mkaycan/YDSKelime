@@ -1,0 +1,446 @@
+# Satır altı çeviri için elle verilen karşılıklar.
+#   kelime=karşılık          : sözlük yerine her cümlede
+#   id|parça=karşılık;...    : yalnızca o cümlede (parça birkaç kelime olabilir)
+#   karşılığın sonundaki ?   : emin değilim / PDF'deki anlamdan farklı -> kayıt needs_review olur
+when=-dığında
+who=ki o
+if=eğer
+there=orada
+did=(geçmiş)
+long-standing=uzun süredir var olan
+whom=ki onu
+2|states=eyalet
+11|accumulate=birikmek
+31|cover=karşılamak
+41|act=görev yapmak
+50|aspect=yön
+54|assure=güvence vermek;public=halk
+57|attendant=görevli;deal with=başa çıkmak
+65|reached=ulaşmak;awkward=zor
+68|backbone=bel kemiği
+75|operations=ameliyat
+93|regulations=düzenleme
+97|site=alan;bother=rahatsız etmek
+110|took=çıkarmak;handed=vermek
+114|asked=rica etmek
+132|capable of=yetenekli;only a few=yalnızca birkaç
+149|agreed=razı olmak
+151|share=pay
+162|charter=şart
+176|fine=ince;china=porselen;goods=mal
+180|choke=boğulmak
+187|vessels=kap
+191|clip=budamak
+196|co=co;indicates=belirtmek
+211|commission=yaptırmak
+243|transmitted=bulaştırmak
+254|correspondent=muhabir;reported=haber yapmak
+259|launched=piyasaya sürmek;aimed at=-e yönelik
+277|has=-miş;long=uzun süredir;folk medicine=halk hekimliği
+280|date=tarih;foundation=kuruluş
+282|ended=sonuçlanmak;deadlock=çıkmaz;neither=hiçbir
+291|close to=-in eşiğinde;default=ödeyememek
+310|digest=sindirmek;dairy=süt ürünü
+315|required=zorunlu kılmak;disclose=açıklamak
+320|restore=yeniden sağlamak
+338|chinese=Çin'e ait;good fortune=iyi talih
+347|wild=yabani;duck=ördek
+348|follow=takip etmek;moving=hareketli
+366|extent=sınır
+381|exclusive=özel;interview=röportaj
+386|expand=genleşmek
+401|achieved=elde etmek
+433|ordered=hükmetmek
+446|blew=atmak;at once=aynı anda
+448|spent=geçirmek
+449|gay=rengârenk;festival=bayram
+456|join=birleştirmek;wood=tahta
+458|suggest=öne sürmek;gossip=dedikodu
+465|extra hours=fazla mesai
+475|served=servis etmek
+485|hinge on=-e bağlı olmak
+486|hold on to=korumak
+488|attached=takmak;end=uç;line=olta
+493|weigh=ağırlığında olmak
+497|treated=davranmak;who=ki onlar
+500|illustrate=örneklendirmek;argument=argüman;case studies=vaka çalışması
+505|lying=yalan söylemek
+515|indemnify=tazmin etmek
+520|endorsement=destek
+526|inflexible=katı
+534|allows=sağlamak;instant=anında
+579|working day=iş günü;gradually=kademeli olarak
+590|removing=uzaklaştırmak
+592|loan=kredi
+626|civil service=kamu hizmeti;connections=tanıdık
+628|tapped=hafifçe vurmak
+637|glasses=gözlük
+643|consider=göz önünde bulundurmak
+653|build=geliştirmek
+658|on=açık;switched to=-e almak;mute=sessiz
+665|needless to say=söylemeye gerek yok;further=daha ileri
+683|simplest=en kolay
+684|omit=çıkarmak
+692|overdo=aşırıya kaçmak;suffer=uğramak;who=ki onlar
+711|led=uzanmak;ruins=kalıntı
+734|laid=atmak
+736|striking=grevdeki;picket=grev gözcü hattı
+750|pole=kutup
+759|taken=almak
+780|native to=-e özgü
+782|conductor=iletken
+794|rear=büyütmek;young=yavru
+819|resident=sakin;public=halka açık
+833|roundabout=dönel kavşak
+837|lies=bulunmak
+842|fastened=tutturmak
+843|where=-dığı yer;salmon=som balığı
+856|hard=sıkı;savour=tadını çıkarmak
+864|study=okumak
+875|segment=kesim
+876|bill=yasa tasarısı
+896|significant=anlamlı
+900|offered=sunmak;victims=kurbanlar
+903|skim=göz gezdirmek;first=önce
+906|falls=düşme;given=vermek
+907|slot=yuva;inserting=sokmak
+911|hit=çarpmak
+952|strain=yük
+953|remove=ayırmak
+954|broke=kopmak
+976|suppress=bastırmak;forms=tür;tried=çalışmak
+987|fall=düşme;badly=fena hâlde
+996|imposed=uygulamak
+1006|living=yaşamak
+1009|meant to=-mek amacında;good=uslu
+1040|operate=faaliyet göstermek
+1045|mounted=yerleştirmek;tripod=tripod
+1055|employed=çalıştırmak;typist=daktilograf
+1057|ufo=tanımlanamayan uçan cisim
+1063|upon=-in üzerine;register=kayıt yaptırmak;reception desk=resepsiyon
+1064|turned=çevirmek;upside-down=baş aşağı
+1067|take=kullanmak;vacation=tatil
+1074|inserted=batırmak
+1096|vulture=akbaba;feeds=beslenmek;bodies=ceset
+1107|warrant=arama emri
+1123|broke=kırmak;final=final
+1124|zoom in on=yakınlaştırmak;individual=tek tek
+1141|health care=sağlık hizmeti
+1208|correlate=ilişkili olmak
+1223|heavy=yoğun
+1238|fines=para cezası;intended=amaçlamak
+1264|workers=görevli
+1273|building=inşaat
+1328|state=eyalet;govern=düzenlemek
+1341|impose=koymak
+1377|false=yalan
+1379|linger=uzun süre kalmak
+1392|base=baz
+1395|question=sorgulama;trained=eğitmek
+1417|seemed=gibi görünmek
+1424|prescribe=reçete yazmak
+1428|once=-ince;permit=izin;issued=vermek
+1431|prompt=itmek
+1432|propagate=çoğaltmak;by=-erek
+1436|issue=sayı
+1523|yield=vermek
+1535|became=olmak;apparent=belli
+1548|as=-dikçe;grow=-leşmek
+1579|notes=not
+1605|course=bölüm
+1622|handling=ele almak
+1660|immediate=hemen
+1673|persistent=geçmeyen
+1687|figure=isim
+1693|making=almak;prevent=engellemek
+1702|leaving=terk etmek
+1703|parts=yer
+1706|severe=sert
+1719|response=müdahale;lives=hayat
+1742|times of adversity=zor zamanlar
+1747|free from=-den arınmış
+1782|provinces=il
+1796|surprise=şaşırtma
+1846|common=sık görülen
+1865|there=var;little=az;finding=bulmak
+1866|provision=sağlama
+1878|work=çalışmak
+1897|makes=-e yol açmak;nervous=tedirgin
+1928|getting=-leşmek
+1944|available=bulunabilir
+1948|scarcely=henüz yeni;had=-mişti;went out=sönmek
+1995|become infected=enfeksiyon kapmak
+2052|any longer=daha fazla
+2064|deception=aldatma
+2066|formidable=çetin
+2086|trial=duruşma
+2094|corresponding=aynı
+2105|custody=gözaltı
+2110|ascend=tırmanmak
+2118|enjoyed=yaşamak
+2119|probe=sonda;pictures=fotoğraf
+2121|erudite=bilgi dolu;study=inceleme
+2128|daring=cüretkâr
+2150|coincide with=ile çakışmak
+2165|delusion=sanrı;followed=takip etmek
+2168|arrive=ulaşmak
+2176|land=kara
+2227|ingenious=dâhice
+2241|tender=yumuşak
+2257|seek=talep etmek
+2262|dazzle=gözünü kamaştırmak
+2273|circumstantial=dolaylı
+2280|appalling=korkunç
+2292|for=boyunca;sustenance=geçim ve besin
+2297|held=düzenlemek
+2304|delicate=hassas
+2311|paints=çizmek
+2324|privileged few=ayrıcalıklı azınlık;attend=gitmek
+2334|course=kurs;would-be writers=yazar adayları
+2339|temperate=ılıman
+2340|temper=huy
+2364|people=halk;rose up=ayaklanmak
+2367|cohesive=birbirine bağlı
+2369|moody=huysuz
+2401|per year=yılda
+2403|decency=nezaket
+2424|exhort=öğütlemek
+2440|developed=(hastalığa) yakalanmak;fever=ateş
+2458|save=biriktirmek;prudent=akıllıca
+2493|relief=rahatlama
+2520|breaking=çiğnemek;expelled=okuldan atmak
+2522|notes=not;retention=akılda kalma;improves=artırmak
+2525|corporate=şirkete ait
+2555|removed=almak
+2557|rank=rütbe;base=üs
+2562|take his age into account=yaşını göz önüne almak
+2563|fighting=çatışma;there=var
+2595|startle=ürkütmek
+2604|bleak=karanlık;looks=görünmek
+2609|pretend=gibi yapmak
+2611|abusively=kaba bir şekilde
+2624|grass=çim
+2625|root out=kökünü kazımak
+2634|let us=haydi -elim;leave off=bırakmak
+2641|make out=seçmek
+2646|gets worse=kötüleşmek;send for=çağırtmak
+2655|sight=görme
+2670|turn up=gelmek
+2680|blow up=havaya uçurmak
+2682|kick around=vurup oynamak
+2684|hired=tutmak
+2686|show up=gelmek
+2695|find out=öğrenmek;get ill=hastalanmak;never=hiç
+2702|growing=artan
+2707|pick up=almak
+2708|sea floor=deniz tabanı
+2724|favorably=olumlu
+2740|anyone=herkes
+2755|dramatic=çarpıcı
+# Sözlük kaydında anlamları birbirine karışmış ana kelimeler: cümledeki anlam
+1066|v i p=çok önemli kişi
+1062|up to you=sana kalmış
+12|accused=sanık
+24|adopt=benimsemek
+23|admission=giriş
+40|anchor=çapa
+44|anticipate=öngörmek
+56|attachment=bağlılık
+67|bachelor=lisans
+73|banish=sürgüne göndermek
+76|basin=havza
+77|bastardize=değerini düşürmek
+79|bawl=bağırarak ağlamak
+90|bolt=cıvata
+91|bonnet=kaput
+92|bony=sıska
+95|boot=bagaj
+99|concerning=ilişkin
+102|branch=şube
+103|brand=marka
+105|break down=ayrıştırmak
+106|break-out=patlak verme
+126|cabinet=kabine
+127|calf=buzağı
+129|canary=kanarya
+143|casual=günlük
+165|cheek=yanak
+170|chest=sandık
+195|clutch=debriyaj
+202|collapse=çökmek
+212|commit=işlemek
+213|commitment=taahhüt
+215|commute=işe gidip gelmek
+228|condemn=kınamak
+229|conduct=yürütmek
+230|cone=koni
+236|goods=mal
+239|constitution=anayasa
+263|crane=vinç
+266|crisp=taze
+271|crow=karga
+332|dose=doz
+339|drain=boşaltmak
+342|draughts=dama
+346|drum=davul
+358|elapse=geçmek
+359|embark on=başlamak
+360|embarrassment=utanç
+361|embrace=benimsemek
+375|evacuate=tahliye etmek
+382|seconds=saniye
+383|exhaust=egzoz
+392|extinguish=söndürmek
+403|fancy=şık
+409|fertilize=döllemek
+413|fig=incir
+420|flipper=yüzgeç
+430|forge=taklit etmek
+478|hang on=sıkıca tutunmak
+498|ignition=ateşleme
+507|implement=yürürlüğe koymak
+527|initial=ilk
+549|jack=kriko
+561|armed=silahlı
+573|launch=fırlatmak
+577|lease=kiralama
+613|massive=çok büyük
+629|mild=ılıman
+640|mole=köstebek
+663|nasty=kötü
+670|nominate=aday göstermek
+672|notorious=kötü ünlü
+673|novel=roman
+678|oblige=zorunlu kılmak
+701|date palm=hurma ağacı
+703|pants=pantolon
+713|patron=hami
+729|period=dönem
+741|pincers=kıskaç
+746|platform=peron
+748|plum=erik
+752|porter=hamal
+756|power-house=güç merkezi
+758|precisely=tam olarak
+763|primitive=ilkel
+768|promote=teşvik etmek
+770|propeller=pervane
+778|pull up=aracı durdurmak;ran=fırlamak
+791|ram=koç
+792|rash=kızarıklık;developed=geliştirmek
+806|register=kayıt yaptırmak
+813|remit=havale etmek
+818|nationals=vatandaş
+828|revise=gözden geçirip düzeltmek
+835|rubber=kauçuk;sap=öz su
+847|sandpaper=zımpara kâğıdı
+857|saw=testere
+865|scone=küçük çörek
+867|scramble for=kapmak için yarışmak
+868|scruff=ense
+869|seal=fok
+877|senior=kıdemli
+890|shift=vardiya
+908|smart=akıllı
+917|sock=çorap
+931|splash=sıçratma
+932|squash=squash
+935|stable=istikrarlı
+937|stall=tezgâh
+942|steel=çelik
+945|sterile=steril
+948|steward=kabin görevlisi
+961|subscribe=abone olmak
+998|tease=alay etmek
+1020|opposable=karşı getirilebilir
+1026|token=nişane
+1032|torch=meşale
+1059|underline=altını çizmek
+1080|vest=yelek
+1103|warder=gardiyan
+1118|windscreen=ön cam
+1122|worship=ibadet
+1227|sound=ses
+1282|jungle=orman
+1559|abstracts=özet
+1631|general's=general
+2081|pupils=göz bebeği
+2217|evasive=kaçamak
+2327|anyone=kimse
+2551|for=boyunca
+70|banal=sıradan
+182|chuckle=kıkırdamak
+268|critical=eleştirel
+299|deputy=yardımcı
+438|freight=yük
+575|league of nations=Milletler Cemiyeti
+615|mate=eş
+740|pinch=tutam
+744|pity=üzücü
+771|proportion=kısım
+777|publicity=ilgi
+798|reconcile=bağdaştırmak
+873|secure=güvenli
+928|spill=sızıntı
+977|supreme court=Yüksek Mahkeme
+1014|third=üçte bir
+1030|tool=araç
+1047|troops=asker
+1336|identify=teşhis etmek
+1399|obtain=almak
+1437|pursue=sürdürmek
+1734|vigorous=yoğun
+2250|lay=atmak
+2341|desert=terk etmek
+2417|subject to=-e tabi
+2494|favorable=olumlu
+2505|unbiased=tarafsız
+2512|eject=uçaktan atlamak
+2537|indulge=şımartmak
+2597|subversive=yıkıcı
+2673|stop short of=-e kadar gitmemek
+2685|cut across=aşmak
+2741|entitled to=-e hakkı olan
+2754|fulfilment=gerçekleşme
+# Cümle başındaki özel adlar
+africa=Afrika
+turkey=Türkiye
+istanbul=İstanbul
+china=Çin
+germany=Almanya
+english=İngilizce
+greek=Yunan
+turkish=Türk
+# v3.1: kontrol listesindeki cümleler
+176|china=porselen
+751|chinese=Çinli
+192|old=yıllık
+220|old=yaşında
+1301|old=yaşında
+2617|old=yaşında;born=doğmak
+740|boiling=kaynatmak
+844|saloon=salon;gathered=toplanmak
+1959|albeit=da olsa
+2111|prepared=hazırlanmak;on=-e
+2120|forgery=sahte eser
+2143|are=-dir;accustomed to=-e alışkın
+2165|is being=-iliyor
+2245|range from=arasında değişmek
+2400|reminiscent of=-i anımsatan
+2417|change=değişiklik
+2424|eat=yemek
+2439|get promoted=terfi etmek
+2444|dispense with=-den vazgeçmek
+2512|burning=yanan
+2538|fraction=küçük bölüm
+2565|was=-ildi;overcome with=-e boğulmak;grief=derin üzüntü
+2579|handling=ele alınış
+2609|pretend to be=gibi yapmak
+2638|stolen=çalıntı
+2640|role models=örnek kişi
+2663|look out for=-e dikkat etmek;near=yakınında
+2741|is=-dir
+2496|there should be=olmalı
+2750|look up at=yukarıya, -e bakmak
+2751|bring back=hatırlatmak
+2754|winning=kazanmak

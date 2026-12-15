@@ -1,0 +1,168 @@
+# YDS Kelime: hazır promptlar
+
+Son güncelleme: 14.12.2026, uygulama sürümü 4.0.
+
+İki prompt var. Hangisini kullanacağın amacına bağlı:
+
+* **Prompt A:** Uygulamayı başka bir yapay zekâya **sıfırdan** yaptırmak için. Bugüne kadar istenen bütün özelliklerin son hâlini içerir.
+* **Prompt B:** **Var olan projeye** yeni bir sohbette devam etmek için. Kısadır, ayrıntıyı proje dosyalarından okutur.
+
+Köşeli parantezli yerleri kendin doldur, sonra ilgili kutunun içini kopyala.
+
+---
+
+## Prompt A: sıfırdan yaptırma
+
+```text
+Rol: Kıdemli Android geliştiricisi ve UI/UX tasarımcısı. İnternetsiz çalışan, YDS sınavına yönelik bir İngilizce kelime öğrenme uygulamasını sıfırdan geliştir ve debug APK üret.
+
+Proje klasörü: [PROJE KLASÖRÜ]
+Kelime listesi PDF'leri: [PDF KLASÖRÜ] (birden çok PDF olabilir)
+
+## 1. Sınırlar
+- Uygulama tamamen çevrimdışı çalışır. INTERNET izni istemez; yalnızca günlük hatırlatma için gereken izinler (bildirim, açılışta başlama, kesin alarm) bulunur. Kullanıcı verisi cihazdan çıkmaz.
+- Arayüz Türkçedir. Hesap, reklam, analitik ya da burada istenmeyen bir özellik ekleme.
+- PDF'de olmayan kelime ekleme. Emin olmadığın anlam, çeviri ya da okunuşu uydurma; `needs_review: true` yap ve nedenini yaz.
+- Kullanıcının ilerlemesi uygulama kapanınca ya da güncellenince kaybolmaz. Şema değişirse Room migration yaz ve test et. `fallbackToDestructiveMigration` kullanma.
+
+## 2. Teknik yığın
+Kotlin, Jetpack Compose, Material 3, Room, DataStore, MVVM. minSdk 24, hedef SDK 35.
+Kuralları saf Kotlin `domain` katmanında tut; bunlar cihazsız test edilebilsin. Veritabanına tek giriş noktası bir Repository olsun.
+
+## 3. Kelime verisi (önce bunu yap)
+PDF'leri Python betikleriyle oku ve `assets/words.json` üret. Önce PDF'lerin yapısını incele; kaç kelime bulduğunu ve ilk 20 satırı göster.
+
+Birleştirme: aynı kelime = küçük harfe çevrilmiş ve boşlukları kırpılmış yazım eşleşmesi. Aynı kelimeyi iki kez ekleme, var olan kaydın yalnız eksik alanlarını tamamla. Her PDF için toplam, yeni ve tekrar sayısını raporla.
+
+Her kelimenin alanları:
+- `id`: kalıcıdır, sonradan değişmez.
+- `word`, `turkish`: karşılık PDF'den gelir. PDF'deki karşılık açıkça yanlışsa düzelt, eskisini, yenisini ve nedenini raporda göster. Örnek cümledeki anlam karşılıkta yoksa ekle.
+- `pronunciation_tr`: Türkçe harflerle okunuş (abandon → ıbendın). Tek bir tutarlı yöntem kullan. PDF'de varsa değiştirme, yalnız boşları doldur.
+- `frequency_rank`: tahmini sıklık sırası, 1 = en sık. Önce kaç PDF'de geçtiğine, sonra YDS ve akademik İngilizcede kullanım değerlendirmene bak. İlk 1000 kelime çalışma sırasının başına gelir, hiçbir kelime silinmez. Yöntemi "tahmini" diye işaretle, kesin istatistik iddia etme.
+- `example_en`, `example_tr`: YDS tarzı, akademik, tek cümle ve akıcı Türkçesi. Kelime cümlede aynen geçsin.
+- `answer_form`: kelimenin cümledeki yazımı (boşluk doldurma için).
+- `example_glosses`: cümledeki sırayla [İngilizce parça, kısa Türkçe karşılık] çiftleri. Bütün cümleyi kapsar. Kalıplar ("carry out") tek parçadır. Karşılık, cümledeki anlama göre seçilir.
+- `grammar_note`: cümledeki yapının kısa Türkçe açıklaması. YDS'de sık sorulan yapıları öne çıkar.
+- `emoji`: hatırlatıcı görsel. İleride resim koyabilmek için `image_file` alanı da olsun.
+- `needs_review`, `review_note`.
+
+İlk açılışta veriyi Room'a aktar. Veriye bir sürüm numarası ver: uygulama güncellenince yeni ve düzeltilmiş içerik ilk açılışta gelsin, ilerleme ve kullanıcının kendi kelimeleri değişmesin. Yeni sıralama yalnız çalışılmamış kelimelere uygulansın.
+
+## 4. Çalışma akışı
+- Kelimeler `frequency_rank` sırasıyla gruplara bölünür. Grup boyu "Bir çalışmadaki kelime sayısı" ayarıdır (10/15/20/25/30, varsayılan 10). Ayar değişince yalnız çalışılmamış kelimeler yeniden gruplanır; süren çalışma ve tamamlanan gruplar değişmez. Çalışılmış kelime tekrar yeni çalışmaya girmez.
+- Bir çalışma: ayardaki sayı kadar kart, ardından aynı kelimelerle quiz. Her kelime için 4 soru: 3 çoktan seçmeli tür ve 1 yazma sorusu. Örnek cümlesi olmayan kullanıcı kelimesinde boşluk doldurma atlanır.
+- Süren çalışma, ayar o sırada değişse bile başladığı kelimelerle biter. Sonucu grup numarasına göre değil, oturumun kelimelerine göre kaydet.
+- Yarıda çıkmak isteyene "ilerleme kaydedilmez" uyarısı göster; çalışma yalnızca quiz bitince tamamlanmış sayılır.
+
+## 5. Kelime kartı
+- Çevrilen kart. Ön yüz: emoji, kelime, hoparlör, Türkçe okunuş, favori yıldızı, "Takıldım" düğmesi. Arka yüz: Türkçe karşılık, örnek cümle, akıcı çeviri, dilbilgisi notu, cümle için ayrı hoparlör.
+- Örnek cümle satır altı çeviriyle gösterilir: her İngilizce parçanın hemen altında küçük puntoyla Türkçesi, aynı sütunda. Uzun cümle sütunları bozmadan alt satıra iner (FlowRow). Çalışılan kelime vurgulanır.
+- "Önceki / Sonraki" düğmeleri ve ilerleme çubuğu bulunur. Boş alanlar gösterilmez, çökme yaratmaz.
+
+## 6. Soru türleri
+Çoktan seçmeli (4 şık, karışık sıra, benzer ve makul çeldiriciler; eş anlamlı kelime çeldirici olamaz):
+1. İngilizceden Türkçeye
+2. Türkçeden İngilizceye
+3. Cümlede boşluk doldurma
+
+Yazma (kelime başına rastgele biri):
+4. Türkçesi verilir, İngilizcesi yazılır.
+5. "Dinle ve yaz": kelime okunur, duyulan kelime yazılır. İngilizcesi ekranda görünmez, Türkçesi küçük ipucu olarak görünür.
+
+Yazma kuralları: harf sayısı baştan görünür. "İpucu" her basışta sırayla bir harf açar. Büyük/küçük harf ve baştaki/sondaki boşluk önemsizdir, yazım tam doğru olmalıdır. En fazla 1 ipucuyla doğru bilinirse kelime öğrenilmiş sayılır; daha çok ipucunda doğru yazılsa da "öğrenilmedi" olur. Bu eşik tek bir sabitte dursun.
+
+Sonuç ekranı: doğru/yanlış sayısı, yazma sorularının sonucu ve yanlış kelimelerin listesi. Her kelimenin yanında "Kartı Aç" olur, geri tuşu sonuca döner.
+
+## 7. Ses
+- Android TextToSpeech ile çevrimdışı İngilizce (önce ABD sesi, yoksa yüklü başka bir çevrimdışı İngilizce ses).
+- Manifest'e TTS_SERVICE için `<queries>` ekle; yoksa Android 11 ve üstünde motor bulunamaz.
+- "Dinle ve yaz"da ses soru açılınca kendiliğinden çalar. Normal yazma sorusunda cevaptan önce kendiliğinden çalmaz. İki türde de hoparlör düğmesi baştan AÇIKTIR ve istendiği kadar basılabilir. Cevaptan sonra doğru kelime kendiliğinden okunur.
+- Motorun isteği kabul etmesi sesin çaldığı anlamına gelmez. Başlama ve hata bildirimlerini dinle. Hata ya da sessizlikte sıradaki sesi dene, motoru bir kez yeniden başlat. Yine olmazsa nedeni (medya sesi kapalı / motor yok / ses verisi yok / çalınamadı) soru ekranında yaz ve ilgili ayarı açan bir düğme koy.
+- Telefonun ses tuşları uygulama açıkken medya sesini ayarlasın.
+
+## 8. Tekrar ve kilit kuralları
+- Öğrenilmedi: kelimenin sorularından biri bile yanlışsa kelime "Yanlış Cevap" listesine girer. Tekrar quizinde doğru bilinince çıkar.
+- 3 çalışma kilidi: art arda 3 çalışmadan sonra, o 3 çalışmanın gerçekte kapsadığı kelimeler için (sabit sayı varsayma) zorunlu tekrar bitmeden yeni çalışma başlamaz. Tekrar, her kelime en az bir kez doğru bilinince biter; yanlışlar sonda yeniden sorulur.
+- Günlük kilit: günün ilk açılışında, çalışılmış kelimelerden rastgele 10'unun (azsa hepsinin) çoktan seçmeli tekrarı bitmeden yeni çalışma başlamaz. Çalışılmış kelime yoksa uygulanmaz, aynı gün ikinci kez istenmez.
+- İkisi birden etkinse önce günlük tekrar istenir. Kilitli düğme kilitli görünür ve nedeni yazar. Diğer bölümler açık kalır.
+- Kilitler kullanıcının kendi çalışmalarında da geçerlidir.
+
+## 9. Ekranlar
+- Ana menü: ilerleme kartı, "Yeni Çalışma", Benim Çalışmam, Yazma Sınavı, Tekrar, Genel Tekrar, Kelime Bul, Kelime Ekle, İstatistik; sağ üstte Ayarlar.
+- Tekrar: Takılan, Favori ve Yanlış Cevap sekmeleri. Her sekmede sayaç ve "Bu listeyi çalış" düğmesi. Listedeki kelimeye dokununca tam kart açılır.
+- Genel Tekrar: bütün çalışılmış kelimeler, önce Yanlış Cevap listesindekiler. Soru sayısı 20 / 50 / tümü.
+- Yazma Sınavı: çalışılmış kelimelerden yalnız yazma soruları. Soru sayısı yine 20 / 50 / tümü.
+- Kelime Bul: bütün havuzda İngilizce ya da Türkçe anlık arama (büyük/küçük harf, İ/I/ı ve baştaki/sondaki boşluk önemsiz). Filtreler: çalışıldı, çalışılmadı, favori, takılan, yanlış cevap. Satıra dokununca kart açılır, ayrı kutuyla çoklu seçim yapılır. "Seçilenlerle çalışma başlat", seçimi bir Benim Çalışmam sayfası yapar ve ayardaki boyda gruplarla çalıştırır. Sonuç yoksa boş durum mesajı gösterilir.
+  - Karta gidip dönünce arama, filtre ve seçim korunur. Seçili sayısı hep görünür. Klavye açıkken alt bölüm daralır, sonuçlara yer kalır.
+  - Seçim birden çok gruba bölünürse sonuç ekranında "Sıradaki gruba geç" çıkar; son grup küçük kalabilir.
+  - Böyle çalışılan hazır kelime normal çalışmalarda ikinci kez yeni kelime olarak gelmez; kalan gruplarda boşluk oluşmaz.
+  - Bu çalışmalar 3 çalışma kilidine sayılır, öğrenilmeyen kelimeler Yanlış Cevap listesine girer.
+- Kelime Ekle: İngilizce ve Türkçe zorunlu; okunuş, örnek cümle ve galeriden görsel isteğe bağlı. Kelime zaten varsa uyar, ekleme. Kullanıcı kelimeleri düzenlenip silinebilir.
+- Benim Çalışmam: kullanıcı kendi kelimelerini seçip adlandırılmış bir çalışma sayfası açar, ayardaki boyda gruplarla çalışır. Kelime Bul seçimleri de burada sayfa olarak durur; ikisi aynı altyapıyı kullanır. Sayfa silinebilir, kelimeler ve ilerleme kalır.
+- İstatistik: öğrenilen kelime, tamamlanan çalışma, doğruluk oranı.
+- Ayarlar:
+  - Tema: Aydınlık / Karanlık / Sistem. Anında uygulanır, kalıcıdır.
+  - Bir çalışmadaki kelime sayısı: 10 ("Tavsiye edilen"), 15, 20, 25, 30.
+  - Hatırlatma saatleri: ekle, düzenle, sil (en fazla 3), tümünü aç/kapat. Pil tasarrufu hakkında kısa bilgi.
+  - Çalışmaları sıfırla: önce ne silineceğini yazan onay penceresi, sonra "SIFIRLA" yazarak son onay. Çalışmalar, quiz sonuçları, üç liste, istatistikler ve kilit sayaçları silinir. Hatırlatmalar iptal olur, kelime sayısı 10'a döner, saat sorusu yeniden sorulur. Kelime havuzu ve tema seçimi kalır. "Kendi eklediğim kelimeleri de sil" kutusu baştan işaretsizdir.
+
+## 10. Günlük hatırlatma
+- İlk açılışta ve sıfırlamadan sonra "Günün hangi saatinde çalışmak istersin?" sorulur: saat seçiciyle en fazla 3 saat ya da "Daha sonra" (bildirimler kapalı kalır). Geri tuşu da "Daha sonra" sayılır.
+- Her gün o saatlerde yerel bildirim: "Hadi bakalım YDS için İngilizce zamanı". Başlık uygulama adı, dokununca uygulama açılır. Kanal adı: "Günlük çalışma hatırlatması".
+- Bildirime dokunmak süren çalışmayı bozmadan uygulamayı öne getirir.
+- Android 13+ bildirim izni saat seçildikten sonra istenir. Reddedilirse nedeni, ayar yolu ve ayarları açan bir düğme gösterilir; uygulama çökmez.
+- AlarmManager ile tek seferlik alarm kur; çalınca bildirimi göster ve ertesi günü kur. Saat geçtiyse ertesi güne at; gün ekleyerek hesapla ki yaz/kış saati geçişinde saat kaymasın.
+- Alarmları telefon yeniden başlayınca, uygulama güncellenince, saat ya da saat dilimi değişince, kesin alarm izni verilince ve uygulama her açıldığında yeniden kur.
+- Android 12+ kesin alarm izni (SCHEDULE_EXACT_ALARM) yoksa kesin olmayan zamanlamaya düş, gecikebileceğini ekranda yaz ve izin ayarını açan bir düğme koy.
+- Ayarlar'daki her değişiklik alarmlara anında yansır. Sıfırlama bütün alarmları iptal eder.
+
+## 11. Tasarım
+- Modern Material 3: yuvarlak köşeli kartlar, yumuşak gölge, tutarlı boşluk ve yazı hiyerarşisi. Açık ve koyu tema. Dokunma hedefleri en az 48dp.
+- Renkler tek bir tema dosyasında: Yeni Çalışma yeşil, Sınav turuncu, Tekrar mavi, Favori sarı, Takılan mor, Yanlış Cevap kırmızı, Genel Tekrar turkuaz, İstatistik gri, Kelime Ekle indigo, Kelime Bul kahverengi. Her düğmede renge ek olarak ikon ve metin bulunur. Yazı/zemin karşıtlığı iki temada da en az 4,5:1.
+- Kısa animasyonlar (yaklaşık 300 ms): kart çevirme, doğru/yanlış geri bildirimi, ilerleme çubuğu, ekran geçişi. Cihazda animasyonlar kapalıysa hiçbiri oynamaz.
+- Pasif görünen her düğmenin nedeni ekranda yazsın; kullanıcı onu bozuk sanmasın.
+
+## 12. Doğrulama ve teslim
+1. Önce mimariyi, veri modelini ve kısa planı yaz, sonra kodla.
+2. Otomatik testler: kelime birleştirme, arama ve filtreler, çalışma boyutuna göre gruplama, boyut değişince süren çalışmanın bozulmaması, hatırlatma zamanı hesabı, alarmların kurulması ve iptali, izin yokken davranış, sıfırlamadan sonra saat sorusunun yeniden gelmesi, sıklık sırası, iki kilit ve öncelikleri, öğrenilmedi kuralı, ipucu eşiği, listeye girme ve çıkma, migration (ilerleme korunur), içerik güncellemesi, sıfırlamada silinen ve kalanlar, ses hatası durumları, ana ekran akışları.
+3. `./gradlew testDebugUnitTest lintDebug assembleDebug` temiz bitsin. APK yolunu ver.
+4. Açık ve koyu temada ana ekran, kart ve quiz görüntülerini kontrol et. Gerçek cihazda denemediğin şeyi denenmiş gibi yazma.
+5. Sonda şunları listele: `needs_review` kelimeler, birleştirme raporu, düzeltilen karşılıklar, sıralama yöntemi, yapılamayan ya da doğrulanamayan maddeler (ör. pil tasarrufu nedeniyle bildirim gecikmesi, telefondaki ses motoru).
+```
+
+---
+
+## Prompt B: var olan projeye devam etme
+
+```text
+Rol: Kıdemli Android geliştiricisi. Çalışan bir uygulamaya devam ediyorsun: "YDS Kelime" (Kotlin, Jetpack Compose, Room), sürüm 4.0 (versionCode 7).
+
+Proje klasörü: D:\Mustafa Kemal AYCAN\YDSKelime
+
+Başlamadan önce oku:
+- docs/ARCHITECTURE.md: katmanlar, veri modeli, bütün kurallar, test notları
+- docs/RAPOR.md: kelime birleştirme, tahmini sıralama yöntemi, düzeltilen karşılıklar
+- docs/PROMPT.md içindeki Prompt A: uygulamanın tam özellik tanımı
+
+Bugünkü durum:
+- 3 PDF'den 2760 kelime (10'arlı 276 çalışma; boyut ayarlanabilir). needs_review: 0. Düzeltilen karşılıklar bir sözlükle karşılaştırılmadı.
+- Room şema sürümü 3, içerik sürümü (CONTENT_VERSION) 4. Proje bir git deposu değil.
+- 100 Android testi ve 11 veri testi geçiyor.
+- Ayarlar DataStore'da: theme, study_size, reminder_times, reminders_on, reminder_asked. İlerleme Room'da.
+- İzinler yalnızca hatırlatma için: POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED, SCHEDULE_EXACT_ALARM.
+- Açık konu: hatırlatma bildirimi gerçek telefonda henüz doğrulanmadı.
+- Açık konu: sesli okuma gerçek telefonda henüz doğrulanmadı. "Dinle ve yaz"da ses gelmediği bildirildi; v3.2'de ses hataları ele alındı, v3.3'te normal yazma sorusundaki pasif hoparlör açıldı.
+
+Kurallar:
+- İlerlemeyi bozma. Şema değişirse migration yaz ve test et. `fallbackToDestructiveMigration` kullanma.
+- assets/words.json dosyasını elle düzenleme. Kaynakları data/ altında değiştir (karşılıklar: data/turkish_fix.txt, satır altı çeviri: data/gloss/interlinear.txt, okunuş: data/pronunciation_fix.txt), sonra `python tools/build_words.py` çalıştır ve CONTENT_VERSION değerini artır; yoksa kurulu uygulama yeni içeriği almaz.
+- Önce ilgili kodu oku ve kısa bir plan yaz, sonra uygula. Var olan altyapıyı yeniden kullan, kod tekrarı yapma.
+- Pasif görünen her düğmenin nedeni ekranda yazsın.
+- Davranış değişirse docs/ARCHITECTURE.md ve docs/PROMPT.md dosyalarını güncelle.
+- Her yeni APK'da versionCode değerini artır.
+- Uygulama çevrimdışı ve Türkçe kalsın, INTERNET izni eklenmesin. İstemediğim özelliği ekleme.
+- İş bitince şunları çalıştır: `gradlew testDebugUnitTest lintDebug assembleDebug`, `python tools/test_merge.py`, `python tools/test_content.py`. APK yolunu ver. Telefonda denenmemiş olanı açıkça söyle.
+
+Şimdi yapmanı istediğim:
+[BURAYA YENİ İSTEĞİNİ YAZ]
+```

@@ -1,0 +1,528 @@
+package com.ydskelime.app.ui
+
+import android.graphics.Bitmap
+import android.speech.tts.TextToSpeech
+import androidx.activity.ComponentActivity
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import androidx.test.core.app.ApplicationProvider
+import com.ydskelime.app.data.AppDatabase
+import com.ydskelime.app.data.Repository
+import com.ydskelime.app.data.SettingsStore
+import com.ydskelime.app.data.ThemeMode
+import com.ydskelime.app.domain.Answer
+import com.ydskelime.app.domain.QuestionType
+import com.ydskelime.app.domain.QuizKind
+import com.ydskelime.app.ui.theme.YdsTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowTextToSpeech
+import java.io.File
+import java.util.Locale
+
+/** Ekranların uçtan uca denemesi (JVM'de, gerçek veritabanı ve words.json ile). */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], application = android.app.Application::class, qualifiers = "w400dp-h850dp-xhdpi")
+class ScreensTest {
+    @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
+    private lateinit var db: AppDatabase
+    private lateinit var repo: Repository
+    private lateinit var settings: SettingsStore
+    private var day = "2026-12-14"
+
+    @Before fun setUp() {
+        db = AppDatabase.create(ApplicationProvider.getApplicationContext())
+        settings = SettingsStore.create(ApplicationProvider.getApplicationContext())
+        repo = Repository(ApplicationProvider.getApplicationContext(), db, settings.studySize) { day }
+        runBlocking {
+            repo.ensureInitialized()
+            settings.updateReminders { it }   // saat sorusu cevaplanmış; soruyu deneyen testler yeniden açar
+        }
+        (rule.activity.getSystemService(android.content.Context.AUDIO_SERVICE) as android.media.AudioManager)
+            .setStreamVolume(android.media.AudioManager.STREAM_MUSIC, 5, 0)
+    }
+
+    // Veritabanı burada kapatılmaz: ekranlar @After sırasında hâlâ açık ve akışları dinliyor. Uygulama da kapatmaz;
+    // Robolectric her testte yeni bir dosya sistemi kurar.
+
+    /** [size]: ana ekranda beklenen kelime sayısı; null ise ana ekran beklenmez. */
+    private fun launch(size: Int? = 10) {
+        rule.setContent {
+            val mode by settings.theme.collectAsState(ThemeMode.SYSTEM, Dispatchers.Main.immediate)
+            theme = mode
+            YdsTheme(mode) { AppNav(repo, settings) }
+        }
+        if (size != null) waitText("Yeni Çalışma ($size kelime)")
+    }
+
+    private fun waitText(text: String) =
+        rule.waitUntil(15_000) { rule.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty() }
+
+    private fun click(text: String) = rule.onAllNodesWithText(text).onFirst().performClick()
+    private var theme: ThemeMode? = null
+    private fun waitTheme(mode: ThemeMode) = rule.waitUntil(5_000) {
+        shadowOf(android.os.Looper.getMainLooper()).idle()
+        theme == mode
+    }
+    private fun back() = rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+
+    private fun shot(name: String) {
+        rule.waitForIdle()
+        val dir = File("build/screens").apply { mkdirs() }
+        val view = rule.activity.window.decorView
+        val bmp = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+        rule.runOnUiThread { view.draw(android.graphics.Canvas(bmp)) }
+        File(dir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    private fun study(wrong: Int): List<Int> = runBlocking {
+        val (g, words) = repo.nextStudyWords()!!
+        val ids = words.map { it.id }
+        repo.finishQuiz(QuizKind.STUDY, g, ids.mapIndexed { i, id -> Answer(id, QuestionType.EN_TO_TR, i >= wrong) }, ids.take(wrong))
+        ids
+    }
+
+    @Test fun `ana ekran ve kilit`() {
+        study(wrong = 2)
+        day = "2026-12-15"
+        launch()
+        waitText("Günlük Hızlı Tekrarı Başlat")
+        rule.onNodeWithText("Yeni Çalışma (10 kelime)").assertIsNotEnabled()
+        shot("01_ana_kilitli")
+        click("Günlük Hızlı Tekrarı Başlat")
+        waitText("Soru 1 / 10")
+        shot("02_gunluk")
+        repeat(10) { i ->
+            waitText("Soru ${i + 1} / 10")
+            click("A)", substring = true)
+            waitText("Devam")
+            rule.onNodeWithText("Devam").performClick()
+        }
+        waitText("Bugünkü hızlı tekrar tamamlandı.")
+        shot("03_sonuc")
+        back()
+        waitText("Yeni Çalışma (10 kelime)")
+        rule.onNodeWithText("Yeni Çalışma (10 kelime)").assertIsEnabled()
+        shot("04_ana_acik")
+    }
+
+    private fun click(text: String, substring: Boolean) =
+        rule.onAllNodesWithText(text, substring = substring).onFirst().performScrollTo().performClick()
+
+    @Test fun `calisma karti, kelime karsiligi, yazma sorusu ve sonuctan kart acma`() {
+        launch()
+        click("Yeni Çalışma (10 kelime)")
+        waitText("Kart 1 / 10")
+        rule.onNodeWithContentDescription("Kelimeyi dinle").assertIsDisplayed()
+        rule.onNodeWithText("Okunuşu: ", substring = true).assertIsDisplayed()
+        rule.onNodeWithText("Dilbilgisi").assertDoesNotExist()
+        shot("05_kart_on")
+        rule.onNodeWithContentDescription("Favorilere ekle").performClick()
+        rule.waitUntil(5_000) { runBlocking { repo.reviewListsFlow().first().favorite.size == 1 } }
+        rule.onNodeWithText("  Takıldım").performScrollTo().performClick()
+        rule.waitUntil(5_000) { runBlocking { repo.reviewListsFlow().first().stuck.size == 1 } }
+        val fav = runBlocking { repo.reviewListsFlow().first().favorite.single() }
+        // Kartı çevir: her İngilizce parçanın karşılığı ekranda, açılır pencere yok
+        click("Anlamı görmek için karta dokun")
+        waitText("Dilbilgisi")
+        rule.onNodeWithContentDescription("Örnek cümleyi dinle").assertExists()
+        val parts = interlinear(fav)
+        assertTrue(parts.size >= 3 && parts.any { it.target })
+        assertEquals(fav.exampleEn.replace(" ", ""), parts.joinToString("") { it.english }.replace(" ", ""))
+        parts.forEach { p -> assertTrue(p.english, rule.onAllNodes(hasText(p.english) and hasText(p.turkish)).fetchSemanticsNodes().isNotEmpty()) }
+        rule.onNodeWithText(fav.exampleTr).assertExists()
+        shot("05_kart_arka")
+        click("Kelimeye dönmek için karta dokun")
+        waitText("Anlamı görmek için karta dokun")
+        repeat(9) { click("Sonraki"); rule.waitForIdle() }
+        waitText("Quize Başla")
+        click("Quize Başla")
+        waitText("Soru 1 / 40")
+        var typingShot = false
+        var optionShot = false
+        ShadowTextToSpeech.addLanguageAvailability(Locale.US)
+        val tts = shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance())
+        rule.runOnUiThread { tts.onInitListener.onInit(TextToSpeech.SUCCESS) }
+        val pool = runBlocking { repo.pool() }
+        val seen = HashSet<String>()
+        var spokenSoFar = 0
+        repeat(40) { i ->
+            waitText("Soru ${i + 1} / 40")
+            rule.waitForIdle()
+            if (rule.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty()) {
+                val before = tts.spokenTextList.size
+                val listening = rule.onAllNodesWithText("Dinle ve yaz", substring = true).fetchSemanticsNodes().isNotEmpty()
+                if (listening) {
+                    // Soru açılınca kendiliğinden okundu; ekranda İngilizcesi yok, tekrar çalınabiliyor
+                    val spoken = tts.lastSpokenText
+                    assertTrue(spoken, pool.any { it.word.startsWith(spoken.take(3)) })
+                    rule.onNodeWithText(spoken, substring = true).assertDoesNotExist()
+                    rule.onNodeWithContentDescription("Kelimeyi tekrar dinle").performClick()
+                    assertEquals(before + 1, tts.spokenTextList.size)
+                    if (seen.add("dinle")) shot("20_dinle_yaz")
+                } else {
+                    assertEquals("cevaptan önce kendiliğinden çalmamalı", spokenSoFar, before)
+                    rule.onNodeWithContentDescription("Kelimeyi dinle").assertIsEnabled().performClick()
+                    assertEquals(before + 1, tts.spokenTextList.size)
+                    seen += "yaz"
+                }
+                val count = tts.spokenTextList.size
+                if (!typingShot) {
+                    rule.onNodeWithText("  İpucu").performScrollTo().performClick()
+                    rule.onNodeWithText("  İpucu (1 kullanıldı)").performScrollTo().performClick()
+                    rule.onNode(hasSetTextAction()).performTextInput("xyz")
+                    shot("06_yazma")
+                    rule.onNodeWithText("Cevapla").performScrollTo().performClick()
+                    typingShot = true
+                } else rule.onNodeWithText("Bilmiyorum").performScrollTo().performClick()
+                waitText("Doğru cevap: ")
+                rule.waitForIdle()
+                assertEquals(count + 1, tts.spokenTextList.size)   // cevaptan sonra kendiliğinden bir kez
+                rule.onNodeWithText("Doğru cevap: ${tts.lastSpokenText}", substring = true).assertExists()
+                spokenSoFar = tts.spokenTextList.size
+            } else {
+                click("A)", substring = true)
+                if (!optionShot) { waitText("Devam"); shot("21_quiz"); optionShot = true }
+            }
+            waitText("Devam")
+            rule.onNodeWithText("Devam").performClick()
+        }
+        waitText("Yazma soruları: 0 / 10 doğru")
+        shot("07_calisma_sonuc")
+        click("Kartı Aç")
+        waitText("Kelime Kartı")
+        waitText("Dilbilgisi")
+        back()
+        waitText("Yazma soruları: 0 / 10 doğru")
+        assertEquals(10, runBlocking { repo.reviewListIds().size })
+    }
+
+    @Test fun `tekrar sekmeleri, listeden kart ve geri`() {
+        val ids = study(wrong = 3)
+        runBlocking { repo.setStuck(ids[5], true); repo.setFavorite(ids[6], true); repo.setFavorite(ids[7], true) }
+        launch()
+        rule.onNodeWithText("Yanlış Cevap (3)").performScrollTo().performClick()
+        waitText("Bu listeyi çalış")
+        rule.onAllNodesWithText("Takılan (1)").onFirst().assertExists()
+        rule.onAllNodesWithText("Favori (2)").onFirst().assertExists()
+        shot("08_tekrar")
+        for ((tab, pick) in listOf("Yanlış Cevap (3)" to ids.take(3), "Takılan (1)" to listOf(ids[5]), "Favori (2)" to listOf(ids[6]))) {
+            click(tab)
+            val w = runBlocking { repo.byIds(pick).first() }
+            waitText(w.word)
+            rule.onAllNodes(hasText(w.word)).onFirst().performClick()
+            waitText("Kelime Kartı")
+            waitText("Dilbilgisi")
+            shot("09_kart_listeden")
+            back()
+            waitText("Bu listeyi çalış")
+        }
+    }
+
+    @Test fun `kelime ekleme, uyari, bos alanli kart ve calisma sayfasi`() {
+        launch()
+        rule.onNodeWithText("Kelime Ekle").performScrollTo().performClick()
+        waitText("İngilizce kelime *")
+        val fields = rule.onAllNodes(hasSetTextAction())
+        fields[0].performTextInput("abolish")
+        fields[1].performTextInput("deneme")
+        click("Ekle")
+        waitText("zaten listede")
+        shot("10_kelime_uyari")
+        fields[0].performTextInput("zz")
+        rule.waitUntil(5_000) { rule.onAllNodesWithText("zaten listede", substring = true).fetchSemanticsNodes().isEmpty() }
+        click("Ekle")
+        waitText("eklendi.")
+        waitText("Eklediğim kelimeler (1)")
+        shot("11_kelime_eklendi")
+        val mine = runBlocking { repo.userWordsFlow().first().single() }
+        rule.onNodeWithText(mine.word).performClick()
+        waitText("Kelime Kartı")
+        rule.onAllNodesWithText("Dilbilgisi").fetchSemanticsNodes().let { assertTrue(it.isEmpty()) }
+        shot("12_bos_alanli_kart")
+        back(); waitText("İngilizce kelime *")
+        back(); waitText("Yeni Çalışma (10 kelime)")
+        click("Benim Çalışmam")
+        waitText("Yeni çalışma sayfası aç")
+        click("Yeni çalışma sayfası aç")
+        waitText("Sayfayı oluştur")
+        waitText(mine.word)
+        click("Tümünü seç")
+        click("Sayfayı oluştur")
+        waitText("Çalış (1 kelime)")
+        shot("13_calismalarim")
+        click("Çalış (1 kelime)")
+        waitText("Kart 1 / 1")
+        click("Quize Başla")
+        waitText("Soru 1 / 3")
+    }
+
+    @Test @Config(qualifiers = "+night") fun `koyu tema ve secim ekranlari`() {
+        study(wrong = 1)
+        launch()
+        shot("14_ana_koyu")
+        click("Yazma Sınavı")
+        waitText("Tümü (10 soru)")
+        shot("15_yazma_secim_koyu")
+        click("Tümü (10 soru)")
+        waitText("Soru 1 / 10")
+        waitText("harf")
+        shot("16_yazma_koyu")
+        back(); waitText("Çıkmak istiyor musun?"); click("Çık")
+        waitText("Yeni Çalışma (10 kelime)")
+        click("Yeni Çalışma (10 kelime)")
+        waitText("Kart 1 / 10")
+        shot("17_kart_on_koyu")
+        click("Anlamı görmek için karta dokun")
+        waitText("Dilbilgisi")
+        shot("18_kart_arka_koyu")
+        repeat(9) { click("Sonraki"); rule.waitForIdle() }
+        click("Quize Başla")
+        waitText("Soru 1 / 40")
+        var i = 1
+        while (rule.onAllNodesWithText("A)", substring = true).fetchSemanticsNodes().isEmpty()) {
+            rule.onNodeWithText("Bilmiyorum").performScrollTo().performClick()
+            waitText("Devam"); rule.onNodeWithText("Devam").performClick(); waitText("Soru ${++i} / 40")
+        }
+        click("A)", substring = true)
+        waitText("Devam")
+        shot("19_quiz_koyu")
+    }
+
+    @Test fun `ayarlar - tema aninda degisir, cift onayli sifirlama ana ekrana doner`() {
+        val ids = study(wrong = 2)
+        runBlocking { repo.setFavorite(ids[4], true); repo.saveUserWord(null, "zzmine", "benim", "", null) }
+        launch()
+        rule.onNodeWithContentDescription("Ayarlar").performClick()
+        waitText("Baştan başla")
+        click("Karanlık")
+        waitTheme(ThemeMode.DARK)
+        shot("22_ayarlar_koyu")
+        click("Aydınlık")
+        waitTheme(ThemeMode.LIGHT)
+        shot("23_ayarlar")
+        rule.onNodeWithText("Çalışmaları sıfırla").performScrollTo()
+        shot("23b_ayarlar_alt")
+        click("Çalışmaları sıfırla")
+        waitText("Şunlar silinecek")
+        rule.onNodeWithText("Kendi eklediğim kelimeleri de sil").assertIsOff()
+        shot("24_sifirla_onay")
+        click("Devam et")
+        waitText("Son onay")
+        shot("25_sifirla_yaz")
+        rule.onNodeWithText("Sıfırla").assertIsNotEnabled()
+        rule.onNode(hasSetTextAction()).performTextInput("SIFIR")
+        rule.onNodeWithText("Sıfırla").assertIsNotEnabled()
+        rule.onNode(hasSetTextAction()).performTextInput("LA")
+        rule.waitForIdle()
+        assertEquals(10, runBlocking { repo.statsFlow().first().studied })   // son dokunuşa kadar hiçbir şey silinmez
+        rule.onNodeWithText("Sıfırla").performScrollTo().assertIsEnabled().performClick()
+        // Sıfırlamadan sonra saat sorusu yeniden gelir
+        waitText("Günün hangi saatinde çalışmak istersin?")
+        click("Daha sonra")
+        waitText("Çalışma 0 / 276")
+        waitText("Favori (0)")
+        rule.onNodeWithText("Yeni Çalışma (10 kelime)").assertIsEnabled()
+        assertEquals(1, runBlocking { repo.userWordsFlow().first().size })
+        click("Yeni Çalışma (10 kelime)")
+        waitText("Kart 1 / 10")
+    }
+
+    private fun count(text: String) = rule.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().size
+
+    @Test fun `kelime bul - ara, suz, sec ve secilenlerle calis`() {
+        val ids = study(wrong = 2)
+        runBlocking { settings.setStudySize(15); repo.applyStudySize(); repo.setFavorite(ids[4], true) }
+        launch(size = 15)
+        rule.onNodeWithText("Kelime Bul").performScrollTo()
+        shot("27_ana_alt")
+        click("Kelime Bul")
+        waitText("2760 kelime bulundu")
+        rule.onNodeWithText("Seçilenlerle çalışma başlat").assertIsNotEnabled()
+        rule.onNode(hasSetTextAction()).performTextInput("  ABOLISH ")
+        waitText("1 kelime bulundu")
+        rule.onNodeWithContentDescription("abolish kelimesini seç").performClick()
+        waitText("Seçilen: 1 kelime")
+        // Satıra dokununca kart açılır; dönünce arama ve seçim yerinde
+        click("abolish")
+        waitText("Kelime Kartı")
+        back()
+        waitText("Seçilen: 1 kelime")
+        waitText("1 kelime bulundu")
+        rule.onNodeWithContentDescription("Aramayı temizle").performClick()
+        rule.onNode(hasSetTextAction()).performTextInput("qqqq")
+        waitText("Aramana uyan kelime bulunamadı")
+        shot("28_bul_bos")
+        rule.onNodeWithContentDescription("Aramayı temizle").performClick()
+        click("Favori")
+        waitText("1 kelime bulundu")
+        click("Favori")
+        click("Çalışıldı")
+        waitText("10 kelime bulundu")
+        val studied = runBlocking { repo.byIds(ids) }.sortedBy { it.word.lowercase() }
+        studied.take(4).forEach { rule.onNodeWithContentDescription("${it.word} kelimesini seç").performClick() }
+        waitText("Seçilen: 5 kelime")
+        shot("29_bul_secim")
+        // 5 kelime tek çalışma; 16 kelime iki çalışma
+        click("Çalışılmadı")
+        waitText("2750 kelime bulundu")
+        rule.onNode(hasSetTextAction()).performTextInput("ab")
+        rule.waitForIdle()
+        val more = runBlocking { com.ydskelime.app.domain.WordSearch(repo.allWordsFlow().first()) }
+            .find("ab", com.ydskelime.app.domain.WordFilter(studied = false)).filter { it.word != "abolish" }.take(5)
+        more.forEach { rule.onNodeWithContentDescription("${it.word} kelimesini seç").performClick() }
+        waitText("Seçilen: 10 kelime")
+        runBlocking { settings.setStudySize(10); settings.setStudySize(15) }
+        click("Seçilenlerle çalışma başlat")
+        waitText("Kart 1 / 10")
+        repeat(9) { click("Sonraki"); rule.waitForIdle() }
+        click("Quize Başla")
+        waitText("Soru 1 / 40")
+        val page = runBlocking { repo.userStudiesFlow().first().single() }
+        assertEquals("Seçtiğim 10 kelime" to 10, page.name to page.total)
+    }
+
+    @Test fun `cok gruplu secimde siradaki gruba gecilir`() {
+        study(wrong = 0)
+        val pick = runBlocking { repo.allWordsFlow().first() }.filter { it.studied }.take(1).map { it.id }
+        val mine = runBlocking { (repo.saveUserWord(null, "zzmine", "benim", "", null) as com.ydskelime.app.data.SaveResult.Saved).id }
+        val study = runBlocking { repo.createUserStudy("Deneme", pick + mine)!! }
+        val vm = SessionViewModel(repo, QuizKind.USER_STUDY, null, study)
+        var continued = 0
+        rule.setContent {
+            YdsTheme(ThemeMode.LIGHT) { SessionScreen(repo, vm, {}, {}, { continued++ }, {}) }
+        }
+        waitText("Kart 1 / 2")
+        // Sonuç ekranı açılmadan sayfaya kelime eklenmiş gibi: kalan kelime sayısı ekranda yazar
+        runBlocking { db.userStudies().insertWords(listOf(com.ydskelime.app.data.UserStudyWordEntity(study, 2000, 9))) }
+        click("Sonraki"); rule.waitForIdle()
+        click("Quize Başla")
+        waitText("Soru 1 / ")
+        while (count("Sonuç") == 0) {
+            if (count("A)") > 0) click("A)", substring = true)
+            else rule.onNodeWithText("Bilmiyorum").performScrollTo().performClick()
+            waitText("Devam")
+            rule.onNodeWithText("Devam").performClick()
+            rule.waitForIdle()
+            rule.waitUntil(5_000) { count("Soru ") > 0 || count("Sonuç") > 0 }
+        }
+        waitText("Sıradaki gruba geç (1 kelime kaldı)")
+        shot("30_siradaki_grup")
+        click("Sıradaki gruba geç (1 kelime kaldı)")
+        assertEquals(1, continued)
+    }
+
+    @Test fun `ilk acilista saat sorulur, saat secilir, izin yoksa nedeni yazar`() {
+        runBlocking { settings.resetStudySettings() }
+        org.robolectric.shadows.ShadowAlarmManager.setCanScheduleExactAlarms(false)
+        launch(size = null)
+        waitText("Günün hangi saatinde çalışmak istersin?")
+        shot("31_saat_sorusu")
+        click("  Saat seç")
+        waitText("Çalışma saati")
+        rule.waitForIdle()
+        click("Tamam")
+        waitText("20:00")
+        rule.onNodeWithContentDescription("20:00 saatini düzenle").assertExists()
+        shot("32_saat_secildi")
+        click("Hatırlatmaları kur")
+        rule.waitUntil(5_000) {
+            shadowOf(android.os.Looper.getMainLooper()).idle()
+            shadowOf(rule.activity).lastRequestedPermission != null   // izin saat seçildikten sonra istenir
+        }
+        assertEquals(
+            listOf(android.Manifest.permission.POST_NOTIFICATIONS),
+            shadowOf(rule.activity).lastRequestedPermission.requestedPermissions.toList(),
+        )
+        assertEquals(0, count("Bildirim izni kapalı"))
+        // Kullanıcı izin penceresinde reddetti
+        rule.runOnUiThread {
+            rule.activity.onRequestPermissionsResult(
+                shadowOf(rule.activity).lastRequestedPermission.requestCode,
+                arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), intArrayOf(android.content.pm.PackageManager.PERMISSION_DENIED),
+            )
+        }
+        waitText("Bildirim izni kapalı")
+        rule.onNodeWithText("Kesin alarm izni kapalı", substring = true).assertExists()
+        shot("33_izin_yok")
+        click("Tamam")
+        waitText("Yeni Çalışma (10 kelime)")
+        assertEquals("20:00", runBlocking { settings.reminders.first().encodeTimes() })
+    }
+
+    @Test @Config(qualifiers = "+night") fun `ayarlarda kelime sayisi ve hatirlatma saatleri`() {
+        launch()
+        rule.onNodeWithContentDescription("Ayarlar").performClick()
+        waitText("Tavsiye edilen")
+        rule.onNodeWithText("20 kelime").performScrollTo().performClick()
+        rule.waitUntil(5_000) {
+            shadowOf(android.os.Looper.getMainLooper()).idle()
+            runBlocking { repo.status().progress.groupCount == 138 }
+        }
+        shot("34_ayar_kelime_sayisi_koyu")
+        runBlocking { settings.updateReminders { it.add(com.ydskelime.app.domain.ReminderTime(8, 30)) } }
+        waitText("08:30")
+        rule.onNodeWithText("Pil tasarrufu", substring = true).performScrollTo()
+        shot("35_ayar_hatirlatma_koyu")
+        rule.onNodeWithContentDescription("08:30 saatini sil").performScrollTo().performClick()
+        waitText("Saat seçilmedi")
+        back()
+        waitText("Yeni Çalışma (20 kelime)")
+        click("Yeni Çalışma (20 kelime)")
+        waitText("Kart 1 / 20")
+    }
+
+    @Test fun `dinle yaz ses gelmezse nedenini ekranda yazar`() {
+        val q = com.ydskelime.app.domain.Question(1, QuestionType.LISTENING, "Azalmak", null, emptyList(), -1, accepted = listOf("decline"))
+        rule.setContent {
+            YdsTheme(ThemeMode.LIGHT) {
+                androidx.compose.runtime.CompositionLocalProvider(LocalSpeaker provides rememberSpeaker()) { PromptCard(q) }
+            }
+        }
+        rule.runOnUiThread { shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance()).onInitListener.onInit(TextToSpeech.SUCCESS) }
+        rule.onNodeWithContentDescription("Kelimeyi tekrar dinle").performClick()
+        waitText("İngilizce ses verisi yok")
+        rule.onNodeWithText("Ses ayarlarını aç").assertIsEnabled()
+        shot("26_ses_yok")
+    }
+
+    @Test fun `animasyonlar kapaliyken kart aninda doner`() {
+        android.provider.Settings.Global.putFloat(
+            rule.activity.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 0f,
+        )
+        launch()
+        click("Yeni Çalışma (10 kelime)")
+        waitText("Kart 1 / 10")
+        rule.mainClock.autoAdvance = false
+        click("Anlamı görmek için karta dokun")
+        repeat(3) { rule.mainClock.advanceTimeByFrame() }
+        rule.onNodeWithText("Dilbilgisi").assertExists()
+        rule.mainClock.autoAdvance = true
+    }
+}

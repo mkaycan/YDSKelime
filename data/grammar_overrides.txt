@@ -1,0 +1,26 @@
+# id|dilbilgisi notu   (kural çıktısının önüne geçer)
+54|İsim cümleciği (noun clause): 'assure somebody that ...' (birine -eceği konusunda güvence vermek); ana fiil geçmiş olduğu için 'will' yerine 'would' gelir.
+318|İsim cümleciği (noun clause): 'learned that ...' fiilin nesnesidir. 'had been cancelled' Past Perfect Passive: öğrenmeden önce olmuş edilgen eylem.
+758|Vurgulu yapı (cleft sentence): 'It is ... that ...' araya alınan ögeyi öne çıkarır ('tam da bu veri eksikliğidir ki ...').
+2194|İsim cümleciği (noun clause): 'told him that ...'; dolaylı anlatımda 'must' yerine 'had to' kullanılır.
+2523|Dolaylı anlatım: 'warned that it would ...'. 'if attacked' kısaltılmış koşul cümleciğidir = 'if it was attacked'.
+2747|Kısaltılmış koşul cümleciği: 'if raised together' = 'if they are raised together' (edilgen); ana cümlede 'can' olanak bildirir.
+1112|'what if + cümle' (ya ... olursa?): olası bir durumu sorgulayan kalıp.
+2277|Karşılaştırma (comparative): 'less than' (-den daha az); burada 'ones', 'people' sözcüğünün yerini tutar. 'tend + to V' (-me eğiliminde olmak).
+2685|Simple Present: genel doğru, alışkanlık ya da kalıcı durum bildirir. Öbek fiil: 'cut across' (bir sınırı/grubu aşıp geçmek).
+2294|Simple Present ya da Simple Past okunabilir ('set' biçimi değişmez); 'every day' alışkanlık bildirir. Öbek fiil: 'set out' (yola çıkmak).
+1105|Kısaltılmış sıfat cümleciği (reduced relative): 'ware used by ...' = 'ware which was used by ...'.
+1393|Kısaltılmış sıfat cümleciği (reduced relative): 'everything needed to ...' = 'everything which is needed to ...'.
+595|Kısaltılmış sıfat cümleciği (reduced relative): 'people living alone' = 'people who live alone'. 'feel + sıfat' kalıbı.
+340|Present Perfect: 'has had'; geçmişte başlayıp etkisi bugüne uzanan durum. Edat kalıbı: 'influence on' (... üzerinde etki).
+530|Kısaltılmış zaman cümleciği: 'until proven guilty' = 'until he/she is proven guilty' (suçu kanıtlanana kadar).
+555|Kısaltılmış sıfat cümleciği (reduced relative): 'ingredient used to ...' = 'ingredient which is used to ...'.
+475|Kısaltılmış sıfat cümleciği (reduced relative): 'dish served at ...' = 'dish which is served at ...'.
+630|Kısaltılmış sıfat cümleciği (reduced relative): 'crop grown widely ...' = 'crop which is grown widely ...'.
+600|Kısaltılmış sıfat cümleciği (reduced relative): 'objects made of ...' = 'objects which are made of ...'.
+1730|Simple Past: 'experienced'; geçmişte tamamlanmış eylem. Edat kalıbı: 'rise in' (-de artış).
+1954|Present Perfect Continuous: 'has been steadily increasing'; geçmişte başlayıp süren eylem. 'the number of + çoğul isim' tekil fiil alır.
+1450|'be able to' Present Perfect ile: 'has been able to' (-ebilmiştir). 'No one' olumsuz özne olduğu için fiil olumlu ve tekildir.
+1655|Simple Past: 'had'; geçmişte tamamlanmış durum. Edat kalıbı: 'effect on' (... üzerinde etki).
+2490|Simple Past: 'had'; geçmişte tamamlanmış durum. Edat kalıbı: 'effect on' (... üzerinde etki).
+1162|Miktar sözcüğü: 'Few' (a'sız) olumsuz anlam taşır (çok az, neredeyse hiç). 'such a/an + sıfat + isim' vurgu yapar.

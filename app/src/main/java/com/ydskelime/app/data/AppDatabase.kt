@@ -1,0 +1,65 @@
+package com.ydskelime.app.data
+
+import android.content.Context
+import androidx.room.Database
+import androidx.room.Room
+import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
+
+@Database(
+    entities = [
+        WordEntity::class, AppStateEntity::class, QuizResultEntity::class,
+        UserStudyEntity::class, UserStudyWordEntity::class,
+    ],
+    version = 3,
+    exportSchema = true,
+)
+abstract class AppDatabase : RoomDatabase() {
+    abstract fun words(): WordDao
+    abstract fun state(): StateDao
+    abstract fun results(): ResultDao
+    abstract fun userStudies(): UserStudyDao
+
+    companion object {
+        const val NAME = "yds_kelime.db"
+
+        /** Yalnızca sütun ve tablo ekler; kullanıcının ilerlemesine dokunmaz. */
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `words` ADD COLUMN `exampleGlosses` TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE `words` ADD COLUMN `grammarNote` TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE `words` ADD COLUMN `isFavorite` INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE `words` ADD COLUMN `isStuck` INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE `words` ADD COLUMN `isUser` INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE `app_state` ADD COLUMN `contentVersion` INTEGER NOT NULL DEFAULT 1")
+                db.execSQL("ALTER TABLE `app_state` ADD COLUMN `lastDailyReview` TEXT")
+                db.execSQL("ALTER TABLE `app_state` ADD COLUMN `pendingUserWords` TEXT NOT NULL DEFAULT ''")
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `user_studies` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`name` TEXT NOT NULL, `createdAt` INTEGER NOT NULL)"
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `user_study_words` (`studyId` INTEGER NOT NULL, " +
+                        "`wordId` INTEGER NOT NULL, `position` INTEGER NOT NULL, `done` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`studyId`, `wordId`))"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_user_study_words_wordId` ON `user_study_words` (`wordId`)"
+                )
+            }
+        }
+
+        /** Sıklık sırası sütununu ekler; değerleri [ContentSync] doldurur. */
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `words` ADD COLUMN `frequencyRank` INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
+        fun create(context: Context): AppDatabase =
+            Room.databaseBuilder(context, AppDatabase::class.java, NAME)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                .build()
+    }
+}

@@ -1,0 +1,135 @@
+package com.ydskelime.app.domain
+
+/** Çalışma/kilit durumunun saf (Android'siz) temsili. */
+data class StudyProgress(
+    /** Sıradaki çalışılacak grup. */
+    val nextGroup: Int = 0,
+    /** Son zorunlu tekrardan beri tamamlanan çalışma sayısı. */
+    val studiesSinceReview: Int = 0,
+    /** Zorunlu tekrarı bekleyen grupların listesi (en fazla 3). */
+    val pendingGroups: List<Int> = emptyList(),
+    val completedStudies: Int = 0,
+    val groupCount: Int = 0,
+    /** Zorunlu tekrarı bekleyen kullanıcı çalışmalarının kelimeleri. */
+    val pendingUserWords: List<Int> = emptyList(),
+)
+
+/** Yeni çalışmanın önündeki engel. Sıra önceliktir: önce günlük hızlı tekrar, sonra zorunlu tekrar. */
+enum class StudyGate { DAILY_REVIEW, MANDATORY_REVIEW, ALL_STUDIED, OPEN }
+
+object StudyRules {
+    const val STUDIES_BEFORE_REVIEW = 3
+    const val DAILY_REVIEW_SIZE = 10
+
+    /**
+     * Günlük hızlı tekrar bugün gerekli mi? Tarihler "yyyy-MM-dd" biçimindedir.
+     * Çalışılmış kelime yoksa kilit uygulanmaz.
+     */
+    fun dailyReviewRequired(today: String, lastDone: String?, studiedCount: Int): Boolean =
+        studiedCount > 0 && lastDone != today
+
+    /** Günün hızlı tekrarı: çalışılmış kelimelerden rastgele 10 tanesi (daha az varsa hepsi). */
+    fun dailyReviewWords(studied: List<Int>, random: kotlin.random.Random): List<Int> =
+        studied.shuffled(random).take(DAILY_REVIEW_SIZE)
+
+    fun gate(p: StudyProgress, dailyRequired: Boolean, userStudy: Boolean = false): StudyGate = when {
+        dailyRequired -> StudyGate.DAILY_REVIEW
+        mandatoryReviewRequired(p) -> StudyGate.MANDATORY_REVIEW
+        !userStudy && allGroupsStudied(p) -> StudyGate.ALL_STUDIED
+        else -> StudyGate.OPEN
+    }
+
+    /** Kilitliyse kullanıcıya gösterilecek açıklama; açıksa null. */
+    fun gateReason(gate: StudyGate, p: StudyProgress): String? = when (gate) {
+        StudyGate.DAILY_REVIEW ->
+            "Günün ilk çalışmasından önce, daha önce çalıştığın kelimelerden rastgele seçilen en fazla " +
+                "$DAILY_REVIEW_SIZE kelimelik hızlı tekrarı bitirmelisin. Diğer bölümler açık."
+        StudyGate.MANDATORY_REVIEW, StudyGate.ALL_STUDIED -> lockReason(p)
+        StudyGate.OPEN -> null
+    }
+
+    fun mandatoryReviewRequired(p: StudyProgress): Boolean =
+        p.studiesSinceReview >= STUDIES_BEFORE_REVIEW
+
+    fun allGroupsStudied(p: StudyProgress): Boolean = p.nextGroup >= p.groupCount
+
+    fun canStartNewStudy(p: StudyProgress): Boolean =
+        !mandatoryReviewRequired(p) && !allGroupsStudied(p)
+
+    /** Kilitliyse kullanıcıya gösterilecek açıklama; değilse null. */
+    fun lockReason(p: StudyProgress): String? = when {
+        mandatoryReviewRequired(p) ->
+            "Art arda $STUDIES_BEFORE_REVIEW çalışma tamamladın. Yeni çalışmaya geçmeden önce bu " +
+                "çalışmaların tüm kelimeleri için zorunlu tekrar quizini bitirmelisin."
+        allGroupsStudied(p) -> "Tüm kelimeleri çalıştın. Genel Tekrar ile devam edebilirsin."
+        else -> null
+    }
+
+    fun onStudyCompleted(p: StudyProgress, group: Int): StudyProgress {
+        require(canStartNewStudy(p)) { "Kilitliyken çalışma tamamlanamaz" }
+        require(group == p.nextGroup) { "Yalnızca sıradaki grup çalışılabilir" }
+        return p.copy(
+            nextGroup = group + 1,
+            studiesSinceReview = p.studiesSinceReview + 1,
+            pendingGroups = p.pendingGroups + group,
+            completedStudies = p.completedStudies + 1,
+        )
+    }
+
+    /** Kullanıcının kendi çalışması da 3 çalışma kuralına sayılır. */
+    fun onUserStudyCompleted(p: StudyProgress, wordIds: List<Int>): StudyProgress {
+        require(!mandatoryReviewRequired(p)) { "Kilitliyken çalışma tamamlanamaz" }
+        return p.copy(
+            studiesSinceReview = p.studiesSinceReview + 1,
+            pendingUserWords = (p.pendingUserWords + wordIds).distinct(),
+            completedStudies = p.completedStudies + 1,
+        )
+    }
+
+    /** Silinen kullanıcı kelimesini bekleyen tekrardan çıkarır; geriye kelime kalmadıysa kilit kalkar. */
+    fun onUserWordDeleted(p: StudyProgress, wordId: Int): StudyProgress {
+        val next = p.copy(pendingUserWords = p.pendingUserWords - wordId)
+        val nothingLeft = next.pendingGroups.isEmpty() && next.pendingUserWords.isEmpty()
+        return if (mandatoryReviewRequired(next) && nothingLeft) onMandatoryReviewCompleted(next) else next
+    }
+
+    fun onMandatoryReviewCompleted(p: StudyProgress): StudyProgress =
+        p.copy(studiesSinceReview = 0, pendingGroups = emptyList(), pendingUserWords = emptyList())
+
+    /** Öğrenilmedi kuralı: kelimenin sorularından herhangi biri yanlışsa kelime öğrenilmemiştir. */
+    fun notLearned(answers: List<Answer>): Set<Int> =
+        answers.filter { !it.correct }.map { it.wordId }.toSet()
+
+    /** Çalışma quizinden sonra Yanlış Cevap Tekrarları listesi: öğrenilmeyenler eklenir. */
+    fun reviewListAfterStudy(current: Set<Int>, answers: List<Answer>): Set<Int> =
+        current + notLearned(answers)
+
+    /**
+     * Tekrar quizlerinden (günlük, zorunlu, listeler, genel tekrar, yazma sınavı) sonra:
+     * en az bir kez doğru bilinen kelime listeden çıkar; hiç doğru bilinmeyen yanlış kelime eklenir.
+     */
+    fun reviewListAfterReview(current: Set<Int>, answers: List<Answer>): Set<Int> {
+        val correct = answers.filter { it.correct }.map { it.wordId }.toSet()
+        val wrongOnly = answers.filter { !it.correct }.map { it.wordId }.toSet() - correct
+        return (current - correct) + wrongOnly
+    }
+
+    /** Zorunlu tekrar bitiş koşulu: tüm kelimeler en az bir kez doğru cevaplanmış olmalı. */
+    fun mandatoryReviewFinished(wordIds: Collection<Int>, answers: List<Answer>): Boolean {
+        val correct = answers.filter { it.correct }.map { it.wordId }.toSet()
+        return wordIds.all { it in correct }
+    }
+
+    /** Genel tekrar sırası: önce tekrar listesindekiler, sonra diğerleri; her grup kendi içinde karışık. */
+    fun generalReviewOrder(
+        studied: List<Int>,
+        reviewList: Set<Int>,
+        limit: Int?,
+        random: kotlin.random.Random,
+    ): List<Int> {
+        val first = studied.filter { it in reviewList }.shuffled(random)
+        val rest = studied.filter { it !in reviewList }.shuffled(random)
+        val all = first + rest
+        return if (limit == null) all else all.take(limit)
+    }
+}

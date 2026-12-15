@@ -1,0 +1,188 @@
+package com.ydskelime.app.data
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import androidx.room.Update
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface WordDao {
+    @Query("SELECT COUNT(*) FROM words")
+    suspend fun count(): Int
+
+    @Query("SELECT COUNT(*) FROM words")
+    fun countFlow(): Flow<Int>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(words: List<WordEntity>)
+
+    @Query("SELECT * FROM words")
+    suspend fun all(): List<WordEntity>
+
+    @Query("SELECT * FROM words")
+    fun allFlow(): Flow<List<WordEntity>>
+
+    /** Hazır havuzun henüz çalışılmamış kelimeleri. */
+    @Query("SELECT * FROM words WHERE studied = 0 AND isUser = 0")
+    suspend fun openPool(): List<WordEntity>
+
+    @Query("SELECT * FROM words WHERE groupIndex = :group ORDER BY position")
+    suspend fun group(group: Int): List<WordEntity>
+
+    @Query("SELECT * FROM words WHERE groupIndex IN (:groups) ORDER BY groupIndex, position")
+    suspend fun groups(groups: List<Int>): List<WordEntity>
+
+    @Query("SELECT * FROM words WHERE id IN (:ids)")
+    suspend fun byIds(ids: List<Int>): List<WordEntity>
+
+    @Query("SELECT * FROM words WHERE id = :id")
+    fun byIdFlow(id: Int): Flow<WordEntity?>
+
+    @Query("SELECT id FROM words WHERE studied = 1")
+    suspend fun studiedIds(): List<Int>
+
+    @Query("SELECT * FROM words WHERE inReviewList = 1 ORDER BY word COLLATE NOCASE")
+    fun reviewListFlow(): Flow<List<WordEntity>>
+
+    @Query("SELECT * FROM words WHERE isStuck = 1 ORDER BY word COLLATE NOCASE")
+    fun stuckFlow(): Flow<List<WordEntity>>
+
+    @Query("SELECT * FROM words WHERE isFavorite = 1 ORDER BY word COLLATE NOCASE")
+    fun favoriteFlow(): Flow<List<WordEntity>>
+
+    @Query("SELECT * FROM words WHERE isUser = 1 ORDER BY id DESC")
+    fun userWordsFlow(): Flow<List<WordEntity>>
+
+    @Query("UPDATE words SET isFavorite = :on WHERE id = :id")
+    suspend fun setFavorite(id: Int, on: Boolean)
+
+    @Query("UPDATE words SET isStuck = :on WHERE id = :id")
+    suspend fun setStuck(id: Int, on: Boolean)
+
+    @Query("SELECT MAX(id) FROM words WHERE isUser = 1")
+    suspend fun maxUserId(): Int?
+
+    @Insert
+    suspend fun insert(word: WordEntity)
+
+    @Update
+    suspend fun update(word: WordEntity)
+
+    /** Bütün kelimelerin ilerlemesini ve listelerini temizler; kelimelerin kendisi kalır. */
+    @Query(
+        "UPDATE words SET studied = 0, inReviewList = 0, isFavorite = 0, isStuck = 0, timesCorrect = 0, timesWrong = 0"
+    )
+    suspend fun clearProgress()
+
+    @Query("DELETE FROM words WHERE isUser = 1")
+    suspend fun deleteAllUserWords()
+
+    @Query("DELETE FROM words WHERE id = :id AND isUser = 1")
+    suspend fun deleteUserWord(id: Int)
+
+    @Query("UPDATE words SET studied = 1 WHERE id IN (:ids)")
+    suspend fun markStudied(ids: List<Int>)
+
+    @Query("SELECT id FROM words WHERE inReviewList = 1")
+    suspend fun reviewListIds(): List<Int>
+
+    @Query("SELECT COUNT(*) FROM words WHERE studied = 1")
+    fun studiedCountFlow(): Flow<Int>
+
+    @Query("SELECT COUNT(*) FROM words WHERE studied = 1 AND inReviewList = 0")
+    fun learnedCountFlow(): Flow<Int>
+
+    @Query("UPDATE words SET studied = 1, groupIndex = :group WHERE id IN (:ids)")
+    suspend fun markStudiedAs(group: Int, ids: List<Int>)
+
+    /** Kullanıcı çalışmasında öğrenilen havuz kelimelerini sıradaki gruplardan çıkarır. */
+    @Query("UPDATE words SET groupIndex = -1 WHERE isUser = 0 AND groupIndex >= :nextGroup AND id IN (:ids)")
+    suspend fun leaveGroups(nextGroup: Int, ids: List<Int>)
+
+    @Query("UPDATE words SET inReviewList = 0")
+    suspend fun clearReviewList()
+
+    @Query("UPDATE words SET inReviewList = 1 WHERE id IN (:ids)")
+    suspend fun markInReviewList(ids: List<Int>)
+
+    @Query("UPDATE words SET timesCorrect = timesCorrect + 1 WHERE id = :id")
+    suspend fun incCorrect(id: Int)
+
+    @Query("UPDATE words SET timesWrong = timesWrong + 1 WHERE id = :id")
+    suspend fun incWrong(id: Int)
+}
+
+@Dao
+interface StateDao {
+    @Query("SELECT * FROM app_state WHERE id = 1")
+    suspend fun get(): AppStateEntity?
+
+    @Query("SELECT * FROM app_state WHERE id = 1")
+    fun flow(): Flow<AppStateEntity?>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun put(state: AppStateEntity)
+
+    @Update
+    suspend fun update(state: AppStateEntity)
+}
+
+@Dao
+interface UserStudyDao {
+    @Insert
+    suspend fun insert(study: UserStudyEntity): Long
+
+    @Insert
+    suspend fun insertWords(words: List<UserStudyWordEntity>)
+
+    @Query(
+        "SELECT s.id, s.name, s.createdAt, COUNT(w.wordId) AS total, " +
+            "COALESCE(SUM(w.done), 0) AS done FROM user_studies s " +
+            "LEFT JOIN user_study_words w ON w.studyId = s.id GROUP BY s.id ORDER BY s.id DESC"
+    )
+    fun summaries(): Flow<List<UserStudySummary>>
+
+    @Query(
+        "SELECT words.* FROM words JOIN user_study_words u ON u.wordId = words.id " +
+            "WHERE u.studyId = :studyId AND u.done = 0 ORDER BY u.position LIMIT :limit"
+    )
+    suspend fun nextWords(studyId: Long, limit: Int): List<WordEntity>
+
+    @Query("SELECT COUNT(*) FROM user_study_words WHERE studyId = :studyId AND done = 0")
+    suspend fun openCount(studyId: Long): Int
+
+    @Query("UPDATE user_study_words SET done = 1 WHERE studyId = :studyId AND wordId IN (:ids)")
+    suspend fun markDone(studyId: Long, ids: List<Int>)
+
+    @Query("DELETE FROM user_study_words WHERE wordId = :wordId")
+    suspend fun removeWord(wordId: Int)
+
+    @Query("DELETE FROM user_study_words WHERE studyId = :studyId")
+    suspend fun removeWordsOf(studyId: Long)
+
+    @Query("UPDATE user_study_words SET done = 0")
+    suspend fun clearDone()
+
+    @Query("DELETE FROM user_study_words")
+    suspend fun deleteAllWords()
+
+    @Query("DELETE FROM user_studies")
+    suspend fun deleteAll()
+
+    @Query("DELETE FROM user_studies WHERE id = :studyId")
+    suspend fun delete(studyId: Long)
+}
+
+@Dao
+interface ResultDao {
+    @Insert
+    suspend fun insert(r: QuizResultEntity)
+
+    @Query("DELETE FROM quiz_results")
+    suspend fun deleteAll()
+
+    @Query("SELECT COUNT(*) FROM quiz_results")
+    fun countFlow(): Flow<Int>
+}

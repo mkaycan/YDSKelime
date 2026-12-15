@@ -1,0 +1,82 @@
+package com.ydskelime.app.data
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStoreFile
+import com.ydskelime.app.domain.Grouping
+import com.ydskelime.app.domain.ReminderSettings
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import java.io.IOException
+
+enum class ThemeMode { LIGHT, DARK, SYSTEM }
+
+/** Kalıcı uygulama ayarları (DataStore). İlerleme verisi burada değil, Room'dadır. */
+class SettingsStore(private val store: DataStore<Preferences>) {
+    private val data = store.data.catch { if (it is IOException) emit(emptyPreferences()) else throw it }
+
+    val theme: Flow<ThemeMode> = data
+        .map { p -> ThemeMode.entries.firstOrNull { it.name == p[THEME] } ?: ThemeMode.SYSTEM }
+
+    /** Bir çalışmadaki kelime sayısı. */
+    val studySize: Flow<Int> = data
+        .map { p -> p[STUDY_SIZE]?.takeIf { it in Grouping.SIZES } ?: Grouping.DEFAULT_SIZE }.distinctUntilChanged()
+
+    val reminders: Flow<ReminderSettings> = data.map(::reminders).distinctUntilChanged()
+
+    /** "Günün hangi saatinde çalışmak istersin?" sorusu cevaplandı ya da "Daha sonra" dendi. */
+    val reminderAsked: Flow<Boolean> = data.map { it[REMINDER_ASKED] ?: false }.distinctUntilChanged()
+
+    suspend fun setTheme(mode: ThemeMode) {
+        store.edit { it[THEME] = mode.name }
+    }
+
+    suspend fun setStudySize(size: Int) {
+        require(size in Grouping.SIZES)
+        store.edit { it[STUDY_SIZE] = size }
+    }
+
+    /** Saatleri değiştirir; kullanıcı bir seçim yaptığı için saat sorusu da cevaplanmış sayılır. */
+    suspend fun updateReminders(change: (ReminderSettings) -> ReminderSettings) {
+        store.edit { p ->
+            val r = change(reminders(p))
+            p[REMINDER_TIMES] = r.encodeTimes()
+            p[REMINDERS_ON] = r.enabled
+            p[REMINDER_ASKED] = true
+        }
+    }
+
+    /** "Çalışmaları sıfırla": kelime sayısı 10'a döner, saatler silinir, saat sorusu yeniden sorulur. Tema kalır. */
+    suspend fun resetStudySettings() {
+        store.edit { p -> listOf(STUDY_SIZE, REMINDER_TIMES, REMINDERS_ON, REMINDER_ASKED).forEach { p.remove(it) } }
+    }
+
+    private fun reminders(p: Preferences): ReminderSettings {
+        val times = ReminderSettings.decodeTimes(p[REMINDER_TIMES])
+        return ReminderSettings(times, enabled = p[REMINDERS_ON] == true && times.isNotEmpty())
+    }
+
+    companion object {
+        private val THEME = stringPreferencesKey("theme")
+        private val STUDY_SIZE = intPreferencesKey("study_size")
+        private val REMINDER_TIMES = stringPreferencesKey("reminder_times")
+        private val REMINDERS_ON = booleanPreferencesKey("reminders_on")
+        private val REMINDER_ASKED = booleanPreferencesKey("reminder_asked")
+
+        fun create(context: Context) = SettingsStore(
+            PreferenceDataStoreFactory.create(ReplaceFileCorruptionHandler { emptyPreferences() }) {
+                context.preferencesDataStoreFile("ayarlar")
+            }
+        )
+    }
+}

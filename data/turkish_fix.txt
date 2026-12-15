@@ -1,0 +1,73 @@
+# PDF'deki karşılığı düzeltilen kelimeler:  id|yeni karşılık|neden
+# İlk grup: PDF metninde dizgi/sütun bozukluğu
+225|Kavram, Genel Fikir, Düşünce, Anlayış|PDF'de Türkçe sütununa örnek cümle karışmıştı.
+2064|Aldat(n)ma, hilekarlık, dolandırma|PDF'de dizgi bozukluğu.
+2155|(Yasayı) yürürlükten kaldırmak, iptal etmek|PDF'de dizgi bozukluğu.
+2484|Azarlamak|PDF'de dizgi bozukluğu.
+2518|Tabakalar, katmanlar|PDF'de örnek cümle karışmıştı; 'strata' çoğuldur (tekili 'stratum').
+2523|Misillemede bulunmak, karşılık vermek|PDF'de dizgi bozukluğu.
+2538|Küçük parça, küçük bölüm, kesir|PDF'de dizgi bozukluğu; örnek cümledeki anlam eklendi.
+2743|nispeten, oldukça, kıyaslayarak|PDF'deki 'oldukçai' dizgi hatası.
+# İkinci grup: yanlış, eksik ya da örnek cümledeki anlamı içermeyen karşılıklar
+196|Birlikte, Ortak (ön ek: co-operate, co-education)|Bağımsız kelime değil, ön ek olduğu belirtildi.
+374|1) Mal, Mülk, Arazi 2) Steyşın Araba (estate car)|Asıl anlam başa alındı; 'steyşın' yalnız 'estate car' kalıbındadır.
+615|Arkadaş, Eş|Cümledeki 'eş' anlamı eklendi.
+713|1) Destekleyici Kişi, Hami 2) Devamlı Müşteri|Cümledeki 'hami' anlamı eklendi.
+740|1) Çimdiklemek, Sıkıştırmak (Kapıya Vb.) 2) Tutam|Cümledeki 'tutam' anlamı eklendi.
+756|1) Elektrik Santrali 2) Güç Merkezi, Olağanüstü Enerjiye Sahip Şey|Cümledeki 'güç merkezi' anlamı eklendi.
+771|Oran, Orantı, Kısım|'Oran' ve cümledeki 'kısım' anlamı eklendi.
+777|Tanıtım, Reklam, Kamuoyunun İlgisi|'Yayınlama' yanlıştı; cümledeki anlam eklendi.
+798|Uzlaştırmak, Barıştırmak, Bağdaştırmak|Cümledeki 'bağdaştırmak' anlamı eklendi.
+844|1) Salon 2) Gemi Salonu 3) Normal Araba, Sedan (saloon car)|PDF'de karşılığa İngilizce karışmıştı; asıl anlam başa alındı.
+867|1) Çırpmak 2) Hızla Hareket Etmek, Tırmanmak 3) Kapmak İçin Yarışmak|Cümledeki anlam eklendi, fiil biçimine getirildi.
+928|1) Dökmek, Saçmak (Sıvı) 2) Dökülme, Sızıntı|Cümledeki isim anlamı eklendi.
+1014|1) Üçüncü 2) Üçte Bir|Cümledeki 'üçte bir' anlamı eklendi.
+1066|Çok Önemli Kişi (Very Important Person)|Türkçe karşılık başa alındı.
+1336|tanımlamak, belirlemek, teşhis etmek|Cümledeki anlam eklendi.
+1734|güçlü, dinç, yoğun|Cümledeki anlam eklendi.
+1959|her ne kadar … olsa da, -e rağmen|'Albeit' bağlaçtır.
+2111|Saldırı, saldırmak|Fiil anlamı eklendi.
+2120|Sahtecilik, sahte eser, sahte belge|Sözcük isimdir; 'sahte' sıfatı yanlıştı.
+2121|Çok bilgili, bilgi dolu|'Detaylı' ve 'iyi' yanlıştı.
+2132|Ağzı sıkı, sağduyulu, ölçülü|'Ayrı, belirgin' aslında 'discrete' sözcüğünün anlamıdır.
+2143|-e alışkın, -e alışık|Sözcük sıfattır; fiil karşılığı yanlıştı.
+2152|Suçluluk, suçluluk duygusu|'Suç' = crime.
+2165|Sanrı, kuruntu, yanılgı|'Hile, aldatma' yanlıştı.
+2169|Vermemek, alıkoymak, saklamak|'Korumak' yanlıştı; yazım da 'withhold' olarak düzeltildi.
+2203|Artırmak, yükseltmek, gündeme getirmek|'Yükselmek' = rise; 'raise' geçişlidir.
+2217|Kaçamak, kaçamaklı|Sözcük sıfattır; 'kaçamak hareket' yanlıştı.
+2245|… ile … arasında değişmek|Kalıbın tam karşılığı yazıldı.
+2273|Dolaylı, ikinci derecede, koşullara bağlı|Cümledeki 'dolaylı (kanıt)' anlamı eklendi.
+2310|Açgözlülük, doyumsuzluk|Sözcük isimdir; 'açgözlü' = greedy.
+2369|Ruh hâli sık değişen, huysuz|'Sinirli, asabi' tam karşılık değildi.
+2408|Komplo, entrika, gizli anlaşma|'Söylenti' yanlıştı.
+2417|-e tabi, -e maruz|Sözcük sıfattır; cümledeki 'tabi' anlamı eklendi.
+2424|Israrla öğütlemek, teşvik etmek|'Uyarmak' yanlıştı.
+2439|Pohpohlamak, iltifat etmek, övmek|'Övünmek' yanlıştı.
+2444|1) Dağıtmak, vermek (ilaç vb.) 2) Vazgeçmek, -sız yapmak (dispense with)|PDF'deki anlamlar yalnız 'dispense with' kalıbınındır.
+2474|Mal, ticari eşya|'Mülk' = property.
+2494|Elverişli, uygun, olumlu|Cümledeki 'olumlu' anlamı eklendi.
+2497|Şaşırtıcı, hayret verici|'Yavaş ilerleyen' yanlıştı.
+2512|Çıkarmak, dışarı atmak, (uçaktan) atlamak|Cümledeki anlam eklendi.
+2537|Kendini kaptırmak, şımartmak|Cümledeki anlam eklendi; 'müptela olmak' yanlıştı.
+2565|Derin üzüntü, keder|PDF'deki 'kader' dizgi hatasıydı.
+2579|Beceriksiz, hünersiz|'Uygunsuz, yakışıksız, yersiz' bu sözcüğün asıl anlamı değildir.
+2597|Yıkıcı, bozguncu|'İsyankar' = rebellious.
+2609|Gibi yapmak, rol yapmak, … izlenimini vermek|'İnandırmak' yanlıştı.
+2611|Hakaret ederek, kaba bir şekilde|'Fesatlıkla' yanlıştı.
+2612|Tesadüfen, şans eseri|Sözcük zarftır; 'aynı anda olan' yanlıştı.
+2617|Sırasıyla|'Ardı ardına' = successively.
+2638|teslim etmek, devretmek, çevirmek, ciro yapmak|Yaygın anlamlar eklendi.
+2656|bitirmek, sonlandırmak (yayını, mektubu)|'Feshetmek' yanlıştı.
+2663|dikkat etmek, dikkatli olmak|'Dikkat çekmek' yanlıştı.
+2673|-e kadar gitmemek, … yapmanın eşiğinden dönmek|'Birdenbire durmak' = stop short.
+2682|vurup oynamak, aylaklık etmek, tartışmak (fikir)|'Dövmek' tam karşılık değildi; cümledeki anlam eklendi.
+2685|kestirmeden gitmek, aşmak (sınırları)|Cümledeki 'aşmak' anlamı eklendi.
+2707|almak, yerden kaldırmak, öğrenmek|Yaygın anlamlar eklendi.
+2724|olumlu biçimde, lehte|'Tercihen' = preferably.
+2740|gereklilik, koşul, gerekli|Sıfat anlamı eklendi.
+2741|-e hakkı olan, hak sahibi|'Yetkili' = authorised.
+2750|yukarıya bakmak, (sözlükte) aramak|En yaygın anlam eklendi; 'görmeye çalışmak' yanlıştı.
+2751|geri getirmek, hatırlatmak|'Hatırlamak' = remember.
+2754|yerine getirme, gerçekleşme|Cümledeki anlam eklendi.
+2756|çok yoğun, telaşlı|'Sık tekrar eden' yanlıştı.

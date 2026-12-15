@@ -1,0 +1,33 @@
+{
+ "base": 1124,
+ "pdfs": [
+  {
+   "file": "zafer-hoca-yds-ve-yokdil-cikmis-kelimeler-modulu.pdf",
+   "layout": "zafer",
+   "entries": 1124,
+   "unique": 1124,
+   "new": 0,
+   "existing": 1124,
+   "repeated_inside": 0
+  },
+  {
+   "file": "YDS_1000_Kelime_Ornek_Cumleli.pdf",
+   "layout": "yds",
+   "entries": 1124,
+   "unique": 1115,
+   "new": 938,
+   "existing": 177,
+   "repeated_inside": 9
+  },
+  {
+   "file": "60 günde ezber bozan kelimeler yds yökdil - libgen.li.pdf",
+   "layout": "gun60",
+   "entries": 1340,
+   "unique": 1257,
+   "new": 698,
+   "existing": 559,
+   "repeated_inside": 83
+  }
+ ],
+ "total": 2760
+}

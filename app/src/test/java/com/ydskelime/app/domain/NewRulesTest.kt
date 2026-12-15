@@ -1,0 +1,158 @@
+package com.ydskelime.app.domain
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import kotlin.random.Random
+
+class DailyReviewTest {
+    private val p = StudyProgress(groupCount = 10, nextGroup = 1)
+
+    @Test fun `gun degisince hizli tekrar istenir, ayni gun tekrar istenmez`() {
+        assertTrue(StudyRules.dailyReviewRequired("2026-12-15", "2026-12-14", 10))
+        assertTrue(StudyRules.dailyReviewRequired("2026-12-15", null, 10))
+        assertFalse(StudyRules.dailyReviewRequired("2026-12-15", "2026-12-15", 10))
+    }
+
+    @Test fun `hic calisilmis kelime yoksa kilit uygulanmaz`() {
+        assertFalse(StudyRules.dailyReviewRequired("2026-12-15", null, 0))
+        assertEquals(StudyGate.OPEN, StudyRules.gate(p, dailyRequired = false))
+    }
+
+    @Test fun `rastgele 10 farkli calisilmis kelime secilir, azsa hepsi`() {
+        val studied = (1..40).toList()
+        val picked = StudyRules.dailyReviewWords(studied, Random(1))
+        assertEquals(10, picked.toSet().size)
+        assertTrue(studied.containsAll(picked))
+        assertFalse(picked == StudyRules.dailyReviewWords(studied, Random(2)))
+        assertEquals(setOf(1, 2, 3), StudyRules.dailyReviewWords(listOf(1, 2, 3), Random(1)).toSet())
+    }
+
+    @Test fun `gunluk ve 3 calisma kilidi birlikteyse once gunluk istenir`() {
+        val locked = p.copy(studiesSinceReview = 3, pendingGroups = listOf(1, 2, 3))
+        assertEquals(StudyGate.DAILY_REVIEW, StudyRules.gate(locked, dailyRequired = true))
+        assertEquals(StudyGate.MANDATORY_REVIEW, StudyRules.gate(locked, dailyRequired = false))
+        assertEquals(StudyGate.DAILY_REVIEW, StudyRules.gate(locked, dailyRequired = true, userStudy = true))
+        assertNotNull(StudyRules.gateReason(StudyGate.DAILY_REVIEW, locked))
+        assertNull(StudyRules.gateReason(StudyGate.OPEN, p))
+    }
+}
+
+class UserStudyLockTest {
+    @Test fun `kullanici calismalari 3 calisma kuralina sayilir`() {
+        var p = StudyProgress(groupCount = 10)
+        p = StudyRules.onStudyCompleted(p, 0)
+        p = StudyRules.onUserStudyCompleted(p, listOf(1_000_000, 1_000_001))
+        p = StudyRules.onUserStudyCompleted(p, listOf(1_000_002))
+        assertEquals(StudyGate.MANDATORY_REVIEW, StudyRules.gate(p, false))
+        assertEquals(StudyGate.MANDATORY_REVIEW, StudyRules.gate(p, false, userStudy = true))
+        assertEquals(listOf(0), p.pendingGroups)
+        assertEquals(listOf(1_000_000, 1_000_001, 1_000_002), p.pendingUserWords)
+        p = StudyRules.onMandatoryReviewCompleted(p)
+        assertEquals(StudyGate.OPEN, StudyRules.gate(p, false))
+        assertTrue(p.pendingUserWords.isEmpty())
+        assertEquals(1, p.nextGroup)
+    }
+
+    @Test fun `bekleyen kelimelerin hepsi silinirse kilitli kalinmaz`() {
+        var p = StudyProgress(groupCount = 10, studiesSinceReview = 3, pendingUserWords = listOf(7, 8))
+        p = StudyRules.onUserWordDeleted(p, 7)
+        assertTrue(StudyRules.mandatoryReviewRequired(p))
+        p = StudyRules.onUserWordDeleted(p, 8)
+        assertFalse(StudyRules.mandatoryReviewRequired(p))
+    }
+
+    @Test fun `tum hazir kelimeler bitse de kullanici calismasi acik kalir`() {
+        val p = StudyProgress(nextGroup = 10, groupCount = 10)
+        assertEquals(StudyGate.ALL_STUDIED, StudyRules.gate(p, false))
+        assertEquals(StudyGate.OPEN, StudyRules.gate(p, false, userStudy = true))
+    }
+}
+
+class TypingRulesTest {
+    private val accepted = listOf("abolish")
+    private fun eval(text: String, hints: Int = 0) = TypingRules.evaluate(accepted, text, hints)
+
+    @Test fun `buyuk kucuk harf ve bastaki sondaki bosluk onemsiz, yazim kesin`() {
+        assertTrue(eval("  ABOLISH ").learned)
+        assertFalse(eval("abolsh").spelledCorrectly)
+        assertFalse(eval("abolishes").spelledCorrectly)
+        assertFalse(eval("").spelledCorrectly)
+    }
+
+    @Test fun `1 ipucuyla dogru sayilir, 2 ve fazlasinda dogru yazsa da ogrenilmedi`() {
+        assertEquals(1, TypingRules.MAX_HINTS_FOR_LEARNED)
+        assertEquals(TypingRules.Outcome(true, true), eval("abolish", 1))
+        assertEquals(TypingRules.Outcome(true, false), eval("abolish", 2))
+        assertEquals(TypingRules.Outcome(true, false), eval("abolish", 5))
+        assertEquals(TypingRules.Outcome(false, false), eval("abolis", 1))
+    }
+
+    @Test fun `ipucu harfleri sirayla acar, harf sayisi bastan gorunur`() {
+        assertEquals("_ _ _ _", TypingRules.mask("rely", 0))
+        assertEquals("r _ _ _", TypingRules.mask("rely", 1))
+        assertEquals("r e _ _", TypingRules.mask("rely", 2))
+        assertEquals("r e l y", TypingRules.mask("rely", 9))
+        assertEquals(6, TypingRules.letterCount("set off"))
+        assertFalse(TypingRules.mask("set off", 0).any { it.isLetter() })
+    }
+
+    @Test fun `sozluk bicimindeki girdilerden beklenen yazimlar`() {
+        assertEquals(listOf("set off"), TypingRules.acceptedAnswers("set off, out"))
+        assertEquals(listOf("compete with", "compete against"), TypingRules.acceptedAnswers("compete with/against"))
+        assertEquals(listOf("turn out", "turn out to be"), TypingRules.acceptedAnswers("turn out (to be)"))
+        assertEquals("take something for granted", TypingRules.acceptedAnswers("take sth. for granted")[1])
+        assertTrue("VIP" in TypingRules.acceptedAnswers("V.I.P."))
+        assertEquals(listOf("what's its name"), TypingRules.acceptedAnswers("what's its (his/her) name"))
+        assertEquals("range from", TypingRules.acceptedAnswers("range from … to").first())
+    }
+
+    @Test fun `cok ipuclu dogru cevap quizde yanlis sayilir ve yanlis cevap listesine duser`() {
+        fun q(id: Int) = Question(id, QuestionType.TYPING, "anlam", null, emptyList(), -1, accepted = listOf("word"))
+        val run = QuizRun(listOf(q(1), q(2), q(3)))
+        run.answerTyped("word", 1); run.next()
+        run.answerTyped("word", 2); run.next()
+        run.answerTyped("wrod", 0); run.next()
+        assertTrue(run.isFinished)
+        assertEquals(1, run.correctCount)
+        assertEquals(1, run.tooManyHints)
+        assertEquals(listOf(2, 3), run.wrongWordIds)
+        assertEquals(setOf(2, 3), StudyRules.reviewListAfterReview(setOf(1), run.allAnswers))
+        assertEquals(setOf(2, 3), StudyRules.reviewListAfterStudy(emptySet(), run.allAnswers))
+    }
+}
+
+class WordKeysTest {
+    private val all = listOf(Word(1, "Abolish", "x"), Word(2, "carry out", "y"))
+
+    @Test fun `ayni kelime kucuk harf ve kirpma ile bulunur`() {
+        assertEquals(1, WordKeys.findDuplicate("  abolish ", all)?.id)
+        assertEquals(2, WordKeys.findDuplicate("Carry   Out", all)?.id)
+        assertNull(WordKeys.findDuplicate("abolished", all))
+        assertNull(WordKeys.findDuplicate("abolish", all, exceptId = 1))
+    }
+
+    @Test fun `kelime cumlede baska kelimenin parcasiyken eslesmez`() {
+        assertEquals(17..19, WordKeys.rangeOf("The capital is a cap.", "cap"))
+        assertNull(WordKeys.rangeOf("The capital.", "cap"))
+        assertEquals("Set off", WordKeys.answerFormIn("Set off early.", "set off"))
+        assertEquals("", WordKeys.answerFormIn("", "set off"))
+    }
+
+    @Test fun `ornek cumlesi olmayan kelimede bosluk doldurma sorulmaz`() {
+        val pool = (1..8).map { Word(it, "word$it", "anlam$it") }
+        val gen = QuizGenerator(pool, Random(1))
+        val qs = gen.questionsForStudy(pool.take(2))
+        assertEquals(6, qs.size)
+        assertTrue(qs.none { it.type == QuestionType.FILL_BLANK })
+    }
+
+    @Test fun `satir alti karsiliklar sirasiyla kodlanip geri okunur`() {
+        val pairs = listOf("The" to "(belirli)", "cat" to "kedi", "saw" to "görmek", "the" to "(belirli)", "cat." to "kedi")
+        assertEquals(pairs, Glosses.decode(Glosses.encode(pairs)))
+        assertTrue(Glosses.decode("").isEmpty())
+    }
+}
