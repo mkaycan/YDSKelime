@@ -1,6 +1,6 @@
 # YDS Kelime: hazır promptlar
 
-Son güncelleme: 16.12.2026, uygulama sürümü 4.1.
+Son güncelleme: 16.12.2026, uygulama sürümü 4.2.
 
 İki prompt var. Hangisini kullanacağın amacına bağlı:
 
@@ -44,6 +44,7 @@ Her kelimenin alanları:
 - `answer_form`: kelimenin cümledeki yazımı (boşluk doldurma için).
 - `example_glosses`: cümledeki sırayla [İngilizce parça, kısa Türkçe karşılık] çiftleri. Bütün cümleyi kapsar. Kalıplar ("carry out") tek parçadır. Karşılık, cümledeki anlama göre seçilir.
 - `grammar_note`: cümledeki yapının kısa Türkçe açıklaması. YDS'de sık sorulan yapıları öne çıkar.
+- `usage_function`, `usage_reason`: yalnızca edat, bağlaç ve örnek cümlesinde edat/bağlaç işleviyle kullanılan kelimeler için cümledeki kullanım durumu ve o yapının tercih edilme gerekçesi (mevcut `grammar_note` korunarak kartta altında ayrı kutuda gösterilir).
 - `emoji`: hatırlatıcı görsel. İleride resim koyabilmek için `image_file` alanı da olsun.
 - `needs_review`, `review_note`.
 
@@ -56,7 +57,7 @@ Her kelimenin alanları:
 - Yarıda çıkmak isteyene "ilerleme kaydedilmez" uyarısı göster; çalışma yalnızca quiz bitince tamamlanmış sayılır.
 
 ## 5. Kelime kartı
-- Çevrilen kart. Ön yüz: emoji, kelime, hoparlör, Türkçe okunuş, favori yıldızı, "Takıldım" düğmesi. Arka yüz: Türkçe karşılık, örnek cümle, akıcı çeviri, dilbilgisi notu, cümle için ayrı hoparlör.
+- Çevrilen kart. Ön yüz: emoji, kelime, hoparlör, Türkçe okunuş, sözcük türü rozeti, favori yıldızı, "Takıldım" düğmesi. Arka yüz: Türkçe karşılık, örnek cümle, akıcı çeviri, dilbilgisi notu, (edat/bağlaç ise) kullanım durumu ve tercih edilme gerekçesi kutusu, cümle için ayrı hoparlör.
 - Örnek cümle satır altı çeviriyle gösterilir: her İngilizce parçanın hemen altında küçük puntoyla Türkçesi, aynı sütunda. Uzun cümle sütunları bozmadan alt satıra iner (FlowRow). Çalışılan kelime vurgulanır.
 - "Önceki / Sonraki" düğmeleri ve ilerleme çubuğu bulunur. Boş alanlar gösterilmez, çökme yaratmaz.
 
@@ -139,7 +140,7 @@ Sonuç ekranı: doğru/yanlış sayısı, yazma sorularının sonucu ve yanlış
 ## Prompt B: var olan projeye devam etme
 
 ```text
-Rol: Kıdemli Android geliştiricisi. Çalışan bir uygulamaya devam ediyorsun: "YDS Kelime" (Kotlin, Jetpack Compose, Room), sürüm 4.1 (versionCode 8).
+Rol: Kıdemli Android geliştiricisi. Çalışan bir uygulamaya devam ediyorsun: "YDS Kelime" (Kotlin, Jetpack Compose, Room), sürüm 4.2 (versionCode 9).
 
 Proje klasörü: D:\Mustafa Kemal AYCAN\YDSKelime
 
@@ -149,9 +150,9 @@ Başlamadan önce oku:
 - docs/PROMPT.md içindeki Prompt A: uygulamanın tam özellik tanımı
 
 Bugünkü durum:
-- 3 PDF'den 2760 kelime (10'arlı 276 çalışma; boyut ayarlanabilir; 7 sözcük türüne sınıflandırılmış). needs_review: 0. Düzeltilen karşılıklar bir sözlükle karşılaştırılmadı.
-- Room şema sürümü 4, içerik sürümü (CONTENT_VERSION) 5. GitHub deposuna bağlı (`mkaycan/YDSKelime`).
-- Android birim/UI testleri ve 12 veri testi geçiyor.
+- 3 PDF'den 2760 kelime (10'arlı 276 çalışma; boyut ayarlanabilir; 7 sözcük türüne sınıflandırılmış; 71 edat/bağlaç kullanım ve gerekçe analizi ekli). needs_review: 0. Düzeltilen karşılıklar bir sözlükle karşılaştırılmadı.
+- Room şema sürümü 5, içerik sürümü (CONTENT_VERSION) 6. GitHub deposuna bağlı (`mkaycan/YDSKelime`).
+- Android birim/UI testleri ve 14 veri testi geçiyor.
 - Ayarlar DataStore'da: theme, study_size, reminder_times, reminders_on, reminder_asked, recent_exam_words. İlerleme Room'da.
 - İzinler yalnızca hatırlatma için: POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED, SCHEDULE_EXACT_ALARM.
 - Açık konu: hatırlatma bildirimi gerçek telefonda henüz doğrulanmadı.

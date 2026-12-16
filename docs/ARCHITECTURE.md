@@ -1,12 +1,12 @@
-# YDS Kelime — Mimari ve veri modeli (uygulama 4.1, Room v4)
+# YDS Kelime — Mimari ve veri modeli (uygulama 4.2, Room v5)
 
 ## Katmanlar (MVVM)
 
 ```
 Listeler/*.pdf ─► tools/extract_words.py ─► data/merged_words.json + merge_report.json
-data/gen, data/gloss, data/pos_overrides.txt ─► tools/build_words.py (glosses, interlinear, grammar, pronounce, rank, pos) ─► assets/words.json
+data/gen, data/gloss, data/pos_overrides.txt, data/prep_conj_usage.txt ─► tools/build_words.py (glosses, interlinear, grammar, pronounce, rank, pos, usage) ─► assets/words.json
 
-assets/words.json ─► WordImporter ─► ContentSync ─► Room (AppDatabase v4)
+assets/words.json ─► WordImporter ─► ContentSync ─► Room (AppDatabase v5)
                                                        │
                       Repository (tek giriş noktası) ◄─┘
                                │
@@ -32,11 +32,11 @@ assets/words.json ─► WordImporter ─► ContentSync ─► Room (AppDatabas
 Bağımlılık enjeksiyonu yok: `YdsApp.repository`, `YdsApp.settings` (DataStore) ve `YdsApp.reminders`. INTERNET izni yoktur. İzinler yalnızca
 hatırlatma içindir: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`. Görsel seçimi izin gerektirmeyen sistem fotoğraf seçicisiyle yapılır.
 
-## Veri modeli (Room v4)
+## Veri modeli (Room v5)
 
 | Tablo | Alanlar (kalın: v2'de yeni) |
 |---|---|
-| `words` | id, word, turkish, pronunciation, exampleEn, exampleTr, answerForm, imageFile, emoji, needsReview, groupIndex, position, studied, inReviewList, timesCorrect, timesWrong, **exampleGlosses, grammarNote, isFavorite, isStuck, isUser**; v3: **frequencyRank**; v4: **partOfSpeech** |
+| `words` | id, word, turkish, pronunciation, exampleEn, exampleTr, answerForm, imageFile, emoji, needsReview, groupIndex, position, studied, inReviewList, timesCorrect, timesWrong, **exampleGlosses, grammarNote, isFavorite, isStuck, isUser**; v3: **frequencyRank**; v4: **partOfSpeech**; v5: **usageFunction, usageReason** |
 | `app_state` (tek satır) | nextGroup, studiesSinceReview, pendingGroups, completedStudies, totalAnswered, totalCorrect, groupCount, **contentVersion, lastDailyReview, pendingUserWords** |
 | `quiz_results` | id, kind, finishedAt, correct, wrong, wrongWordIds |
 | **`user_studies`** | id, name, createdAt |
@@ -47,6 +47,7 @@ hatırlatma içindir: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_
 * `exampleGlosses`: cümledeki sırayla, satır başına `İngilizce parça=karşılık` (satır altı çeviri sütunları).
 * `frequencyRank`: tahmini sıklık sırası (1 = en sık, kullanıcı kelimesinde 0). Yöntem: `docs/RAPOR.md`.
 * `partOfSpeech`: sözcük türü kodu (`noun`, `verb`, `adj`, `adv`, `prep`, `conj`, `phrasal`; kullanıcı kelimesinde `""`). Üretim: `tools/pos.py` + `data/pos_overrides.txt`.
+* `usageFunction`, `usageReason`: yalnızca edat, bağlaç ve örnek cümlesinde edat/bağlaç işleviyle kullanılan kelimeler için (71 kayıt) kullanım durumu ve tercih edilme gerekçesi. Üretim: `tools/usage.py` + `data/prep_conj_usage.txt`. Mevcut `grammarNote` alanına dokunulmaz; kart ekranında onun altında ayrı kutuda gösterilir.
 
 ### Ayarlar (DataStore "ayarlar")
 
@@ -59,13 +60,13 @@ hatırlatma içindir: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_
 | `reminder_asked` | saat sorusu cevaplandı mı | yeniden sorulur |
 | `recent_exam_words` | ardışık sınavlarda yakın zamanda sorulan kelime kimlikleri | silinir |
 
-### Geçişler (v1 → v2 → v3 → v4)
+### Geçişler (v1 → v2 → v3 → v4 → v5)
 
 `MIGRATION_1_2` yalnızca `ALTER TABLE … ADD COLUMN` ve `CREATE TABLE` çalıştırır; veri silinmez,
 yıkıcı geçiş (destructive) kullanılmaz. Geçişten sonra `contentVersion` eski kaldığı için
-`ContentSync` çalışır: ilerleme korunur, havuz kelimelerinin yazımı, karşılığı ve `partOfSpeech` alanı `words.json`'dan güncellenir, öbür alanların yalnızca boşları dolar, yeni kelimeler eklenir ve
+`ContentSync` çalışır: ilerleme korunur, havuz kelimelerinin yazımı, karşılığı, `partOfSpeech` ve (örnek cümle aynıysa) `usageFunction`/`usageReason` alanları `words.json`'dan güncellenir, öbür alanların yalnızca boşları dolar, yeni kelimeler eklenir ve
 **yalnızca çalışılmamış** kelimeler `frequencyRank` sırasıyla `nextGroup`'tan itibaren çalışma boyutuna göre gruplanır.
-Tamamlanmış grupların numaraları ve içerikleri değişmez. `MIGRATION_2_3` yalnızca `frequencyRank`, `MIGRATION_3_4` yalnızca `partOfSpeech` sütununu ekler.
+Tamamlanmış grupların numaraları ve içerikleri değişmez. `MIGRATION_2_3` `frequencyRank`, `MIGRATION_3_4` `partOfSpeech`, `MIGRATION_4_5` ise `usageFunction` ve `usageReason` sütunlarını ekler.
 
 ## Kurallar
 
@@ -105,6 +106,7 @@ Tamamlanmış grupların numaraları ve içerikleri değişmez. `MIGRATION_2_3` 
 * `MigrationTest`: `app/schemas/.../1.json`'dan kurulan gerçek v1 veritabanını açar, ilerlemenin korunduğunu denetler.
 * `Migration2To3Test`: aynı denetim, `2.json`'dan kurulan v2 veritabanıyla.
 * `Migration3To4Test`: aynı denetim, `3.json`'dan kurulan v3 veritabanıyla (`partOfSpeech` dolumu).
+* `Migration4To5Test`: aynı denetim, `4.json`'dan kurulan v4 veritabanıyla (`usageFunction`/`usageReason` dolumu ve mevcut `grammarNote` korunması).
 * `ResetTest`: sıfırlamada neyin silinip neyin kaldığı; tema seçiminin kalıcılığı.
 * `StudySizeTest`: boyut değişimi, değişken boyda kilit, Kelime Bul seçimiyle çalışma.
 * `RemindersTest`: alarm kurma/iptal, alıcılar, izin yokken davranış (gerçek `YdsApp` ve manifest ile).

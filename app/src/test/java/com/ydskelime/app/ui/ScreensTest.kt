@@ -5,6 +5,8 @@ import android.speech.tts.TextToSpeech
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -572,5 +574,36 @@ class ScreensTest {
             rule.onNodeWithText(label).assertIsDisplayed()
         }
         shot("38_ana_1440px")
+    }
+
+    @Test fun `edat ve baglac kartlarinda mevcut dilbilgisinin altinda kullanim ve gerekce gorunur`() {
+        // Edat kartı (301: despite)
+        rule.setContent {
+            YdsTheme(ThemeMode.LIGHT) { WordCardScreen(repo, 301, onBack = {}) }
+        }
+        waitText("Edat Kullanımı")
+        rule.onNodeWithText("Dilbilgisi").assertExists()
+        rule.onNodeWithText("Kullanım durumu").assertExists()
+        rule.onNodeWithText("Tercih edilme gerekçesi").assertExists()
+        shot("39_edat_karti")
+    }
+
+    @Test fun `baglac kartinda baglac kullanimi gorunur, normal kelimede gorunmez`() {
+        var id by androidx.compose.runtime.mutableStateOf(1960) // although (conj)
+        rule.setContent {
+            YdsTheme(ThemeMode.LIGHT) { WordCardScreen(repo, id, onBack = {}) }
+        }
+        waitText("Bağlaç Kullanımı")
+        rule.onNodeWithText("Dilbilgisi").assertExists()
+        rule.onNodeWithText("Kullanım durumu").assertExists()
+        rule.onNodeWithText("Tercih edilme gerekçesi").assertExists()
+        shot("40_baglac_karti")
+        // Normal fiil (1: abolish) — mevcut Dilbilgisi kalır, edat/bağlaç kullanım kutusu çıkmaz
+        id = 1
+        waitText("abolish")
+        rule.onNodeWithText("Dilbilgisi").assertExists()
+        assertEquals(0, count("Edat Kullanımı"))
+        assertEquals(0, count("Bağlaç Kullanımı"))
+        assertEquals(0, count("Tercih edilme gerekçesi"))
     }
 }

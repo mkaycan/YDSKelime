@@ -49,6 +49,7 @@ import com.ydskelime.app.data.Repository
 import com.ydskelime.app.domain.Glosses
 import com.ydskelime.app.domain.Word
 import com.ydskelime.app.domain.WordKeys
+import com.ydskelime.app.domain.WordType
 import com.ydskelime.app.ui.theme.ActionColor
 import com.ydskelime.app.ui.theme.motion
 import kotlinx.coroutines.Dispatchers
@@ -212,6 +213,33 @@ private fun WordDetails(w: Word) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text("Dilbilgisi", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
             Text(w.grammarNote, style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+    if (w.usageFunction.isNotBlank() || w.usageReason.isNotBlank()) {
+        val usageTitle = when {
+            w.wordType == WordType.PREPOSITION ||
+                (w.wordType != WordType.CONJUNCTION && w.usageFunction.contains("edat", ignoreCase = true)) ->
+                "Edat Kullanımı"
+            w.wordType == WordType.CONJUNCTION -> "Bağlaç Kullanımı"
+            else -> "Bağlaç / Geçiş Kullanımı"
+        }
+        Surface(
+            color = MaterialTheme.colorScheme.tertiaryContainer,
+            contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+            shape = MaterialTheme.shapes.small,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(usageTitle, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                if (w.usageFunction.isNotBlank()) {
+                    Text("Kullanım durumu", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                    Text(w.usageFunction, style = MaterialTheme.typography.bodyMedium)
+                }
+                if (w.usageReason.isNotBlank()) {
+                    Text("Tercih edilme gerekçesi", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                    Text(w.usageReason, style = MaterialTheme.typography.bodyMedium)
+                }
+            }
         }
     }
 }
