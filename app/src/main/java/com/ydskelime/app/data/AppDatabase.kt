@@ -12,7 +12,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         WordEntity::class, AppStateEntity::class, QuizResultEntity::class,
         UserStudyEntity::class, UserStudyWordEntity::class,
     ],
-    version = 4,
+    version = 5,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -64,9 +64,17 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /** Edat/bağlaç kullanım durumu ve tercih gerekçesi sütunlarını ekler; değerleri [ContentSync] doldurur. */
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `words` ADD COLUMN `usageFunction` TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE `words` ADD COLUMN `usageReason` TEXT NOT NULL DEFAULT ''")
+            }
+        }
+
         fun create(context: Context): AppDatabase =
             Room.databaseBuilder(context, AppDatabase::class.java, NAME)
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                 .build()
     }
 }

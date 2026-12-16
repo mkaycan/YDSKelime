@@ -39,6 +39,10 @@ data class Word(
     val inReviewList: Boolean = false,
     /** Sözcük türü kodu (noun, verb, adj, adv, prep, conj, phrasal); kullanıcı kelimelerinde boş olabilir. */
     val partOfSpeech: String = "",
+    /** Edat/bağlaç cümle içi kullanım durumu (işlev); yalnızca ilgili kelimelerde doludur. */
+    val usageFunction: String = "",
+    /** Edat/bağlaç tercih edilme gerekçesi; yalnızca ilgili kelimelerde doludur. */
+    val usageReason: String = "",
 ) {
     val wordType: WordType? get() = WordType.fromCode(partOfSpeech)
 }

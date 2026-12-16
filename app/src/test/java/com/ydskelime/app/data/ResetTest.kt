@@ -257,3 +257,69 @@ class Migration3To4Test {
         db.close()
     }
 }
+
+/** Gerçek v4 şemasıyla (4.json) kurulan veritabanının v5'e geçişi. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = android.app.Application::class)
+class Migration4To5Test {
+    private val context: Context = ApplicationProvider.getApplicationContext()
+
+    @Test fun `v4 ilerlemesi ve mevcut dilbilgisi korunur, edat ve baglac kullanim notlari dolar`() = runBlocking {
+        val raw = WordImporter.parse(WordImporter.readAsset(context))
+        val file = context.getDatabasePath(AppDatabase.NAME).apply { parentFile?.mkdirs() }
+        val schema = JSONObject(File("schemas/com.ydskelime.app.data.AppDatabase/4.json").readText()).getJSONObject("database")
+        SQLiteDatabase.openOrCreateDatabase(file, null).use { v4 ->
+            val tables = schema.getJSONArray("entities")
+            for (i in 0 until tables.length()) {
+                val t = tables.getJSONObject(i)
+                val name = t.getString("tableName")
+                v4.execSQL(t.getString("createSql").replace("\${TABLE_NAME}", name))
+                val idx = t.getJSONArray("indices")
+                for (j in 0 until idx.length())
+                    v4.execSQL(idx.getJSONObject(j).getString("createSql").replace("\${TABLE_NAME}", name))
+            }
+            val setup = schema.getJSONArray("setupQueries")
+            for (i in 0 until setup.length()) v4.execSQL(setup.getString(i))
+            v4.beginTransaction()
+            val insert = "INSERT INTO words (id, word, turkish, pronunciation, exampleEn, exampleTr, answerForm, imageFile, emoji, " +
+                "needsReview, groupIndex, position, studied, inReviewList, timesCorrect, timesWrong, exampleGlosses, grammarNote, " +
+                "isFavorite, isStuck, isUser, frequencyRank, partOfSpeech) VALUES (?,?,?,?,?,?,?,NULL,?,0,?,?,?,?,?,0,?,?,?,?,?,?,?)"
+            raw.forEachIndexed { i, r ->
+                v4.execSQL(
+                    insert, arrayOf(
+                        r.id, r.word, r.turkish, r.pronunciation, r.exampleEn, r.exampleTr, r.answerForm, r.emoji,
+                        i / 10, i % 10, if (i < 15) 1 else 0, if (i < 2) 1 else 0, if (i < 15) 3 else 0,
+                        r.glosses, r.grammarNote, if (i == 5) 1 else 0, if (i == 6) 1 else 0, 0, r.frequencyRank, r.partOfSpeech,
+                    ),
+                )
+            }
+            v4.execSQL(insert, arrayOf(1_000_000, "zzmine", "benim", "", "", "", "", null, -1, 0, 0, 0, 0, "", "", 1, 0, 1, 0, ""))
+            v4.execSQL("INSERT INTO app_state VALUES (1, 1, 1, '0', 1, 40, 38, 276, 5, '2026-12-16', '')")
+            v4.setTransactionSuccessful()
+            v4.endTransaction()
+            v4.version = 4
+        }
+
+        val db = AppDatabase.create(context)
+        val repo = Repository(context, db) { "2026-12-16" }
+        repo.ensureInitialized()
+        val all = db.words().all()
+        assertEquals(2761, all.size)
+        val byId = all.associateBy { it.id }
+        assertEquals(15, all.count { it.studied })
+        assertEquals(2, repo.reviewListIds().size)
+        assertTrue(byId.getValue(raw[5].id).isFavorite && byId.getValue(raw[6].id).isStuck)
+        // Edat (301 despite), bağlaç (1960 although) ve bağlamsal geçiş (1903 accordingly) dolar; diğerleri boş kalır
+        val despite = byId.getValue(301)
+        assertTrue(despite.grammarNote.isNotBlank() && despite.usageFunction.isNotBlank() && despite.usageReason.isNotBlank())
+        val although = byId.getValue(1960)
+        assertTrue(although.grammarNote.isNotBlank() && although.usageFunction.isNotBlank() && although.usageReason.isNotBlank())
+        val accordingly = byId.getValue(1903)
+        assertTrue(accordingly.grammarNote.isNotBlank() && accordingly.usageFunction.isNotBlank() && accordingly.usageReason.isNotBlank())
+        val abolish = byId.getValue(1)
+        assertTrue(abolish.grammarNote.isNotBlank() && abolish.usageFunction.isEmpty() && abolish.usageReason.isEmpty())
+        assertEquals("", byId.getValue(1_000_000).usageFunction)
+        assertEquals(WordImporter.CONTENT_VERSION, db.state().get()!!.contentVersion)
+        db.close()
+    }
+}

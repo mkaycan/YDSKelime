@@ -24,6 +24,7 @@ import interlinear  # noqa: E402
 import pos  # noqa: E402
 import pronounce  # noqa: E402
 import rank  # noqa: E402
+import usage  # noqa: E402
 from glosses import Glosser  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -107,6 +108,8 @@ def main():
     sounds = pronounce.load(ROOT)
     order = rank.ranks(raw, json.load(open(rank.COUNTS, encoding="utf-8")), rank.load_estimate())
     pos_overrides = pos.load_overrides(ROOT)
+    usages = usage.load(ROOT)
+    pos_by_id = {}
     notes = grammar.load_overrides(os.path.join(ROOT, "data", "grammar_overrides.txt"))
     for r in raw:
         sn = r["sn"]
@@ -133,11 +136,14 @@ def main():
         if missing:
             gaps.append((sn, missing))
             review = " ".join(filter(None, [review, "Satır altı çeviride kontrol edin (cümledeki anlam PDF anlamından farklı): " + ", ".join(missing) + "."]))
+        word_pos = pos.classify(sn, word_display, turkish, r.get("pos"), pos_overrides)
+        pos_by_id[sn] = word_pos
+        usage_fn, usage_why = usages.get(sn, ("", ""))
         words.append({
             "id": sn,
             "word": word_display,
             "turkish": turkish,
-            "part_of_speech": pos.classify(sn, word_display, turkish, r.get("pos"), pos_overrides),
+            "part_of_speech": word_pos,
             "pronunciation_tr": reading,
             "frequency_rank": order[sn],
             "example_en": norm_apos(g["en"]),
@@ -147,9 +153,12 @@ def main():
             "emoji": g["emoji"] or None,
             "example_glosses": segments,
             "grammar_note": notes.get(sn) or grammar.note(sentence),
+            "usage_function": usage_fn,
+            "usage_reason": usage_why,
             "needs_review": review is not None,
             "review_note": review,
         })
+    usage.validate(usages, pos_by_id)
     extra = sorted(set(gen) - {r["sn"] for r in raw})
     if extra:
         errors.append(f"PDF'de olmayan S.N: {extra}")

@@ -40,10 +40,16 @@ data class WordEntity(
     // --- v4 ---
     /** Sözcük türü kodu (noun, verb, adj, adv, prep, conj, phrasal). */
     @ColumnInfo(defaultValue = "") val partOfSpeech: String = "",
+    // --- v5 ---
+    /** Edat/bağlaç kullanım durumu (işlev). */
+    @ColumnInfo(defaultValue = "") val usageFunction: String = "",
+    /** Edat/bağlaç tercih edilme gerekçesi. */
+    @ColumnInfo(defaultValue = "") val usageReason: String = "",
 ) {
     fun toDomain() = Word(
         id, word, turkish, pronunciation, exampleEn, exampleTr, answerForm, imageFile, emoji, needsReview,
         grammarNote, exampleGlosses, isFavorite, isStuck, isUser, studied, inReviewList, partOfSpeech,
+        usageFunction, usageReason,
     )
 
     companion object {

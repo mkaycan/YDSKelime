@@ -10,6 +10,7 @@ import interlinear  # noqa: E402
 import pos  # noqa: E402
 import pronounce  # noqa: E402
 import rank  # noqa: E402
+import usage  # noqa: E402
 
 ROOT = pronounce.ROOT if hasattr(pronounce, "ROOT") else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 load = lambda *p: json.load(open(os.path.join(ROOT, *p), encoding="utf-8"))  # noqa: E731
@@ -83,6 +84,34 @@ class ContentTest(unittest.TestCase):
         by_id = {w["id"]: w["part_of_speech"] for w in self.words}
         for sn, code in overrides.items():
             self.assertEqual(by_id[sn], code)
+
+    def test_prep_conj_usage_coverage_and_existing_grammar_preserved(self):
+        usages = usage.load(ROOT)
+        pos_by_id = {w["id"]: w["part_of_speech"] for w in self.words}
+        usage.validate(usages, pos_by_id)
+        for w in self.words:
+            self.assertTrue(w["grammar_note"].strip(), f"mevcut grammar_note boş: id={w['id']}")
+            if w["id"] in usages:
+                self.assertEqual(w["usage_function"], usages[w["id"]][0])
+                self.assertEqual(w["usage_reason"], usages[w["id"]][1])
+                self.assertTrue(w["usage_function"].strip())
+                self.assertTrue(w["usage_reason"].strip())
+            else:
+                self.assertNotIn(w["part_of_speech"], ("prep", "conj"))
+                self.assertEqual(w["usage_function"], "")
+                self.assertEqual(w["usage_reason"], "")
+
+    def test_usage_parser_strictly_rejects_malformed_lines(self):
+        for bad in (
+            ["301|eksik ayraç"],
+            ["301|fazla|ayraç|hatası"],
+            ["301||gerekçe var"],
+            ["301|işlev var|   "],
+            ["abc|işlev|gerekçe"],
+            ["301|işlev1|gerekçe1", "301|işlev2|gerekçe2"],
+        ):
+            with self.assertRaises(ValueError):
+                usage.parse_lines(bad)
 
 
 if __name__ == "__main__":
