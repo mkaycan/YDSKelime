@@ -15,6 +15,7 @@ import com.ydskelime.app.domain.StudyProgress
 import com.ydskelime.app.domain.StudyRules
 import com.ydskelime.app.domain.Word
 import com.ydskelime.app.domain.WordKeys
+import com.ydskelime.app.domain.WordType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -69,6 +70,7 @@ class Repository(
     private val db: AppDatabase,
     /** Bir çalışmadaki kelime sayısı (ayar). */
     val studySize: Flow<Int> = flowOf(Grouping.DEFAULT_SIZE),
+    private val settings: SettingsStore? = null,
     private val today: () -> String = { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()) },
 ) {
     private val words = db.words()
@@ -78,6 +80,7 @@ class Repository(
     @Volatile private var initialized = false
     @Volatile private var poolCache: List<Word>? = null
     private val day = MutableStateFlow(today())
+    private val memoryRecentExam = MutableStateFlow<Set<Int>>(emptySet())
 
     /**
      * İlk açılışta words.json'u Room'a aktarır; uygulama güncellendiyse yeni içeriği mevcut
@@ -205,6 +208,27 @@ class Repository(
     /** Kullanıcı çalışmasında henüz çalışılmamış kelime sayısı. */
     suspend fun openInUserStudy(studyId: Long): Int = studies.openCount(studyId)
 
+    /** Seçilen sözcük türündeki sıradaki çalışılmamış hazır kelimeler (sıklık sırasıyla, çalışma boyutu kadar). */
+    suspend fun nextTypeStudyWords(type: WordType): List<Word>? {
+        if (status().userGate != StudyGate.OPEN) return null
+        val open = words.openByType(type.code)
+        val byId = open.associateBy { it.id }
+        return ContentSync.byFrequency(open).take(studySize.first()).mapNotNull { byId[it]?.toDomain() }
+    }
+
+    /** Belirli sözcük türündeki henüz çalışılmamış hazır kelime sayısı. */
+    suspend fun openInType(type: WordType): Int = words.openCountByType(type.code)
+
+    /** Ardışık sınavlarda yakın zamanda sorulmuş kelime kimlikleri. */
+    suspend fun recentExamWordIds(): Set<Int> =
+        settings?.recentExamWords?.first() ?: memoryRecentExam.value
+
+    /** Sınavda sorulan kelimeleri kaydeder; tüm havuz tüketildiğinde döngüyü sıfırlar. */
+    suspend fun recordExamWords(askedIds: Collection<Int>, poolIds: Collection<Int>) {
+        val next = StudyRules.nextRecentExamWords(recentExamWordIds(), askedIds, poolIds)
+        if (settings != null) settings.setRecentExamWords(next) else memoryRecentExam.value = next
+    }
+
     suspend fun mandatoryReviewWords(): List<Word> {
         val p = status().progress
         return (words.groups(p.pendingGroups).map { it.toDomain() } + byIds(p.pendingUserWords)).distinctBy { it.id }
@@ -249,6 +273,11 @@ class Repository(
                     words.markStudied(studiedIds)
                     words.leaveGroups(progress.nextGroup, studiedIds)
                     studies.markDone(requireNotNull(userStudyId), studiedIds)
+                    progress = StudyRules.onUserStudyCompleted(progress, studiedIds)
+                }
+                QuizKind.TYPE_STUDY -> {
+                    words.markStudied(studiedIds)
+                    words.leaveGroups(progress.nextGroup, studiedIds)
                     progress = StudyRules.onUserStudyCompleted(progress, studiedIds)
                 }
                 QuizKind.MANDATORY_REVIEW -> progress = StudyRules.onMandatoryReviewCompleted(progress)
@@ -301,6 +330,7 @@ class Repository(
             mine.mapNotNull { it.imageFile }
         }
         images.forEach { deleteImage(it) }
+        memoryRecentExam.value = emptySet()
         poolCache = null
     }
 

@@ -7,7 +7,7 @@ import com.ydskelime.app.data.SettingsStore
 import com.ydskelime.app.reminder.Reminders
 
 class YdsApp : Application() {
-    val repository: Repository by lazy { Repository(this, AppDatabase.create(this), settings.studySize) }
+    val repository: Repository by lazy { Repository(this, AppDatabase.create(this), settings.studySize, settings) }
     val settings: SettingsStore by lazy { SettingsStore.create(this) }
     val reminders: Reminders by lazy { Reminders(this, settings) }
 

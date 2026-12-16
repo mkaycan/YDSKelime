@@ -155,4 +155,23 @@ class StudySizeTest {
         assertEquals(listOf(ids[0]), all.filter { it.inReviewList }.map { it.id })
         assertEquals(listOf(ids[3]), all.filter { it.isFavorite }.map { it.id })
     }
+
+    @Test fun `turune gore calisma yalniz o turden kelimeleri getirir ve gruplarda bosluk birakmaz`() = runBlocking {
+        repo.ensureInitialized()
+        val preps = repo.nextTypeStudyWords(com.ydskelime.app.domain.WordType.PREPOSITION)!!
+        assertEquals(10, preps.size)
+        assertTrue(preps.all { it.partOfSpeech == "prep" })
+        val openBefore = repo.openInType(com.ydskelime.app.domain.WordType.PREPOSITION)
+        val ids = preps.map { it.id }
+        repo.finishQuiz(
+            QuizKind.TYPE_STUDY, null,
+            ids.mapIndexed { i, id -> Answer(id, QuestionType.EN_TO_TR, i > 0) },
+            listOf(ids[0]), studiedIds = ids,
+        )
+        assertEquals(openBefore - 10, repo.openInType(com.ydskelime.app.domain.WordType.PREPOSITION))
+        assertTrue(ids[0] in repo.reviewListIds())
+        assertTrue(db.words().openPool().none { it.id in ids })
+        assertOpenGroups(10)
+        assertEquals(1, repo.status().progress.studiesSinceReview)
+    }
 }

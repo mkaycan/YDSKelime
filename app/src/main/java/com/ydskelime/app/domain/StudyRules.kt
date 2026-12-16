@@ -28,9 +28,16 @@ object StudyRules {
     fun dailyReviewRequired(today: String, lastDone: String?, studiedCount: Int): Boolean =
         studiedCount > 0 && lastDone != today
 
-    /** Günün hızlı tekrarı: çalışılmış kelimelerden rastgele 10 tanesi (daha az varsa hepsi). */
-    fun dailyReviewWords(studied: List<Int>, random: kotlin.random.Random): List<Int> =
-        studied.shuffled(random).take(DAILY_REVIEW_SIZE)
+    /** Günün hızlı tekrarı: çalışılmış kelimelerden rastgele 10 tanesi (daha az varsa hepsi), son sorulanları sona atarak. */
+    fun dailyReviewWords(
+        studied: List<Int>,
+        random: kotlin.random.Random,
+        recentlyAsked: Set<Int> = emptySet(),
+    ): List<Int> {
+        val unique = studied.distinct()
+        val (fresh, seen) = unique.partition { it !in recentlyAsked }
+        return (fresh.shuffled(random) + seen.shuffled(random)).take(DAILY_REVIEW_SIZE)
+    }
 
     fun gate(p: StudyProgress, dailyRequired: Boolean, userStudy: Boolean = false): StudyGate = when {
         dailyRequired -> StudyGate.DAILY_REVIEW
@@ -120,16 +127,40 @@ object StudyRules {
         return wordIds.all { it in correct }
     }
 
-    /** Genel tekrar sırası: önce tekrar listesindekiler, sonra diğerleri; her grup kendi içinde karışık. */
+    /**
+     * Genel tekrar ve yazma sınavı sırası: önce Yanlış Cevap Tekrarları'ndakiler, sonra diğerleri;
+     * her iki bölümde de yakın zamanda sorulmamış kelimeler önceliklidir ve kendi içinde karıştırılır.
+     */
     fun generalReviewOrder(
         studied: List<Int>,
         reviewList: Set<Int>,
         limit: Int?,
         random: kotlin.random.Random,
+        recentlyAsked: Set<Int> = emptySet(),
     ): List<Int> {
-        val first = studied.filter { it in reviewList }.shuffled(random)
-        val rest = studied.filter { it !in reviewList }.shuffled(random)
-        val all = first + rest
+        val unique = studied.distinct()
+        val (review, rest) = unique.partition { it in reviewList }
+        val (reviewFresh, reviewSeen) = review.partition { it !in recentlyAsked }
+        val (restFresh, restSeen) = rest.partition { it !in recentlyAsked }
+        val all = reviewFresh.shuffled(random) + reviewSeen.shuffled(random) +
+            restFresh.shuffled(random) + restSeen.shuffled(random)
         return if (limit == null) all else all.take(limit)
+    }
+
+    /**
+     * Ardışık sınavlarda aynı kelimelerin tekrarını önlemek için yakın zamanda sorulan kelime kümesini günceller.
+     * Tüm aday havuz tüketildiğinde döngüyü yeniler; son sınavın kelimelerini tutarak hemen tekrar etmesini önler.
+     */
+    fun nextRecentExamWords(
+        previous: Set<Int>,
+        asked: Collection<Int>,
+        pool: Collection<Int>,
+    ): Set<Int> {
+        val poolSet = pool.toSet()
+        if (poolSet.isEmpty()) return emptySet()
+        val combined = (previous + asked).intersect(poolSet)
+        if (combined.size < poolSet.size) return combined
+        val askedSet = asked.toSet().intersect(poolSet)
+        return if (askedSet.size >= poolSet.size) emptySet() else askedSet
     }
 }

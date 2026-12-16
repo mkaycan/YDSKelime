@@ -81,6 +81,7 @@ import com.ydskelime.app.domain.QuizKind
 import com.ydskelime.app.domain.StudyGate
 import com.ydskelime.app.domain.TypingRules
 import com.ydskelime.app.domain.Word
+import com.ydskelime.app.domain.WordType
 import com.ydskelime.app.ui.theme.ActionColor
 import com.ydskelime.app.ui.theme.LocalAnimationsOn
 import com.ydskelime.app.ui.theme.MOTION_MS
@@ -90,7 +91,7 @@ import com.ydskelime.app.ui.theme.motion
 import kotlin.math.PI
 import kotlin.math.sin
 
-private fun titleFor(kind: QuizKind) = when (kind) {
+private fun titleFor(kind: QuizKind, wordType: WordType? = null) = when (kind) {
     QuizKind.STUDY -> "Çalışma"
     QuizKind.MANDATORY_REVIEW -> "Zorunlu Tekrar"
     QuizKind.REVIEW_LIST -> "Yanlış Cevap Tekrarları"
@@ -100,6 +101,7 @@ private fun titleFor(kind: QuizKind) = when (kind) {
     QuizKind.FAVORITE_LIST -> "Favori Kelimeler"
     QuizKind.TYPING_EXAM -> "Yazma Sınavı"
     QuizKind.USER_STUDY -> "Benim Çalışmam"
+    QuizKind.TYPE_STUDY -> wordType?.label ?: "Türüne Göre Çalış"
 }
 
 @Composable
@@ -127,7 +129,7 @@ fun SessionScreen(
         )
     }
 
-    Scaffold(topBar = { TopBar(titleFor(vm.kind), onBack = back) }) { pad ->
+    Scaffold(topBar = { TopBar(titleFor(vm.kind, vm.wordType), onBack = back) }) { pad ->
         Column(Modifier.fillMaxSize().padding(pad).consumeWindowInsets(pad).imePadding().padding(16.dp)) {
             when (val s = ui) {
                 SessionUi.Loading -> Column(Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally) {
@@ -448,7 +450,7 @@ private fun ResultView(
             }
         }
         when (s.kind) {
-            QuizKind.STUDY, QuizKind.USER_STUDY -> if (s.wrongWords.isNotEmpty())
+            QuizKind.STUDY, QuizKind.USER_STUDY, QuizKind.TYPE_STUDY -> if (s.wrongWords.isNotEmpty())
                 Text("Öğrenilmeyen ${s.wrongWords.size} kelime Yanlış Cevap Tekrarları'na eklendi.")
             QuizKind.MANDATORY_REVIEW -> Text("Zorunlu tekrar tamamlandı.", color = correctGreen)
             QuizKind.DAILY_REVIEW -> Text("Bugünkü hızlı tekrar tamamlandı.", color = correctGreen)
@@ -467,7 +469,11 @@ private fun ResultView(
             if (s.status.userGate == StudyGate.OPEN) ActionButton(
                 ActionColor.NEW_STUDY, "Sıradaki gruba geç (${s.remaining} kelime kaldı)",
                 rememberVectorPainter(Icons.Filled.PlayArrow), onContinue,
-            ) else Text("Seçtiğin kelimelerden ${s.remaining} tanesi kaldı. Tekrardan sonra Benim Çalışmam'dan devam et.")
+            ) else Text(
+                if (s.kind == QuizKind.TYPE_STUDY)
+                    "Bu türden ${s.remaining} kelime kaldı. Tekrardan sonra Türüne Göre Çalış'tan devam et."
+                else "Seçtiğin kelimelerden ${s.remaining} tanesi kaldı. Tekrardan sonra Benim Çalışmam'dan devam et."
+            )
         }
         when (s.status.gate) {
             StudyGate.OPEN -> ActionButton(

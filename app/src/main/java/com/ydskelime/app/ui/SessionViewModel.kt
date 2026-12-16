@@ -11,6 +11,7 @@ import com.ydskelime.app.domain.QuizRun
 import com.ydskelime.app.domain.StudyRules
 import com.ydskelime.app.domain.TypingRules
 import com.ydskelime.app.domain.Word
+import com.ydskelime.app.domain.WordType
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
@@ -62,6 +63,7 @@ class SessionViewModel(
     val kind: QuizKind,
     private val limit: Int? = null,
     private val userStudyId: Long? = null,
+    val wordType: WordType? = null,
 ) : ViewModel() {
 
     private val _ui = MutableStateFlow<SessionUi>(SessionUi.Loading)
@@ -70,6 +72,7 @@ class SessionViewModel(
     private var words: List<Word> = emptyList()
     private var wordMap: Map<Int, Word> = emptyMap()
     private var group: Int? = null
+    private var examPoolIds: List<Int> = emptyList()
     private var run: QuizRun? = null
     private lateinit var generator: QuizGenerator
     private val random = Random(System.nanoTime())
@@ -102,15 +105,36 @@ class SessionViewModel(
                 setWords(next)
                 _ui.value = SessionUi.Cards(words, 0)
             }
-            QuizKind.DAILY_REVIEW -> startQuiz(
-                repo.byIds(StudyRules.dailyReviewWords(repo.studiedWordIds(), random)),
-                "Henüz çalışılmış kelime yok.", QuestionType.MULTIPLE_CHOICE,
-            )
+            QuizKind.TYPE_STUDY -> {
+                val type = requireNotNull(wordType)
+                val next = repo.nextTypeStudyWords(type)
+                if (next == null) {
+                    val s = repo.status()
+                    return empty(StudyRules.gateReason(s.userGate, s.progress) ?: "Çalışma başlatılamadı.")
+                }
+                if (next.isEmpty()) return empty("${type.label} türündeki tüm kelimeleri çalıştın.")
+                setWords(next)
+                _ui.value = SessionUi.Cards(words, 0)
+            }
+            QuizKind.DAILY_REVIEW -> {
+                val studied = repo.studiedWordIds()
+                examPoolIds = studied
+                startQuiz(
+                    repo.byIds(StudyRules.dailyReviewWords(studied, random, repo.recentExamWordIds())),
+                    "Henüz çalışılmış kelime yok.", QuestionType.MULTIPLE_CHOICE,
+                )
+            }
             QuizKind.MANDATORY_REVIEW -> {
-                setWords(repo.mandatoryReviewWords().shuffled(random))
+                setWords(repo.mandatoryReviewWords().distinctBy { it.id }.shuffled(random))
                 if (words.isEmpty()) return empty("Zorunlu tekrar gerektiren çalışma yok.")
-                run = QuizRun(words.map { generator.randomQuestion(it) }, requeueWrong = true) { id ->
-                    generator.randomQuestion(wordMap.getValue(id))
+                val lastType = HashMap<Int, QuestionType>()
+                val initial = words.map { w ->
+                    generator.randomQuestion(w).also { lastType[w.id] = it.type }
+                }
+                run = QuizRun(initial, requeueWrong = true) { id ->
+                    generator.randomQuestion(wordMap.getValue(id), excludeType = lastType[id]).also {
+                        lastType[id] = it.type
+                    }
                 }
                 showQuestion()
             }
@@ -124,8 +148,10 @@ class SessionViewModel(
                 startQuiz(list.shuffled(random), "Bu liste boş.")
             }
             QuizKind.GENERAL_REVIEW, QuizKind.TYPING_EXAM -> {
+                val studied = repo.studiedWordIds()
+                examPoolIds = studied
                 val order = StudyRules.generalReviewOrder(
-                    repo.studiedWordIds(), repo.reviewListIds(), limit, random,
+                    studied, repo.reviewListIds(), limit, random, repo.recentExamWordIds(),
                 )
                 startQuiz(
                     repo.byIds(order), "Henüz çalışılmış kelime yok. Önce bir çalışma tamamla.",
@@ -147,8 +173,8 @@ class SessionViewModel(
     private fun empty(msg: String) { _ui.value = SessionUi.Empty(msg) }
 
     private fun setWords(list: List<Word>) {
-        words = list
-        wordMap = list.associateBy { it.id }
+        words = list.distinctBy { it.id }
+        wordMap = words.associateBy { it.id }
     }
 
     // ---- kartlar ----
@@ -224,7 +250,15 @@ class SessionViewModel(
                 kind, group, r.allAnswers, r.wrongWordIds, userStudyId,
                 studiedIds = words.map { it.id },
             )
+            if (examPoolIds.isNotEmpty()) {
+                repo.recordExamWords(words.map { it.id }, examPoolIds)
+            }
             val typed = r.allAnswers.filter { it.type.isTyped }
+            val remaining = when {
+                userStudyId != null -> repo.openInUserStudy(userStudyId)
+                kind == QuizKind.TYPE_STUDY && wordType != null -> repo.openInType(wordType)
+                else -> 0
+            }
             _ui.value = SessionUi.Result(
                 kind = kind,
                 correct = r.correctCount,
@@ -233,7 +267,7 @@ class SessionViewModel(
                 status = repo.status(),
                 typing = if (typed.isEmpty()) null
                 else SessionUi.TypingSummary(typed.size, typed.count { it.correct }, r.tooManyHints),
-                remaining = userStudyId?.let { repo.openInUserStudy(it) } ?: 0,
+                remaining = remaining,
             )
         }
     }

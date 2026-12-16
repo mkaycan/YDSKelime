@@ -15,19 +15,59 @@ class QuizGenerator(private val pool: List<Word>, private val random: Random = R
     private val tr = Locale("tr", "TR")
     private val meaningCache = HashMap<Int, Set<String>>()
 
-    /** Kelime başına her çoktan seçmeli türden bir soru + bir yazma sorusu (yazma ya da dinle-yaz, rastgele). */
-    fun questionsForStudy(words: List<Word>): List<Question> = words.flatMap { w ->
-        val types = typesFor(w).filter { !it.isTyped } + QuestionType.TYPED.random(random)
-        types.map { question(w, it) }
-    }.shuffled(random)
+    /**
+     * Kelime başına her çoktan seçmeli türden bir soru + bir yazma sorusu (yazma ya da dinle-yaz, rastgele).
+     * Sorular turlar hâlinde karıştırılır: birden çok kelime varsa aynı kelimenin iki sorusu art arda gelmez.
+     */
+    fun questionsForStudy(words: List<Word>): List<Question> {
+        val unique = words.distinctBy { it.id }
+        if (unique.isEmpty()) return emptyList()
+        val perWord = unique.map { w ->
+            val types = (typesFor(w).filter { !it.isTyped } + QuestionType.TYPED.random(random)).shuffled(random)
+            types.map { question(w, it) }
+        }
+        val maxRounds = perWord.maxOf { it.size }
+        val result = ArrayList<Question>(perWord.sumOf { it.size })
+        for (round in 0 until maxRounds) {
+            val batch = perWord.mapNotNull { it.getOrNull(round) }.shuffled(random).toMutableList()
+            if (batch.isEmpty()) continue
+            val prevId = result.lastOrNull()?.wordId
+            if (prevId != null && batch.first().wordId == prevId) {
+                val swap = (1 until batch.size).firstOrNull { batch[it].wordId != prevId }
+                if (swap != null) {
+                    val tmp = batch[0]
+                    batch[0] = batch[swap]
+                    batch[swap] = tmp
+                } else if (unique.size > 1) {
+                    // Tek kalan soru öncekiyle aynı kelimeyse uygun bir ara konuma yerleştir.
+                    val q = batch.removeAt(0)
+                    val pos = (0 until result.size).firstOrNull { i ->
+                        result[i].wordId != q.wordId && (i == 0 || result[i - 1].wordId != q.wordId)
+                    }
+                    if (pos != null) result.add(pos, q) else result.add(q)
+                    continue
+                }
+            }
+            result.addAll(batch)
+        }
+        return result
+    }
 
     /** Örnek cümlesi olmayan (kullanıcı) kelimelerde boşluk doldurma sorulamaz. */
     fun typesFor(word: Word): List<QuestionType> =
         if (WordKeys.rangeOf(word.exampleEn, word.answerForm) != null) QuestionType.entries
         else QuestionType.entries - QuestionType.FILL_BLANK
 
-    fun randomQuestion(word: Word, allowed: Collection<QuestionType> = QuestionType.entries): Question =
-        question(word, typesFor(word).filter { it in allowed }.random(random))
+    /** İzin verilen türlerden rastgele soru üretir; [excludeType] verilirse başka tür varken onu tekrar seçmez. */
+    fun randomQuestion(
+        word: Word,
+        allowed: Collection<QuestionType> = QuestionType.entries,
+        excludeType: QuestionType? = null,
+    ): Question {
+        val candidates = typesFor(word).filter { it in allowed }
+        val preferred = if (excludeType != null) candidates.filter { it != excludeType } else candidates
+        return question(word, (preferred.ifEmpty { candidates }).random(random))
+    }
 
     fun question(word: Word, type: QuestionType): Question {
         if (type.isTyped) {
@@ -94,6 +134,7 @@ class QuizGenerator(private val pool: List<Word>, private val random: Random = R
         if (a.first() == b.first()) s += 1.0
         s -= abs(a.length - b.length) * 0.3
         if ((' ' in a) == (' ' in b)) s += 1.5 else s -= 3.0
+        if (target.partOfSpeech.isNotBlank() && target.partOfSpeech == c.partOfSpeech) s += 2.0
         if (type == QuestionType.EN_TO_TR) {
             val ta = shortTurkish(target); val tb = shortTurkish(c)
             s -= abs(ta.length - tb.length) * 0.05

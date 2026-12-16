@@ -37,6 +37,11 @@ class SettingsStore(private val store: DataStore<Preferences>) {
     /** "Günün hangi saatinde çalışmak istersin?" sorusu cevaplandı ya da "Daha sonra" dendi. */
     val reminderAsked: Flow<Boolean> = data.map { it[REMINDER_ASKED] ?: false }.distinctUntilChanged()
 
+    /** Ardışık sınavlarda aynı kelimelerin tekrarını önlemek için yakın zamanda sorulan kelime kimlikleri. */
+    val recentExamWords: Flow<Set<Int>> = data.map { p ->
+        p[RECENT_EXAM_WORDS].orEmpty().split(',').mapNotNull { it.trim().toIntOrNull() }.toSet()
+    }.distinctUntilChanged()
+
     suspend fun setTheme(mode: ThemeMode) {
         store.edit { it[THEME] = mode.name }
     }
@@ -56,9 +61,15 @@ class SettingsStore(private val store: DataStore<Preferences>) {
         }
     }
 
+    suspend fun setRecentExamWords(ids: Set<Int>) {
+        store.edit { it[RECENT_EXAM_WORDS] = ids.sorted().joinToString(",") }
+    }
+
     /** "Çalışmaları sıfırla": kelime sayısı 10'a döner, saatler silinir, saat sorusu yeniden sorulur. Tema kalır. */
     suspend fun resetStudySettings() {
-        store.edit { p -> listOf(STUDY_SIZE, REMINDER_TIMES, REMINDERS_ON, REMINDER_ASKED).forEach { p.remove(it) } }
+        store.edit { p ->
+            listOf(STUDY_SIZE, REMINDER_TIMES, REMINDERS_ON, REMINDER_ASKED, RECENT_EXAM_WORDS).forEach { p.remove(it) }
+        }
     }
 
     private fun reminders(p: Preferences): ReminderSettings {
@@ -72,6 +83,7 @@ class SettingsStore(private val store: DataStore<Preferences>) {
         private val REMINDER_TIMES = stringPreferencesKey("reminder_times")
         private val REMINDERS_ON = booleanPreferencesKey("reminders_on")
         private val REMINDER_ASKED = booleanPreferencesKey("reminder_asked")
+        private val RECENT_EXAM_WORDS = stringPreferencesKey("recent_exam_words")
 
         fun create(context: Context) = SettingsStore(
             PreferenceDataStoreFactory.create(ReplaceFileCorruptionHandler { emptyPreferences() }) {

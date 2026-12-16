@@ -121,6 +121,33 @@ class NotLearnedRuleTest {
         assertEquals(review, order.take(3).toSet())
         assertEquals(60, StudyRules.generalReviewOrder(studied, review, null, Random(1)).size)
     }
+
+    @Test fun `ardisik sinavlarda ayni kelimeler havuz tukenmeden tekrarlanmaz`() {
+        val studied = (1..60).toList()
+        var recent = emptySet<Int>()
+        val seen = mutableListOf<Int>()
+        repeat(3) { i ->
+            val batch = StudyRules.generalReviewOrder(studied, emptySet(), 20, Random(i + 1), recent)
+            assertEquals(20, batch.size)
+            assertEquals("oturum içinde tekrar olmamalı", 20, batch.toSet().size)
+            assertTrue("önceki sınavlardaki kelimeler tekrar gelmemeli", batch.none { it in seen })
+            seen += batch
+            recent = StudyRules.nextRecentExamWords(recent, batch, studied)
+        }
+        assertEquals(studied.toSet(), seen.toSet())
+        // Döngü tamamlandıktan sonraki sınav hemen 3. sınavın kelimeleriyle çakışmamalı
+        val fourth = StudyRules.generalReviewOrder(studied, emptySet(), 20, Random(99), recent)
+        assertTrue(fourth.none { it in seen.takeLast(20) })
+    }
+
+    @Test fun `gunluk hizli tekrarda yakin zamanda sorulmamis kelimeler onceliklidir`() {
+        val studied = (1..25).toList()
+        val first = StudyRules.dailyReviewWords(studied, Random(1))
+        val second = StudyRules.dailyReviewWords(studied, Random(2), recentlyAsked = first.toSet())
+        assertEquals(10, first.toSet().size)
+        assertEquals(10, second.toSet().size)
+        assertTrue(second.none { it in first })
+    }
 }
 
 class MandatoryReviewTest {
@@ -243,5 +270,29 @@ class QuizGeneratorTest {
         val gen = QuizGenerator(pool, Random(1))
         val target = pool[5] // accumulate
         assertTrue(gen.score(target, pool[4], QuestionType.TR_TO_EN) > gen.score(target, pool[7], QuestionType.TR_TO_EN))
+    }
+
+    @Test fun `calisma quizinde ayni kelime art arda gelmez ve yinelenen girdiler tekillesir`() {
+        val gen = QuizGenerator(pool, Random(7))
+        val duplicated = pool.take(5) + pool.take(2)
+        repeat(20) {
+            val qs = gen.questionsForStudy(duplicated)
+            assertEquals(20, qs.size)
+            assertEquals(20, qs.map { it.wordId to it.type }.toSet().size)
+            for (i in 1 until qs.size) {
+                assertFalse(
+                    "soru ${i - 1} ve $i aynı kelime (${qs[i].wordId})",
+                    qs[i].wordId == qs[i - 1].wordId,
+                )
+            }
+        }
+    }
+
+    @Test fun `tekrar sorulan soruda onceki soru turu dislanir`() {
+        val gen = QuizGenerator(pool, Random(3))
+        repeat(30) {
+            val q = gen.randomQuestion(pool[0], QuestionType.entries, excludeType = QuestionType.EN_TO_TR)
+            assertFalse(q.type == QuestionType.EN_TO_TR)
+        }
     }
 }
