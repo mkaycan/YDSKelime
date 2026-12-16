@@ -1,5 +1,20 @@
 package com.ydskelime.app.domain
 
+/** Sözcük türü; veri hattındaki part_of_speech kodlarına karşılık gelir. */
+enum class WordType(val code: String, val label: String) {
+    NOUN("noun", "İsim"),
+    VERB("verb", "Fiil"),
+    ADJECTIVE("adj", "Sıfat"),
+    ADVERB("adv", "Zarf"),
+    PREPOSITION("prep", "Edat"),
+    CONJUNCTION("conj", "Bağlaç"),
+    PHRASAL("phrasal", "Deyim / Kalıp");
+
+    companion object {
+        fun fromCode(code: String): WordType? = entries.firstOrNull { it.code == code }
+    }
+}
+
 /** Uygulama içinde kullanılan, Room'dan bağımsız kelime modeli. */
 data class Word(
     val id: Int,
@@ -22,7 +37,11 @@ data class Word(
     val studied: Boolean = false,
     /** Yanlış Cevap Tekrarları listesinde mi? */
     val inReviewList: Boolean = false,
-)
+    /** Sözcük türü kodu (noun, verb, adj, adv, prep, conj, phrasal); kullanıcı kelimelerinde boş olabilir. */
+    val partOfSpeech: String = "",
+) {
+    val wordType: WordType? get() = WordType.fromCode(partOfSpeech)
+}
 
 enum class QuestionType {
     /** İngilizce kelime verilir, Türkçe karşılık seçilir. */
@@ -71,7 +90,9 @@ enum class QuizKind {
     FAVORITE_LIST,
     TYPING_EXAM,
     /** Kullanıcının kendi çalışma sayfası ("Benim Çalışmam"). */
-    USER_STUDY;
+    USER_STUDY,
+    /** Sözcük türüne göre çalışma ("Türüne Göre Çalış"). */
+    TYPE_STUDY;
 
-    val isStudy: Boolean get() = this == STUDY || this == USER_STUDY
+    val isStudy: Boolean get() = this == STUDY || this == USER_STUDY || this == TYPE_STUDY
 }

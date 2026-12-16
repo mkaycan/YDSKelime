@@ -187,6 +187,73 @@ class Migration2To3Test {
         assertEquals("turn one's back on", byId.getValue(2631).word)
         assertEquals("3", st.pendingGroups)
         assertNull(all.firstOrNull { it.groupIndex >= st.groupCount })
+        assertTrue(all.filter { !it.isUser }.all { it.partOfSpeech.isNotBlank() })
+        assertEquals("", mine.partOfSpeech)
+        db.close()
+    }
+}
+
+/** Gerçek v3 şemasıyla (3.json) kurulan veritabanının v4'e geçişi. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = android.app.Application::class)
+class Migration3To4Test {
+    private val context: Context = ApplicationProvider.getApplicationContext()
+
+    @Test fun `v3 ilerlemesi korunur ve tum havuz kelimelerinin sozcuk turu dolar`() = runBlocking {
+        val raw = WordImporter.parse(WordImporter.readAsset(context))
+        val file = context.getDatabasePath(AppDatabase.NAME).apply { parentFile?.mkdirs() }
+        val schema = JSONObject(File("schemas/com.ydskelime.app.data.AppDatabase/3.json").readText()).getJSONObject("database")
+        SQLiteDatabase.openOrCreateDatabase(file, null).use { v3 ->
+            val tables = schema.getJSONArray("entities")
+            for (i in 0 until tables.length()) {
+                val t = tables.getJSONObject(i)
+                val name = t.getString("tableName")
+                v3.execSQL(t.getString("createSql").replace("\${TABLE_NAME}", name))
+                val idx = t.getJSONArray("indices")
+                for (j in 0 until idx.length())
+                    v3.execSQL(idx.getJSONObject(j).getString("createSql").replace("\${TABLE_NAME}", name))
+            }
+            val setup = schema.getJSONArray("setupQueries")
+            for (i in 0 until setup.length()) v3.execSQL(setup.getString(i))
+            v3.beginTransaction()
+            val insert = "INSERT INTO words (id, word, turkish, pronunciation, exampleEn, exampleTr, answerForm, imageFile, emoji, " +
+                "needsReview, groupIndex, position, studied, inReviewList, timesCorrect, timesWrong, exampleGlosses, grammarNote, " +
+                "isFavorite, isStuck, isUser, frequencyRank) VALUES (?,?,?,?,?,?,?,NULL,?,0,?,?,?,?,?,0,?,?,?,?,?,?)"
+            raw.forEachIndexed { i, r ->
+                v3.execSQL(
+                    insert, arrayOf(
+                        r.id, r.word, r.turkish, r.pronunciation, r.exampleEn, r.exampleTr, r.answerForm, r.emoji,
+                        i / 10, i % 10, if (i < 20) 1 else 0, if (i < 3) 1 else 0, if (i < 20) 4 else 0,
+                        r.glosses, r.grammarNote, if (i == 10) 1 else 0, if (i == 11) 1 else 0, 0, r.frequencyRank,
+                    ),
+                )
+            }
+            v3.execSQL(insert, arrayOf(1_000_000, "zzmine", "benim", "", "", "", "", null, -1, 0, 0, 0, 0, "", "", 1, 0, 1, 0))
+            v3.execSQL("INSERT INTO app_state VALUES (1, 2, 2, '0,1', 2, 80, 75, 276, 4, '2026-12-14', '')")
+            v3.execSQL("INSERT INTO user_studies VALUES (1, 'Sayfam', 5)")
+            v3.execSQL("INSERT INTO user_study_words VALUES (1, 1000000, 0, 0)")
+            v3.setTransactionSuccessful()
+            v3.endTransaction()
+            v3.version = 3
+        }
+
+        val db = AppDatabase.create(context)
+        val repo = Repository(context, db) { "2026-12-14" }
+        repo.ensureInitialized()
+        val all = db.words().all()
+        assertEquals(2761, all.size)
+        val byId = all.associateBy { it.id }
+        assertEquals(20, all.count { it.studied })
+        assertEquals(3, repo.reviewListIds().size)
+        assertTrue(byId.getValue(raw[10].id).isFavorite && byId.getValue(raw[11].id).isStuck)
+        raw.forEach { r ->
+            assertEquals(r.partOfSpeech, byId.getValue(r.id).partOfSpeech)
+            assertTrue(byId.getValue(r.id).partOfSpeech.isNotBlank())
+        }
+        val mine = byId.getValue(1_000_000)
+        assertTrue(mine.isUser && mine.isFavorite)
+        assertEquals("", mine.partOfSpeech)
+        assertEquals(WordImporter.CONTENT_VERSION, db.state().get()!!.contentVersion)
         db.close()
     }
 }

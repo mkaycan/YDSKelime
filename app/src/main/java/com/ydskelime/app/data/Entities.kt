@@ -37,10 +37,13 @@ data class WordEntity(
     // --- v3 ---
     /** Tahmini YDS sıklık sırası (1 = en sık); kullanıcı kelimelerinde 0. */
     @ColumnInfo(defaultValue = "0") val frequencyRank: Int = 0,
+    // --- v4 ---
+    /** Sözcük türü kodu (noun, verb, adj, adv, prep, conj, phrasal). */
+    @ColumnInfo(defaultValue = "") val partOfSpeech: String = "",
 ) {
     fun toDomain() = Word(
         id, word, turkish, pronunciation, exampleEn, exampleTr, answerForm, imageFile, emoji, needsReview,
-        grammarNote, exampleGlosses, isFavorite, isStuck, isUser, studied, inReviewList,
+        grammarNote, exampleGlosses, isFavorite, isStuck, isUser, studied, inReviewList, partOfSpeech,
     )
 
     companion object {

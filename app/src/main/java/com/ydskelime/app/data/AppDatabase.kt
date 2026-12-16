@@ -12,7 +12,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         WordEntity::class, AppStateEntity::class, QuizResultEntity::class,
         UserStudyEntity::class, UserStudyWordEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -57,9 +57,16 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /** Sözcük türü sütununu ekler; değerleri [ContentSync] doldurur. */
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `words` ADD COLUMN `partOfSpeech` TEXT NOT NULL DEFAULT ''")
+            }
+        }
+
         fun create(context: Context): AppDatabase =
             Room.databaseBuilder(context, AppDatabase::class.java, NAME)
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                 .build()
     }
 }

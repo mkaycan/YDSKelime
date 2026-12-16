@@ -28,6 +28,13 @@ interface WordDao {
     @Query("SELECT * FROM words WHERE studied = 0 AND isUser = 0")
     suspend fun openPool(): List<WordEntity>
 
+    /** Belirli sözcük türündeki henüz çalışılmamış hazır kelimeler. */
+    @Query("SELECT * FROM words WHERE studied = 0 AND isUser = 0 AND partOfSpeech = :pos")
+    suspend fun openByType(pos: String): List<WordEntity>
+
+    @Query("SELECT COUNT(*) FROM words WHERE studied = 0 AND isUser = 0 AND partOfSpeech = :pos")
+    suspend fun openCountByType(pos: String): Int
+
     @Query("SELECT * FROM words WHERE groupIndex = :group ORDER BY position")
     suspend fun group(group: Int): List<WordEntity>
 

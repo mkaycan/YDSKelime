@@ -21,6 +21,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import grammar  # noqa: E402
 import interlinear  # noqa: E402
+import pos  # noqa: E402
 import pronounce  # noqa: E402
 import rank  # noqa: E402
 from glosses import Glosser  # noqa: E402
@@ -105,6 +106,7 @@ def main():
     every, own = interlinear.load(ROOT)
     sounds = pronounce.load(ROOT)
     order = rank.ranks(raw, json.load(open(rank.COUNTS, encoding="utf-8")), rank.load_estimate())
+    pos_overrides = pos.load_overrides(ROOT)
     notes = grammar.load_overrides(os.path.join(ROOT, "data", "grammar_overrides.txt"))
     for r in raw:
         sn = r["sn"]
@@ -135,6 +137,7 @@ def main():
             "id": sn,
             "word": word_display,
             "turkish": turkish,
+            "part_of_speech": pos.classify(sn, word_display, turkish, r.get("pos"), pos_overrides),
             "pronunciation_tr": reading,
             "frequency_rank": order[sn],
             "example_en": norm_apos(g["en"]),

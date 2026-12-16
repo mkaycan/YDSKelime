@@ -7,6 +7,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_words  # noqa: E402
 import interlinear  # noqa: E402
+import pos  # noqa: E402
 import pronounce  # noqa: E402
 import rank  # noqa: E402
 
@@ -69,6 +70,19 @@ class ContentTest(unittest.TestCase):
                                             "Banka 1929'da battı.", {}, {})
         self.assertEqual(out, [["The", "(belirli)"], ["bank", "banka"], ["failed", "batmak"], ["in", "-de"], ["1929.", "1929"]])
         self.assertEqual(missing, [])
+
+    def test_every_word_has_valid_part_of_speech_and_all_types_exist(self):
+        valid = set(pos.VALID)
+        seen = set()
+        for w in self.words:
+            code = w.get("part_of_speech")
+            self.assertIn(code, valid, f"id={w['id']} word={w['word']} pos={code}")
+            seen.add(code)
+        self.assertEqual(seen, valid)
+        overrides = pos.load_overrides(ROOT)
+        by_id = {w["id"]: w["part_of_speech"] for w in self.words}
+        for sn, code in overrides.items():
+            self.assertEqual(by_id[sn], code)
 
 
 if __name__ == "__main__":

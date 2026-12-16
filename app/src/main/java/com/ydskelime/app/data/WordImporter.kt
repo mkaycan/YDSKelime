@@ -10,13 +10,14 @@ import org.json.JSONObject
 /** assets/words.json içeriğini ayrıştırır. Kullanıcı ilerlemesi alanları sonradan atanır. */
 object WordImporter {
     /** words.json içeriği değiştiğinde artırılır; kurulu uygulamalar bir sonraki açılışta eşitlenir. */
-    const val CONTENT_VERSION = 4
+    const val CONTENT_VERSION = 5
 
     data class Raw(
         val id: Int, val word: String, val turkish: String, val pronunciation: String = "",
         val exampleEn: String = "", val exampleTr: String = "", val answerForm: String = word,
         val imageFile: String? = null, val emoji: String? = null, val needsReview: Boolean = false,
         val glosses: String = "", val grammarNote: String = "", val frequencyRank: Int = 0,
+        val partOfSpeech: String = "",
     )
 
     fun parse(json: String): List<Raw> {
@@ -39,6 +40,7 @@ object WordImporter {
                 } ?: "",
                 grammarNote = text(o, "grammar_note"),
                 frequencyRank = o.optInt("frequency_rank", 0),
+                partOfSpeech = text(o, "part_of_speech"),
             )
         }
     }
@@ -86,6 +88,7 @@ object ContentSync {
         r.id, r.word, r.turkish, r.pronunciation, r.exampleEn, r.exampleTr, r.answerForm,
         r.imageFile, r.emoji, r.needsReview, groupIndex = 0, position = 0,
         exampleGlosses = r.glosses, grammarNote = r.grammarNote, frequencyRank = r.frequencyRank,
+        partOfSpeech = r.partOfSpeech,
     )
 
     private fun complete(e: WordEntity, r: WordImporter.Raw): WordEntity {
@@ -104,6 +107,7 @@ object ContentSync {
             exampleGlosses = if (sameSentence) r.glosses else e.exampleGlosses,
             grammarNote = if (sameSentence) r.grammarNote else e.grammarNote,
             frequencyRank = r.frequencyRank,
+            partOfSpeech = r.partOfSpeech,
         )
     }
 }
