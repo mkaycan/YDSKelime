@@ -11,11 +11,13 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -64,6 +66,14 @@ fun TopBar(title: String, onBack: (() -> Unit)? = null, actions: @Composable Row
         },
         actions = actions,
     )
+}
+
+/** Geniş ekranlarda içeriği ortalar ve maksimum 600dp genişlikte tutar; dar telefonlarda tam genişlik kullanır. */
+@Composable
+fun ResponsiveBox(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Box(modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        Box(Modifier.fillMaxWidth().widthIn(max = 600.dp)) { content() }
+    }
 }
 
 /** Uygulamanın tek kart biçimi: yuvarlak köşe, yumuşak gölge. */

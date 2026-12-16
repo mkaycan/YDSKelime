@@ -1,6 +1,6 @@
 # YDS Kelime: hazır promptlar
 
-Son güncelleme: 14.12.2026, uygulama sürümü 4.0.
+Son güncelleme: 16.12.2026, uygulama sürümü 4.1.
 
 İki prompt var. Hangisini kullanacağın amacına bağlı:
 
@@ -39,6 +39,7 @@ Her kelimenin alanları:
 - `word`, `turkish`: karşılık PDF'den gelir. PDF'deki karşılık açıkça yanlışsa düzelt, eskisini, yenisini ve nedenini raporda göster. Örnek cümledeki anlam karşılıkta yoksa ekle.
 - `pronunciation_tr`: Türkçe harflerle okunuş (abandon → ıbendın). Tek bir tutarlı yöntem kullan. PDF'de varsa değiştirme, yalnız boşları doldur.
 - `frequency_rank`: tahmini sıklık sırası, 1 = en sık. Önce kaç PDF'de geçtiğine, sonra YDS ve akademik İngilizcede kullanım değerlendirmene bak. İlk 1000 kelime çalışma sırasının başına gelir, hiçbir kelime silinmez. Yöntemi "tahmini" diye işaretle, kesin istatistik iddia etme.
+- `part_of_speech`: sözcük türü (`noun`, `verb`, `adj`, `adv`, `prep`, `conj`, `phrasal` — İsim, Fiil, Sıfat, Zarf, Edat, Bağlaç, Deyim / Kalıp).
 - `example_en`, `example_tr`: YDS tarzı, akademik, tek cümle ve akıcı Türkçesi. Kelime cümlede aynen geçsin.
 - `answer_form`: kelimenin cümledeki yazımı (boşluk doldurma için).
 - `example_glosses`: cümledeki sırayla [İngilizce parça, kısa Türkçe karşılık] çiftleri. Bütün cümleyi kapsar. Kalıplar ("carry out") tek parçadır. Karşılık, cümledeki anlama göre seçilir.
@@ -88,23 +89,26 @@ Sonuç ekranı: doğru/yanlış sayısı, yazma sorularının sonucu ve yanlış
 - Kilitler kullanıcının kendi çalışmalarında da geçerlidir.
 
 ## 9. Ekranlar
-- Ana menü: ilerleme kartı, "Yeni Çalışma", Benim Çalışmam, Yazma Sınavı, Tekrar, Genel Tekrar, Kelime Bul, Kelime Ekle, İstatistik; sağ üstte Ayarlar.
-- Tekrar: Takılan, Favori ve Yanlış Cevap sekmeleri. Her sekmede sayaç ve "Bu listeyi çalış" düğmesi. Listedeki kelimeye dokununca tam kart açılır.
-- Genel Tekrar: bütün çalışılmış kelimeler, önce Yanlış Cevap listesindekiler. Soru sayısı 20 / 50 / tümü.
-- Yazma Sınavı: çalışılmış kelimelerden yalnız yazma soruları. Soru sayısı yine 20 / 50 / tümü.
-- Kelime Bul: bütün havuzda İngilizce ya da Türkçe anlık arama (büyük/küçük harf, İ/I/ı ve baştaki/sondaki boşluk önemsiz). Filtreler: çalışıldı, çalışılmadı, favori, takılan, yanlış cevap. Satıra dokununca kart açılır, ayrı kutuyla çoklu seçim yapılır. "Seçilenlerle çalışma başlat", seçimi bir Benim Çalışmam sayfası yapar ve ayardaki boyda gruplarla çalıştırır. Sonuç yoksa boş durum mesajı gösterilir.
+- Ana menü (sade düzen): ilerleme kartı, "Yeni Çalışma" (+ kilitliyse neden kartı), 2×2 ızgarada Tekrar, Türüne Göre Çalış, Benim Çalışmam, Yazma Sınavı; altta İstatistik; sağ üstte Ayarlar. Geniş ekranlarda içerik ortalanır (max 600dp).
+- Tekrar Merkezi: Ana menüdeki tek "Tekrar" düğmesinden açılır; Genel Tekrar, Yanlış Cevap, Takılan ve Favori listelerini (ve aktifse kilit açan tekrarı) tek ekranda sunar.
+- Tekrar listeleri: Takılan, Favori ve Yanlış Cevap sekmeleri. Her sekmede sayaç ve "Bu listeyi çalış" düğmesi. Listedeki kelimeye dokununca tam kart açılır.
+- Türüne Göre Çalış: İsim, Fiil, Sıfat, Zarf, Edat, Bağlaç ve Deyim / Kalıp türlerine göre kelimeleri filtreler, ilerlemeyi gösterir, karta açar ve seçilen türde çalışma başlatır.
+- Genel Tekrar: bütün çalışılmış kelimeler, önce Yanlış Cevap listesindekiler; ardışık sınavlarda yakın zamanda sorulmamış kelimeler önceliklidir. Soru sayısı 20 / 50 / tümü.
+- Yazma Sınavı: çalışılmış kelimelerden yalnız yazma soruları; ardışık sınavlarda yakın zamanda sorulmamış kelimeler önceliklidir. Soru sayısı yine 20 / 50 / tümü.
+- Kelime Bul (Ayarlar → Kelime Yönetimi): bütün havuzda İngilizce ya da Türkçe anlık arama (büyük/küçük harf, İ/I/ı ve baştaki/sondaki boşluk önemsiz). Filtreler: çalışıldı, çalışılmadı, favori, takılan, yanlış cevap. Satıra dokununca kart açılır, ayrı kutuyla çoklu seçim yapılır. "Seçilenlerle çalışma başlat", seçimi bir Benim Çalışmam sayfası yapar ve ayardaki boyda gruplarla çalıştırır. Sonuç yoksa boş durum mesajı gösterilir.
   - Karta gidip dönünce arama, filtre ve seçim korunur. Seçili sayısı hep görünür. Klavye açıkken alt bölüm daralır, sonuçlara yer kalır.
   - Seçim birden çok gruba bölünürse sonuç ekranında "Sıradaki gruba geç" çıkar; son grup küçük kalabilir.
   - Böyle çalışılan hazır kelime normal çalışmalarda ikinci kez yeni kelime olarak gelmez; kalan gruplarda boşluk oluşmaz.
   - Bu çalışmalar 3 çalışma kilidine sayılır, öğrenilmeyen kelimeler Yanlış Cevap listesine girer.
-- Kelime Ekle: İngilizce ve Türkçe zorunlu; okunuş, örnek cümle ve galeriden görsel isteğe bağlı. Kelime zaten varsa uyar, ekleme. Kullanıcı kelimeleri düzenlenip silinebilir.
+- Kelime Ekle (Ayarlar → Kelime Yönetimi): İngilizce ve Türkçe zorunlu; okunuş, örnek cümle ve galeriden görsel isteğe bağlı. Kelime zaten varsa uyar, ekleme. Kullanıcı kelimeleri düzenlenip silinebilir.
 - Benim Çalışmam: kullanıcı kendi kelimelerini seçip adlandırılmış bir çalışma sayfası açar, ayardaki boyda gruplarla çalışır. Kelime Bul seçimleri de burada sayfa olarak durur; ikisi aynı altyapıyı kullanır. Sayfa silinebilir, kelimeler ve ilerleme kalır.
 - İstatistik: öğrenilen kelime, tamamlanan çalışma, doğruluk oranı.
 - Ayarlar:
+  - Kelime Yönetimi: Kelime Bul ve Kelime Ekle düğmeleri Ayarlar ekranı içindedir.
   - Tema: Aydınlık / Karanlık / Sistem. Anında uygulanır, kalıcıdır.
   - Bir çalışmadaki kelime sayısı: 10 ("Tavsiye edilen"), 15, 20, 25, 30.
   - Hatırlatma saatleri: ekle, düzenle, sil (en fazla 3), tümünü aç/kapat. Pil tasarrufu hakkında kısa bilgi.
-  - Çalışmaları sıfırla: önce ne silineceğini yazan onay penceresi, sonra "SIFIRLA" yazarak son onay. Çalışmalar, quiz sonuçları, üç liste, istatistikler ve kilit sayaçları silinir. Hatırlatmalar iptal olur, kelime sayısı 10'a döner, saat sorusu yeniden sorulur. Kelime havuzu ve tema seçimi kalır. "Kendi eklediğim kelimeleri de sil" kutusu baştan işaretsizdir.
+  - Çalışmaları sıfırla: önce ne silineceğini yazan onay penceresi, sonra "SIFIRLA" yazarak son onay. Çalışmalar, quiz sonuçları, üç liste, istatistikler, sınav geçmişi ve kilit sayaçları silinir. Hatırlatmalar iptal olur, kelime sayısı 10'a döner, saat sorusu yeniden sorulur. Kelime havuzu ve tema seçimi kalır. "Kendi eklediğim kelimeleri de sil" kutusu baştan işaretsizdir.
 
 ## 10. Günlük hatırlatma
 - İlk açılışta ve sıfırlamadan sonra "Günün hangi saatinde çalışmak istersin?" sorulur: saat seçiciyle en fazla 3 saat ya da "Daha sonra" (bildirimler kapalı kalır). Geri tuşu da "Daha sonra" sayılır.
@@ -135,7 +139,7 @@ Sonuç ekranı: doğru/yanlış sayısı, yazma sorularının sonucu ve yanlış
 ## Prompt B: var olan projeye devam etme
 
 ```text
-Rol: Kıdemli Android geliştiricisi. Çalışan bir uygulamaya devam ediyorsun: "YDS Kelime" (Kotlin, Jetpack Compose, Room), sürüm 4.0 (versionCode 7).
+Rol: Kıdemli Android geliştiricisi. Çalışan bir uygulamaya devam ediyorsun: "YDS Kelime" (Kotlin, Jetpack Compose, Room), sürüm 4.1 (versionCode 8).
 
 Proje klasörü: D:\Mustafa Kemal AYCAN\YDSKelime
 
@@ -145,10 +149,10 @@ Başlamadan önce oku:
 - docs/PROMPT.md içindeki Prompt A: uygulamanın tam özellik tanımı
 
 Bugünkü durum:
-- 3 PDF'den 2760 kelime (10'arlı 276 çalışma; boyut ayarlanabilir). needs_review: 0. Düzeltilen karşılıklar bir sözlükle karşılaştırılmadı.
-- Room şema sürümü 3, içerik sürümü (CONTENT_VERSION) 4. Proje bir git deposu değil.
-- 100 Android testi ve 11 veri testi geçiyor.
-- Ayarlar DataStore'da: theme, study_size, reminder_times, reminders_on, reminder_asked. İlerleme Room'da.
+- 3 PDF'den 2760 kelime (10'arlı 276 çalışma; boyut ayarlanabilir; 7 sözcük türüne sınıflandırılmış). needs_review: 0. Düzeltilen karşılıklar bir sözlükle karşılaştırılmadı.
+- Room şema sürümü 4, içerik sürümü (CONTENT_VERSION) 5. GitHub deposuna bağlı (`mkaycan/YDSKelime`).
+- Android birim/UI testleri ve 12 veri testi geçiyor.
+- Ayarlar DataStore'da: theme, study_size, reminder_times, reminders_on, reminder_asked, recent_exam_words. İlerleme Room'da.
 - İzinler yalnızca hatırlatma için: POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED, SCHEDULE_EXACT_ALARM.
 - Açık konu: hatırlatma bildirimi gerçek telefonda henüz doğrulanmadı.
 - Açık konu: sesli okuma gerçek telefonda henüz doğrulanmadı. "Dinle ve yaz"da ses gelmediği bildirildi; v3.2'de ses hataları ele alındı, v3.3'te normal yazma sorusundaki pasif hoparlör açıldı.

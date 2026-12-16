@@ -17,13 +17,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Create
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.CircularProgressIndicator
@@ -88,12 +86,10 @@ class HomeViewModel(private val repo: Repository) : ViewModel() {
 fun HomeScreen(
     vm: HomeViewModel,
     onStart: (QuizKind) -> Unit,
-    onFind: () -> Unit,
+    onReviewHub: () -> Unit,
+    onByType: () -> Unit,
     onMyStudies: () -> Unit,
     onTypingExam: () -> Unit,
-    onReview: (ReviewTab) -> Unit,
-    onGeneralReview: () -> Unit,
-    onAddWord: () -> Unit,
     onStats: () -> Unit,
     onSettings: () -> Unit,
 ) {
@@ -117,48 +113,33 @@ fun HomeScreen(
         }
         val p = ui.status.progress
         val gate = ui.status.gate
-        val lists = ui.lists
-        Column(
-            Modifier.fillMaxSize().padding(pad).verticalScroll(rememberScrollState()).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            ProgressCard(p)
-            val locked = gate != StudyGate.OPEN
-            ActionButton(
-                ActionColor.NEW_STUDY, "Yeni Çalışma (${ui.studySize} kelime)",
-                rememberVectorPainter(if (locked) Icons.Filled.Lock else Icons.Filled.PlayArrow),
-                { onStart(QuizKind.STUDY) }, Modifier.fillMaxWidth().heightIn(min = 64.dp), enabled = !locked,
-            )
-            GateCard(gate, p, onStart)
-            SectionTitle("Çalış")
-            TileRow {
-                ActionTile(ActionColor.NEW_STUDY, "Benim Çalışmam", rememberVectorPainter(Icons.Filled.Person), onMyStudies, it)
-                ActionTile(ActionColor.EXAM, "Yazma Sınavı", rememberVectorPainter(Icons.Filled.Create), onTypingExam, it)
-            }
-            SectionTitle("Tekrar et")
-            TileRow {
-                ActionTile(
-                    ActionColor.REVIEW, "Tekrar", rememberVectorPainter(Icons.AutoMirrored.Filled.List),
-                    { onReview(ReviewTab.STUCK) }, it,
+        ResponsiveBox(Modifier.padding(pad)) {
+            Column(
+                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                ProgressCard(p)
+                val locked = gate != StudyGate.OPEN
+                ActionButton(
+                    ActionColor.NEW_STUDY, "Yeni Çalışma (${ui.studySize} kelime)",
+                    rememberVectorPainter(if (locked) Icons.Filled.Lock else Icons.Filled.PlayArrow),
+                    { onStart(QuizKind.STUDY) }, Modifier.fillMaxWidth().heightIn(min = 64.dp), enabled = !locked,
                 )
-                ActionTile(
-                    ActionColor.GENERAL_REVIEW, "Genel Tekrar", rememberVectorPainter(Icons.Filled.Refresh), onGeneralReview, it,
-                )
-            }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                ReviewTab.entries.forEach { tab ->
-                    ActionButton(
-                        tab.color, "${tab.label} (${tab.words(lists).size})", tab.icon(),
-                        { onReview(tab) }, Modifier.weight(1f), compact = true,
+                GateCard(gate, p, onStart)
+                SectionTitle("Çalış ve Tekrar Et")
+                TileRow {
+                    ActionTile(ActionColor.REVIEW, "Tekrar", rememberVectorPainter(Icons.Filled.Refresh), onReviewHub, it)
+                    ActionTile(
+                        ActionColor.BY_TYPE, "Türüne Göre Çalış",
+                        rememberVectorPainter(Icons.AutoMirrored.Filled.List), onByType, it,
                     )
                 }
+                TileRow {
+                    ActionTile(ActionColor.NEW_STUDY, "Benim Çalışmam", rememberVectorPainter(Icons.Filled.Person), onMyStudies, it)
+                    ActionTile(ActionColor.EXAM, "Yazma Sınavı", rememberVectorPainter(Icons.Filled.Create), onTypingExam, it)
+                }
+                ActionButton(ActionColor.STATS, "İstatistik", painterResource(R.drawable.ic_stats), onStats)
             }
-            SectionTitle("Kelimelerim")
-            TileRow {
-                ActionTile(ActionColor.FIND, "Kelime Bul", rememberVectorPainter(Icons.Filled.Search), onFind, it)
-                ActionTile(ActionColor.ADD_WORD, "Kelime Ekle", rememberVectorPainter(Icons.Filled.Add), onAddWord, it)
-            }
-            ActionButton(ActionColor.STATS, "İstatistik", painterResource(R.drawable.ic_stats), onStats)
         }
     }
 }

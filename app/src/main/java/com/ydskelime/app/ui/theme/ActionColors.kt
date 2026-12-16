@@ -31,7 +31,9 @@ enum class ActionColor(
     /** Kelime Ekle — indigo */
     ADD_WORD(Color(0xFF3949AB), Color.White, Color(0xFF9FA8DA), Color(0xFF0B1240)),
     /** Kelime Bul — kahverengi */
-    FIND(Color(0xFF6D4C41), Color.White, Color(0xFFD7B99E), Color(0xFF2B1700));
+    FIND(Color(0xFF6D4C41), Color.White, Color(0xFFD7B99E), Color(0xFF2B1700)),
+    /** Türüne Göre Çalış — koyu çam yeşili */
+    BY_TYPE(Color(0xFF00695C), Color.White, Color(0xFF80CBC4), Color(0xFF00251A));
 
     fun container(darkTheme: Boolean): Color = if (darkTheme) dark else light
     fun content(darkTheme: Boolean): Color = if (darkTheme) onDark else onLight

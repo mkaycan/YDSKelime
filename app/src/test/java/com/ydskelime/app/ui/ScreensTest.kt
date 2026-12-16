@@ -59,7 +59,7 @@ class ScreensTest {
     @Before fun setUp() {
         db = AppDatabase.create(ApplicationProvider.getApplicationContext())
         settings = SettingsStore.create(ApplicationProvider.getApplicationContext())
-        repo = Repository(ApplicationProvider.getApplicationContext(), db, settings.studySize) { day }
+        repo = Repository(ApplicationProvider.getApplicationContext(), db, settings.studySize, settings) { day }
         runBlocking {
             repo.ensureInitialized()
             settings.updateReminders { it }   // saat sorusu cevaplanmış; soruyu deneyen testler yeniden açar
@@ -227,6 +227,12 @@ class ScreensTest {
         val ids = study(wrong = 3)
         runBlocking { repo.setStuck(ids[5], true); repo.setFavorite(ids[6], true); repo.setFavorite(ids[7], true) }
         launch()
+        // Ana ekranda dağınık tekrar düğmeleri yok, tek "Tekrar" düğmesi var
+        rule.onAllNodesWithText("Genel Tekrar").fetchSemanticsNodes().let { assertTrue(it.isEmpty()) }
+        click("Tekrar")
+        waitText("Tekrar Listeleri")
+        rule.onNodeWithText("Genel Tekrarı Başlat").assertExists()
+        shot("08a_tekrar_merkezi")
         rule.onNodeWithText("Yanlış Cevap (3)").performScrollTo().performClick()
         waitText("Bu listeyi çalış")
         rule.onAllNodesWithText("Takılan (1)").onFirst().assertExists()
@@ -247,6 +253,11 @@ class ScreensTest {
 
     @Test fun `kelime ekleme, uyari, bos alanli kart ve calisma sayfasi`() {
         launch()
+        // Ana ekranda Kelime Ekle / Kelime Bul yok; Ayarlar içinde
+        rule.onAllNodesWithText("Kelime Ekle").fetchSemanticsNodes().let { assertTrue(it.isEmpty()) }
+        rule.onAllNodesWithText("Kelime Bul").fetchSemanticsNodes().let { assertTrue(it.isEmpty()) }
+        rule.onNodeWithContentDescription("Ayarlar").performClick()
+        waitText("Kelime Yönetimi")
         rule.onNodeWithText("Kelime Ekle").performScrollTo().performClick()
         waitText("İngilizce kelime *")
         val fields = rule.onAllNodes(hasSetTextAction())
@@ -267,6 +278,7 @@ class ScreensTest {
         rule.onAllNodesWithText("Dilbilgisi").fetchSemanticsNodes().let { assertTrue(it.isEmpty()) }
         shot("12_bos_alanli_kart")
         back(); waitText("İngilizce kelime *")
+        back(); waitText("Kelime Yönetimi")
         back(); waitText("Yeni Çalışma (10 kelime)")
         click("Benim Çalışmam")
         waitText("Yeni çalışma sayfası aç")
@@ -347,8 +359,8 @@ class ScreensTest {
         waitText("Günün hangi saatinde çalışmak istersin?")
         click("Daha sonra")
         waitText("Çalışma 0 / 276")
-        waitText("Favori (0)")
         rule.onNodeWithText("Yeni Çalışma (10 kelime)").assertIsEnabled()
+        assertEquals(0, runBlocking { repo.reviewListsFlow().first().favorite.size })
         assertEquals(1, runBlocking { repo.userWordsFlow().first().size })
         click("Yeni Çalışma (10 kelime)")
         waitText("Kart 1 / 10")
@@ -360,9 +372,10 @@ class ScreensTest {
         val ids = study(wrong = 2)
         runBlocking { settings.setStudySize(15); repo.applyStudySize(); repo.setFavorite(ids[4], true) }
         launch(size = 15)
-        rule.onNodeWithText("Kelime Bul").performScrollTo()
-        shot("27_ana_alt")
-        click("Kelime Bul")
+        rule.onNodeWithContentDescription("Ayarlar").performClick()
+        waitText("Kelime Yönetimi")
+        shot("27_ayarlar_kelime_yonetimi")
+        rule.onNodeWithText("Kelime Bul").performScrollTo().performClick()
         waitText("2760 kelime bulundu")
         rule.onNodeWithText("Seçilenlerle çalışma başlat").assertIsNotEnabled()
         rule.onNode(hasSetTextAction()).performTextInput("  ABOLISH ")
@@ -524,5 +537,40 @@ class ScreensTest {
         repeat(3) { rule.mainClock.advanceTimeByFrame() }
         rule.onNodeWithText("Dilbilgisi").assertExists()
         rule.mainClock.autoAdvance = true
+    }
+
+    @Test fun `turune gore calis - filtrele, kart ac ve calisma baslat`() {
+        launch()
+        click("Türüne Göre Çalış")
+        waitText("Sözcük türü seç")
+        for (label in listOf("İsim", "Fiil", "Sıfat", "Zarf", "Edat", "Bağlaç", "Deyim / Kalıp")) {
+            rule.onNodeWithText("$label (", substring = true).assertExists()
+        }
+        rule.onNodeWithText("Edat (", substring = true).performClick()
+        waitText("Edat — 0 /")
+        shot("36_turune_gore")
+        click("Edat çalış (10 kelime)")
+        waitText("Kart 1 / 10")
+        // Hem üst başlıkta hem kelime kartı rozetinde tür etiketi görünür
+        assertEquals(2, rule.onAllNodesWithText("Edat").fetchSemanticsNodes().size)
+        repeat(9) { click("Sonraki"); rule.waitForIdle() }
+        click("Quize Başla")
+        waitText("Soru 1 / 40")
+    }
+
+    @Test @Config(qualifiers = "w375dp-h812dp-xhdpi") fun `ana ekran 375dp dar ekranda tasmasiz gorunur`() {
+        launch()
+        for (label in listOf("Yeni Çalışma (10 kelime)", "Tekrar", "Türüne Göre Çalış", "Benim Çalışmam", "Yazma Sınavı", "İstatistik")) {
+            rule.onNodeWithText(label).performScrollTo().assertIsDisplayed()
+        }
+        shot("37_ana_375dp")
+    }
+
+    @Test @Config(qualifiers = "w720dp-h1280dp-xhdpi") fun `ana ekran 1440px genis ekranda tasmasiz gorunur`() {
+        launch()
+        for (label in listOf("Yeni Çalışma (10 kelime)", "Tekrar", "Türüne Göre Çalış", "Benim Çalışmam", "Yazma Sınavı", "İstatistik")) {
+            rule.onNodeWithText(label).assertIsDisplayed()
+        }
+        shot("38_ana_1440px")
     }
 }

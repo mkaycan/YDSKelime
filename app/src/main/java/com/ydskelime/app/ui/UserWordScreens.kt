@@ -238,7 +238,6 @@ fun MyStudiesScreen(
     repo: Repository,
     onBack: () -> Unit,
     onCreate: () -> Unit,
-    onAddWord: () -> Unit,
     onStudy: (Long) -> Unit,
     onStart: (QuizKind) -> Unit,
 ) {
@@ -261,10 +260,9 @@ fun MyStudiesScreen(
             Modifier.fillMaxSize().padding(pad).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
-                if (words.isEmpty()) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("Çalışma sayfası açmak için kendi kelimelerini ekle ya da Kelime Bul'dan kelime seç.")
-                    ActionButton(ActionColor.ADD_WORD, "Kelime Ekle", rememberVectorPainter(Icons.Filled.Add), onAddWord)
-                } else ActionButton(
+                if (words.isEmpty()) Text(
+                    "Çalışma sayfası açmak için Ayarlar bölümünden Kelime Ekle ile kendi kelimelerini ekleyebilir ya da Kelime Bul'dan kelime seçebilirsin."
+                ) else ActionButton(
                     ActionColor.NEW_STUDY, "Yeni çalışma sayfası aç", rememberVectorPainter(Icons.Filled.Add), onCreate,
                 )
             }

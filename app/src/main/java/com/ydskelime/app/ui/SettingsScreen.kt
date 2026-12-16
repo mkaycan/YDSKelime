@@ -16,7 +16,9 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -67,7 +69,13 @@ private enum class ResetStep { EXPLAIN, TYPE }
 
 @Composable
 fun SettingsScreen(
-    repo: Repository, settings: SettingsStore, reminders: Reminders, onBack: () -> Unit, onReset: () -> Unit,
+    repo: Repository,
+    settings: SettingsStore,
+    reminders: Reminders,
+    onBack: () -> Unit,
+    onReset: () -> Unit,
+    onFind: () -> Unit,
+    onAddWord: () -> Unit,
 ) {
     val mode by remember { settings.theme }.collectAsState(null, Dispatchers.Main.immediate)
     val size by remember { settings.studySize }.collectAsState(null, Dispatchers.Main.immediate)
@@ -78,61 +86,74 @@ fun SettingsScreen(
     val context = LocalContext.current
 
     Scaffold(topBar = { TopBar("Ayarlar", onBack) }) { pad ->
-        Column(
-            Modifier.fillMaxSize().padding(pad).imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            AppCard {
-                Column(Modifier.padding(16.dp).selectableGroup()) {
-                    Text("Tema", style = MaterialTheme.typography.titleMedium)
-                    ThemeMode.entries.forEach { m ->
-                        RadioRow(m.label, m == mode, { scope.launch(Dispatchers.Main) { settings.setTheme(m) } })
+        ResponsiveBox(Modifier.padding(pad)) {
+            Column(
+                Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                AppCard {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text("Kelime Yönetimi", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            "Tüm havuzda arama yapabilir, seçtiklerinle çalışma başlatabilir ya da kendi kelimelerini ekleyebilirsin.",
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        ActionButton(ActionColor.FIND, "Kelime Bul", rememberVectorPainter(Icons.Filled.Search), onFind)
+                        ActionButton(ActionColor.ADD_WORD, "Kelime Ekle", rememberVectorPainter(Icons.Filled.Add), onAddWord)
                     }
                 }
-            }
-            AppCard {
-                Column(Modifier.padding(16.dp).selectableGroup()) {
-                    Text("Bir çalışmadaki kelime sayısı", style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        "Quiz de aynı kelimeleri sorar. Değişiklik yeni başlayacak çalışmalarda geçerli olur.",
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    Grouping.SIZES.forEach { n ->
-                        RadioRow(
-                            "$n kelime", n == size,
-                            {
+                AppCard {
+                    Column(Modifier.padding(16.dp).selectableGroup()) {
+                        Text("Tema", style = MaterialTheme.typography.titleMedium)
+                        ThemeMode.entries.forEach { m ->
+                            RadioRow(m.label, m == mode, { scope.launch(Dispatchers.Main) { settings.setTheme(m) } })
+                        }
+                    }
+                }
+                AppCard {
+                    Column(Modifier.padding(16.dp).selectableGroup()) {
+                        Text("Bir çalışmadaki kelime sayısı", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            "Quiz de aynı kelimeleri sorar. Değişiklik yeni başlayacak çalışmalarda geçerli olur.",
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        Grouping.SIZES.forEach { n ->
+                            RadioRow(
+                                "$n kelime", n == size,
+                                {
+                                    scope.launch(Dispatchers.Main) {
+                                        withContext(NonCancellable) { settings.setStudySize(n); repo.applyStudySize() }
+                                    }
+                                },
+                                tag = if (n == Grouping.DEFAULT_SIZE) "Tavsiye edilen" else null,
+                            )
+                        }
+                    }
+                }
+                ReminderCard(reminders)
+                AppCard {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        if (reset == ResetStep.TYPE) TypeToReset(
+                            deleteMine, running, onDismiss = { reset = null },
+                            onConfirm = {
+                                running = true
                                 scope.launch(Dispatchers.Main) {
-                                    withContext(NonCancellable) { settings.setStudySize(n); repo.applyStudySize() }
+                                    withContext(NonCancellable) {
+                                        reminders.reset()
+                                        repo.resetProgress(deleteMine)
+                                    }
+                                    Toast.makeText(context, "Çalışmalar sıfırlandı.", Toast.LENGTH_SHORT).show()
+                                    onReset()
                                 }
                             },
-                            tag = if (n == Grouping.DEFAULT_SIZE) "Tavsiye edilen" else null,
-                        )
-                    }
-                }
-            }
-            ReminderCard(reminders)
-            AppCard {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    if (reset == ResetStep.TYPE) TypeToReset(
-                        deleteMine, running, onDismiss = { reset = null },
-                        onConfirm = {
-                            running = true
-                            scope.launch(Dispatchers.Main) {
-                                withContext(NonCancellable) {
-                                    reminders.reset()
-                                    repo.resetProgress(deleteMine)
-                                }
-                                Toast.makeText(context, "Çalışmalar sıfırlandı.", Toast.LENGTH_SHORT).show()
-                                onReset()
-                            }
-                        },
-                    ) else {
-                        Text("Baştan başla", style = MaterialTheme.typography.titleMedium)
-                        Text("Bütün ilerlemeni siler. Kelime havuzu silinmez.", style = MaterialTheme.typography.bodyMedium)
-                        ActionButton(
-                            ActionColor.WRONG, "Çalışmaları sıfırla", rememberVectorPainter(Icons.Filled.Refresh),
-                            { deleteMine = false; reset = ResetStep.EXPLAIN },
-                        )
+                        ) else {
+                            Text("Baştan başla", style = MaterialTheme.typography.titleMedium)
+                            Text("Bütün ilerlemeni siler. Kelime havuzu silinmez.", style = MaterialTheme.typography.bodyMedium)
+                            ActionButton(
+                                ActionColor.WRONG, "Çalışmaları sıfırla", rememberVectorPainter(Icons.Filled.Refresh),
+                                { deleteMine = false; reset = ResetStep.EXPLAIN },
+                            )
+                        }
                     }
                 }
             }

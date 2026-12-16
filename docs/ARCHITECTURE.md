@@ -1,21 +1,21 @@
-# YDS Kelime — Mimari ve veri modeli (uygulama 4.0, Room v3)
+# YDS Kelime — Mimari ve veri modeli (uygulama 4.1, Room v4)
 
 ## Katmanlar (MVVM)
 
 ```
 Listeler/*.pdf ─► tools/extract_words.py ─► data/merged_words.json + merge_report.json
-data/gen, data/gloss ─► tools/build_words.py (glosses, interlinear, grammar, pronounce, rank) ─► assets/words.json
+data/gen, data/gloss, data/pos_overrides.txt ─► tools/build_words.py (glosses, interlinear, grammar, pronounce, rank, pos) ─► assets/words.json
 
-assets/words.json ─► WordImporter ─► ContentSync ─► Room (AppDatabase v3)
+assets/words.json ─► WordImporter ─► ContentSync ─► Room (AppDatabase v4)
                                                        │
                       Repository (tek giriş noktası) ◄─┘
                                │
   domain/ (saf Kotlin, birim testli)
     Grouping       : verilen sırayı çalışma boyutunda (10/15/20/25/30) gruplara böler
-    StudyRules     : günlük kilit, 3 çalışma kilidi, öğrenilmedi kuralı, yanlış cevap listesi
+    StudyRules     : günlük kilit, 3 çalışma kilidi, öğrenilmedi kuralı, yanlış cevap listesi, ardışık sınav döngüsü
     TypingRules    : yazma sınavı; kabul edilen yazımlar, ipucu maskesi, ipucu eşiği
-    QuizGenerator  : 3 çoktan seçmeli tür + yazma türleri (yaz / dinle ve yaz)
-    QuizRun        : quiz akışı; zorunlu tekrarda yanlışları sona ekler
+    QuizGenerator  : 3 çoktan seçmeli tür + yazma türleri; tur bazlı art arda tekrarsız karıştırma
+    QuizRun        : quiz akışı; zorunlu tekrarda yanlışları farklı soru türüyle sona ekler
     WordKeys       : kelime eşleşmesi (küçük harf + kırpma), cümlede kelimeyi bulma
     WordSearch     : Kelime Bul araması ve süzgeçleri
     ReminderRules  : hatırlatma saatleri, bir sonraki tetik zamanı
@@ -23,7 +23,7 @@ assets/words.json ─► WordImporter ─► ContentSync ─► Room (AppDatabas
   reminder/Reminders.kt : AlarmManager, bildirim, ReminderReceiver
                                │
   ui/ (Jetpack Compose + ViewModel)
-    Home · Session(kart/quiz/sonuç) · Review(3 sekme) · WordCard · GeneralReview
+    Home · Session(kart/quiz/sonuç) · ReviewHub · Review(3 sekme) · WordTypeStudy · WordCard · GeneralReview
     TypingExam · AddWord · MyStudies · Find · ReminderQuestion · Stats · Settings       Speaker (çevrimdışı TextToSpeech)
     theme/ActionColors.kt : menü renklerinin tek kaynağı
     theme/Motion.kt       : 300 ms geçişler; cihazda animasyonlar kapalıysa hepsi anlıktır
@@ -32,11 +32,11 @@ assets/words.json ─► WordImporter ─► ContentSync ─► Room (AppDatabas
 Bağımlılık enjeksiyonu yok: `YdsApp.repository`, `YdsApp.settings` (DataStore) ve `YdsApp.reminders`. INTERNET izni yoktur. İzinler yalnızca
 hatırlatma içindir: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`. Görsel seçimi izin gerektirmeyen sistem fotoğraf seçicisiyle yapılır.
 
-## Veri modeli (Room v3)
+## Veri modeli (Room v4)
 
 | Tablo | Alanlar (kalın: v2'de yeni) |
 |---|---|
-| `words` | id, word, turkish, pronunciation, exampleEn, exampleTr, answerForm, imageFile, emoji, needsReview, groupIndex, position, studied, inReviewList, timesCorrect, timesWrong, **exampleGlosses, grammarNote, isFavorite, isStuck, isUser**; v3: **frequencyRank** |
+| `words` | id, word, turkish, pronunciation, exampleEn, exampleTr, answerForm, imageFile, emoji, needsReview, groupIndex, position, studied, inReviewList, timesCorrect, timesWrong, **exampleGlosses, grammarNote, isFavorite, isStuck, isUser**; v3: **frequencyRank**; v4: **partOfSpeech** |
 | `app_state` (tek satır) | nextGroup, studiesSinceReview, pendingGroups, completedStudies, totalAnswered, totalCorrect, groupCount, **contentVersion, lastDailyReview, pendingUserWords** |
 | `quiz_results` | id, kind, finishedAt, correct, wrong, wrongWordIds |
 | **`user_studies`** | id, name, createdAt |
@@ -46,6 +46,7 @@ hatırlatma içindir: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_
 * Kullanıcı kelimeleri `words` tablosundadır: `isUser = 1`, `id >= 1_000_000`, `groupIndex = -1`.
 * `exampleGlosses`: cümledeki sırayla, satır başına `İngilizce parça=karşılık` (satır altı çeviri sütunları).
 * `frequencyRank`: tahmini sıklık sırası (1 = en sık, kullanıcı kelimesinde 0). Yöntem: `docs/RAPOR.md`.
+* `partOfSpeech`: sözcük türü kodu (`noun`, `verb`, `adj`, `adv`, `prep`, `conj`, `phrasal`; kullanıcı kelimesinde `""`). Üretim: `tools/pos.py` + `data/pos_overrides.txt`.
 
 ### Ayarlar (DataStore "ayarlar")
 
@@ -56,23 +57,26 @@ hatırlatma içindir: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_
 | `reminder_times` | "08:30,20:00", en fazla 3 | silinir |
 | `reminders_on` | bildirimler açık mı | kapanır |
 | `reminder_asked` | saat sorusu cevaplandı mı | yeniden sorulur |
+| `recent_exam_words` | ardışık sınavlarda yakın zamanda sorulan kelime kimlikleri | silinir |
 
-### Geçişler (v1 → v2 → v3)
+### Geçişler (v1 → v2 → v3 → v4)
 
 `MIGRATION_1_2` yalnızca `ALTER TABLE … ADD COLUMN` ve `CREATE TABLE` çalıştırır; veri silinmez,
 yıkıcı geçiş (destructive) kullanılmaz. Geçişten sonra `contentVersion` eski kaldığı için
-`ContentSync` çalışır: ilerleme korunur, havuz kelimelerinin yazımı ve karşılığı `words.json`'dan güncellenir, öbür alanların yalnızca boşları dolar, yeni kelimeler eklenir ve
+`ContentSync` çalışır: ilerleme korunur, havuz kelimelerinin yazımı, karşılığı ve `partOfSpeech` alanı `words.json`'dan güncellenir, öbür alanların yalnızca boşları dolar, yeni kelimeler eklenir ve
 **yalnızca çalışılmamış** kelimeler `frequencyRank` sırasıyla `nextGroup`'tan itibaren çalışma boyutuna göre gruplanır.
-Tamamlanmış grupların numaraları ve içerikleri değişmez. `MIGRATION_2_3` yalnızca `frequencyRank` sütununu ekler.
+Tamamlanmış grupların numaraları ve içerikleri değişmez. `MIGRATION_2_3` yalnızca `frequencyRank`, `MIGRATION_3_4` yalnızca `partOfSpeech` sütununu ekler.
 
 ## Kurallar
 
 * **Çalışma boyutu:** Ayarlar'dan 10–30. Değişince `Repository.aligned` yalnızca çalışılmamış havuz kelimelerini yeniden gruplar.
   Süren çalışma başladığı kelimelerle biter: sonuç grup numarasına göre değil, oturumun kelimelerine (`studiedIds`) göre yazılır.
-* **Kelime Bul:** seçilenler "Benim Çalışmam" sayfası olur (`createUserStudy`) ve `USER_STUDY` oturumuyla çalışma boyutunda gruplar
+* **Kelime Bul ve Kelime Ekle:** Ayarlar ekranındaki "Kelime Yönetimi" bölümündedir. Kelime Bul'dan seçilenler "Benim Çalışmam" sayfası olur (`createUserStudy`) ve `USER_STUDY` oturumuyla çalışma boyutunda gruplar
   hâlinde çalışılır. Böyle çalışılan havuz kelimesi sıradaki gruplardan çıkar (`groupIndex = -1`), ikinci kez "yeni" gelmez.
-* **Çalışma:** N kart → kelime başına 4 soru (3 çoktan seçmeli + 1 yazma; yazma sorusu rastgele "yaz" ya da "dinle ve yaz"). Örnek cümlesi olmayan
-  kullanıcı kelimelerinde boşluk doldurma sorusu atlanır.
+* **Türüne Göre Çalış:** `WordTypeStudyScreen` 7 sözcük türünü (İsim, Fiil, Sıfat, Zarf, Edat, Bağlaç, Deyim / Kalıp) listeler; `TYPE_STUDY` oturumuyla seçilen türdeki çalışılmamış kelimeler `frequencyRank` sırasıyla çalışma boyutunda çalışılır, sıradaki normal gruplardan çıkarılır ve 3 çalışma kilidine sayılır.
+* **Tekrar Merkezi:** Ana ekrandaki tek "Tekrar" düğmesi `ReviewHubScreen` ekranını açar; Genel Tekrar, Yanlış Cevap Tekrarları, Takılanlar, Favoriler ve aktifse günlük/zorunlu tekrar tek ekranda listelenir.
+* **Çalışma ve Sınav Tekrarı Önleme:** N kart → kelime başına 4 soru (3 çoktan seçmeli + 1 yazma; yazma sorusu rastgele "yaz" ya da "dinle ve yaz"). Örnek cümlesi olmayan
+  kullanıcı kelimelerinde boşluk doldurma sorusu atlanır. Çalışma quizinde sorular tur bazlı karıştırılır ve aynı kelime art arda gelmez. Zorunlu tekrarda yanlış kelime farklı soru türüyle sona eklenir. Ardışık Genel Tekrar, Yazma Sınavı ve Günlük Hızlı Tekrar oturumlarında `recent_exam_words` ile havuz tüketilene kadar aynı kelimeler tekrarlanmaz.
 * **Yazma:** yazım tam doğru olmalı (büyük/küçük harf ve baş/son boşluk önemsiz).
   `TypingRules.MAX_HINTS_FOR_LEARNED = 1`; daha çok ipucu → doğru yazılsa da "öğrenilmedi".
 * **Öğrenilmedi:** Kelimenin sorularından biri yanlışsa → Yanlış Cevap Tekrarları.
@@ -100,6 +104,7 @@ Tamamlanmış grupların numaraları ve içerikleri değişmez. `MIGRATION_2_3` 
 
 * `MigrationTest`: `app/schemas/.../1.json`'dan kurulan gerçek v1 veritabanını açar, ilerlemenin korunduğunu denetler.
 * `Migration2To3Test`: aynı denetim, `2.json`'dan kurulan v2 veritabanıyla.
+* `Migration3To4Test`: aynı denetim, `3.json`'dan kurulan v3 veritabanıyla (`partOfSpeech` dolumu).
 * `ResetTest`: sıfırlamada neyin silinip neyin kaldığı; tema seçiminin kalıcılığı.
 * `StudySizeTest`: boyut değişimi, değişken boyda kilit, Kelime Bul seçimiyle çalışma.
 * `RemindersTest`: alarm kurma/iptal, alıcılar, izin yokken davranış (gerçek `YdsApp` ve manifest ile).

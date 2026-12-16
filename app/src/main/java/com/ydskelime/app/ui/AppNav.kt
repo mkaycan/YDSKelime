@@ -17,6 +17,7 @@ import androidx.navigation.navArgument
 import com.ydskelime.app.data.Repository
 import com.ydskelime.app.data.SettingsStore
 import com.ydskelime.app.domain.QuizKind
+import com.ydskelime.app.domain.WordType
 import com.ydskelime.app.reminder.Reminders
 import com.ydskelime.app.ui.theme.ActionColor
 import com.ydskelime.app.ui.theme.LocalAnimationsOn
@@ -28,8 +29,10 @@ import kotlinx.coroutines.withContext
 
 object Routes {
     const val HOME = "home"
-    const val SESSION = "session/{kind}?limit={limit}&study={study}"
+    const val SESSION = "session/{kind}?limit={limit}&study={study}&type={type}"
+    const val REVIEW_HUB = "reviewHub"
     const val REVIEW = "review/{tab}"
+    const val BY_TYPE = "byType"
     const val WORD = "word/{id}"
     const val GENERAL = "general"
     const val TYPING = "typing"
@@ -41,8 +44,8 @@ object Routes {
     const val STATS = "stats"
     const val SETTINGS = "settings"
 
-    fun session(kind: QuizKind, limit: Int? = null, study: Long? = null) =
-        "session/${kind.name}?limit=${limit ?: -1}&study=${study ?: -1L}"
+    fun session(kind: QuizKind, limit: Int? = null, study: Long? = null, type: WordType? = null) =
+        "session/${kind.name}?limit=${limit ?: -1}&study=${study ?: -1L}&type=${type?.code.orEmpty()}"
     fun review(tab: ReviewTab) = "review/${tab.name}"
     fun word(id: Int) = "word/$id"
     fun wordForm(id: Int? = null) = "wordForm?id=${id ?: -1}"
@@ -62,8 +65,8 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
     val goHome: () -> Unit = { nav.popBackStack(Routes.HOME, inclusive = false) }
     val goBack: () -> Unit = { if (nav.previousBackStackEntry != null) nav.popBackStack() }
     val openCard: (Int) -> Unit = { id -> nav.navigate(Routes.word(id)) { launchSingleTop = true } }
-    fun start(kind: QuizKind, limit: Int? = null, study: Long? = null) =
-        nav.navigate(Routes.session(kind, limit, study)) { popUpTo(Routes.HOME) }
+    fun start(kind: QuizKind, limit: Int? = null, study: Long? = null, type: WordType? = null) =
+        nav.navigate(Routes.session(kind, limit, study, type)) { popUpTo(Routes.HOME) }
 
     // Saat sorusu: ilk açılışta ve sıfırlamadan sonra, ana ekrana gelindiğinde.
     val atHome = nav.currentBackStackEntryAsState().value?.destination?.route == Routes.HOME
@@ -83,12 +86,10 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
             HomeScreen(
                 vm = vm,
                 onStart = { start(it) },
-                onFind = { nav.navigate(Routes.FIND) },
+                onReviewHub = { nav.navigate(Routes.REVIEW_HUB) },
+                onByType = { nav.navigate(Routes.BY_TYPE) },
                 onMyStudies = { nav.navigate(Routes.MY_STUDIES) },
                 onTypingExam = { nav.navigate(Routes.TYPING) },
-                onReview = { nav.navigate(Routes.review(it)) },
-                onGeneralReview = { nav.navigate(Routes.GENERAL) },
-                onAddWord = { nav.navigate(Routes.wordForm()) },
                 onStats = { nav.navigate(Routes.STATS) },
                 onSettings = { nav.navigate(Routes.SETTINGS) },
             )
@@ -99,22 +100,43 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
                 navArgument("kind") { type = NavType.StringType },
                 navArgument("limit") { type = NavType.IntType; defaultValue = -1 },
                 navArgument("study") { type = NavType.LongType; defaultValue = -1L },
+                navArgument("type") { type = NavType.StringType; defaultValue = "" },
             ),
         ) { entry ->
             val kind = QuizKind.valueOf(entry.arguments?.getString("kind") ?: QuizKind.STUDY.name)
             val limit = entry.arguments?.getInt("limit")?.takeIf { it > 0 }
             val study = entry.arguments?.getLong("study")?.takeIf { it > 0 }
+            val wordType = entry.arguments?.getString("type")?.let(WordType::fromCode)
             val vm: SessionViewModel = viewModel(
-                factory = viewModelFactory { initializer { SessionViewModel(repo, kind, limit, study) } },
+                factory = viewModelFactory { initializer { SessionViewModel(repo, kind, limit, study, wordType) } },
             )
             SessionScreen(
                 repo, vm, onHome = goHome, onStart = { start(it) },
-                onContinue = { start(QuizKind.USER_STUDY, study = study) }, onOpenCard = openCard,
+                onContinue = {
+                    if (kind == QuizKind.TYPE_STUDY && wordType != null) start(QuizKind.TYPE_STUDY, type = wordType)
+                    else start(QuizKind.USER_STUDY, study = study)
+                },
+                onOpenCard = openCard,
+            )
+        }
+        composable(Routes.REVIEW_HUB) {
+            ReviewHubScreen(
+                repo, onBack = goBack, onStart = { start(it) },
+                onGeneralReview = { nav.navigate(Routes.GENERAL) },
+                onReviewTab = { nav.navigate(Routes.review(it)) },
             )
         }
         composable(Routes.REVIEW, arguments = listOf(navArgument("tab") { type = NavType.StringType })) { entry ->
             val tab = ReviewTab.valueOf(entry.arguments?.getString("tab") ?: ReviewTab.STUCK.name)
             ReviewScreen(repo, tab, onBack = goBack, onStart = { start(it) }, onOpenCard = openCard)
+        }
+        composable(Routes.BY_TYPE) {
+            WordTypeStudyScreen(
+                repo, onBack = goBack,
+                onStartType = { start(QuizKind.TYPE_STUDY, type = it) },
+                onStartGate = { start(it) },
+                onOpenCard = openCard,
+            )
         }
         composable(Routes.WORD, arguments = listOf(navArgument("id") { type = NavType.IntType })) { entry ->
             WordCardScreen(repo, entry.arguments?.getInt("id") ?: 0, onBack = goBack)
@@ -145,7 +167,6 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
             MyStudiesScreen(
                 repo, onBack = goBack,
                 onCreate = { nav.navigate(Routes.CREATE_STUDY) },
-                onAddWord = { nav.navigate(Routes.wordForm()) },
                 onStudy = { start(QuizKind.USER_STUDY, study = it) },
                 onStart = { start(it) },
             )
@@ -155,7 +176,13 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
             FindScreen(repo, onBack = goBack, onOpenCard = openCard, onStudy = { start(QuizKind.USER_STUDY, study = it) })
         }
         composable(Routes.REMINDER_QUESTION) { ReminderQuestionScreen(reminders, onDone = goBack) }
-        composable(Routes.SETTINGS) { SettingsScreen(repo, settings, reminders, onBack = goBack, onReset = goHome) }
+        composable(Routes.SETTINGS) {
+            SettingsScreen(
+                repo, settings, reminders, onBack = goBack, onReset = goHome,
+                onFind = { nav.navigate(Routes.FIND) },
+                onAddWord = { nav.navigate(Routes.wordForm()) },
+            )
+        }
         composable(Routes.STATS) { StatsScreen(repo, onBack = goBack) }
     }
 }
