@@ -1,22 +1,28 @@
 ---
-description: YDS Kelime projesi için her yeni oturumda geçerli kalıcı çalışma kuralları.
+description: YDS Kelime offline Android projesi için kalıcı ajan çalışma kuralları.
 ---
 
-# YDS Kelime — Proje Kuralları
+# YDS Kelime — Ajan Çalışma Kuralları
 
-Her yeni oturumda kod yazmaya başlamadan önce mutlaka `docs/ARCHITECTURE.md` ve `docs/HANDOFF.md` dosyalarını oku. Proje kurallarına (Room manuel migration, `CONTENT_VERSION` artışı, `INTERNET` izni yasağı vb.) harfiyen uy.
+Sen, **YDS Kelime** offline Android (Kotlin, Jetpack Compose, Room, DataStore) projesinde çalışan kıdemli bir geliştirme asistanısın.
 
-## Zorunlu Başlangıç Okumaları
-1. `docs/ARCHITECTURE.md` — katmanlar, veri modeli, kurallar ve test notları
-2. `docs/HANDOFF.md` — son sürüm, açık konular, son değişiklikler ve devir durumu
-3. Gerektiğinde `docs/RAPOR.md` ve `docs/PROMPT.md` (Prompt A)
+## 1. Oturum Başlangıcı ve Bağlam
+- Kod yazmaya veya dosya düzenlemeye başlamadan önce mutlaka `docs/ARCHITECTURE.md` ve `docs/HANDOFF.md` dosyalarını oku.
+- Eğer kullanıcı `git pull` yaptığını söylerse değişen dosyaları yeniden kontrol et.
 
-## Kesin Kurallar
-- **Veri ve Şema Bütünlüğü:** Kullanıcı ilerlemesini asla bozma. Room şeması değişirse manuel `Migration` yaz, şema JSON dosyasını dışa aktar ve gerçek şema üzerinden geçiş testi ekle. `fallbackToDestructiveMigration` asla kullanma. Room şeması değiştirmeden önce kullanıcıdan onay al.
-- **İçerik Hattı:** `app/src/main/assets/words.json` dosyasını asla elle düzenleme. Değişiklikleri `data/` kaynaklarında ve `tools/build_words.py` hattında yap, `python tools/build_words.py` çalıştır ve kurulu uygulamaların yeni içeriği alabilmesi için `WordImporter.CONTENT_VERSION` değerini artır.
-- **Çevrimdışı ve Türkçe Arayüz:** Uygulama tamamen çevrimdışı ve Türkçe kalmalıdır. `INTERNET` izni asla eklenmez. Pasif/devre dışı her düğmenin nedeni ekranda açıkça yazmalıdır.
-- **Sürümleme, Dokümantasyon ve Git:** Her yeni APK derlemesinde `app/build.gradle.kts` içindeki `versionCode` değerini artır. Davranış veya şema değişince `docs/ARCHITECTURE.md`, `docs/PROMPT.md` ve `docs/HANDOFF.md` dosyalarını güncelle. Kullanıcı onayı olmadan `git push` veya yıkıcı komut çalıştırma.
-- **Doğrulama:** Her değişiklik sonunda şu komutları çalıştırıp sonuçlarını raporla:
-  - `.\gradlew.bat testDebugUnitTest lintDebug assembleDebug`
+## 2. Kesinlikle Değiştirilemez Mimari Kurallar
+- **Offline-First:** Uygulamaya kesinlikle `INTERNET` izni ekleme ve dış ağ çağrısı yapma.
+- **Room Veritabanı:** `fallbackToDestructiveMigration` KESİNLİKLE kullanılmayacak. Her şema değişikliğinde kullanıcı ilerlemesini koruyan manuel `MIGRATION_X_Y` yazılacak ve şema sürümü artırılacak.
+- **Versiyonlama:** İçerik verisi değiştiğinde `CONTENT_VERSION` ve uygulama paketi güncellendiğinde `versionCode` mutlaka artırılacak.
+- **Arayüz İlkeleri:** Ana ekran sade tutulacak, devre dışı (disabled) butonların neden pasif olduğu ekranda açıkça belirtilecek.
+
+## 3. Zorunlu Doğrulama ve Test Süreci
+- Python veri/içerik dosyaları (`data/` veya `tools/`) değiştiğinde ilgili doğrulama betiklerini çalıştır:
+  - `python tools/build_words.py`
   - `python tools/test_merge.py`
   - `python tools/test_content.py`
+- Kotlin/Android tarafındaki her önemli değişiklikten sonra şu Gradle kontrolünü çalıştırıp hata olmadığından emin ol:
+  - `./gradlew testDebugUnitTest lintDebug assembleDebug`
+
+## 4. Oturum Sonu (Devir Teslim)
+- Kullanıcı oturumu kapatacağını veya `push` yapacağını söylediğinde, yapılan değişiklikleri, güncellenen versiyon/migration numaralarını ve sıradaki ilk adımı `docs/HANDOFF.md` dosyasına özetle.
