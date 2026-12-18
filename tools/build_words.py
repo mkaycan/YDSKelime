@@ -175,8 +175,12 @@ def main():
     print(f"satır altı kontrol edilecek: {gaps or 'yok'}")
     print(f"görsel dosyası olmayan: {sum(1 for w in words if not w['image_file'])}, "
           f"emojisi de olmayan: {sum(1 for w in words if not w['image_file'] and not w['emoji'])}")
-    yds_out, (pc_n, rs_n, pg_n, pq_n) = yds_exam.build(ROOT, set(pos_by_id))
-    print(f"yds_exam.json yazıldı: {pc_n} edat/bağlaç, {rs_n} yakın anlam, {pg_n} paragraf ({pq_n} soru) -> {yds_out}")
+    forbidden = [s for w in words for s in (w["example_en"], w["example_tr"]) if s]
+    yds_out, (cl_n, pc_n, tr_n, rs_n, pg_n, pq_n) = yds_exam.build(ROOT, set(pos_by_id), forbidden)
+    print(
+        f"yds_exam.json yazıldı: {cl_n} boşluk, {pc_n} edat/bağlaç, {tr_n} çeviri, "
+        f"{rs_n} yakın anlam, {pg_n} paragraf ({pq_n} soru) -> {yds_out}"
+    )
 
 
 if __name__ == "__main__":
