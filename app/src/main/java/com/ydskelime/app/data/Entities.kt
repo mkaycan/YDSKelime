@@ -140,3 +140,48 @@ data class QuizResultEntity(
     /** Virgülle ayrılmış yanlış kelime kimlikleri. */
     val wrongWordIds: String,
 )
+
+/** Kayıtlı bir YDS deneme sınavının özet kaydı (Room v6). */
+@Entity(tableName = "yds_exams", indices = [Index("createdAt")])
+data class YdsExamEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val createdAt: Long,
+    val sizeName: String,
+    val totalQuestions: Int,
+    val correctCount: Int,
+    val wrongCount: Int,
+    val blankCount: Int,
+    val scorePercent: Int,
+    val sourceExamId: Long? = null,
+)
+
+/** Kayıtlı bir YDS deneme sınavındaki tek soru ve kullanıcının cevabı (Room v6). */
+@Entity(
+    tableName = "yds_exam_questions",
+    primaryKeys = ["examId", "position"],
+    indices = [Index("examId"), Index("bankGroupId")],
+)
+data class YdsExamQuestionEntity(
+    val examId: Long,
+    val position: Int,
+    val itemId: String,
+    val bankGroupId: String,
+    val section: String,
+    val prompt: String,
+    val optionsJson: String,
+    val correctIndex: Int,
+    /** -1: boş bırakıldı, 0..4: kullanıcının işaretlediği şık. */
+    val selectedIndex: Int,
+    val explanation: String,
+    val passageTitle: String?,
+    val passageText: String?,
+    val wordId: Int?,
+    val askedAt: Long,
+)
+
+/** Bağımsız banka öğesinin geçmiş denemelerde kaç kez ve en son ne zaman sorulduğu. */
+data class YdsUsageRow(
+    val bankGroupId: String,
+    val seenCount: Int,
+    val lastAskedAt: Long,
+)

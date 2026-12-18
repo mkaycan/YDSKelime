@@ -9,8 +9,8 @@ import org.json.JSONObject
 
 /** assets/words.json içeriğini ayrıştırır. Kullanıcı ilerlemesi alanları sonradan atanır. */
 object WordImporter {
-    /** words.json içeriği değiştiğinde artırılır; kurulu uygulamalar bir sonraki açılışta eşitlenir. */
-    const val CONTENT_VERSION = 6
+    /** words.json veya yds_exam.json içeriği değiştiğinde artırılır; kurulu uygulamalar bir sonraki açılışta eşitlenir. */
+    const val CONTENT_VERSION = 7
 
     data class Raw(
         val id: Int, val word: String, val turkish: String, val pronunciation: String = "",

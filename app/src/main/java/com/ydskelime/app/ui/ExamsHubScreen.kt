@@ -17,13 +17,16 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Create
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,23 +39,31 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ydskelime.app.data.Repository
+import com.ydskelime.app.data.YdsExamEntity
+import com.ydskelime.app.domain.YdsBank
 import com.ydskelime.app.domain.YdsExamGenerator
 import com.ydskelime.app.domain.YdsExamSize
 import com.ydskelime.app.ui.theme.ActionColor
 import kotlinx.coroutines.Dispatchers
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 /**
  * Sınavlar merkez ekranı:
- *  1. 5 şıklı çevrimdışı YDS Deneme Sınavı (çalışılan kelimelerden)
- *  2. Yazma Sınavı (yazma + dinle ve yaz)
- *  3. Tamamlanmış çalışma sınavlarını tekrar çözme listesi
+ *  1. Bağımsız 5 şıklı çevrimdışı YDS Deneme Sınavı (tekrarsız yeni soru üretimi + tükenme bildirimi)
+ *  2. Geçmiş Deneme Sınavları arşivi (inceleme ve yeniden çözme)
+ *  3. Yazma Sınavı (yazma + dinle ve yaz)
+ *  4. Tamamlanmış çalışma sınavlarını tekrar çözme listesi
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ExamsHubScreen(
     repo: Repository,
     onBack: () -> Unit,
-    onStartYdsExam: (YdsExamSize) -> Unit,
+    onStartYdsExam: (YdsExamSize, Boolean) -> Unit,
+    onReviewYdsExam: (Long) -> Unit,
+    onReplayYdsExam: (Long) -> Unit,
     onTypingExam: () -> Unit,
     onRetakeGroup: (Int) -> Unit,
     onRetakeUserStudy: (Long) -> Unit,
@@ -60,14 +71,24 @@ fun ExamsHubScreen(
     val stats by remember { repo.statsFlow() }.collectAsState(null, Dispatchers.Main.immediate)
     val completedGroups by remember { repo.completedGroupsFlow() }.collectAsState(null, Dispatchers.Main.immediate)
     val userStudies by remember { repo.userStudiesFlow() }.collectAsState(null, Dispatchers.Main.immediate)
+    val pastYdsExams by remember { repo.ydsExamsFlow() }.collectAsState(null, Dispatchers.Main.immediate)
+    val usageMap by remember { repo.ydsUsageFlow() }.collectAsState(null, Dispatchers.Main.immediate)
+    var ydsBank by remember { mutableStateOf<YdsBank?>(null) }
     var selectedSize by rememberSaveable { mutableStateOf(YdsExamSize.MINI) }
+
+    LaunchedEffect(repo) {
+        ydsBank = repo.ydsBank()
+    }
 
     Scaffold(topBar = { TopBar("Sınavlar", onBack) }) { pad ->
         ResponsiveBox(Modifier.padding(pad)) {
             val st = stats
             val groups = completedGroups
             val uStudies = userStudies
-            if (st == null || groups == null || uStudies == null) {
+            val pastExams = pastYdsExams
+            val usage = usageMap
+            val bank = ydsBank
+            if (st == null || groups == null || uStudies == null || pastExams == null || usage == null || bank == null) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         CircularProgressIndicator()
@@ -79,6 +100,9 @@ fun ExamsHubScreen(
             }
             val doneUserStudies = remember(uStudies) { uStudies.filter { it.done > 0 } }
             val ydsReady = st.studied >= YdsExamGenerator.MIN_STUDIED_WORDS
+            val availability = remember(bank, selectedSize, usage) {
+                YdsExamGenerator(bank).availability(selectedSize, usage)
+            }
 
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
@@ -94,12 +118,13 @@ fun ExamsHubScreen(
                                 fontWeight = FontWeight.Bold,
                             )
                             Text(
-                                "Çalıştığın kelimelerden çevrimdışı 5 şıklı (A-E) YDS denemesi: " +
-                                    "boşluk doldurma, edat/bağlaç, çeviri, yakın anlam ve paragraf anlama.",
+                                "Kart ve quiz cümlelerinden tamamen bağımsız, 5 şıklı (A-E) YDS denemesi: " +
+                                    "boşluk doldurma, edat/bağlaç, çeviri, yakın anlam ve paragraf anlama. " +
+                                    "Her seferinde çözmediğin yeni sorular önceliklidir.",
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                             Text(
-                                "Çalışılmış kelime: ${st.studied}",
+                                "Çalışılmış kelime: ${st.studied} • Yeni bağımsız soru: ${availability.freshQuestions} / ${availability.totalQuestions}",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -116,21 +141,87 @@ fun ExamsHubScreen(
                                     )
                                 }
                             }
-                            ActionButton(
-                                color = ActionColor.EXAM,
-                                text = "YDS Denemesini Başlat",
-                                icon = rememberVectorPainter(Icons.Filled.PlayArrow),
-                                onClick = { onStartYdsExam(selectedSize) },
-                                enabled = ydsReady,
-                            )
                             if (!ydsReady) {
+                                ActionButton(
+                                    color = ActionColor.EXAM,
+                                    text = "YDS Denemesini Başlat",
+                                    icon = rememberVectorPainter(Icons.Filled.PlayArrow),
+                                    onClick = {},
+                                    enabled = false,
+                                )
                                 Text(
                                     "YDS Deneme Sınavı için en az ${YdsExamGenerator.MIN_STUDIED_WORDS} kelime çalışmış olmalısın (şu an ${st.studied}).",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
+                            } else if (availability.hasEnoughFresh) {
+                                ActionButton(
+                                    color = ActionColor.EXAM,
+                                    text = "YDS Denemesini Başlat",
+                                    icon = rememberVectorPainter(Icons.Filled.PlayArrow),
+                                    onClick = { onStartYdsExam(selectedSize, false) },
+                                )
+                            } else {
+                                Surface(
+                                    color = MaterialTheme.colorScheme.tertiaryContainer,
+                                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                                    shape = MaterialTheme.shapes.small,
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) {
+                                    Text(
+                                        if (availability.completelyExhausted) {
+                                            "Tüm bağımsız deneme soruları çözüldü. En eski ve en az çözülen sorulardan dengeli yeni bir deneme ile devam edebilirsin."
+                                        } else {
+                                            "Seçilen boyut için yeni bağımsız sorular tükendi veya yetersiz (kalan yeni soru: ${availability.freshQuestions}). En eski ve en az çözülen sorulardan dengeli devam edebilirsin."
+                                        },
+                                        style = MaterialTheme.typography.bodySmall,
+                                        modifier = Modifier.padding(12.dp),
+                                    )
+                                }
+                                ActionButton(
+                                    color = ActionColor.EXAM,
+                                    text = "En Eski / En Az Çözülenlerden Devam Et",
+                                    icon = rememberVectorPainter(Icons.Filled.Refresh),
+                                    onClick = { onStartYdsExam(selectedSize, true) },
+                                )
                             }
                         }
+                    }
+                }
+
+                item(key = "yds_history_header") {
+                    Column(Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(
+                            "Geçmiş Deneme Sınavları (${pastExams.size})",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Text(
+                            "Tamamladığın YDS deneme sınavlarını tarih, puan ve cevaplarınla inceleyebilir veya aynı sınavı yeniden çözebilirsin.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+
+                if (pastExams.isEmpty()) {
+                    item(key = "yds_history_empty") {
+                        AppCard {
+                            Text(
+                                "Henüz kayıtlı bir YDS deneme sınavın yok. İlk denemeni tamamladığında burada listelenir.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(16.dp),
+                            )
+                        }
+                    }
+                } else {
+                    items(pastExams, key = { "yds_hist_${it.id}" }) { exam ->
+                        PastYdsExamCard(
+                            exam = exam,
+                            onReview = { onReviewYdsExam(exam.id) },
+                            onReplay = { onReplayYdsExam(exam.id) },
+                        )
                     }
                 }
 
@@ -198,6 +289,62 @@ fun ExamsHubScreen(
                             onRetake = { onRetakeUserStudy(s.id) },
                         )
                     }
+                }
+            }
+        }
+    }
+}
+
+internal fun formatExamDate(epochMs: Long): String =
+    SimpleDateFormat("dd.MM.yyyy HH:mm", Locale("tr", "TR")).format(Date(epochMs))
+
+@Composable
+private fun PastYdsExamCard(
+    exam: YdsExamEntity,
+    onReview: () -> Unit,
+    onReplay: () -> Unit,
+) {
+    val sizeLabel = remember(exam.sizeName) { YdsExamSize.fromName(exam.sizeName).label }
+    val dateText = remember(exam.createdAt) { formatExamDate(exam.createdAt) }
+    val tag = if (exam.sourceExamId != null) " • Yeniden Çözüm" else ""
+
+    AppCard {
+        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    "$sizeLabel$tag",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f),
+                )
+                Surface(
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    shape = MaterialTheme.shapes.small,
+                ) {
+                    Text(
+                        "%${exam.scorePercent}",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                    )
+                }
+            }
+            Text(
+                "$dateText • ${exam.totalQuestions} soru • ${exam.correctCount} Doğru / ${exam.wrongCount} Yanlış / ${exam.blankCount} Boş",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = onReview, modifier = Modifier.weight(1f)) {
+                    Text("İncele")
+                }
+                OutlinedButton(onClick = onReplay, modifier = Modifier.weight(1f)) {
+                    Text("Yeniden Çöz")
                 }
             }
         }

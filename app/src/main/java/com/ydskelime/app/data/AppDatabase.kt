@@ -11,8 +11,9 @@ import androidx.sqlite.db.SupportSQLiteDatabase
     entities = [
         WordEntity::class, AppStateEntity::class, QuizResultEntity::class,
         UserStudyEntity::class, UserStudyWordEntity::class,
+        YdsExamEntity::class, YdsExamQuestionEntity::class,
     ],
-    version = 5,
+    version = 6,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -20,6 +21,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun state(): StateDao
     abstract fun results(): ResultDao
     abstract fun userStudies(): UserStudyDao
+    abstract fun ydsExams(): YdsExamDao
 
     companion object {
         const val NAME = "yds_kelime.db"
@@ -72,9 +74,52 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /** Geçmiş YDS deneme sınavı kayıtları ve soru arşivi tablolarını ekler; mevcut ilerlemeye dokunmaz. */
+        val MIGRATION_5_6 = object : Migration(5, 6) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `yds_exams` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`createdAt` INTEGER NOT NULL, " +
+                        "`sizeName` TEXT NOT NULL, " +
+                        "`totalQuestions` INTEGER NOT NULL, " +
+                        "`correctCount` INTEGER NOT NULL, " +
+                        "`wrongCount` INTEGER NOT NULL, " +
+                        "`blankCount` INTEGER NOT NULL, " +
+                        "`scorePercent` INTEGER NOT NULL, " +
+                        "`sourceExamId` INTEGER)"
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_yds_exams_createdAt` ON `yds_exams` (`createdAt`)")
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `yds_exam_questions` (" +
+                        "`examId` INTEGER NOT NULL, " +
+                        "`position` INTEGER NOT NULL, " +
+                        "`itemId` TEXT NOT NULL, " +
+                        "`bankGroupId` TEXT NOT NULL, " +
+                        "`section` TEXT NOT NULL, " +
+                        "`prompt` TEXT NOT NULL, " +
+                        "`optionsJson` TEXT NOT NULL, " +
+                        "`correctIndex` INTEGER NOT NULL, " +
+                        "`selectedIndex` INTEGER NOT NULL, " +
+                        "`explanation` TEXT NOT NULL, " +
+                        "`passageTitle` TEXT, " +
+                        "`passageText` TEXT, " +
+                        "`wordId` INTEGER, " +
+                        "`askedAt` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`examId`, `position`))"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_yds_exam_questions_examId` ON `yds_exam_questions` (`examId`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_yds_exam_questions_bankGroupId` ON `yds_exam_questions` (`bankGroupId`)"
+                )
+            }
+        }
+
         fun create(context: Context): AppDatabase =
             Room.databaseBuilder(context, AppDatabase::class.java, NAME)
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
                 .build()
     }
 }

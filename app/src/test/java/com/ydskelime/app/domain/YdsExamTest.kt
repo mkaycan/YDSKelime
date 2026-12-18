@@ -1,130 +1,142 @@
 package com.ydskelime.app.domain
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.random.Random
 
 class YdsExamTest {
 
-    private fun samplePool(): List<Word> {
-        val base = listOf(
-            Word(1, "abundant", "bol, bereketli", "", "Cheap consumer goods are abundant in this region.", "Bu bölgede ucuz tüketici malları boldur.", "abundant", partOfSpeech = "adj"),
-            Word(2, "abolish", "yürürlükten kaldırmak", "", "The parliament voted to abolish the outdated law.", "Meclis eski yasayı yürürlükten kaldırmak için oy verdi.", "abolish", partOfSpeech = "verb"),
-            Word(3, "accelerate", "hızlandırmak", "", "New policies will accelerate economic growth.", "Yeni politikalar ekonomik büyümeyi hızlandıracaktır.", "accelerate", partOfSpeech = "verb"),
-            Word(4, "accurate", "doğru, kesin", "", "The report provides an accurate summary of events.", "Rapor olayların doğru bir özetini sunar.", "accurate", partOfSpeech = "adj"),
-            Word(5, "achieve", "başarmak", "", "She worked hard to achieve her academic goals.", "Akademik hedeflerine ulaşmak için çok çalıştı.", "achieve", partOfSpeech = "verb"),
-            Word(6, "adapt", "uyum sağlamak", "", "Animals must adapt to sudden climate changes.", "Hayvanlar ani iklim değişikliklerine uyum sağlamalıdır.", "adapt", partOfSpeech = "verb"),
-            Word(7, "adequate", "yeterli", "", "Every school needs adequate funding for science labs.", "Her okulun fen laboratuvarları için yeterli bütçeye ihtiyacı vardır.", "adequate", partOfSpeech = "adj"),
-            Word(8, "decline", "azalmak, reddetmek", "", "Sales began to decline after the price increase.", "Fiyat artışından sonra satışlar azalmaya başladı.", "decline", partOfSpeech = "verb"),
-            Word(9, "enhance", "artırmak, geliştirmek", "", "Regular reading can enhance your vocabulary.", "Düzenli okuma kelime dağarcığını geliştirebilir.", "enhance", partOfSpeech = "verb"),
-            Word(10, "despite", "-e rağmen", "", "Despite the heavy rain, the match continued.", "Şiddetli yağmura rağmen maç devam etti.", "Despite", partOfSpeech = "prep", usageFunction = "Zıtlık edatı", usageReason = "Ardından isim öbeği geldiği için despite seçilmiştir."),
-            Word(11, "although", "-e rağmen, gerçi", "", "Although the task was difficult, they finished on time.", "Görev zor olmasına rağmen zamanında bitirdiler.", "Although", partOfSpeech = "conj", usageFunction = "Zıtlık bağlacı", usageReason = "Ardından tam cümle geldiği için although kullanılmıştır."),
-            Word(12, "whereas", "oysa, halbuki", "", "Cities grow rapidly whereas rural areas lose population.", "Şehirler hızla büyürken kırsal alanlar nüfus kaybediyor.", "whereas", partOfSpeech = "conj", usageFunction = "Karşıtlık bağlacı", usageReason = "İki zıt durumu doğrudan kıyasladığı için whereas tercih edilir."),
-            Word(13, "throughout", "boyunca, her yerinde", "", "The festival attracted visitors throughout the country.", "Festival ülke genelinden ziyaretçi çekti.", "throughout", partOfSpeech = "prep"),
-            Word(14, "unless", "-medikçe, -madıkça", "", "We cannot proceed unless the board approves the budget.", "Kurul bütçeyi onaylamadıkça ilerleyemeyiz.", "unless", partOfSpeech = "conj"),
-            Word(15, "provided", "şartıyla", "", "You may borrow the book provided you return it Friday.", "Cuma günü iade etmen şartıyla kitabı ödünç alabilirsin.", "provided", partOfSpeech = "conj"),
-            Word(16, "beneath", "altında", "", "Ancient coins were discovered beneath the old temple.", "Eski tapınağın altında antik sikkeler bulundu.", "beneath", partOfSpeech = "prep"),
-            Word(17, "within", "içinde", "", "Applicants will receive a reply within two weeks.", "Başvuranlar iki hafta içinde yanıt alacaktır.", "within", partOfSpeech = "prep"),
-            Word(18, "beyond", "ötesinde", "", "The results went far beyond our initial expectations.", "Sonuçlar başlangıçtaki beklentilerimizin çok ötesine geçti.", "beyond", partOfSpeech = "prep"),
-        )
-        return base
-    }
-
     private fun sampleBank(): YdsBank {
-        val pc = (1..6).map { i ->
+        fun makeItems(prefix: String, count: Int) = (1..count).map { i ->
             YdsBankItem(
-                id = "pc0$i",
-                prompt = "Sample prep/conj question $i _____ the evidence.",
-                options = listOf("despite", "although", "because", "unless", "whereas"),
-                correctIndex = 0,
-                explanation = "Açıklama pc0$i",
-                wordIds = listOf(if (i <= 2) 10 else 1),
-            )
-        }
-        val rs = (1..8).map { i ->
-            YdsBankItem(
-                id = "rs0$i",
-                prompt = "Restatement stem sentence $i.",
-                options = listOf("Opt A $i", "Opt B $i", "Opt C $i", "Opt D $i", "Opt E $i"),
+                id = "${prefix}_$i",
+                prompt = "Independent YDS $prefix stem sentence number $i _____.",
+                options = listOf("OptA_$i", "OptB_$i", "OptC_$i", "OptD_$i", "OptE_$i"),
                 correctIndex = i % 5,
-                explanation = "Açıklama rs0$i",
-                wordIds = listOf(if (i <= 3) i else 18),
+                explanation = "Türkçe açıklama ${prefix}_$i",
+                wordIds = listOf(if (i <= 3) i else 100 + i),
             )
         }
-        val pg = (1..3).map { p ->
+        val passages = (1..3).map { p ->
             YdsPassage(
-                id = "pg0$p",
-                title = "Passage $p",
-                text = "Academic passage text $p discussing research findings.",
+                id = "pg_$p",
+                title = "Independent Passage $p",
+                text = "Academic independent passage text $p with original content.",
                 wordIds = listOf(p, p + 1),
                 questions = (1..3).map { q ->
                     YdsBankItem(
-                        id = "pg0${p}_q$q",
+                        id = "pg_${p}_q$q",
                         prompt = "According to passage $p, question $q?",
-                        options = listOf("PA $p$q", "PB $p$q", "PC $p$q", "PD $p$q", "PE $p$q"),
+                        options = listOf("PA_${p}_$q", "PB_${p}_$q", "PC_${p}_$q", "PD_${p}_$q", "PE_${p}_$q"),
                         correctIndex = q % 5,
                         explanation = "Paragraf $p soru $q açıklaması.",
                     )
                 },
             )
         }
-        return YdsBank(pc, rs, pg)
+        return YdsBank(
+            cloze = makeItems("cl", 7),
+            prepConj = makeItems("pc", 7),
+            translation = makeItems("tr", 7),
+            restatement = makeItems("rs", 7),
+            passages = passages,
+        )
     }
 
-    @Test fun `en az 5 calisilmis kelime yoksa bos liste doner`() {
-        val pool = samplePool()
-        val gen = YdsExamGenerator(pool, sampleBank(), Random(1))
-        assertTrue(gen.generate(pool.take(4), YdsExamSize.MINI).isEmpty())
+    @Test fun `en az 5 calisilmis kelime yoksa bos sinav doner`() {
+        val gen = YdsExamGenerator(sampleBank(), Random(1))
+        val res = gen.generate(setOf(1, 2, 3, 4), YdsExamSize.MINI)
+        assertTrue(res.questions.isEmpty())
     }
 
-    @Test fun `deneme sinavi 5 bolumu de icerir ve her sorunun 5 farkli sikki vardir`() {
-        val pool = samplePool()
-        val studied = pool.take(12)
-        val gen = YdsExamGenerator(pool, sampleBank(), Random(42))
-        val qs = gen.generate(studied, YdsExamSize.MINI)
+    @Test fun `deneme sinavi 5 bolumun tamamini bagimsiz 5 sikla uretir`() {
+        val gen = YdsExamGenerator(sampleBank(), Random(42))
+        val studied = (1..10).toSet()
+        val res = gen.generate(studied, YdsExamSize.MINI)
 
-        assertEquals(YdsExamSize.MINI.approxTotal, qs.size)
-        assertEquals(YdsSection.entries.toSet(), qs.map { it.section }.toSet())
-        assertEquals("Aynı sınavda yinelenen soru kimliği olmamalı", qs.size, qs.map { it.id }.toSet().size)
+        assertEquals(YdsExamSize.MINI.approxTotal, res.questions.size)
+        assertFalse(res.usedRecycledItems)
+        assertEquals(15, res.freshUsedCount)
+        assertEquals(YdsSection.entries.toSet(), res.questions.map { it.section }.toSet())
+        assertEquals(res.questions.size, res.questions.map { it.id }.toSet().size)
 
-        for (q in qs) {
-            assertEquals("Tam 5 şık olmalı: ${q.id}", 5, q.options.size)
-            assertEquals("5 şık birbirinden farklı olmalı: ${q.id}", 5, q.options.map { it.lowercase() }.toSet().size)
-            assertTrue("correctIndex 0..4 aralığında olmalı: ${q.id}", q.correctIndex in 0..4)
-            assertTrue("Açıklama dolu olmalı: ${q.id}", q.explanation.isNotBlank())
+        for (q in res.questions) {
+            assertEquals(5, q.options.size)
+            assertEquals(5, q.options.map { it.lowercase() }.toSet().size)
+            assertTrue(q.correctIndex in 0..4)
+            assertTrue(q.explanation.isNotBlank())
         }
-        // Paragraf soruları kendi paragraf metnini taşır
-        val passageQs = qs.filter { it.section == YdsSection.PASSAGE }
+        val passageQs = res.questions.filter { it.section == YdsSection.PASSAGE }
         assertEquals(3, passageQs.size)
         assertTrue(passageQs.all { !it.passageText.isNullOrBlank() && !it.passageTitle.isNullOrBlank() })
     }
 
-    @Test fun `ardisik denemelerde yakin zamanda sorulan banka ogeleri tekrarlanmaz`() {
-        val pool = samplePool()
+    @Test fun `her seferinde tekrarsiz yeni soru uretir ve tukenince bildirip en eskiden dengeli devam eder`() {
         val bank = sampleBank()
-        val studied = pool.take(12)
-        val gen = YdsExamGenerator(pool, bank, Random(7))
+        val gen = YdsExamGenerator(bank, Random(7))
+        val studied = (1..10).toSet()
+        val usage = HashMap<String, YdsItemUsage>()
 
-        val first = gen.generate(studied, YdsExamSize.MINI)
-        val firstBankIds = first.mapNotNull { it.bankItemId }.toSet()
-        val recent = YdsExamGenerator.nextRecentBankIds(emptySet(), firstBankIds, bank.allBankIds())
+        fun record(exam: YdsGeneratedExam, ts: Long) {
+            exam.questions.map { it.bankGroupId }.distinct().forEach { gid ->
+                val prev = usage[gid]
+                usage[gid] = YdsItemUsage(gid, (prev?.seenCount ?: 0) + 1, ts)
+            }
+        }
 
-        val second = gen.generate(studied, YdsExamSize.MINI, recentBankIds = recent)
-        val secondRestatements = second.filter { it.section == YdsSection.RESTATEMENT }.mapNotNull { it.bankItemId }.toSet()
-        val firstRestatements = first.filter { it.section == YdsSection.RESTATEMENT }.mapNotNull { it.bankItemId }.toSet()
-        assertTrue("Ardışık denemede yakın anlam soruları tekrar etmemeli", (firstRestatements intersect secondRestatements).isEmpty())
+        // 1. Deneme — tamamen taze
+        assertTrue(gen.availability(YdsExamSize.MINI, usage).hasEnoughFresh)
+        val e1 = gen.generate(studied, YdsExamSize.MINI, usage)
+        assertEquals(15, e1.questions.size)
+        assertFalse(e1.usedRecycledItems)
+        record(e1, 1000L)
 
-        val firstPassages = first.filter { it.section == YdsSection.PASSAGE }.mapNotNull { it.bankItemId }.toSet()
-        val secondPassages = second.filter { it.section == YdsSection.PASSAGE }.mapNotNull { it.bankItemId }.toSet()
-        assertTrue("Ardışık denemede aynı paragraf hemen tekrar etmemeli", (firstPassages intersect secondPassages).isEmpty())
+        // 2. Deneme — 1. ile sıfır çakışma
+        assertTrue(gen.availability(YdsExamSize.MINI, usage).hasEnoughFresh)
+        val e2 = gen.generate(studied, YdsExamSize.MINI, usage)
+        assertEquals(15, e2.questions.size)
+        assertFalse(e2.usedRecycledItems)
+        val ids1 = e1.questions.map { it.id }.toSet()
+        val ids2 = e2.questions.map { it.id }.toSet()
+        assertTrue("1. ve 2. deneme arasında ortak soru olmamalı", (ids1 intersect ids2).isEmpty())
+        record(e2, 2000L)
+
+        // 3. Deneme öncesi: her tekli kategoride yalnızca 1 yeni soru kaldı (< 3) -> tükenme / yetersizlik bildirilir
+        val avail3 = gen.availability(YdsExamSize.MINI, usage)
+        assertFalse("Yeni sorular seçilen boyut için yetersiz olmalı", avail3.hasEnoughFresh)
+        assertEquals(1, avail3.freshCloze)
+        assertEquals(1, avail3.freshPassages)
+
+        // Kullanıcı "En Eski / En Az Çözülenlerden Devam Et" (allowRecycle = true) seçtiğinde:
+        // Önce kalan taze sorular alınır, eksikler 1. denemedeki (ts=1000, en eski) sorulardan tamamlanır!
+        val e3 = gen.generate(studied, YdsExamSize.MINI, usage, allowRecycle = true)
+        assertEquals(15, e3.questions.size)
+        assertTrue(e3.usedRecycledItems)
+        val recycledFromE3 = e3.questions.filter { it.id in ids1 || it.id in ids2 }
+        assertTrue("Geri dönüştürülen sorular önce en eski (1. deneme) sorulardan seçilmeli", recycledFromE3.all { it.id in ids1 })
     }
 
-    @Test fun `tum banka tuketilince nextRecentBankIds donguyu sifirlar`() {
-        val all = setOf("a", "b", "c")
-        val after1 = YdsExamGenerator.nextRecentBankIds(emptySet(), listOf("a", "b"), all)
-        assertEquals(setOf("a", "b"), after1)
-        val after2 = YdsExamGenerator.nextRecentBankIds(after1, listOf("c"), all)
-        assertEquals(setOf("c"), after2)
+    @Test fun `yeniden cozme ayni sorulari korur ve dogru sik metnini bozmadan karistirir`() {
+        val gen = YdsExamGenerator(sampleBank(), Random(99))
+        val original = gen.generate((1..10).toSet(), YdsExamSize.MINI).questions
+        val replayed = gen.prepareReplay(original)
+        assertEquals(original.map { it.id }, replayed.map { it.id })
+        for (i in original.indices) {
+            assertEquals(original[i].options[original[i].correctIndex], replayed[i].options[replayed[i].correctIndex])
+            assertEquals(original[i].options.toSet(), replayed[i].options.toSet())
+        }
+    }
+
+    @Test fun `bos birakilan sorular dogru ve yanlis sayisindan ayri hesaplanir`() {
+        val q = YdsQuestion("q1", YdsSection.CLOZE, "P", listOf("A", "B", "C", "D", "E"), 2, "Açıklama")
+        val correct = YdsAnswer(q, 2)
+        val wrong = YdsAnswer(q, 0)
+        val blank = YdsAnswer(q, YdsAnswer.BLANK_OPTION)
+        assertTrue(correct.correct && !correct.isWrong && !correct.isBlank)
+        assertTrue(wrong.isWrong && !wrong.correct && !wrong.isBlank)
+        assertTrue(blank.isBlank && !blank.correct && !blank.isWrong)
+        assertEquals(66, YdsExamGenerator.scorePercent(2, 3))
     }
 }

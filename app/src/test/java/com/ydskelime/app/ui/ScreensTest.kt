@@ -20,6 +20,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import com.ydskelime.app.data.AppDatabase
@@ -302,7 +303,9 @@ class ScreensTest {
         launch()
         shot("14_ana_koyu")
         click("Sınavlar")
-        waitText("Yazma Sınavı")
+        waitText("YDS Deneme Sınavı")
+        rule.onNode(androidx.compose.ui.test.hasScrollAction())
+            .performScrollToNode(hasText("Yazma Sınavı"))
         click("Yazma Sınavı")
         waitText("Tümü (10 soru)")
         shot("15_yazma_secim_koyu")
@@ -619,11 +622,10 @@ class ScreensTest {
         // Hiç kelime çalışılmadıysa YDS deneme düğmesi pasif ve nedeni açıkça yazar
         rule.onNodeWithText("YDS Denemesini Başlat").assertIsNotEnabled()
         rule.onNodeWithText("en az 5 kelime çalışmış olmalısın", substring = true).assertExists()
-        rule.onNodeWithText("Yazma Sınavı").assertExists()
 
         // 10 kelime çalışıldıktan sonra YDS deneme açılır ve tamamlanan çalışma tekrar çözülebilir
         study(wrong = 1)
-        waitText("Çalışma 1")
+        waitText("Çalışılmış kelime: 10")
         rule.onNodeWithText("YDS Denemesini Başlat").assertIsEnabled()
         shot("41_sinavlar")
 
@@ -637,12 +639,52 @@ class ScreensTest {
         click("A)", substring = true)
         waitText("Sonraki Soru")
         back(); waitText("Sınavdan çıkılsın mı?"); click("Çık")
-        waitText("Tamamlanan Çalışma Sınavları")
+        waitText("YDS Deneme Sınavı (5 Şıklı)")
 
-        // Tamamlanan Çalışma 1 sınavını tekrar çöz
+        // Yazma Sınavı ve Tamamlanan Çalışma 1 sınavı listede görünür ve tekrar çözülebilir
+        rule.onNode(androidx.compose.ui.test.hasScrollAction())
+            .performScrollToNode(hasText("Yazma Sınavı"))
+        rule.onNodeWithText("Yazma Sınavı").assertExists()
+        rule.onNode(androidx.compose.ui.test.hasScrollAction())
+            .performScrollToNode(hasText("Tekrar Çöz"))
         click("Tekrar Çöz")
         waitText("Çalışma Sınavı Tekrarı")
         waitText("Soru 1 / 40")
+    }
+
+    @Test fun `yds denemesi bitince gecmise kaydedilir, incelenir ve yeniden cozulur`() {
+        study(wrong = 0)
+        launch()
+        click("Sınavlar")
+        waitText("Geçmiş Deneme Sınavları (0)")
+        click("YDS Denemesini Başlat")
+        waitText("Soru 1 / 15")
+        repeat(15) { i ->
+            waitText("Soru ${i + 1} / 15")
+            if (i == 14) {
+                rule.onNodeWithText("Boş Bırak").performScrollTo().performClick()
+            } else {
+                click("A)", substring = true)
+            }
+            val nextLabel = if (i < 14) "Sonraki Soru" else "Sınavı Bitir ve Kaydet"
+            waitText(nextLabel)
+            rule.onNodeWithText(nextLabel).performScrollTo().performClick()
+        }
+        waitText("Sınav geçmişe kaydedildi.")
+        waitText("1 boş")
+        rule.onNode(androidx.compose.ui.test.hasScrollAction())
+            .performScrollToNode(hasText("Tüm Soruları İncele"))
+        click("Tüm Soruları İncele")
+        waitText("Deneme İncelemesi")
+        waitText("Bu Sınavı Yeniden Çöz")
+        shot("45_yds_inceleme")
+        back()
+        waitText("Geçmiş Deneme Sınavları (1)")
+        shot("46_sinavlar_gecmis")
+        rule.onNode(androidx.compose.ui.test.hasScrollAction())
+            .performScrollToNode(hasText("Yeniden Çöz"))
+        click("Yeniden Çöz")
+        waitText("Soru 1 / 15")
     }
 
     @Test fun `kutucuklu interlineer gorunumu aydinlik ve karanlik temada baslikla gorunur`() {

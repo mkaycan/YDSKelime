@@ -42,6 +42,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.ydskelime.app.data.Repository
 import com.ydskelime.app.domain.YdsAnswer
+import com.ydskelime.app.domain.YdsAvailability
 import com.ydskelime.app.domain.YdsExamGenerator
 import com.ydskelime.app.domain.YdsExamSize
 import com.ydskelime.app.domain.YdsQuestion
@@ -55,76 +56,125 @@ import kotlinx.coroutines.withContext
 data class SectionBreakdown(
     val section: YdsSection,
     val correct: Int,
+    val wrong: Int,
+    val blank: Int,
     val total: Int,
 )
 
 sealed interface YdsUi {
     data class Loading(val message: String = "YDS deneme sınavı hazırlanıyor…") : YdsUi
     data class Empty(val message: String) : YdsUi
+    data class Exhausted(val availability: YdsAvailability) : YdsUi
     data class QuestionUi(
         val index: Int,
         val total: Int,
         val question: YdsQuestion,
+        /** null: henüz karar verilmedi; -1: boş bırakıldı; 0..4: seçilen şık. */
         val selected: Int?,
     ) : YdsUi
 
     data class ResultUi(
+        val examId: Long,
         val answers: List<YdsAnswer>,
         val breakdown: List<SectionBreakdown>,
+        val usedRecycledItems: Boolean,
     ) : YdsUi {
         val correct: Int get() = answers.count { it.correct }
-        val wrong: Int get() = answers.size - correct
+        val wrong: Int get() = answers.count { it.isWrong }
+        val blank: Int get() = answers.count { it.isBlank }
+        val scorePercent: Int get() = YdsExamGenerator.scorePercent(correct, answers.size)
     }
 }
 
 class YdsExamViewModel(
     private val repo: Repository,
-    private val size: YdsExamSize,
+    private val initialSize: YdsExamSize,
+    private val initialAllowRecycle: Boolean = false,
+    private val replayExamId: Long? = null,
 ) : ViewModel() {
     private val _ui = MutableStateFlow<YdsUi>(YdsUi.Loading())
     val ui: StateFlow<YdsUi> = _ui
 
+    private var activeSize: YdsExamSize = initialSize
+    private var activeSourceExamId: Long? = replayExamId
+    private var usedRecycledItems: Boolean = false
     private var questions: List<YdsQuestion> = emptyList()
     private val answers = ArrayList<YdsAnswer>()
     private var currentIdx = 0
-    private var allBankIds: Set<String> = emptySet()
-    private var allStudiedWordIds: List<Int> = emptyList()
 
     init {
-        startNewExam()
+        if (replayExamId != null) {
+            startReplay(replayExamId)
+        } else {
+            startNewExam(allowRecycle = initialAllowRecycle)
+        }
     }
 
-    fun startNewExam() {
-        _ui.value = YdsUi.Loading("YDS deneme sınavı hazırlanıyor…")
+    private fun startReplay(examId: Long) {
+        _ui.value = YdsUi.Loading("Kayıtlı deneme sınavı yeniden hazırlanıyor…")
         viewModelScope.launch {
-            val generated = withContext(Dispatchers.IO) {
+            val loaded = withContext(Dispatchers.IO) {
                 repo.ensureInitialized()
-                val studied = repo.studiedWords()
-                if (studied.size < YdsExamGenerator.MIN_STUDIED_WORDS) {
+                val rec = repo.ydsExamRecord(examId) ?: return@withContext null
+                val bank = repo.ydsBank()
+                val replayed = withContext(Dispatchers.Default) {
+                    YdsExamGenerator(bank).prepareReplay(rec.answers.map { it.question })
+                }
+                YdsExamSize.fromName(rec.exam.sizeName) to replayed
+            }
+            if (loaded == null || loaded.second.isEmpty()) {
+                _ui.value = YdsUi.Empty("Kayıtlı deneme sınavı bulunamadı.")
+                return@launch
+            }
+            activeSize = loaded.first
+            activeSourceExamId = examId
+            usedRecycledItems = true
+            questions = loaded.second
+            answers.clear()
+            currentIdx = 0
+            _ui.value = YdsUi.QuestionUi(0, questions.size, questions[0], selected = null)
+        }
+    }
+
+    fun startNewExam(allowRecycle: Boolean = false) {
+        _ui.value = YdsUi.Loading("Bağımsız YDS deneme sınavı hazırlanıyor…")
+        viewModelScope.launch {
+            val outcome = withContext(Dispatchers.IO) {
+                repo.ensureInitialized()
+                val studiedIds = repo.studiedWordIds().toSet()
+                if (studiedIds.size < YdsExamGenerator.MIN_STUDIED_WORDS) {
                     return@withContext null
                 }
-                val pool = repo.pool()
                 val bank = repo.ydsBank()
-                val recentBank = repo.recentYdsItemIds()
-                val recentWords = repo.recentExamWordIds()
-                allBankIds = bank.allBankIds()
-                allStudiedWordIds = studied.map { it.id }
+                val usage = repo.ydsUsageMap()
                 withContext(Dispatchers.Default) {
-                    YdsExamGenerator(pool, bank).generate(
-                        studiedWords = studied,
-                        size = size,
-                        recentBankIds = recentBank,
-                        recentWordIds = recentWords,
-                    )
+                    val gen = YdsExamGenerator(bank)
+                    val avail = gen.availability(activeSize, usage)
+                    if (!allowRecycle && !avail.hasEnoughFresh) {
+                        avail to null
+                    } else {
+                        avail to gen.generate(studiedIds, activeSize, usage, allowRecycle = allowRecycle)
+                    }
                 }
             }
-            if (generated.isNullOrEmpty()) {
+            if (outcome == null) {
                 _ui.value = YdsUi.Empty(
                     "YDS Deneme Sınavı için en az ${YdsExamGenerator.MIN_STUDIED_WORDS} kelime çalışmış olmalısın.",
                 )
                 return@launch
             }
-            questions = generated
+            val (avail, generated) = outcome
+            if (generated == null) {
+                _ui.value = YdsUi.Exhausted(avail)
+                return@launch
+            }
+            if (generated.questions.isEmpty()) {
+                _ui.value = YdsUi.Empty("Bu ayarlarla üretilebilecek soru bulunamadı.")
+                return@launch
+            }
+            activeSourceExamId = null
+            usedRecycledItems = generated.usedRecycledItems
+            questions = generated.questions
             answers.clear()
             currentIdx = 0
             _ui.value = YdsUi.QuestionUi(0, questions.size, questions[0], selected = null)
@@ -136,6 +186,13 @@ class YdsExamViewModel(
         if (cur.selected != null) return
         answers += YdsAnswer(cur.question, optionIndex)
         _ui.value = cur.copy(selected = optionIndex)
+    }
+
+    fun skipBlank() {
+        val cur = _ui.value as? YdsUi.QuestionUi ?: return
+        if (cur.selected != null) return
+        answers += YdsAnswer(cur.question, YdsAnswer.BLANK_OPTION)
+        _ui.value = cur.copy(selected = YdsAnswer.BLANK_OPTION)
     }
 
     fun next() {
@@ -154,23 +211,27 @@ class YdsExamViewModel(
         val snapshot = answers.toList()
         val breakdown = YdsSection.entries.mapNotNull { sec ->
             val list = snapshot.filter { it.question.section == sec }
-            if (list.isEmpty()) null else SectionBreakdown(sec, list.count { it.correct }, list.size)
+            if (list.isEmpty()) null else SectionBreakdown(
+                section = sec,
+                correct = list.count { it.correct },
+                wrong = list.count { it.isWrong },
+                blank = list.count { it.isBlank },
+                total = list.size,
+            )
         }
-        _ui.value = YdsUi.Loading("Sonuç kaydediliyor…")
+        _ui.value = YdsUi.Loading("Deneme sınavı kaydediliyor…")
         viewModelScope.launch {
-            withContext(Dispatchers.IO) {
-                val correct = snapshot.count { it.correct }
-                val wrong = snapshot.size - correct
-                val wrongWordIds = snapshot.filter { !it.correct }.mapNotNull { it.question.wordId }
-                repo.recordYdsExamResult(correct, wrong, wrongWordIds)
-                val askedBankIds = snapshot.mapNotNull { it.question.bankItemId }
-                if (askedBankIds.isNotEmpty()) repo.recordYdsItems(askedBankIds, allBankIds)
-                val askedWordIds = snapshot.mapNotNull { it.question.wordId }
-                if (askedWordIds.isNotEmpty() && allStudiedWordIds.isNotEmpty()) {
-                    repo.recordExamWords(askedWordIds, allStudiedWordIds)
-                }
-            }
-            _ui.value = YdsUi.ResultUi(snapshot, breakdown)
+            val savedId = repo.saveYdsExam(
+                size = activeSize,
+                answers = snapshot,
+                sourceExamId = activeSourceExamId,
+            )
+            _ui.value = YdsUi.ResultUi(
+                examId = savedId,
+                answers = snapshot,
+                breakdown = breakdown,
+                usedRecycledItems = usedRecycledItems,
+            )
         }
     }
 }
@@ -179,6 +240,7 @@ class YdsExamViewModel(
 fun YdsExamScreen(
     vm: YdsExamViewModel,
     onDone: () -> Unit,
+    onReviewExam: (Long) -> Unit,
     onOpenCard: (Int) -> Unit,
 ) {
     val ui by vm.ui.collectAsStateWithLifecycle()
@@ -191,7 +253,7 @@ fun YdsExamScreen(
         AlertDialog(
             onDismissRequest = { confirmExit = false },
             title = { Text("Sınavdan çıkılsın mı?") },
-            text = { Text("Bu YDS deneme sınavının ilerlemesi kaydedilmeyecek.") },
+            text = { Text("Bu YDS deneme sınavı tamamlanmadan çıkarsan kaydedilmeyecek.") },
             confirmButton = {
                 TextButton(onClick = { confirmExit = false; onDone() }) { Text("Çık") }
             },
@@ -219,10 +281,49 @@ fun YdsExamScreen(
                     Text(s.message, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
                     Button(onClick = onDone) { Text("Sınavlara Dön") }
                 }
-                is YdsUi.QuestionUi -> YdsQuestionView(s, onChoose = vm::choose, onNext = vm::next)
+                is YdsUi.Exhausted -> Column(
+                    Modifier.fillMaxSize().padding(24.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(
+                        if (s.availability.completelyExhausted) "Yeni Bağımsız Sorular Tükendi"
+                        else "Seçilen Boyut İçin Yeni Sorular Yetersiz",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center,
+                    )
+                    Text(
+                        "Kalan çözülmemiş bağımsız soru: ${s.availability.freshQuestions} / ${s.availability.totalQuestions}. " +
+                            "En eski ve en az çözülen sorulardan dengeli seçimle yeni bir deneme başlatabilirsin.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        textAlign = TextAlign.Center,
+                    )
+                    Button(
+                        onClick = { vm.startNewExam(allowRecycle = true) },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(14.dp),
+                    ) {
+                        Text("En Eski / En Az Çözülenlerden Devam Et")
+                    }
+                    OutlinedButton(
+                        onClick = onDone,
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(14.dp),
+                    ) {
+                        Text("Sınavlara Dön")
+                    }
+                }
+                is YdsUi.QuestionUi -> YdsQuestionView(
+                    state = s,
+                    onChoose = vm::choose,
+                    onSkipBlank = vm::skipBlank,
+                    onNext = vm::next,
+                )
                 is YdsUi.ResultUi -> YdsResultView(
                     result = s,
-                    onRestart = vm::startNewExam,
+                    onReviewExam = { onReviewExam(s.examId) },
+                    onRestart = { vm.startNewExam(allowRecycle = false) },
                     onDone = onDone,
                     onOpenCard = onOpenCard,
                 )
@@ -235,6 +336,7 @@ fun YdsExamScreen(
 private fun YdsQuestionView(
     state: YdsUi.QuestionUi,
     onChoose: (Int) -> Unit,
+    onSkipBlank: () -> Unit,
     onNext: () -> Unit,
 ) {
     val q = state.question
@@ -354,20 +456,39 @@ private fun YdsQuestionView(
             }
         }
 
-        if (answered) {
-            val ok = state.selected == q.correctIndex
+        if (!answered) {
+            TextButton(
+                onClick = onSkipBlank,
+                modifier = Modifier.align(Alignment.End),
+            ) {
+                Text("Boş Bırak")
+            }
+        } else {
+            val isBlank = state.selected == YdsAnswer.BLANK_OPTION
+            val ok = !isBlank && state.selected == q.correctIndex
+            val bannerBg = when {
+                ok -> MaterialTheme.colorScheme.secondaryContainer
+                isBlank -> MaterialTheme.colorScheme.tertiaryContainer
+                else -> MaterialTheme.colorScheme.errorContainer
+            }
+            val bannerFg = when {
+                ok -> MaterialTheme.colorScheme.onSecondaryContainer
+                isBlank -> MaterialTheme.colorScheme.onTertiaryContainer
+                else -> MaterialTheme.colorScheme.onErrorContainer
+            }
+            val heading = when {
+                ok -> "Doğru cevap!"
+                isBlank -> "Boş bırakıldı — Doğru şık: ${YdsExamGenerator.OPTION_LETTERS[q.correctIndex]}"
+                else -> "Yanlış cevap — Doğru şık: ${YdsExamGenerator.OPTION_LETTERS[q.correctIndex]}"
+            }
             Surface(
-                color = if (ok) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.errorContainer,
-                contentColor = if (ok) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onErrorContainer,
+                color = bannerBg,
+                contentColor = bannerFg,
                 shape = MaterialTheme.shapes.small,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        if (ok) "Doğru cevap!" else "Yanlış cevap — Doğru şık: ${YdsExamGenerator.OPTION_LETTERS[q.correctIndex]}",
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
-                    )
+                    Text(heading, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                     Text(q.explanation, style = MaterialTheme.typography.bodyMedium)
                 }
             }
@@ -376,7 +497,7 @@ private fun YdsQuestionView(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(14.dp),
             ) {
-                Text(if (state.index + 1 < state.total) "Sonraki Soru" else "Sonucu Gör")
+                Text(if (state.index + 1 < state.total) "Sonraki Soru" else "Sınavı Bitir ve Kaydet")
             }
         }
     }
@@ -385,13 +506,13 @@ private fun YdsQuestionView(
 @Composable
 private fun YdsResultView(
     result: YdsUi.ResultUi,
+    onReviewExam: () -> Unit,
     onRestart: () -> Unit,
     onDone: () -> Unit,
     onOpenCard: (Int) -> Unit,
 ) {
     val total = result.answers.size
-    val pct = if (total == 0) 0 else (result.correct * 100) / total
-    val wrongAnswers = remember(result) { result.answers.filter { !it.correct } }
+    val missedAnswers = remember(result) { result.answers.filter { !it.correct } }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -411,13 +532,18 @@ private fun YdsResultView(
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
                     Text(
-                        "${result.correct} / $total (%$pct)",
+                        "${result.correct} / $total (%${result.scorePercent})",
                         style = MaterialTheme.typography.headlineMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
                     Text(
-                        "${result.correct} doğru • ${result.wrong} yanlış",
+                        "${result.correct} doğru • ${result.wrong} yanlış • ${result.blank} boş",
                         style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    )
+                    Text(
+                        "Sınav geçmişe kaydedildi.",
+                        style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
                 }
@@ -447,18 +573,17 @@ private fun YdsResultView(
             }
         }
 
-        if (wrongAnswers.isNotEmpty()) {
-            item(key = "wrong_header") {
+        if (missedAnswers.isNotEmpty()) {
+            item(key = "missed_header") {
                 Text(
-                    "Yanlış Yapılan Sorular (${wrongAnswers.size})",
+                    "Yanlış ve Boş Sorular (${missedAnswers.size})",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(top = 4.dp),
                 )
             }
-            items(wrongAnswers, key = { "wrong_${it.question.id}" }) { ans ->
+            items(missedAnswers, key = { "missed_${it.question.id}" }) { ans ->
                 val q = ans.question
-                val chosenLetter = YdsExamGenerator.OPTION_LETTERS.getOrElse(ans.selectedIndex) { "?" }
                 val correctLetter = YdsExamGenerator.OPTION_LETTERS[q.correctIndex]
                 AppCard {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -469,11 +594,20 @@ private fun YdsResultView(
                             fontWeight = FontWeight.Bold,
                         )
                         Text(q.prompt, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                        Text(
-                            "Senin cevabın: $chosenLetter) ${q.options[ans.selectedIndex]}",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.error,
-                        )
+                        if (ans.isBlank) {
+                            Text(
+                                "Senin cevabın: Boş bırakıldı",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.tertiary,
+                            )
+                        } else {
+                            val chosenLetter = YdsExamGenerator.OPTION_LETTERS.getOrElse(ans.selectedIndex) { "?" }
+                            Text(
+                                "Senin cevabın: $chosenLetter) ${q.options[ans.selectedIndex]}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.error,
+                            )
+                        }
                         Text(
                             "Doğru cevap: $correctLetter) ${q.options[q.correctIndex]}",
                             style = MaterialTheme.typography.bodySmall,
@@ -498,6 +632,13 @@ private fun YdsResultView(
         item(key = "result_actions") {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
+                    onClick = onReviewExam,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp),
+                ) {
+                    Text("Tüm Soruları İncele")
+                }
+                OutlinedButton(
                     onClick = onRestart,
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(14.dp),

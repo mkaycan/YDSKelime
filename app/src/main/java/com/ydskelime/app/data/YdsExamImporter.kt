@@ -7,17 +7,28 @@ import com.ydskelime.app.domain.YdsPassage
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** assets/yds_exam.json dosyasını ayrıştırır (yalnızca IO iş parçacığında çağrılır). */
+/** assets/yds_exam.json dosyasını ayrıştırır ve şık listelerini JSON olarak kodlar/çözer (IO üzerinde). */
 object YdsExamImporter {
     fun readAsset(context: Context): String =
         context.assets.open("yds_exam.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
 
     fun parse(json: String): YdsBank {
         val root = JSONObject(json)
-        val prepConj = parseItems(root.optJSONArray("prep_conj"))
-        val restatement = parseItems(root.optJSONArray("restatement"))
-        val passages = parsePassages(root.optJSONArray("passages"))
-        return YdsBank(prepConj, restatement, passages)
+        return YdsBank(
+            cloze = parseItems(root.optJSONArray("cloze")),
+            prepConj = parseItems(root.optJSONArray("prep_conj")),
+            translation = parseItems(root.optJSONArray("translation")),
+            restatement = parseItems(root.optJSONArray("restatement")),
+            passages = parsePassages(root.optJSONArray("passages")),
+        )
+    }
+
+    fun encodeOptions(options: List<String>): String =
+        JSONArray().apply { options.forEach { put(it) } }.toString()
+
+    fun decodeOptions(json: String): List<String> {
+        val arr = JSONArray(json)
+        return (0 until arr.length()).map { arr.getString(it) }
     }
 
     private fun parseItems(arr: JSONArray?): List<YdsBankItem> {

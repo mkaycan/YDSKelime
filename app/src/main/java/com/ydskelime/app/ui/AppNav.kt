@@ -34,7 +34,8 @@ object Routes {
     const val REVIEW_HUB = "reviewHub"
     const val REVIEW = "review/{tab}"
     const val EXAMS_HUB = "examsHub"
-    const val YDS_EXAM = "ydsExam/{size}"
+    const val YDS_EXAM = "ydsExam/{size}?recycle={recycle}&replay={replay}"
+    const val YDS_REVIEW = "ydsReview/{examId}"
     const val BY_TYPE = "byType"
     const val WORD = "word/{id}"
     const val GENERAL = "general"
@@ -55,7 +56,9 @@ object Routes {
         group: Int? = null,
     ) = "session/${kind.name}?limit=${limit ?: -1}&study=${study ?: -1L}&type=${type?.code.orEmpty()}&group=${group ?: -1}"
     fun review(tab: ReviewTab) = "review/${tab.name}"
-    fun ydsExam(size: YdsExamSize) = "ydsExam/${size.name}"
+    fun ydsExam(size: YdsExamSize, recycle: Boolean = false, replayExamId: Long? = null) =
+        "ydsExam/${size.name}?recycle=$recycle&replay=${replayExamId ?: -1L}"
+    fun ydsReview(examId: Long) = "ydsReview/$examId"
     fun word(id: Int) = "word/$id"
     fun wordForm(id: Int? = null) = "wordForm?id=${id ?: -1}"
 }
@@ -150,7 +153,9 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
             ExamsHubScreen(
                 repo = repo,
                 onBack = goBack,
-                onStartYdsExam = { nav.navigate(Routes.ydsExam(it)) },
+                onStartYdsExam = { size, recycle -> nav.navigate(Routes.ydsExam(size, recycle = recycle)) },
+                onReviewYdsExam = { id -> nav.navigate(Routes.ydsReview(id)) },
+                onReplayYdsExam = { id -> nav.navigate(Routes.ydsExam(YdsExamSize.MINI, replayExamId = id)) },
                 onTypingExam = { nav.navigate(Routes.TYPING) },
                 onRetakeGroup = { start(QuizKind.STUDY_RETAKE, group = it) },
                 onRetakeUserStudy = { start(QuizKind.STUDY_RETAKE, study = it) },
@@ -158,13 +163,47 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
         }
         composable(
             Routes.YDS_EXAM,
-            arguments = listOf(navArgument("size") { type = NavType.StringType }),
+            arguments = listOf(
+                navArgument("size") { type = NavType.StringType },
+                navArgument("recycle") { type = NavType.BoolType; defaultValue = false },
+                navArgument("replay") { type = NavType.LongType; defaultValue = -1L },
+            ),
         ) { entry ->
             val size = YdsExamSize.fromName(entry.arguments?.getString("size"))
+            val recycle = entry.arguments?.getBoolean("recycle") ?: false
+            val replay = entry.arguments?.getLong("replay")?.takeIf { it > 0L }
             val vm: YdsExamViewModel = viewModel(
-                factory = viewModelFactory { initializer { YdsExamViewModel(repo, size) } },
+                factory = viewModelFactory { initializer { YdsExamViewModel(repo, size, recycle, replay) } },
             )
-            YdsExamScreen(vm, onDone = goBack, onOpenCard = openCard)
+            YdsExamScreen(
+                vm = vm,
+                onDone = goBack,
+                onReviewExam = { id ->
+                    nav.navigate(Routes.ydsReview(id)) {
+                        popUpTo(Routes.EXAMS_HUB)
+                    }
+                },
+                onOpenCard = openCard,
+            )
+        }
+        composable(
+            Routes.YDS_REVIEW,
+            arguments = listOf(navArgument("examId") { type = NavType.LongType }),
+        ) { entry ->
+            val examId = entry.arguments?.getLong("examId") ?: -1L
+            val vm: YdsExamReviewViewModel = viewModel(
+                factory = viewModelFactory { initializer { YdsExamReviewViewModel(repo, examId) } },
+            )
+            YdsExamReviewScreen(
+                vm = vm,
+                onBack = goBack,
+                onReplay = { id ->
+                    nav.navigate(Routes.ydsExam(YdsExamSize.MINI, replayExamId = id)) {
+                        popUpTo(Routes.EXAMS_HUB)
+                    }
+                },
+                onOpenCard = openCard,
+            )
         }
         composable(Routes.BY_TYPE) {
             WordTypeStudyScreen(

@@ -16,8 +16,13 @@ import com.ydskelime.app.domain.StudyRules
 import com.ydskelime.app.domain.Word
 import com.ydskelime.app.domain.WordKeys
 import com.ydskelime.app.domain.WordType
+import com.ydskelime.app.domain.YdsAnswer
 import com.ydskelime.app.domain.YdsBank
 import com.ydskelime.app.domain.YdsExamGenerator
+import com.ydskelime.app.domain.YdsExamSize
+import com.ydskelime.app.domain.YdsItemUsage
+import com.ydskelime.app.domain.YdsQuestion
+import com.ydskelime.app.domain.YdsSection
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -67,6 +72,12 @@ sealed interface SaveResult {
     data object MissingFields : SaveResult
 }
 
+/** Room'dan okunan tam geçmiş YDS deneme sınavı kaydı (özet + tüm sorular ve kullanıcı cevapları). */
+data class YdsExamRecord(
+    val exam: YdsExamEntity,
+    val answers: List<YdsAnswer>,
+)
+
 class Repository(
     private val context: Context,
     private val db: AppDatabase,
@@ -78,13 +89,13 @@ class Repository(
     private val words = db.words()
     private val state = db.state()
     private val studies = db.userStudies()
+    private val ydsExams = db.ydsExams()
     private val initLock = Mutex()
     @Volatile private var initialized = false
     @Volatile private var poolCache: List<Word>? = null
     @Volatile private var ydsBankCache: YdsBank? = null
     private val day = MutableStateFlow(today())
     private val memoryRecentExam = MutableStateFlow<Set<Int>>(emptySet())
-    private val memoryRecentYds = MutableStateFlow<Set<String>>(emptySet())
 
     /**
      * İlk açılışta words.json'u Room'a aktarır; uygulama güncellendiyse yeni içeriği mevcut
@@ -257,38 +268,115 @@ class Repository(
         studies.doneWords(studyId).map { it.toDomain() }
     }
 
-    /** Çevrimdışı 5 şıklı YDS soru bankası; bir kez IO üzerinde okunup önbelleğe alınır. */
+    /** Çevrimdışı bağımsız 5 şıklı YDS soru bankası; bir kez IO üzerinde okunup önbelleğe alınır. */
     suspend fun ydsBank(): YdsBank = ydsBankCache ?: withContext(Dispatchers.IO) {
         ydsBankCache ?: YdsExamImporter.parse(YdsExamImporter.readAsset(context)).also { ydsBankCache = it }
     }
 
-    suspend fun recentYdsItemIds(): Set<String> =
-        settings?.recentYdsItems?.first() ?: memoryRecentYds.value
+    /** Geçmiş YDS deneme sınavları (en yeniden eskiye). */
+    fun ydsExamsFlow(): Flow<List<YdsExamEntity>> = ydsExams.examsFlow()
 
-    suspend fun recordYdsItems(askedIds: Collection<String>, allIds: Collection<String>) {
-        val next = YdsExamGenerator.nextRecentBankIds(recentYdsItemIds(), askedIds, allIds)
-        if (settings != null) settings.setRecentYdsItems(next) else memoryRecentYds.value = next
+    /** Her bağımsız banka öğesinin geçmiş denemelerde görülme istatistiği (akış). */
+    fun ydsUsageFlow(): Flow<Map<String, YdsItemUsage>> =
+        ydsExams.usageStatsFlow().map { rows ->
+            rows.associate { it.bankGroupId to YdsItemUsage(it.bankGroupId, it.seenCount, it.lastAskedAt) }
+        }.flowOn(Dispatchers.IO)
+
+    /** Her bağımsız banka öğesinin geçmiş denemelerde görülme istatistiği (IO üzerinde). */
+    suspend fun ydsUsageMap(): Map<String, YdsItemUsage> = withContext(Dispatchers.IO) {
+        ydsExams.usageStats().associate { it.bankGroupId to YdsItemUsage(it.bankGroupId, it.seenCount, it.lastAskedAt) }
     }
 
-    /** 5 şıklı YDS deneme sınavı sonucunu kaydeder; çalışma kilit sayaçlarını değiştirmez. */
-    suspend fun recordYdsExamResult(correct: Int, wrong: Int, wrongWordIds: List<Int>) {
+    /** Kayıtlı bir YDS deneme sınavını tüm soruları ve kullanıcı cevaplarıyla birlikte IO üzerinde okur. */
+    suspend fun ydsExamRecord(examId: Long): YdsExamRecord? = withContext(Dispatchers.IO) {
+        val exam = ydsExams.examById(examId) ?: return@withContext null
+        val rows = ydsExams.questionsOf(examId)
+        val answers = rows.map { row ->
+            val q = YdsQuestion(
+                id = row.itemId,
+                section = YdsSection.fromName(row.section),
+                prompt = row.prompt,
+                options = YdsExamImporter.decodeOptions(row.optionsJson),
+                correctIndex = row.correctIndex,
+                explanation = row.explanation,
+                passageTitle = row.passageTitle,
+                passageText = row.passageText,
+                wordId = row.wordId,
+                bankGroupId = row.bankGroupId,
+            )
+            YdsAnswer(q, row.selectedIndex)
+        }
+        YdsExamRecord(exam, answers)
+    }
+
+    /**
+     * Tamamlanan (veya kaydedilen) YDS deneme sınavını tüm soru ve kullanıcı cevaplarıyla birlikte
+     * tek transaction içinde Room'a kaydeder; yeni çalışma kilit sayaçlarını değiştirmez.
+     */
+    suspend fun saveYdsExam(
+        size: YdsExamSize,
+        answers: List<YdsAnswer>,
+        sourceExamId: Long? = null,
+        createdAt: Long = System.currentTimeMillis(),
+    ): Long = withContext(Dispatchers.IO) {
+        val total = answers.size
+        val correct = answers.count { it.correct }
+        val wrong = answers.count { it.isWrong }
+        val blank = answers.count { it.isBlank }
+        val scorePct = YdsExamGenerator.scorePercent(correct, total)
+        val wrongWordIds = answers.filter { it.isWrong }.mapNotNull { it.question.wordId }.distinct()
+
         db.withTransaction {
+            val examId = ydsExams.insertExam(
+                YdsExamEntity(
+                    createdAt = createdAt,
+                    sizeName = size.name,
+                    totalQuestions = total,
+                    correctCount = correct,
+                    wrongCount = wrong,
+                    blankCount = blank,
+                    scorePercent = scorePct,
+                    sourceExamId = sourceExamId,
+                )
+            )
+            val questionRows = answers.mapIndexed { idx, ans ->
+                val q = ans.question
+                YdsExamQuestionEntity(
+                    examId = examId,
+                    position = idx,
+                    itemId = q.id,
+                    bankGroupId = q.bankGroupId,
+                    section = q.section.name,
+                    prompt = q.prompt,
+                    optionsJson = YdsExamImporter.encodeOptions(q.options),
+                    correctIndex = q.correctIndex,
+                    selectedIndex = ans.selectedIndex,
+                    explanation = q.explanation,
+                    passageTitle = q.passageTitle,
+                    passageText = q.passageText,
+                    wordId = q.wordId,
+                    askedAt = createdAt,
+                )
+            }
+            ydsExams.insertQuestions(questionRows)
+            val answeredCount = correct + wrong
             val st = state.get() ?: AppStateEntity()
             state.put(
                 st.copy(
-                    totalAnswered = st.totalAnswered + correct + wrong,
+                    totalAnswered = st.totalAnswered + answeredCount,
                     totalCorrect = st.totalCorrect + correct,
                 )
             )
             db.results().insert(
                 QuizResultEntity(
                     kind = "YDS_MOCK_EXAM",
-                    finishedAt = System.currentTimeMillis(),
+                    finishedAt = createdAt,
                     correct = correct,
                     wrong = wrong,
-                    wrongWordIds = wrongWordIds.distinct().joinToString(","),
+                    wrongWordIds = wrongWordIds.joinToString(","),
                 )
             )
+            examId
         }
     }
 
@@ -373,6 +461,8 @@ class Repository(
             val mine = if (deleteUserWords) words.all().filter { it.isUser } else emptyList()
             words.clearProgress()
             db.results().deleteAll()
+            ydsExams.deleteAllQuestions()
+            ydsExams.deleteAllExams()
             studies.clearDone()
             if (deleteUserWords) {
                 words.deleteAllUserWords()
@@ -386,7 +476,6 @@ class Repository(
         }
         images.forEach { deleteImage(it) }
         memoryRecentExam.value = emptySet()
-        memoryRecentYds.value = emptySet()
         poolCache = null
     }
 

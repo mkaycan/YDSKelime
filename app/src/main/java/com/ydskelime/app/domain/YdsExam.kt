@@ -1,6 +1,5 @@
 package com.ydskelime.app.domain
 
-import kotlin.math.abs
 import kotlin.random.Random
 
 /** YDS formatındaki 5 şıklı deneme sınavı soru bölümleri. */
@@ -10,6 +9,11 @@ enum class YdsSection(val label: String, val shortLabel: String) {
     TRANSLATION("Çeviri", "Çeviri"),
     RESTATEMENT("En Yakın Anlamlı Cümle", "Yakın Anlam"),
     PASSAGE("Paragraf Anlama", "Paragraf");
+
+    companion object {
+        fun fromName(name: String?): YdsSection =
+            entries.firstOrNull { it.name == name } ?: CLOZE
+    }
 }
 
 /** Deneme sınavı uzunluk seçenekleri. */
@@ -26,7 +30,7 @@ enum class YdsExamSize(val label: String, val subtitle: String, val perSection: 
     }
 }
 
-/** assets/yds_exam.json dosyasındaki tek bir 5 şıklı soru kaydı. */
+/** assets/yds_exam.json dosyasındaki tek bir bağımsız 5 şıklı soru kaydı. */
 data class YdsBankItem(
     val id: String,
     val prompt: String,
@@ -36,7 +40,7 @@ data class YdsBankItem(
     val wordIds: List<Int> = emptyList(),
 )
 
-/** assets/yds_exam.json dosyasındaki paragraf ve buna bağlı 3+ soru. */
+/** assets/yds_exam.json dosyasındaki bağımsız paragraf ve buna bağlı 3+ soru. */
 data class YdsPassage(
     val id: String,
     val title: String,
@@ -45,18 +49,48 @@ data class YdsPassage(
     val questions: List<YdsBankItem>,
 )
 
-/** Çevrimdışı YDS soru bankası. */
+/**
+ * Çevrimdışı bağımsız YDS soru bankası.
+ * Tüm 5 bölümdeki cümleler çalışma kartlarındaki / quizlerdeki örnek cümlelerden bağımsızdır.
+ */
 data class YdsBank(
+    val cloze: List<YdsBankItem> = emptyList(),
     val prepConj: List<YdsBankItem> = emptyList(),
+    val translation: List<YdsBankItem> = emptyList(),
     val restatement: List<YdsBankItem> = emptyList(),
     val passages: List<YdsPassage> = emptyList(),
 ) {
+    val totalQuestionCount: Int
+        get() = cloze.size + prepConj.size + translation.size + restatement.size + passages.sumOf { it.questions.size }
+
     fun allBankIds(): Set<String> = buildSet {
+        cloze.forEach { add(it.id) }
         prepConj.forEach { add(it.id) }
+        translation.forEach { add(it.id) }
         restatement.forEach { add(it.id) }
         passages.forEach { add(it.id) }
     }
 }
+
+/** Bir bağımsız banka öğesinin (soru veya paragraf) geçmiş denemelerdeki kullanım istatistiği. */
+data class YdsItemUsage(
+    val bankGroupId: String,
+    val seenCount: Int,
+    val lastAskedAt: Long,
+)
+
+/** Seçilen deneme boyutu için görülmemiş (yeni) bağımsız soru durumu. */
+data class YdsAvailability(
+    val totalQuestions: Int,
+    val freshQuestions: Int,
+    val freshCloze: Int,
+    val freshPrepConj: Int,
+    val freshTranslation: Int,
+    val freshRestatement: Int,
+    val freshPassages: Int,
+    val hasEnoughFresh: Boolean,
+    val completelyExhausted: Boolean,
+)
 
 /** Deneme sınavındaki tek bir 5 şıklı (A-E) soru. */
 data class YdsQuestion(
@@ -69,8 +103,8 @@ data class YdsQuestion(
     val passageTitle: String? = null,
     val passageText: String? = null,
     val wordId: Int? = null,
-    /** Bankadan gelen öğenin kimliği (ardışık denemelerde tekrar önleme için). */
-    val bankItemId: String? = null,
+    /** Bankadaki tekrar takibi anahtarı (paragraf soruları için paragraf kimliği, diğerleri için soru kimliği). */
+    val bankGroupId: String = id,
 ) {
     init {
         require(options.size == 5) { "YDS sorusu tam 5 şık içermelidir: $id" }
@@ -78,291 +112,187 @@ data class YdsQuestion(
     }
 }
 
-/** Kullanıcının bir YDS deneme sorusuna verdiği cevap. */
+/** Kullanıcının bir YDS deneme sorusuna verdiği cevap ([BLANK_OPTION] = boş bırakıldı). */
 data class YdsAnswer(
     val question: YdsQuestion,
     val selectedIndex: Int,
 ) {
-    val correct: Boolean get() = selectedIndex == question.correctIndex
+    val isBlank: Boolean get() = selectedIndex == BLANK_OPTION
+    val correct: Boolean get() = !isBlank && selectedIndex == question.correctIndex
+    val isWrong: Boolean get() = !isBlank && selectedIndex != question.correctIndex
+
+    companion object {
+        const val BLANK_OPTION = -1
+    }
 }
 
+/** Yeni deneme üretiminin sonucu: sorular ve tekrar döngüsü gerekip gerekmediği. */
+data class YdsGeneratedExam(
+    val questions: List<YdsQuestion>,
+    val usedRecycledItems: Boolean,
+    val freshUsedCount: Int,
+)
+
 /**
- * Çevrimdışı 5 şıklı (A-E) YDS deneme sınavı üretici.
+ * Bağımsız 5 şıklı (A-E) çevrimdışı YDS deneme sınavı üreticisi.
  *
- * - Yalnızca kullanıcının çalıştığı kelimeleri temel alır; bankadaki soruları da çalışılan
- *   kelimelerle örtüşmesine göre önceliklendirir.
- * - Çeldirici üretiminde mevcut hızlı [QuizGenerator] motorunu yeniden kullanır; tam havuz
- *   sıralaması yapmaz.
- * - Arka arkaya çözülen denemelerde aynı soru/paragrafın hemen tekrar gelmesini önler.
+ * - 5 bölümün tamamını (Boşluk, Edat/Bağlaç, Çeviri, Yakın Anlam, Paragraf) çalışma kartı/quiz
+ *   cümlelerinden tamamen bağımsız olan [YdsBank] içinden seçer.
+ * - Her yeni denemede önce daha önce hiç sorulmamış (`seenCount == 0`) öğeleri seçer; kendi içinde
+ *   kullanıcının çalıştığı kelimelerle (`studiedIds`) örtüşmeye göre öncelik verir.
+ * - Görülmemiş bağımsız sorular tükendiğinde veya seçilen boyut için yetersiz kaldığında
+ *   [availability] bunu net biçimde bildirir; kullanıcı onaylarsa (`allowRecycle = true`) en az
+ *   çözülen ve en eski tarihli sorulardan 5 bölüm dengeli biçimde tamamlanır.
  */
 class YdsExamGenerator(
-    private val pool: List<Word>,
     private val bank: YdsBank,
     private val random: Random = Random.Default,
 ) {
-    private val quizGen = QuizGenerator(pool, random)
-    private val prepConjPool: List<Word> by lazy {
-        pool.filter { it.partOfSpeech == "prep" || it.partOfSpeech == "conj" }
-    }
-    private val sentencePool: List<Word> by lazy {
-        pool.filter { it.exampleEn.isNotBlank() && it.exampleTr.isNotBlank() }
+    fun availability(size: YdsExamSize, usage: Map<String, YdsItemUsage>): YdsAvailability {
+        val fCloze = bank.cloze.count { (usage[it.id]?.seenCount ?: 0) == 0 }
+        val fPrep = bank.prepConj.count { (usage[it.id]?.seenCount ?: 0) == 0 }
+        val fTrans = bank.translation.count { (usage[it.id]?.seenCount ?: 0) == 0 }
+        val fRest = bank.restatement.count { (usage[it.id]?.seenCount ?: 0) == 0 }
+        val fPass = bank.passages.count { (usage[it.id]?.seenCount ?: 0) == 0 }
+        val fPassQs = bank.passages.filter { (usage[it.id]?.seenCount ?: 0) == 0 }.sumOf { it.questions.size }
+        val totalFresh = fCloze + fPrep + fTrans + fRest + fPassQs
+        val enough = fCloze >= size.perSection &&
+            fPrep >= size.perSection &&
+            fTrans >= size.perSection &&
+            fRest >= size.perSection &&
+            fPass >= size.passageCount
+        return YdsAvailability(
+            totalQuestions = bank.totalQuestionCount,
+            freshQuestions = totalFresh,
+            freshCloze = fCloze,
+            freshPrepConj = fPrep,
+            freshTranslation = fTrans,
+            freshRestatement = fRest,
+            freshPassages = fPass,
+            hasEnoughFresh = enough,
+            completelyExhausted = totalFresh == 0,
+        )
     }
 
     fun generate(
-        studiedWords: List<Word>,
+        studiedWordIds: Set<Int>,
         size: YdsExamSize,
-        recentBankIds: Set<String> = emptySet(),
-        recentWordIds: Set<Int> = emptySet(),
-    ): List<YdsQuestion> {
-        val studied = studiedWords.distinctBy { it.id }
-        if (studied.size < MIN_STUDIED_WORDS) return emptyList()
-        val studiedIds = studied.mapTo(HashSet(studied.size)) { it.id }
-        val usedWordIds = HashSet<Int>()
+        usage: Map<String, YdsItemUsage> = emptyMap(),
+        allowRecycle: Boolean = false,
+    ): YdsGeneratedExam {
+        if (studiedWordIds.size < MIN_STUDIED_WORDS) {
+            return YdsGeneratedExam(emptyList(), usedRecycledItems = false, freshUsedCount = 0)
+        }
         val usedQuestionIds = HashSet<String>()
-
         val out = ArrayList<YdsQuestion>(size.approxTotal)
-        out += buildCloze(studied, size.perSection, recentWordIds, usedWordIds, usedQuestionIds)
-        out += buildPrepConj(studied, studiedIds, size.perSection, recentBankIds, recentWordIds, usedWordIds, usedQuestionIds)
-        out += buildTranslation(studied, size.perSection, recentWordIds, usedWordIds, usedQuestionIds)
-        out += buildRestatement(studiedIds, size.perSection, recentBankIds, usedQuestionIds)
-        out += buildPassages(studiedIds, size.passageCount, recentBankIds, usedQuestionIds)
-        return out
-    }
+        var recycled = false
+        var freshUsed = 0
 
-    private fun buildCloze(
-        studied: List<Word>,
-        count: Int,
-        recentWordIds: Set<Int>,
-        usedWordIds: MutableSet<Int>,
-        usedQuestionIds: MutableSet<String>,
-    ): List<YdsQuestion> {
-        val eligible = studied.filter { WordKeys.rangeOf(it.exampleEn, it.answerForm) != null }
-        if (eligible.isEmpty()) return emptyList()
-        val nonFunc = eligible.filter { it.partOfSpeech != "prep" && it.partOfSpeech != "conj" }
-        val ordered = orderWordsPreferringFresh(nonFunc, recentWordIds) +
-            orderWordsPreferringFresh(eligible.filter { it.partOfSpeech == "prep" || it.partOfSpeech == "conj" }, recentWordIds)
-
-        val out = ArrayList<YdsQuestion>(count)
-        for (w in ordered) {
-            if (out.size >= count) break
-            if (!usedWordIds.add(w.id)) continue
-            val q = clozeQuestion(w, YdsSection.CLOZE, pool, "cloze_${w.id}") ?: continue
-            if (usedQuestionIds.add(q.id)) out += q
-        }
-        return out
-    }
-
-    private fun buildPrepConj(
-        studied: List<Word>,
-        studiedIds: Set<Int>,
-        count: Int,
-        recentBankIds: Set<String>,
-        recentWordIds: Set<Int>,
-        usedWordIds: MutableSet<Int>,
-        usedQuestionIds: MutableSet<String>,
-    ): List<YdsQuestion> {
-        val out = ArrayList<YdsQuestion>(count)
-        val studiedPrepConj = studied.filter {
-            (it.partOfSpeech == "prep" || it.partOfSpeech == "conj") &&
-                WordKeys.rangeOf(it.exampleEn, it.answerForm) != null
-        }
-        val candidates = if (prepConjPool.size >= 8) prepConjPool else pool
-        for (w in orderWordsPreferringFresh(studiedPrepConj, recentWordIds)) {
-            if (out.size >= count) break
-            if (!usedWordIds.add(w.id)) continue
-            val q = clozeQuestion(w, YdsSection.PREP_CONJ, candidates, "pcw_${w.id}") ?: continue
-            if (usedQuestionIds.add(q.id)) out += q
-        }
-        if (out.size < count) {
-            val ranked = rankBankItems(bank.prepConj, studiedIds, recentBankIds)
-            for (item in ranked) {
-                if (out.size >= count) break
-                val q = fromBankItem(item, YdsSection.PREP_CONJ, bankItemId = item.id)
-                if (usedQuestionIds.add(q.id)) out += q
+        fun pickFrom(items: List<YdsBankItem>, section: YdsSection, count: Int) {
+            val picked = selectItems(items, studiedWordIds, usage, count, allowRecycle)
+            for ((item, isRecycled) in picked) {
+                val q = fromBankItem(item, section, bankGroupId = item.id)
+                if (usedQuestionIds.add(q.id)) {
+                    out += q
+                    if (isRecycled) recycled = true else freshUsed++
+                }
             }
         }
-        return out
-    }
 
-    private fun buildTranslation(
-        studied: List<Word>,
-        count: Int,
-        recentWordIds: Set<Int>,
-        usedWordIds: MutableSet<Int>,
-        usedQuestionIds: MutableSet<String>,
-    ): List<YdsQuestion> {
-        val eligible = studied.filter { it.exampleEn.isNotBlank() && it.exampleTr.isNotBlank() }
-        if (eligible.isEmpty() || sentencePool.size < 5) return emptyList()
-        val unused = orderWordsPreferringFresh(eligible.filter { it.id !in usedWordIds }, recentWordIds)
-        val reused = orderWordsPreferringFresh(eligible.filter { it.id in usedWordIds }, recentWordIds)
-        val ordered = unused + reused
+        pickFrom(bank.cloze, YdsSection.CLOZE, size.perSection)
+        pickFrom(bank.prepConj, YdsSection.PREP_CONJ, size.perSection)
+        pickFrom(bank.translation, YdsSection.TRANSLATION, size.perSection)
+        pickFrom(bank.restatement, YdsSection.RESTATEMENT, size.perSection)
 
-        val out = ArrayList<YdsQuestion>(count)
-        for ((idx, w) in ordered.withIndex()) {
-            if (out.size >= count) break
-            val enToTr = idx % 2 == 0
-            val q = translationQuestion(w, enToTr) ?: continue
-            if (usedQuestionIds.add(q.id)) {
-                usedWordIds += w.id
-                out += q
-            }
-        }
-        return out
-    }
-
-    private fun buildRestatement(
-        studiedIds: Set<Int>,
-        count: Int,
-        recentBankIds: Set<String>,
-        usedQuestionIds: MutableSet<String>,
-    ): List<YdsQuestion> {
-        val ranked = rankBankItems(bank.restatement, studiedIds, recentBankIds)
-        val out = ArrayList<YdsQuestion>(count)
-        for (item in ranked) {
-            if (out.size >= count) break
-            val q = fromBankItem(item, YdsSection.RESTATEMENT, bankItemId = item.id)
-            if (usedQuestionIds.add(q.id)) out += q
-        }
-        return out
-    }
-
-    private fun buildPassages(
-        studiedIds: Set<Int>,
-        passageCount: Int,
-        recentBankIds: Set<String>,
-        usedQuestionIds: MutableSet<String>,
-    ): List<YdsQuestion> {
-        val ranked = rankPassages(bank.passages, studiedIds, recentBankIds)
-        val out = ArrayList<YdsQuestion>(passageCount * 3)
-        var taken = 0
-        for (pg in ranked) {
-            if (taken >= passageCount) break
-            taken++
+        val pickedPassages = selectPassages(bank.passages, studiedWordIds, usage, size.passageCount, allowRecycle)
+        for ((pg, isRecycled) in pickedPassages) {
             for (item in pg.questions) {
                 val q = fromBankItem(
                     item = item,
                     section = YdsSection.PASSAGE,
                     passageTitle = pg.title,
                     passageText = pg.text,
-                    bankItemId = pg.id,
+                    bankGroupId = pg.id,
+                    fallbackWordId = pg.wordIds.firstOrNull(),
                 )
-                if (usedQuestionIds.add(q.id)) out += q
-            }
-        }
-        return out
-    }
-
-    private fun clozeQuestion(
-        word: Word,
-        section: YdsSection,
-        distractorCandidates: List<Word>,
-        id: String,
-    ): YdsQuestion? {
-        val answer = word.answerForm
-        val distractors = quizGen.pickDistractors(word, QuestionType.FILL_BLANK, count = 4, candidates = distractorCandidates)
-        val wrong = distractors.map { QuizGenerator.matchCase(answer, it.word) }
-        val distinct = buildFiveOptions(answer, wrong) ?: return null
-        val (options, correctIdx) = shuffleOptions(distinct, 0)
-        val explanation = buildString {
-            append("${word.word}: ${QuizGenerator.shortTurkish(word)}.")
-            if (word.usageFunction.isNotBlank() && word.usageReason.isNotBlank()) {
-                append(" (${word.usageFunction}) ${word.usageReason}")
-            } else if (word.exampleTr.isNotBlank()) {
-                append(" Çeviri: ${word.exampleTr}")
-            }
-        }
-        return YdsQuestion(
-            id = id,
-            section = section,
-            prompt = QuizGenerator.blankSentence(word),
-            options = options,
-            correctIndex = correctIdx,
-            explanation = explanation,
-            wordId = word.id,
-        )
-    }
-
-    private fun translationQuestion(word: Word, enToTr: Boolean): YdsQuestion? {
-        val prompt = if (enToTr) {
-            "Aşağıdaki İngilizce cümleye anlamca en yakın Türkçe çeviri hangisidir?\n\n\"${word.exampleEn}\""
-        } else {
-            "Aşağıdaki Türkçe cümleye anlamca en yakın İngilizce çeviri hangisidir?\n\n\"${word.exampleTr}\""
-        }
-        val correct = if (enToTr) word.exampleTr.trim() else word.exampleEn.trim()
-        val distractors = pickSentenceDistractors(word, enToTr, count = 4)
-        val distinct = buildFiveOptions(correct, distractors) ?: return null
-        val (options, correctIdx) = shuffleOptions(distinct, 0)
-        val explanation = "Hedef kelime: ${word.word} (${QuizGenerator.shortTurkish(word)}). " +
-            "Doğru eşleşme: \"${word.exampleEn}\" ↔ \"${word.exampleTr}\""
-        return YdsQuestion(
-            id = if (enToTr) "tr_en2tr_${word.id}" else "tr_tr2en_${word.id}",
-            section = YdsSection.TRANSLATION,
-            prompt = prompt,
-            options = options,
-            correctIndex = correctIdx,
-            explanation = explanation,
-            wordId = word.id,
-        )
-    }
-
-    /**
-     * Çeviri sorusu için uzunluk açısından benzer 4 farklı cümle çeldiricisi seçer.
-     * Tüm havuzu sıralamak yerine sabit boyutlu (16) en yakın uzunluk taraması yapar.
-     */
-    private fun pickSentenceDistractors(target: Word, enToTr: Boolean, count: Int): List<String> {
-        val targetText = if (enToTr) target.exampleTr.trim() else target.exampleEn.trim()
-        val targetLen = targetText.length
-        val seen = HashSet<String>(count * 2 + 2).apply { add(targetText.lowercase()) }
-        val topK = 16
-        val topTexts = arrayOfNulls<String>(topK)
-        val topScores = DoubleArray(topK) { Double.NEGATIVE_INFINITY }
-        var topSize = 0
-        var minIdx = 0
-        var minScore = Double.NEGATIVE_INFINITY
-
-        for (i in sentencePool.indices) {
-            val c = sentencePool[i]
-            if (c.id == target.id) continue
-            val text = (if (enToTr) c.exampleTr else c.exampleEn).trim()
-            if (text.isBlank()) continue
-            val sc = -abs(text.length - targetLen) * 0.5 + random.nextDouble() * 6.0
-            if (topSize < topK) {
-                topTexts[topSize] = text
-                topScores[topSize] = sc
-                topSize++
-                if (topSize == topK) {
-                    minIdx = 0; minScore = topScores[0]
-                    for (j in 1 until topK) if (topScores[j] < minScore) { minScore = topScores[j]; minIdx = j }
+                if (usedQuestionIds.add(q.id)) {
+                    out += q
+                    if (isRecycled) recycled = true else freshUsed++
                 }
-            } else if (sc > minScore) {
-                topTexts[minIdx] = text
-                topScores[minIdx] = sc
-                minIdx = 0; minScore = topScores[0]
-                for (j in 1 until topK) if (topScores[j] < minScore) { minScore = topScores[j]; minIdx = j }
             }
         }
-        for (i in topSize - 1 downTo 1) {
-            val j = random.nextInt(i + 1)
-            val tmp = topTexts[i]; topTexts[i] = topTexts[j]; topTexts[j] = tmp
+        return YdsGeneratedExam(out, usedRecycledItems = recycled, freshUsedCount = freshUsed)
+    }
+
+    /** Kayıtlı bir sınavın sorularını şık sıralarını tazeleyerek yeniden çözüme hazırlar. */
+    fun prepareReplay(savedQuestions: List<YdsQuestion>): List<YdsQuestion> =
+        savedQuestions.map { q ->
+            val (shuffled, newCorrect) = shuffleOptions(q.options, q.correctIndex)
+            q.copy(options = shuffled, correctIndex = newCorrect)
         }
-        val out = ArrayList<String>(count)
-        for (i in 0 until topSize) {
-            val t = topTexts[i] ?: continue
-            if (seen.add(t.lowercase())) {
-                out += t
-                if (out.size == count) return out
+
+    private fun selectItems(
+        items: List<YdsBankItem>,
+        studiedIds: Set<Int>,
+        usage: Map<String, YdsItemUsage>,
+        count: Int,
+        allowRecycle: Boolean,
+    ): List<Pair<YdsBankItem, Boolean>> {
+        val fresh = items.filter { (usage[it.id]?.seenCount ?: 0) == 0 }
+            .shuffled(random)
+            .sortedByDescending { it.wordIds.count { id -> id in studiedIds } }
+
+        val result = ArrayList<Pair<YdsBankItem, Boolean>>(count)
+        for (it in fresh) {
+            if (result.size >= count) break
+            result += it to false
+        }
+        if (result.size < count && allowRecycle) {
+            val recycled = items.filter { (usage[it.id]?.seenCount ?: 0) > 0 }
+                .shuffled(random)
+                .sortedWith(
+                    compareBy<YdsBankItem> { usage[it.id]?.seenCount ?: 0 }
+                        .thenBy { usage[it.id]?.lastAskedAt ?: 0L }
+                        .thenByDescending { it.wordIds.count { id -> id in studiedIds } },
+                )
+            for (it in recycled) {
+                if (result.size >= count) break
+                result += it to true
             }
         }
-        for (i in sentencePool.indices) {
-            val c = sentencePool[i]
-            if (c.id == target.id) continue
-            val t = (if (enToTr) c.exampleTr else c.exampleEn).trim()
-            if (t.isNotBlank() && seen.add(t.lowercase())) {
-                out += t
-                if (out.size == count) break
+        return result
+    }
+
+    private fun selectPassages(
+        passages: List<YdsPassage>,
+        studiedIds: Set<Int>,
+        usage: Map<String, YdsItemUsage>,
+        count: Int,
+        allowRecycle: Boolean,
+    ): List<Pair<YdsPassage, Boolean>> {
+        val fresh = passages.filter { (usage[it.id]?.seenCount ?: 0) == 0 }
+            .shuffled(random)
+            .sortedByDescending { it.wordIds.count { id -> id in studiedIds } }
+
+        val result = ArrayList<Pair<YdsPassage, Boolean>>(count)
+        for (pg in fresh) {
+            if (result.size >= count) break
+            result += pg to false
+        }
+        if (result.size < count && allowRecycle) {
+            val recycled = passages.filter { (usage[it.id]?.seenCount ?: 0) > 0 }
+                .shuffled(random)
+                .sortedWith(
+                    compareBy<YdsPassage> { usage[it.id]?.seenCount ?: 0 }
+                        .thenBy { usage[it.id]?.lastAskedAt ?: 0L }
+                        .thenByDescending { it.wordIds.count { id -> id in studiedIds } },
+                )
+            for (pg in recycled) {
+                if (result.size >= count) break
+                result += pg to true
             }
         }
-        return out
+        return result
     }
 
     private fun fromBankItem(
@@ -370,7 +300,8 @@ class YdsExamGenerator(
         section: YdsSection,
         passageTitle: String? = null,
         passageText: String? = null,
-        bankItemId: String? = null,
+        bankGroupId: String = item.id,
+        fallbackWordId: Int? = null,
     ): YdsQuestion {
         val (shuffled, newCorrect) = shuffleOptions(item.options, item.correctIndex)
         return YdsQuestion(
@@ -382,26 +313,9 @@ class YdsExamGenerator(
             explanation = item.explanation,
             passageTitle = passageTitle,
             passageText = passageText,
-            wordId = item.wordIds.firstOrNull(),
-            bankItemId = bankItemId,
+            wordId = item.wordIds.firstOrNull() ?: fallbackWordId,
+            bankGroupId = bankGroupId,
         )
-    }
-
-    private fun buildFiveOptions(correct: String, distractors: List<String>): List<String>? {
-        val out = ArrayList<String>(5)
-        val seen = HashSet<String>(6)
-        val c = correct.trim()
-        if (c.isEmpty()) return null
-        seen += c.lowercase()
-        out += c
-        for (d in distractors) {
-            val clean = d.trim()
-            if (clean.isNotEmpty() && seen.add(clean.lowercase())) {
-                out += clean
-                if (out.size == 5) break
-            }
-        }
-        return out.takeIf { it.size == 5 }
     }
 
     private fun shuffleOptions(options: List<String>, correctIndex: Int): Pair<List<String>, Int> {
@@ -410,52 +324,13 @@ class YdsExamGenerator(
         return indexed.map { it.second } to newCorrect
     }
 
-    private fun orderWordsPreferringFresh(words: List<Word>, recentWordIds: Set<Int>): List<Word> {
-        val (fresh, seen) = words.partition { it.id !in recentWordIds }
-        return fresh.shuffled(random) + seen.shuffled(random)
-    }
-
-    private fun rankBankItems(
-        items: List<YdsBankItem>,
-        studiedIds: Set<Int>,
-        recentBankIds: Set<String>,
-    ): List<YdsBankItem> {
-        val (fresh, seen) = items.partition { it.id !in recentBankIds }
-        fun List<YdsBankItem>.byOverlap(): List<YdsBankItem> =
-            this.shuffled(random).sortedByDescending { it.wordIds.count { id -> id in studiedIds } }
-        return fresh.byOverlap() + seen.byOverlap()
-    }
-
-    private fun rankPassages(
-        passages: List<YdsPassage>,
-        studiedIds: Set<Int>,
-        recentBankIds: Set<String>,
-    ): List<YdsPassage> {
-        val (fresh, seen) = passages.partition { it.id !in recentBankIds }
-        fun List<YdsPassage>.byOverlap(): List<YdsPassage> =
-            this.shuffled(random).sortedByDescending { it.wordIds.count { id -> id in studiedIds } }
-        return fresh.byOverlap() + seen.byOverlap()
-    }
-
     companion object {
         /** YDS Deneme Sınavı açılması için gereken en az çalışılmış kelime sayısı. */
         const val MIN_STUDIED_WORDS = 5
         val OPTION_LETTERS = listOf("A", "B", "C", "D", "E")
 
-        /**
-         * Ardışık YDS denemelerinde aynı banka sorularının/paragraflarının tekrarını önler.
-         * Tüm banka kimlikleri tüketildiğinde yalnızca son denemedekileri tutarak döngüyü sıfırlar.
-         */
-        fun nextRecentBankIds(
-            previous: Set<String>,
-            askedIds: Collection<String>,
-            allBankIds: Collection<String>,
-        ): Set<String> {
-            val all = allBankIds.toSet()
-            if (all.isEmpty()) return emptySet()
-            val asked = askedIds.filterTo(HashSet()) { it in all }
-            val merged = (previous intersect all) + asked
-            return if (merged.size >= all.size) asked else merged
-        }
+        /** YDS puan/yüzde hesaplaması (doğru / toplam). */
+        fun scorePercent(correct: Int, total: Int): Int =
+            if (total <= 0) 0 else (correct * 100) / total
     }
 }

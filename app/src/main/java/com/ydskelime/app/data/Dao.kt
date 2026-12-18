@@ -211,3 +211,40 @@ interface ResultDao {
     @Query("SELECT COUNT(*) FROM quiz_results")
     fun countFlow(): Flow<Int>
 }
+
+@Dao
+interface YdsExamDao {
+    @Insert
+    suspend fun insertExam(exam: YdsExamEntity): Long
+
+    @Insert
+    suspend fun insertQuestions(questions: List<YdsExamQuestionEntity>)
+
+    @Query("SELECT * FROM yds_exams ORDER BY createdAt DESC, id DESC")
+    fun examsFlow(): Flow<List<YdsExamEntity>>
+
+    @Query("SELECT * FROM yds_exams WHERE id = :examId")
+    suspend fun examById(examId: Long): YdsExamEntity?
+
+    @Query("SELECT * FROM yds_exam_questions WHERE examId = :examId ORDER BY position")
+    suspend fun questionsOf(examId: Long): List<YdsExamQuestionEntity>
+
+    /** Paragraf soruları aynı sınavda 3 satır olduğu için DISTINCT examId ile sınav bazlı görülme sayılır. */
+    @Query(
+        "SELECT bankGroupId, COUNT(DISTINCT examId) AS seenCount, MAX(askedAt) AS lastAskedAt " +
+            "FROM yds_exam_questions GROUP BY bankGroupId"
+    )
+    suspend fun usageStats(): List<YdsUsageRow>
+
+    @Query(
+        "SELECT bankGroupId, COUNT(DISTINCT examId) AS seenCount, MAX(askedAt) AS lastAskedAt " +
+            "FROM yds_exam_questions GROUP BY bankGroupId"
+    )
+    fun usageStatsFlow(): Flow<List<YdsUsageRow>>
+
+    @Query("DELETE FROM yds_exam_questions")
+    suspend fun deleteAllQuestions()
+
+    @Query("DELETE FROM yds_exams")
+    suspend fun deleteAllExams()
+}
