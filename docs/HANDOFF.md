@@ -4,22 +4,29 @@
 
 ## 1. Güncel Sürüm ve Ortam Özeti
 - **Son güncelleme:** 18.12.2026
-- **Uygulama sürümü:** `4.2.2` (`versionCode 11`)
+- **Uygulama sürümü:** `4.3` (`versionCode 12`)
 - **Room veritabanı sürümü:** `5` (`app/schemas/com.ydskelime.app.data.AppDatabase/5.json` — `MIGRATION_1_2`, `MIGRATION_2_3`, `MIGRATION_3_4`, `MIGRATION_4_5`)
-- **İçerik sürümü (`WordImporter.CONTENT_VERSION`):** `6`
-- **Kelime havuzu:** 2.760 kelime (7 sözcük türü; `needs_review: 0`; 71 edat/bağlaç kullanım ve tercih gerekçesi kaydı)
-- **Git / GitHub durumu:** `https://github.com/mkaycan/YDSKelime` (`main` dalı)
+- **İçerik sürümü (`WordImporter.CONTENT_VERSION`):** `6` (ek çevrimdışı deneme bankası: `assets/yds_exam.json`)
+- **Kelime havuzu:** 2.760 kelime (7 sözcük türü; `needs_review: 0`; 71 edat/bağlaç kullanım ve tercih gerekçesi kaydı) + çevrimdışı 5 şıklı YDS bankası (15 edat/bağlaç, 25 yakın anlamlı cümle, 10 akademik paragraf / 30 anlama sorusu)
+- **Git / GitHub durumu:** `https://github.com/mkaycan/YDSKelime` (`main` dalı; yerel commit'ler push onayı bekliyor)
 - **Son debug APK:** `D:\Mustafa Kemal AYCAN\YDSKelime\app\build\outputs\apk\debug\app-debug.apk`
 - **İmza anahtarı:** `C:\Users\pc\.android\debug.keystore` (telefondaki v4.1+ kurulumla uyumlu; sonraki APK'lar kaldırmadan üstüne güncellenir)
 
 ## 2. Doğrulama ve Test Durumu
-- **`.\gradlew.bat testDebugUnitTest lintDebug assembleDebug`:** Geçti (**113/113** Android birim/geçiş/UI testi, `lintDebug` temiz)
+- **`.\gradlew.bat testDebugUnitTest lintDebug assembleDebug`:** Geçti (**120/120** Android birim/geçiş/UI testi, `lintDebug` temiz)
 - **`python tools/test_merge.py`:** Geçti (**2/2**)
-- **`python tools/test_content.py`:** Geçti (**12/12**)
-- **Emülatör doğrulaması:** `v4.2.2` (`versionCode 11`) üzerinde `Yeni Çalışma → Kart 1..10 → Quize Başla` geçişi canlı doğrulandı (sıfır bekleme, sıfır GC/frame atlaması).
-- **Gerçek cihaz doğrulaması:** v4.1 gerçek telefonda doğrulandı; v4.2.2 üstüne güncelleme test edilmeyi bekliyor.
+- **`python tools/test_content.py`:** Geçti (**14/14**)
+- **Emülatör doğrulaması:** `v4.2.2` (`versionCode 11`) üzerinde çalışma → quiz geçişi canlı doğrulandı; `v4.3` (`versionCode 12`) ekran görüntüleri Robolectric UI testleriyle doğrulandı (`41_sinavlar.png`, `42_yds_deneme.png`, `43_interlineer_acik.png`, `44_interlineer_koyu.png`).
+- **Gerçek cihaz doğrulaması:** v4.1 gerçek telefonda doğrulandı; v4.3 üstüne güncelleme test edilmeyi bekliyor.
 
 ## 3. Son Oturumda Yapılan Değişiklikler
+- **v4.3 (`versionCode 12`, Room v5 değişmedi, `CONTENT_VERSION 6` + `assets/yds_exam.json`):**
+  - **Yeni "Sınavlar" Bölümü (`ExamsHubScreen`):** Ana ekrandaki "Yazma Sınavı" karesi **"Sınavlar"** olarak güncellendi; Yazma Sınavı bu merkezin altına taşındı.
+  - **5 Şıklı Çevrimdışı YDS Deneme Sınavı (`YdsExam.kt`, `YdsExamImporter.kt`, `YdsExamScreen.kt`, `data/yds_exam_bank.json`, `tools/yds_exam.py`):** Çalışılan kelimelerden (en az 5 kelime çalışıldıysa; aksi hâlde pasif olup nedeni ekranda yazar) 5 şıklı (A–E) ve 5 bölümlü (Cümlede Boşluk Doldurma, Edat/Bağlaç, EN↔TR Çeviri, En Yakın Anlamlı Cümle, Paragraf Anlama) deneme sınavı eklendi (Mini 15 / Orta 26 / Tam 41 soru; ardışık denemelerde DataStore `recent_yds_items` ile tekrarsız döngü).
+  - **Tamamlanan Çalışma Sınavlarını Tekrar Çözme (`QuizKind.STUDY_RETAKE`):** Tamamlanmış hazır çalışma grupları (`completedGroupsFlow`) ve "Benim Çalışmam" sayfaları Sınavlar ekranında listelenip yeni çalışma kilit/grup sayaçlarını bozmadan tekrar çözülebilir.
+  - **Kutucuklu İnterlineer Kelime Kartı (`WordCard.kt`):** `"Satır Altı Bire Bir Dizilim (İnterlineer)"` başlığı altında `remember` önbellekli, hafif yuvarlatılmış iki satırlı kutucuklar (`FlowRow`) ve hem aydınlık hem karanlık temada mavi vurgulu hedef kelime kutusu eklendi.
+  - **Donma Önleme ve Performans:** Tüm Room/JSON/soru üretimi işlemleri `Dispatchers.IO` / `Dispatchers.Default` üzerinde yürür; `LazyColumn` listelerinde benzersiz `key`, `FlowRow` içinde gölgesiz hafif kutular ve yükleniyor göstergesi (`CircularProgressIndicator`) kullanılır.
+  - **Testler:** `YdsExamTest` (4 test), `StudySizeTest` (`STUDY_RETAKE` testi), `ScreensTest` (Sınavlar + 5 şıklı YDS + kutucuklu interlineer açık/koyu tema) ve `test_content.py` (YDS banka doğrulama testleri) eklendi.
 - **v4.2.2 (`versionCode 11`, Room v5 değişmedi, `CONTENT_VERSION 6` değişmedi):**
   - Çalışma kartlarından quize geçerken yaşanan donma/takılma kökten giderildi:
     - `QuizGenerator` içinde `Regex` derlemeleri kaldırıldı (tek geçişli `meanings()`), 2.760 adayın tam sıralaması yerine tek geçişli Top-12 seçimi (`pickDistractors`) ve üst veri önbelleği eklendi.
@@ -43,7 +50,7 @@
 
 ## 5. Bir Sonraki Oturumda Yapılacak İlk Adım
 - [ ] `D:\Mustafa Kemal AYCAN\YDSKelime` klasörünü aç, `docs/ARCHITECTURE.md` ve `docs/HANDOFF.md` dosyalarını oku, `git status` kontrol et.
-- [ ] v4.2 (`versionCode 9`) APK'sını gerçek telefondaki v4.1 üzerine kurup `MIGRATION_4_5` geçişini, edat/bağlaç kullanım kutularını, hatırlatma bildirimlerini ve TTS davranışını doğrula.
+- [ ] `v4.3` (`versionCode 12`) APK'sını gerçek telefonda veya emülatörde deneyip onay sonrası `git push origin main` yap (v4.2.2 + v4.3 yerel commit'leri birlikte gönderilir).
 - [ ] Kullanıcıdan gelecek yeni geliştirme isteğini plana döküp uygula.
 
 ---

@@ -1,6 +1,6 @@
 # YDS Kelime: hazır promptlar
 
-Son güncelleme: 16.12.2026, uygulama sürümü 4.2.
+Son güncelleme: 18.12.2026, uygulama sürümü 4.3.
 
 İki prompt var. Hangisini kullanacağın amacına bağlı:
 
@@ -58,7 +58,7 @@ Her kelimenin alanları:
 
 ## 5. Kelime kartı
 - Çevrilen kart. Ön yüz: emoji, kelime, hoparlör, Türkçe okunuş, sözcük türü rozeti, favori yıldızı, "Takıldım" düğmesi. Arka yüz: Türkçe karşılık, örnek cümle, akıcı çeviri, dilbilgisi notu, (edat/bağlaç ise) kullanım durumu ve tercih edilme gerekçesi kutusu, cümle için ayrı hoparlör.
-- Örnek cümle satır altı çeviriyle gösterilir: her İngilizce parçanın hemen altında küçük puntoyla Türkçesi, aynı sütunda. Uzun cümle sütunları bozmadan alt satıra iner (FlowRow). Çalışılan kelime vurgulanır.
+- Örnek cümle **`Satır Altı Bire Bir Dizilim (İnterlineer)`** başlığı altında, her İngilizce parça üstte kalın, Türkçe karşılığı altta daha küçük ve soluk olacak şekilde yuvarlatılmış iki satırlı kutucuklar (`FlowRow`) içinde yan yana gösterilir; satıra sığmayan kutucuk bütün hâlinde alt satıra iner. Çalışılan ana kelime hem aydınlık hem karanlık temada mavi vurgulu kutucuk, belirgin kenarlık ve kalın Türkçe karşılıkla öne çıkarılır.
 - "Önceki / Sonraki" düğmeleri ve ilerleme çubuğu bulunur. Boş alanlar gösterilmez, çökme yaratmaz.
 
 ## 6. Soru türleri
@@ -90,12 +90,15 @@ Sonuç ekranı: doğru/yanlış sayısı, yazma sorularının sonucu ve yanlış
 - Kilitler kullanıcının kendi çalışmalarında da geçerlidir.
 
 ## 9. Ekranlar
-- Ana menü (sade düzen): ilerleme kartı, "Yeni Çalışma" (+ kilitliyse neden kartı), 2×2 ızgarada Tekrar, Türüne Göre Çalış, Benim Çalışmam, Yazma Sınavı; altta İstatistik; sağ üstte Ayarlar. Geniş ekranlarda içerik ortalanır (max 600dp).
+- Ana menü (sade düzen): ilerleme kartı, "Yeni Çalışma" (+ kilitliyse neden kartı), 2×2 ızgarada Tekrar, Türüne Göre Çalış, Benim Çalışmam, Sınavlar; altta İstatistik; sağ üstte Ayarlar. Geniş ekranlarda içerik ortalanır (max 600dp).
+- Sınavlar Merkezi (`ExamsHubScreen`):
+  - **YDS Deneme Sınavı (5 Şıklı):** Kullanıcının çalıştığı kelimelerden (en az 5 kelime çalışıldıysa; aksi hâlde pasif olup nedeni yazar) çevrimdışı 5 şıklı (A-E) YDS denemesi (Mini 15 / Orta 26 / Tam 41 soru): Cümlede Boşluk Doldurma, Edat ve Bağlaç, Çeviri (EN→TR ve TR→EN), En Yakın Anlamlı Cümle ve Paragraf Anlama (`data/yds_exam_bank.json` → `assets/yds_exam.json`). Sonuç ekranında genel puan, 5 bölüm dağılımı ve yanlışların Türkçe açıklamalı incelemesi bulunur.
+  - **Yazma Sınavı:** Çalışılmış kelimelerden yalnız yazma/dinle-yaz soruları; ardışık sınavlarda yakın zamanda sorulmamış kelimeler önceliklidir (20 / 50 / tümü).
+  - **Tamamlanan Çalışma Sınavları:** Önceden tamamlanan hazır çalışma grupları ve "Benim Çalışmam" sayfaları listelenip istendiği zaman tekrar çözülebilir (`STUDY_RETAKE`); tekrar çözmek yeni çalışma kilit sayacını değiştirmez.
 - Tekrar Merkezi: Ana menüdeki tek "Tekrar" düğmesinden açılır; Genel Tekrar, Yanlış Cevap, Takılan ve Favori listelerini (ve aktifse kilit açan tekrarı) tek ekranda sunar.
 - Tekrar listeleri: Takılan, Favori ve Yanlış Cevap sekmeleri. Her sekmede sayaç ve "Bu listeyi çalış" düğmesi. Listedeki kelimeye dokununca tam kart açılır.
 - Türüne Göre Çalış: İsim, Fiil, Sıfat, Zarf, Edat, Bağlaç ve Deyim / Kalıp türlerine göre kelimeleri filtreler, ilerlemeyi gösterir, karta açar ve seçilen türde çalışma başlatır.
 - Genel Tekrar: bütün çalışılmış kelimeler, önce Yanlış Cevap listesindekiler; ardışık sınavlarda yakın zamanda sorulmamış kelimeler önceliklidir. Soru sayısı 20 / 50 / tümü.
-- Yazma Sınavı: çalışılmış kelimelerden yalnız yazma soruları; ardışık sınavlarda yakın zamanda sorulmamış kelimeler önceliklidir. Soru sayısı yine 20 / 50 / tümü.
 - Kelime Bul (Ayarlar → Kelime Yönetimi): bütün havuzda İngilizce ya da Türkçe anlık arama (büyük/küçük harf, İ/I/ı ve baştaki/sondaki boşluk önemsiz). Filtreler: çalışıldı, çalışılmadı, favori, takılan, yanlış cevap. Satıra dokununca kart açılır, ayrı kutuyla çoklu seçim yapılır. "Seçilenlerle çalışma başlat", seçimi bir Benim Çalışmam sayfası yapar ve ayardaki boyda gruplarla çalıştırır. Sonuç yoksa boş durum mesajı gösterilir.
   - Karta gidip dönünce arama, filtre ve seçim korunur. Seçili sayısı hep görünür. Klavye açıkken alt bölüm daralır, sonuçlara yer kalır.
   - Seçim birden çok gruba bölünürse sonuç ekranında "Sıradaki gruba geç" çıkar; son grup küçük kalabilir.
