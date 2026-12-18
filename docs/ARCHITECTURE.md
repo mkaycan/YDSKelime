@@ -1,4 +1,4 @@
-# YDS Kelime — Mimari ve veri modeli (uygulama 4.3, Room v5)
+# YDS Kelime — Mimari ve veri modeli (uygulama 4.4, Room v6)
 
 ## Katmanlar (MVVM)
 
@@ -6,7 +6,7 @@
 Listeler/*.pdf ─► tools/extract_words.py ─► data/merged_words.json + merge_report.json
 data/gen, data/gloss, data/pos_overrides.txt, data/prep_conj_usage.txt, data/yds_exam_bank.json ─► tools/build_words.py (glosses, interlinear, grammar, pronounce, rank, pos, usage, yds_exam) ─► assets/words.json + assets/yds_exam.json
 
-assets/words.json ─► WordImporter ─► ContentSync ─► Room (AppDatabase v5)
+assets/words.json ─► WordImporter ─► ContentSync ─► Room (AppDatabase v6)
 assets/yds_exam.json ─► YdsExamImporter (IO önbellekli) ─► Repository
                                                        │
                       Repository (tek giriş noktası) ◄─┘
@@ -17,7 +17,7 @@ assets/yds_exam.json ─► YdsExamImporter (IO önbellekli) ─► Repository
     TypingRules    : yazma sınavı; kabul edilen yazımlar, ipucu maskesi, ipucu eşiği
     QuizGenerator  : 3 çoktan seçmeli tür + yazma türleri; tek geçişli Top-K çeldirici seçimi ve tur bazlı karıştırma
     QuizRun        : quiz akışı; zorunlu tekrarda yanlışları farklı soru türüyle sona ekler
-    YdsExam        : 5 şıklı (A-E) çevrimdışı YDS deneme sınavı üretici (boşluk, edat/bağlaç, çeviri, yakın anlam, paragraf)
+    YdsExam        : tamamen bağımsız 5 şıklı (A-E) çevrimdışı YDS deneme üretici (tekrarsız seçim, tükenme bildirimi, yeniden çözme)
     WordKeys       : kelime eşleşmesi (küçük harf + kırpma), cümlede kelimeyi bulma
     WordSearch     : Kelime Bul araması ve süzgeçleri
     ReminderRules  : hatırlatma saatleri, bir sonraki tetik zamanı
@@ -25,7 +25,7 @@ assets/yds_exam.json ─► YdsExamImporter (IO önbellekli) ─► Repository
   reminder/Reminders.kt : AlarmManager, bildirim, ReminderReceiver
                                │
   ui/ (Jetpack Compose + ViewModel)
-    Home · Session(kart/quiz/sonuç) · ReviewHub · Review(3 sekme) · ExamsHub · YdsExam · WordTypeStudy · WordCard · GeneralReview
+    Home · Session(kart/quiz/sonuç) · ReviewHub · Review(3 sekme) · ExamsHub · YdsExam · YdsExamReview · WordTypeStudy · WordCard · GeneralReview
     TypingExam · AddWord · MyStudies · Find · ReminderQuestion · Stats · Settings       Speaker (çevrimdışı TextToSpeech)
     theme/ActionColors.kt : menü renklerinin tek kaynağı
     theme/Motion.kt       : 300 ms geçişler; cihazda animasyonlar kapalıysa hepsi anlıktır
@@ -34,15 +34,17 @@ assets/yds_exam.json ─► YdsExamImporter (IO önbellekli) ─► Repository
 Bağımlılık enjeksiyonu yok: `YdsApp.repository`, `YdsApp.settings` (DataStore) ve `YdsApp.reminders`. INTERNET izni yoktur. İzinler yalnızca
 hatırlatma içindir: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`. Görsel seçimi izin gerektirmeyen sistem fotoğraf seçicisiyle yapılır.
 
-## Veri modeli (Room v5)
+## Veri modeli (Room v6)
 
-| Tablo | Alanlar (kalın: v2'de yeni) |
+| Tablo | Alanlar (kalın: v2+ yeni) |
 |---|---|
 | `words` | id, word, turkish, pronunciation, exampleEn, exampleTr, answerForm, imageFile, emoji, needsReview, groupIndex, position, studied, inReviewList, timesCorrect, timesWrong, **exampleGlosses, grammarNote, isFavorite, isStuck, isUser**; v3: **frequencyRank**; v4: **partOfSpeech**; v5: **usageFunction, usageReason** |
 | `app_state` (tek satır) | nextGroup, studiesSinceReview, pendingGroups, completedStudies, totalAnswered, totalCorrect, groupCount, **contentVersion, lastDailyReview, pendingUserWords** |
 | `quiz_results` | id, kind, finishedAt, correct, wrong, wrongWordIds |
 | **`user_studies`** | id, name, createdAt |
 | **`user_study_words`** | studyId + wordId (anahtar), position, done |
+| **`yds_exams`** (v6) | id, createdAt (indeks), sizeName, totalQuestions, correctCount, wrongCount, blankCount, scorePercent, sourceExamId |
+| **`yds_exam_questions`** (v6) | examId + position (anahtar; indeks: examId, bankGroupId), itemId, bankGroupId, section, prompt, optionsJson, correctIndex, selectedIndex (`-1` = boş), explanation, passageTitle, passageText, wordId, askedAt |
 
 * `inReviewList` = **Yanlış Cevap Tekrarları** (v1'deki "Tekrar Listesi"nin ta kendisi; ikinci liste yok).
 * Kullanıcı kelimeleri `words` tablosundadır: `isUser = 1`, `id >= 1_000_000`, `groupIndex = -1`.
@@ -63,13 +65,13 @@ hatırlatma içindir: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_
 | `recent_exam_words` | ardışık sınavlarda yakın zamanda sorulan kelime kimlikleri | silinir |
 | `recent_yds_items` | ardışık YDS denemelerinde yakın zamanda sorulan banka öğesi/paragraf kimlikleri | silinir |
 
-### Geçişler (v1 → v2 → v3 → v4 → v5)
+### Geçişler (v1 → v2 → v3 → v4 → v5 → v6)
 
 `MIGRATION_1_2` yalnızca `ALTER TABLE … ADD COLUMN` ve `CREATE TABLE` çalıştırır; veri silinmez,
 yıkıcı geçiş (destructive) kullanılmaz. Geçişten sonra `contentVersion` eski kaldığı için
 `ContentSync` çalışır: ilerleme korunur, havuz kelimelerinin yazımı, karşılığı, `partOfSpeech` ve (örnek cümle aynıysa) `usageFunction`/`usageReason` alanları `words.json`'dan güncellenir, öbür alanların yalnızca boşları dolar, yeni kelimeler eklenir ve
 **yalnızca çalışılmamış** kelimeler `frequencyRank` sırasıyla `nextGroup`'tan itibaren çalışma boyutuna göre gruplanır.
-Tamamlanmış grupların numaraları ve içerikleri değişmez. `MIGRATION_2_3` `frequencyRank`, `MIGRATION_3_4` `partOfSpeech`, `MIGRATION_4_5` ise `usageFunction` ve `usageReason` sütunlarını ekler.
+Tamamlanmış grupların numaraları ve içerikleri değişmez. `MIGRATION_2_3` `frequencyRank`, `MIGRATION_3_4` `partOfSpeech`, `MIGRATION_4_5` `usageFunction`/`usageReason` sütunlarını; `MIGRATION_5_6` ise geçmiş YDS denemelerini saklayan `yds_exams` ve `yds_exam_questions` tablolarını (indeksleriyle) ekler.
 
 ## Kurallar
 
@@ -79,7 +81,10 @@ Tamamlanmış grupların numaraları ve içerikleri değişmez. `MIGRATION_2_3` 
   hâlinde çalışılır. Böyle çalışılan havuz kelimesi sıradaki gruplardan çıkar (`groupIndex = -1`), ikinci kez "yeni" gelmez.
 * **Türüne Göre Çalış:** `WordTypeStudyScreen` 7 sözcük türünü (İsim, Fiil, Sıfat, Zarf, Edat, Bağlaç, Deyim / Kalıp) listeler; `TYPE_STUDY` oturumuyla seçilen türdeki çalışılmamış kelimeler `frequencyRank` sırasıyla çalışma boyutunda çalışılır, sıradaki normal gruplardan çıkarılır ve 3 çalışma kilidine sayılır.
 * **Tekrar Merkezi:** Ana ekrandaki tek "Tekrar" düğmesi `ReviewHubScreen` ekranını açar; Genel Tekrar, Yanlış Cevap Tekrarları, Takılanlar, Favoriler ve aktifse günlük/zorunlu tekrar tek ekranda listelenir.
-* **Sınavlar Merkezi ve 5 Şıklı YDS Deneme Sınavı:** Ana ekrandaki "Sınavlar" düğmesi `ExamsHubScreen` ekranını açar. Burada (1) çalışılan kelimelerden en az 5 kelime tamamlandığında açılan çevrimdışı 5 şıklı (A-E) **YDS Deneme Sınavı** (`YdsExamScreen` — Boşluk Doldurma, Edat/Bağlaç, EN↔TR Çeviri, En Yakın Anlamlı Cümle, Paragraf Anlama; sonuçlar `quiz_results` tablosuna `YDS_MOCK_EXAM` olarak yazılır), (2) **Yazma Sınavı** ve (3) **Tamamlanan Çalışma Sınavları** (`QuizKind.STUDY_RETAKE`) listelenir. Tekrar çözülen çalışma sınavı yeni çalışma kilit ve grup sayaçlarını değiştirmez.
+* **Sınavlar Merkezi, Bağımsız 5 Şıklı YDS Deneme Sınavı ve Geçmiş Arşivi:** Ana ekrandaki "Sınavlar" düğmesi `ExamsHubScreen` ekranını açar. Burada:
+  1. **YDS Deneme Sınavı (`YdsExamScreen`):** En az 5 kelime çalışıldığında açılır; 5 bölümün tamamı (Boşluk Doldurma, Edat/Bağlaç, EN↔TR Çeviri, En Yakın Anlamlı Cümle, Paragraf Anlama) çalışma kartları ve quizlerdeki örnek cümlelerden **tamamen bağımsız** olan `data/yds_exam_bank.json` → `assets/yds_exam.json` (145 soru) havuzundan üretilir. Her yeni sınavda `yds_exam_questions` üzerindeki indeksli `GROUP BY bankGroupId` sorgusuyla daha önce çözülmemiş sorular öncelikli seçilir; yeni sorular tükendiğinde veya seçilen boyuta yetmediğinde kullanıcı açıkça bilgilendirilir ve en eski/en az çözülenlerden dengeli devam seçeneği sunulur. Boş bırakma (`selectedIndex = -1`) desteklenir; biten her sınav tek transaction içinde `yds_exams` ve `yds_exam_questions` tablolarına kaydedilir.
+  2. **Geçmiş Deneme Sınavları (`YdsExamReviewScreen`):** Kayıtlı tüm denemeler tarih, soru sayısı, doğru/yanlış/boş ve puan `%` ile listelenir; kullanıcı eski bir sınavı açıp tüm soru/cevap/açıklamaları filtreleyerek inceleyebilir veya aynı sınavı şıkları karıştırılmış olarak yeniden çözebilir.
+  3. **Yazma Sınavı** ve **Tamamlanan Çalışma Sınavları (`QuizKind.STUDY_RETAKE`):** Önceki çalışma sınavları yeni çalışma kilit ve grup sayaçlarını bozmadan tekrar çözülebilir.
 * **Kutucuklu İnterlineer Kelime Kartı ve Performans:** `WordCard.kt` içinde örnek cümleler `"Satır Altı Bire Bir Dizilim (İnterlineer)"` başlığı altında, `remember` ile önbelleğe alınmış hafif yuvarlatılmış iki satırlı kutucuklar (`FlowRow`) olarak çizilir; hedef kelime açık/koyu temaya uyumlu mavi çerçeveli kutucukla vurgulanır. Tüm Room/JSON/soru üretimi işlemleri `Dispatchers.IO` / `Dispatchers.Default` üzerinde yürür; çalışma kartları gösterilirken çalışma quizi arka planda önceden hazırlanır.
 * **Çalışma ve Sınav Tekrarı Önleme:** N kart → kelime başına 4 soru (3 çoktan seçmeli + 1 yazma; yazma sorusu rastgele "yaz" ya da "dinle ve yaz"). Örnek cümlesi olmayan
   kullanıcı kelimelerinde boşluk doldurma sorusu atlanır. Çalışma quizinde sorular tur bazlı karıştırılır ve aynı kelime art arda gelmez. Zorunlu tekrarda yanlış kelime farklı soru türüyle sona eklenir. Ardışık Genel Tekrar, Yazma Sınavı ve Günlük Hızlı Tekrar oturumlarında `recent_exam_words` ile havuz tüketilene kadar aynı kelimeler tekrarlanmaz.
@@ -112,6 +117,8 @@ Tamamlanmış grupların numaraları ve içerikleri değişmez. `MIGRATION_2_3` 
 * `Migration2To3Test`: aynı denetim, `2.json`'dan kurulan v2 veritabanıyla.
 * `Migration3To4Test`: aynı denetim, `3.json`'dan kurulan v3 veritabanıyla (`partOfSpeech` dolumu).
 * `Migration4To5Test`: aynı denetim, `4.json`'dan kurulan v4 veritabanıyla (`usageFunction`/`usageReason` dolumu ve mevcut `grammarNote` korunması).
+* `Migration5To6Test`: `5.json`'dan kurulan v5 veritabanından `MIGRATION_5_6` geçişini, ilerleme korunmasını, geçmiş YDS denemelerinin kaydını/okumasını/yeniden çözümünü ve `yds_exam.json` ile `words.json` arasında sıfır cümle çakışmasını doğrular.
+* `YdsExamTest`: 5 bağımsız bölümde 5 şıklı üretim, her seferinde tekrarsız yeni soru seçimi, tükenme bildirimi, en eski/en az çözülenlerden dengeli devam, yeniden çözme ve boş bırakma hesaplamaları.
 * `ResetTest`: sıfırlamada neyin silinip neyin kaldığı; tema seçiminin kalıcılığı.
 * `StudySizeTest`: boyut değişimi, değişken boyda kilit, Kelime Bul seçimiyle çalışma, tamamlanan çalışma sınavı tekrarı (`STUDY_RETAKE`).
 * `YdsExamTest`: 5 şıklı (A-E) YDS deneme sınavı üretimi (5 bölümün tamamı, 5 benzersiz şık, ardışık deneme tekrarsızlığı, 5 kelime eşiği).

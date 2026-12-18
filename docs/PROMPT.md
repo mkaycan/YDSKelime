@@ -1,6 +1,6 @@
 # YDS Kelime: hazır promptlar
 
-Son güncelleme: 18.12.2026, uygulama sürümü 4.3.
+Son güncelleme: 18.12.2026, uygulama sürümü 4.4.
 
 İki prompt var. Hangisini kullanacağın amacına bağlı:
 
@@ -92,7 +92,8 @@ Sonuç ekranı: doğru/yanlış sayısı, yazma sorularının sonucu ve yanlış
 ## 9. Ekranlar
 - Ana menü (sade düzen): ilerleme kartı, "Yeni Çalışma" (+ kilitliyse neden kartı), 2×2 ızgarada Tekrar, Türüne Göre Çalış, Benim Çalışmam, Sınavlar; altta İstatistik; sağ üstte Ayarlar. Geniş ekranlarda içerik ortalanır (max 600dp).
 - Sınavlar Merkezi (`ExamsHubScreen`):
-  - **YDS Deneme Sınavı (5 Şıklı):** Kullanıcının çalıştığı kelimelerden (en az 5 kelime çalışıldıysa; aksi hâlde pasif olup nedeni yazar) çevrimdışı 5 şıklı (A-E) YDS denemesi (Mini 15 / Orta 26 / Tam 41 soru): Cümlede Boşluk Doldurma, Edat ve Bağlaç, Çeviri (EN→TR ve TR→EN), En Yakın Anlamlı Cümle ve Paragraf Anlama (`data/yds_exam_bank.json` → `assets/yds_exam.json`). Sonuç ekranında genel puan, 5 bölüm dağılımı ve yanlışların Türkçe açıklamalı incelemesi bulunur.
+  - **YDS Deneme Sınavı (5 Şıklı — Bağımsız Havuz):** En az 5 kelime çalışıldıysa açılır (aksi hâlde pasif olup nedeni yazar). 5 bölümün tamamı (Cümlede Boşluk Doldurma, Edat ve Bağlaç, Çeviri EN→TR & TR→EN, En Yakın Anlamlı Cümle, Paragraf Anlama) çalışma kartları ve quiz cümlelerinden **tamamen bağımsız** 145 özgün YDS sorusundan (`data/yds_exam_bank.json` → `assets/yds_exam.json`) üretilir (Mini 15 / Orta 26 / Tam 41 soru; boş bırakma destekli). Her seferinde daha önce çözülmemiş yeni sorular öncelikli seçilir; yeni sorular tükendiğinde kullanıcı açıkça bilgilendirilir ve en eski/en az çözülenlerden dengeli devam seçeneği sunulur.
+  - **Geçmiş Deneme Sınavları:** Tamamlanan her YDS denemesi Room veritabanında (`yds_exams`, `yds_exam_questions`) tarih, soru sayısı, doğru/yanlış/boş, puan/yüzde ve tüm soru+kullanıcı cevaplarıyla saklanır. Kullanıcı eski bir denemeyi açıp filtreleyerek inceleyebilir veya aynı sınavı yeniden çözebilir.
   - **Yazma Sınavı:** Çalışılmış kelimelerden yalnız yazma/dinle-yaz soruları; ardışık sınavlarda yakın zamanda sorulmamış kelimeler önceliklidir (20 / 50 / tümü).
   - **Tamamlanan Çalışma Sınavları:** Önceden tamamlanan hazır çalışma grupları ve "Benim Çalışmam" sayfaları listelenip istendiği zaman tekrar çözülebilir (`STUDY_RETAKE`); tekrar çözmek yeni çalışma kilit sayacını değiştirmez.
 - Tekrar Merkezi: Ana menüdeki tek "Tekrar" düğmesinden açılır; Genel Tekrar, Yanlış Cevap, Takılan ve Favori listelerini (ve aktifse kilit açan tekrarı) tek ekranda sunar.
