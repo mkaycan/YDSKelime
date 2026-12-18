@@ -4,7 +4,7 @@
 
 ## 1. Güncel Sürüm ve Ortam Özeti
 - **Son güncelleme:** 18.12.2026
-- **Uygulama sürümü:** `4.2.1` (`versionCode 10`)
+- **Uygulama sürümü:** `4.2.2` (`versionCode 11`)
 - **Room veritabanı sürümü:** `5` (`app/schemas/com.ydskelime.app.data.AppDatabase/5.json` — `MIGRATION_1_2`, `MIGRATION_2_3`, `MIGRATION_3_4`, `MIGRATION_4_5`)
 - **İçerik sürümü (`WordImporter.CONTENT_VERSION`):** `6`
 - **Kelime havuzu:** 2.760 kelime (7 sözcük türü; `needs_review: 0`; 71 edat/bağlaç kullanım ve tercih gerekçesi kaydı)
@@ -16,14 +16,15 @@
 - **`.\gradlew.bat testDebugUnitTest lintDebug assembleDebug`:** Geçti (**113/113** Android birim/geçiş/UI testi, `lintDebug` temiz)
 - **`python tools/test_merge.py`:** Geçti (**2/2**)
 - **`python tools/test_content.py`:** Geçti (**12/12**)
-- **Emülatör doğrulaması:** v4.1 → v4.2 (`MIGRATION_4_5` + `CONTENT_VERSION 6`) `Medium_Phone_API_37.0` üzerinde canlı doğrulandı.
-- **Gerçek cihaz doğrulaması:** v4.1 gerçek telefonda doğrulandı; v4.2.1 üstüne güncelleme test edilmeyi bekliyor.
+- **Emülatör doğrulaması:** `v4.2.2` (`versionCode 11`) üzerinde `Yeni Çalışma → Kart 1..10 → Quize Başla` geçişi canlı doğrulandı (sıfır bekleme, sıfır GC/frame atlaması).
+- **Gerçek cihaz doğrulaması:** v4.1 gerçek telefonda doğrulandı; v4.2.2 üstüne güncelleme test edilmeyi bekliyor.
 
 ## 3. Son Oturumda Yapılan Değişiklikler
-- **v4.2.1 (`versionCode 10`, Room v5 değişmedi, `CONTENT_VERSION 6` değişmedi):**
-  - Çalışma kartlarından quize geçerken yaşanan arayüz donması giderildi:
-    - `QuizGenerator` içinde tekrarlı `Regex` derlemeleri `companion object` sabitlerine alındı, kelime üst verileri (`shortTurkish`, `verbLike`, küçük harf) önbelleklendi ve `score()`/`hasNoOverlap()` sıfır geçici nesne ayıracak şekilde optimize edildi.
-    - `SessionViewModel.startStudyQuiz()` ve `load()` içindeki tüm soru üretimleri `Dispatchers.Default` arka plan iş parçacığına taşındı, geçişte `SessionUi.Loading` ve çift tıklama koruması eklendi.
+- **v4.2.2 (`versionCode 11`, Room v5 değişmedi, `CONTENT_VERSION 6` değişmedi):**
+  - Çalışma kartlarından quize geçerken yaşanan donma/takılma kökten giderildi:
+    - `QuizGenerator` içinde `Regex` derlemeleri kaldırıldı (tek geçişli `meanings()`), 2.760 adayın tam sıralaması yerine tek geçişli Top-12 seçimi (`pickDistractors`) ve üst veri önbelleği eklendi.
+    - `SessionViewModel` kartlar gösterilirken (`showCards`) çalışma quizini arka planda (`async(Dispatchers.Default)`) önceden hazırlıyor; **"Quize Başla"** düğmesine basıldığında beklemeden anında ilk soruya geçiliyor.
+    - `SessionScreen` yükleniyor durumuna `"Hazırlanıyor…"` metni ve çift tıklama koruması eklendi.
     - 2.760 kelimelik havuzda 30 kelimelik (120 soruluk) çalışma quizini doğrulayan birim testi eklendi (`RulesTest.kt`).
 - **v4.1 (`versionCode 8`, Room v4, `CONTENT_VERSION 5`):**
   - Sınav soru tekrarı düzeltmesi (oturum içi tur bazlı karıştırma, zorunlu tekrarda farklı soru türü, ardışık sınavlar için DataStore `recent_exam_words` döngüsü).

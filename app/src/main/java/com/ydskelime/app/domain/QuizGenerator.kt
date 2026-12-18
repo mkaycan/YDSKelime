@@ -117,18 +117,62 @@ class QuizGenerator(private val pool: List<Word>, private val random: Random = R
 
     private fun pickDistractors(word: Word, type: QuestionType): List<Word> {
         val myMeanings = meanings(word)
-        val correctText = optionText(word, type)
-        val seen = hashSetOf(correctText.lowercase(tr))
-        val candidates = pool.filter { c ->
-            c.id != word.id && hasNoOverlap(myMeanings, meanings(c))
+        val correctLower = optionTextLower(word, type)
+        val seen = HashSet<String>(8).apply { add(correctLower) }
+        val mt = meta(word)
+
+        // 2.760 adayın tamamını sıralayıp ara listeler üretmek yerine tek geçişte en iyi 12 adayı tut.
+        val topWords = arrayOfNulls<Word>(TOP_K)
+        val topScores = DoubleArray(TOP_K) { Double.NEGATIVE_INFINITY }
+        var topSize = 0
+        var minIdx = 0
+        var minScore = Double.NEGATIVE_INFINITY
+
+        for (i in pool.indices) {
+            val c = pool[i]
+            if (c.id == word.id) continue
+            if (!hasNoOverlap(myMeanings, meanings(c))) continue
+            val sc = scoreFast(word, mt, c, type) + random.nextDouble() * 1.5
+            if (topSize < TOP_K) {
+                topWords[topSize] = c
+                topScores[topSize] = sc
+                topSize++
+                if (topSize == TOP_K) {
+                    minIdx = 0
+                    minScore = topScores[0]
+                    for (j in 1 until TOP_K) if (topScores[j] < minScore) {
+                        minScore = topScores[j]; minIdx = j
+                    }
+                }
+            } else if (sc > minScore) {
+                topWords[minIdx] = c
+                topScores[minIdx] = sc
+                minIdx = 0
+                minScore = topScores[0]
+                for (j in 1 until TOP_K) if (topScores[j] < minScore) {
+                    minScore = topScores[j]; minIdx = j
+                }
+            }
         }
-        val ranked = candidates
-            .map { it to score(word, it, type) + random.nextDouble() * 1.5 }
-            .sortedByDescending { it.second }
-            .map { it.first }
-        val top = ranked.take(12).shuffled(random)
+
+        // İlk 12 adayı kendi içinde karıştır (Fisher-Yates)
+        for (i in topSize - 1 downTo 1) {
+            val j = random.nextInt(i + 1)
+            val tmp = topWords[i]; topWords[i] = topWords[j]; topWords[j] = tmp
+        }
+
         val result = ArrayList<Word>(3)
-        for (c in top + ranked.drop(12)) {
+        for (i in 0 until topSize) {
+            val c = topWords[i] ?: continue
+            val text = optionTextLower(c, type)
+            if (text.isBlank() || !seen.add(text)) continue
+            result += c
+            if (result.size == 3) return result
+        }
+        // Çok nadir çakışma durumunda havuzun kalanından tamamla
+        for (i in pool.indices) {
+            val c = pool[i]
+            if (c.id == word.id || !hasNoOverlap(myMeanings, meanings(c))) continue
             val text = optionTextLower(c, type)
             if (text.isBlank() || !seen.add(text)) continue
             result += c
@@ -144,15 +188,14 @@ class QuizGenerator(private val pool: List<Word>, private val random: Random = R
         return true
     }
 
-    private fun optionText(w: Word, type: QuestionType) =
-        if (type == QuestionType.EN_TO_TR) meta(w).shortTr else w.word
-
     private fun optionTextLower(w: Word, type: QuestionType) =
         if (type == QuestionType.EN_TO_TR) meta(w).shortTrLower else w.word.lowercase(tr)
 
     /** Çeldiricinin makullüğü: kelime türünü ve görünüşü taklit eden benzerlikler. */
-    internal fun score(target: Word, c: Word, type: QuestionType): Double {
-        val mt = meta(target)
+    internal fun score(target: Word, c: Word, type: QuestionType): Double =
+        scoreFast(target, meta(target), c, type)
+
+    private fun scoreFast(target: Word, mt: WordMeta, c: Word, type: QuestionType): Double {
         val mc = meta(c)
         val a = mt.lowerWord
         val b = mc.lowerWord
@@ -199,29 +242,59 @@ class QuizGenerator(private val pool: List<Word>, private val random: Random = R
         return false
     }
 
-    /** Anlam kümesi: numaralar, parantez içi açıklamalar atılır; virgül/; ile bölünür. */
+    /** Anlam kümesi: numaralar, parantez içi açıklamalar atılır; virgül/; ile bölünür (Regex'siz tek geçiş). */
     internal fun meanings(w: Word): Set<String> = meaningCache.getOrPut(w.id) {
-        w.turkish.lowercase(tr)
-            .replace(PAREN_PLAIN_REGEX, " ")
-            .replace(NUM_PREFIX_REGEX, ",")
-            .split(',', ';', '=')
-            .map { it.trim() }
-            .filter { it.length > 1 }
-            .toSet()
+        val lower = w.turkish.lowercase(tr)
+        val out = HashSet<String>(4)
+        val sb = StringBuilder(lower.length)
+        var depth = 0
+        var i = 0
+        val n = lower.length
+        while (i < n) {
+            val ch = lower[i]
+            when {
+                ch == '(' -> {
+                    depth++
+                    sb.append(' ')
+                }
+                ch == ')' && depth > 0 -> depth--
+                depth > 0 -> Unit
+                ch.isDigit() && i + 1 < n && lower[i + 1] == ')' -> {
+                    flushMeaning(sb, out)
+                    i++
+                }
+                ch == ',' || ch == ';' || ch == '=' -> flushMeaning(sb, out)
+                else -> sb.append(ch)
+            }
+            i++
+        }
+        flushMeaning(sb, out)
+        out
+    }
+
+    private fun flushMeaning(sb: StringBuilder, out: MutableSet<String>) {
+        var s = 0
+        var e = sb.length - 1
+        while (s <= e && sb[s].isWhitespace()) s++
+        while (e >= s && sb[e].isWhitespace()) e--
+        if (e - s + 1 > 1) out += sb.substring(s, e + 1)
+        sb.setLength(0)
     }
 
     companion object {
         const val BLANK = "_____"
-        private val PAREN_PLAIN_REGEX = Regex("\\([^)]*\\)")
+        private const val TOP_K = 12
         private val PAREN_SPACED_REGEX = Regex("\\s*\\([^)]*\\)")
-        private val NUM_PREFIX_REGEX = Regex("\\d\\)")
         private val WHITESPACE_REGEX = Regex("\\s+")
 
-        fun shortTurkish(w: Word): String =
-            w.turkish.replace(PAREN_SPACED_REGEX, "")
-                .replace(WHITESPACE_REGEX, " ")
-                .trim().trim(',', ';', ' ')
-                .ifEmpty { w.turkish }
+        fun shortTurkish(w: Word): String {
+            val raw = w.turkish
+            val stripped = if ('(' in raw) raw.replace(PAREN_SPACED_REGEX, "") else raw
+            val collapsed = if ("  " in stripped || '\t' in stripped || '\n' in stripped) {
+                stripped.replace(WHITESPACE_REGEX, " ")
+            } else stripped
+            return collapsed.trim().trim(',', ';', ' ').ifEmpty { raw }
+        }
 
         fun blankSentence(w: Word): String {
             val r = WordKeys.rangeOf(w.exampleEn, w.answerForm) ?: return w.exampleEn

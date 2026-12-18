@@ -12,7 +12,10 @@ import com.ydskelime.app.domain.StudyRules
 import com.ydskelime.app.domain.TypingRules
 import com.ydskelime.app.domain.Word
 import com.ydskelime.app.domain.WordType
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
@@ -76,6 +79,7 @@ class SessionViewModel(
     private var group: Int? = null
     private var examPoolIds: List<Int> = emptyList()
     private var run: QuizRun? = null
+    private var preparedQuiz: Deferred<List<com.ydskelime.app.domain.Question>>? = null
     private lateinit var generator: QuizGenerator
     private val random = Random(System.nanoTime())
 
@@ -94,8 +98,7 @@ class SessionViewModel(
                     return empty(StudyRules.gateReason(s.gate, s.progress) ?: "Çalışma başlatılamadı.")
                 }
                 group = next.first
-                setWords(next.second)
-                _ui.value = SessionUi.Cards(words, 0)
+                showCards(next.second)
             }
             QuizKind.USER_STUDY -> {
                 val next = repo.nextUserStudyWords(requireNotNull(userStudyId))
@@ -104,8 +107,7 @@ class SessionViewModel(
                     return empty(StudyRules.gateReason(s.userGate, s.progress) ?: "Çalışma başlatılamadı.")
                 }
                 if (next.isEmpty()) return empty("Bu çalışma sayfasındaki tüm kelimeleri çalıştın.")
-                setWords(next)
-                _ui.value = SessionUi.Cards(words, 0)
+                showCards(next)
             }
             QuizKind.TYPE_STUDY -> {
                 val type = requireNotNull(wordType)
@@ -115,8 +117,7 @@ class SessionViewModel(
                     return empty(StudyRules.gateReason(s.userGate, s.progress) ?: "Çalışma başlatılamadı.")
                 }
                 if (next.isEmpty()) return empty("${type.label} türündeki tüm kelimeleri çalıştın.")
-                setWords(next)
-                _ui.value = SessionUi.Cards(words, 0)
+                showCards(next)
             }
             QuizKind.DAILY_REVIEW -> {
                 val studied = repo.studiedWordIds()
@@ -183,18 +184,34 @@ class SessionViewModel(
         wordMap = words.associateBy { it.id }
     }
 
+    /** Kartları gösterirken çalışma quizini arka planda önceden hazırlar; "Quize Başla" anında açılır. */
+    private fun showCards(list: List<Word>) {
+        setWords(list)
+        _ui.value = SessionUi.Cards(words, 0)
+        val batch = words
+        preparedQuiz?.cancel()
+        preparedQuiz = viewModelScope.async(Dispatchers.Default) { generator.questionsForStudy(batch) }
+    }
+
     // ---- kartlar ----
     fun goToCard(i: Int) {
         val s = _ui.value as? SessionUi.Cards ?: return
         _ui.value = s.copy(index = i.coerceIn(0, s.words.lastIndex))
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     fun startStudyQuiz() {
         if (_ui.value !is SessionUi.Cards) return
+        val deferred = preparedQuiz
+        if (deferred != null && deferred.isCompleted && !deferred.isCancelled) {
+            run = QuizRun(deferred.getCompleted())
+            showQuestion()
+            return
+        }
         _ui.value = SessionUi.Loading
         val batch = words
         viewModelScope.launch {
-            val qs = withContext(Dispatchers.Default) { generator.questionsForStudy(batch) }
+            val qs = deferred?.await() ?: withContext(Dispatchers.Default) { generator.questionsForStudy(batch) }
             run = QuizRun(qs)
             showQuestion()
         }

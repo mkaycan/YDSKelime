@@ -132,8 +132,12 @@ fun SessionScreen(
     Scaffold(topBar = { TopBar(titleFor(vm.kind, vm.wordType), onBack = back) }) { pad ->
         Column(Modifier.fillMaxSize().padding(pad).consumeWindowInsets(pad).imePadding().padding(16.dp)) {
             when (val s = ui) {
-                SessionUi.Loading -> Column(Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally) {
+                SessionUi.Loading -> Column(
+                    Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally,
+                ) {
                     CircularProgressIndicator()
+                    Spacer(Modifier.height(12.dp))
+                    Text("Hazırlanıyor…")
                 }
                 is SessionUi.Empty -> Column(Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally) {
                     Text(s.message, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
