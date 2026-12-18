@@ -11,6 +11,7 @@ import pos  # noqa: E402
 import pronounce  # noqa: E402
 import rank  # noqa: E402
 import usage  # noqa: E402
+import yds_exam  # noqa: E402
 
 ROOT = pronounce.ROOT if hasattr(pronounce, "ROOT") else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 load = lambda *p: json.load(open(os.path.join(ROOT, *p), encoding="utf-8"))  # noqa: E731
@@ -112,6 +113,51 @@ class ContentTest(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 usage.parse_lines(bad)
+
+    def test_yds_exam_bank_is_valid_and_synced_with_asset(self):
+        valid_ids = {w["id"] for w in self.words}
+        src = load("data", "yds_exam_bank.json")
+        asset = load("app", "src", "main", "assets", "yds_exam.json")
+        self.assertEqual(src, asset)
+        pc_n, rs_n, pg_n, pq_n = yds_exam.validate(asset, valid_ids)
+        self.assertGreaterEqual(pc_n, 15)
+        self.assertGreaterEqual(rs_n, 20)
+        self.assertGreaterEqual(pg_n, 10)
+        self.assertGreaterEqual(pq_n, 30)
+
+    def test_yds_exam_validator_rejects_malformed_items(self):
+        valid_ids = {w["id"] for w in self.words}
+        base = load("data", "yds_exam_bank.json")
+
+        # 4 seçenek (5 olmalı)
+        bad_opts = json.loads(json.dumps(base))
+        bad_opts["prep_conj"][0]["options"] = bad_opts["prep_conj"][0]["options"][:4]
+        with self.assertRaises(ValueError):
+            yds_exam.validate(bad_opts, valid_ids)
+
+        # Yinelenen şık
+        dup_opt = json.loads(json.dumps(base))
+        dup_opt["restatement"][0]["options"][1] = dup_opt["restatement"][0]["options"][0]
+        with self.assertRaises(ValueError):
+            yds_exam.validate(dup_opt, valid_ids)
+
+        # Geçersiz correct_index
+        bad_idx = json.loads(json.dumps(base))
+        bad_idx["restatement"][0]["correct_index"] = 5
+        with self.assertRaises(ValueError):
+            yds_exam.validate(bad_idx, valid_ids)
+
+        # Havuzda olmayan word_id
+        bad_wid = json.loads(json.dumps(base))
+        bad_wid["prep_conj"][0]["word_ids"] = [999999]
+        with self.assertRaises(ValueError):
+            yds_exam.validate(bad_wid, valid_ids)
+
+        # Boş açıklama
+        bad_exp = json.loads(json.dumps(base))
+        bad_exp["passages"][0]["questions"][0]["explanation"] = "  "
+        with self.assertRaises(ValueError):
+            yds_exam.validate(bad_exp, valid_ids)
 
 
 if __name__ == "__main__":

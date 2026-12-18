@@ -25,6 +25,7 @@ import pos  # noqa: E402
 import pronounce  # noqa: E402
 import rank  # noqa: E402
 import usage  # noqa: E402
+import yds_exam  # noqa: E402
 from glosses import Glosser  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -174,6 +175,8 @@ def main():
     print(f"satır altı kontrol edilecek: {gaps or 'yok'}")
     print(f"görsel dosyası olmayan: {sum(1 for w in words if not w['image_file'])}, "
           f"emojisi de olmayan: {sum(1 for w in words if not w['image_file'] and not w['emoji'])}")
+    yds_out, (pc_n, rs_n, pg_n, pq_n) = yds_exam.build(ROOT, set(pos_by_id))
+    print(f"yds_exam.json yazıldı: {pc_n} edat/bağlaç, {rs_n} yakın anlam, {pg_n} paragraf ({pq_n} soru) -> {yds_out}")
 
 
 if __name__ == "__main__":
