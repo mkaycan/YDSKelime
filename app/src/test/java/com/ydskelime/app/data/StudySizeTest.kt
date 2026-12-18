@@ -174,4 +174,25 @@ class StudySizeTest {
         assertOpenGroups(10)
         assertEquals(1, repo.status().progress.studiesSinceReview)
     }
+
+    @Test fun `tamamlanan calisma sinavi tekrar cozulunce ilerleme ve kilit sayaclari bozulmaz`() = runBlocking {
+        repo.ensureInitialized()
+        val ids = study(wrong = 2)
+        val completed = repo.completedGroupsFlow().first()
+        assertEquals(listOf(CompletedGroup(0, 10)), completed)
+        val groupWords = repo.studyGroupWords(0)
+        assertEquals(ids.toSet(), groupWords.map { it.id }.toSet())
+
+        val beforeProgress = repo.status().progress
+        // Tekrar sınavında tüm kelimeleri doğru bil → yanlış listesi temizlenir, kilit/grup sayacı değişmez
+        repo.finishQuiz(
+            QuizKind.STUDY_RETAKE, null,
+            groupWords.map { Answer(it.id, QuestionType.EN_TO_TR, true) },
+            emptyList(),
+            studiedIds = ids,
+        )
+        assertEquals(beforeProgress, repo.status().progress)
+        assertTrue("Doğru bilinenler Yanlış Cevap Tekrarları'ndan çıkar", repo.reviewListIds().isEmpty())
+        assertEquals(listOf(CompletedGroup(0, 10)), repo.completedGroupsFlow().first())
+    }
 }

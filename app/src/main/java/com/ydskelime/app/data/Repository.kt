@@ -16,6 +16,8 @@ import com.ydskelime.app.domain.StudyRules
 import com.ydskelime.app.domain.Word
 import com.ydskelime.app.domain.WordKeys
 import com.ydskelime.app.domain.WordType
+import com.ydskelime.app.domain.YdsBank
+import com.ydskelime.app.domain.YdsExamGenerator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -79,8 +81,10 @@ class Repository(
     private val initLock = Mutex()
     @Volatile private var initialized = false
     @Volatile private var poolCache: List<Word>? = null
+    @Volatile private var ydsBankCache: YdsBank? = null
     private val day = MutableStateFlow(today())
     private val memoryRecentExam = MutableStateFlow<Set<Int>>(emptySet())
+    private val memoryRecentYds = MutableStateFlow<Set<String>>(emptySet())
 
     /**
      * İlk açılışta words.json'u Room'a aktarır; uygulama güncellendiyse yeni içeriği mevcut
@@ -235,7 +239,58 @@ class Repository(
     }
 
     suspend fun studiedWordIds(): List<Int> = words.studiedIds()
+    suspend fun studiedWords(): List<Word> = withContext(Dispatchers.IO) {
+        words.studiedWords().map { it.toDomain() }
+    }
     suspend fun reviewListIds(): Set<Int> = words.reviewListIds().toSet()
+
+    /** Tamamlanmış hazır çalışma grupları ("Sınavlar" ekranı için). */
+    fun completedGroupsFlow(): Flow<List<CompletedGroup>> = words.completedGroupsFlow()
+
+    /** Belirli bir hazır çalışma grubunun çalışılmış kelimeleri (tekrar sınavı için). */
+    suspend fun studyGroupWords(groupIndex: Int): List<Word> = withContext(Dispatchers.IO) {
+        words.group(groupIndex).filter { it.studied }.map { it.toDomain() }
+    }
+
+    /** Belirli bir kullanıcı çalışmasının tamamlanmış kelimeleri (tekrar sınavı için). */
+    suspend fun userStudyDoneWords(studyId: Long): List<Word> = withContext(Dispatchers.IO) {
+        studies.doneWords(studyId).map { it.toDomain() }
+    }
+
+    /** Çevrimdışı 5 şıklı YDS soru bankası; bir kez IO üzerinde okunup önbelleğe alınır. */
+    suspend fun ydsBank(): YdsBank = ydsBankCache ?: withContext(Dispatchers.IO) {
+        ydsBankCache ?: YdsExamImporter.parse(YdsExamImporter.readAsset(context)).also { ydsBankCache = it }
+    }
+
+    suspend fun recentYdsItemIds(): Set<String> =
+        settings?.recentYdsItems?.first() ?: memoryRecentYds.value
+
+    suspend fun recordYdsItems(askedIds: Collection<String>, allIds: Collection<String>) {
+        val next = YdsExamGenerator.nextRecentBankIds(recentYdsItemIds(), askedIds, allIds)
+        if (settings != null) settings.setRecentYdsItems(next) else memoryRecentYds.value = next
+    }
+
+    /** 5 şıklı YDS deneme sınavı sonucunu kaydeder; çalışma kilit sayaçlarını değiştirmez. */
+    suspend fun recordYdsExamResult(correct: Int, wrong: Int, wrongWordIds: List<Int>) {
+        db.withTransaction {
+            val st = state.get() ?: AppStateEntity()
+            state.put(
+                st.copy(
+                    totalAnswered = st.totalAnswered + correct + wrong,
+                    totalCorrect = st.totalCorrect + correct,
+                )
+            )
+            db.results().insert(
+                QuizResultEntity(
+                    kind = "YDS_MOCK_EXAM",
+                    finishedAt = System.currentTimeMillis(),
+                    correct = correct,
+                    wrong = wrong,
+                    wrongWordIds = wrongWordIds.distinct().joinToString(","),
+                )
+            )
+        }
+    }
 
     suspend fun byIds(ids: List<Int>): List<Word> {
         val map = ids.chunked(500).flatMap { words.byIds(it) }.associateBy { it.id }
@@ -331,6 +386,7 @@ class Repository(
         }
         images.forEach { deleteImage(it) }
         memoryRecentExam.value = emptySet()
+        memoryRecentYds.value = emptySet()
         poolCache = null
     }
 

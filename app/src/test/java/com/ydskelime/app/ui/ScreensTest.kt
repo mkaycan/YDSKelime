@@ -301,6 +301,8 @@ class ScreensTest {
         study(wrong = 1)
         launch()
         shot("14_ana_koyu")
+        click("Sınavlar")
+        waitText("Yazma Sınavı")
         click("Yazma Sınavı")
         waitText("Tümü (10 soru)")
         shot("15_yazma_secim_koyu")
@@ -314,6 +316,7 @@ class ScreensTest {
         waitText("Kart 1 / 10")
         shot("17_kart_on_koyu")
         click("Anlamı görmek için karta dokun")
+        waitText("Satır Altı Bire Bir Dizilim (İnterlineer)")
         waitText("Dilbilgisi")
         shot("18_kart_arka_koyu")
         repeat(9) { click("Sonraki"); rule.waitForIdle() }
@@ -562,7 +565,8 @@ class ScreensTest {
 
     @Test @Config(qualifiers = "w375dp-h812dp-xhdpi") fun `ana ekran 375dp dar ekranda tasmasiz gorunur`() {
         launch()
-        for (label in listOf("Yeni Çalışma (10 kelime)", "Tekrar", "Türüne Göre Çalış", "Benim Çalışmam", "Yazma Sınavı", "İstatistik")) {
+        rule.onAllNodesWithText("Yazma Sınavı").fetchSemanticsNodes().let { assertTrue(it.isEmpty()) }
+        for (label in listOf("Yeni Çalışma (10 kelime)", "Tekrar", "Türüne Göre Çalış", "Benim Çalışmam", "Sınavlar", "İstatistik")) {
             rule.onNodeWithText(label).performScrollTo().assertIsDisplayed()
         }
         shot("37_ana_375dp")
@@ -570,7 +574,8 @@ class ScreensTest {
 
     @Test @Config(qualifiers = "w720dp-h1280dp-xhdpi") fun `ana ekran 1440px genis ekranda tasmasiz gorunur`() {
         launch()
-        for (label in listOf("Yeni Çalışma (10 kelime)", "Tekrar", "Türüne Göre Çalış", "Benim Çalışmam", "Yazma Sınavı", "İstatistik")) {
+        rule.onAllNodesWithText("Yazma Sınavı").fetchSemanticsNodes().let { assertTrue(it.isEmpty()) }
+        for (label in listOf("Yeni Çalışma (10 kelime)", "Tekrar", "Türüne Göre Çalış", "Benim Çalışmam", "Sınavlar", "İstatistik")) {
             rule.onNodeWithText(label).assertIsDisplayed()
         }
         shot("38_ana_1440px")
@@ -605,5 +610,53 @@ class ScreensTest {
         assertEquals(0, count("Edat Kullanımı"))
         assertEquals(0, count("Bağlaç Kullanımı"))
         assertEquals(0, count("Tercih edilme gerekçesi"))
+    }
+
+    @Test fun `sinavlar ekrani - pasif yds aciklamasi, yazma sinavi, 5 sikli yds deneme ve calisma tekrari`() {
+        launch()
+        click("Sınavlar")
+        waitText("YDS Deneme Sınavı (5 Şıklı)")
+        // Hiç kelime çalışılmadıysa YDS deneme düğmesi pasif ve nedeni açıkça yazar
+        rule.onNodeWithText("YDS Denemesini Başlat").assertIsNotEnabled()
+        rule.onNodeWithText("en az 5 kelime çalışmış olmalısın", substring = true).assertExists()
+        rule.onNodeWithText("Yazma Sınavı").assertExists()
+
+        // 10 kelime çalışıldıktan sonra YDS deneme açılır ve tamamlanan çalışma tekrar çözülebilir
+        study(wrong = 1)
+        waitText("Çalışma 1")
+        rule.onNodeWithText("YDS Denemesini Başlat").assertIsEnabled()
+        shot("41_sinavlar")
+
+        // YDS 5 şıklı denemeye gir, 5 şıkkı doğrula ve bir soruyu yanıtla
+        click("YDS Denemesini Başlat")
+        waitText("Soru 1 / 15")
+        for (letter in listOf("A)", "B)", "C)", "D)", "E)")) {
+            rule.onNodeWithText(letter, substring = true).assertExists()
+        }
+        shot("42_yds_deneme")
+        click("A)", substring = true)
+        waitText("Sonraki Soru")
+        back(); waitText("Sınavdan çıkılsın mı?"); click("Çık")
+        waitText("Tamamlanan Çalışma Sınavları")
+
+        // Tamamlanan Çalışma 1 sınavını tekrar çöz
+        click("Tekrar Çöz")
+        waitText("Çalışma Sınavı Tekrarı")
+        waitText("Soru 1 / 40")
+    }
+
+    @Test fun `kutucuklu interlineer gorunumu aydinlik ve karanlik temada baslikla gorunur`() {
+        var dark by androidx.compose.runtime.mutableStateOf(false)
+        rule.setContent {
+            YdsTheme(if (dark) ThemeMode.DARK else ThemeMode.LIGHT) {
+                WordCardScreen(repo, 3, onBack = {})
+            }
+        }
+        waitText("Satır Altı Bire Bir Dizilim (İnterlineer)")
+        shot("43_interlineer_acik")
+        dark = true
+        rule.waitForIdle()
+        waitText("Satır Altı Bire Bir Dizilim (İnterlineer)")
+        shot("44_interlineer_koyu")
     }
 }

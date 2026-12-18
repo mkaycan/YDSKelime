@@ -102,6 +102,7 @@ private fun titleFor(kind: QuizKind, wordType: WordType? = null) = when (kind) {
     QuizKind.TYPING_EXAM -> "Yazma Sınavı"
     QuizKind.USER_STUDY -> "Benim Çalışmam"
     QuizKind.TYPE_STUDY -> wordType?.label ?: "Türüne Göre Çalış"
+    QuizKind.STUDY_RETAKE -> "Çalışma Sınavı Tekrarı"
 }
 
 @Composable
@@ -458,6 +459,9 @@ private fun ResultView(
                 Text("Öğrenilmeyen ${s.wrongWords.size} kelime Yanlış Cevap Tekrarları'na eklendi.")
             QuizKind.MANDATORY_REVIEW -> Text("Zorunlu tekrar tamamlandı.", color = correctGreen)
             QuizKind.DAILY_REVIEW -> Text("Bugünkü hızlı tekrar tamamlandı.", color = correctGreen)
+            QuizKind.STUDY_RETAKE -> Text(
+                "Çalışma sınavı tekrarı tamamlandı. Doğru bildiklerin tekrar listesinden çıkarıldı, yanlışlar eklendi.",
+            )
             else -> Text("Doğru bildiğin kelimeler Yanlış Cevap Tekrarları'ndan çıkarıldı, yanlışlar eklendi.")
         }
         if (s.wrongWords.isNotEmpty()) {

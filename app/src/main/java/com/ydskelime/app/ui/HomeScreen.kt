@@ -89,7 +89,7 @@ fun HomeScreen(
     onReviewHub: () -> Unit,
     onByType: () -> Unit,
     onMyStudies: () -> Unit,
-    onTypingExam: () -> Unit,
+    onExams: () -> Unit,
     onStats: () -> Unit,
     onSettings: () -> Unit,
 ) {
@@ -136,7 +136,7 @@ fun HomeScreen(
                 }
                 TileRow {
                     ActionTile(ActionColor.NEW_STUDY, "Benim Çalışmam", rememberVectorPainter(Icons.Filled.Person), onMyStudies, it)
-                    ActionTile(ActionColor.EXAM, "Yazma Sınavı", rememberVectorPainter(Icons.Filled.Create), onTypingExam, it)
+                    ActionTile(ActionColor.EXAM, "Sınavlar", rememberVectorPainter(Icons.Filled.Create), onExams, it)
                 }
                 ActionButton(ActionColor.STATS, "İstatistik", painterResource(R.drawable.ic_stats), onStats)
             }

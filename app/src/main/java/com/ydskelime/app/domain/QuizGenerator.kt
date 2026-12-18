@@ -115,32 +115,38 @@ class QuizGenerator(private val pool: List<Word>, private val random: Random = R
         return Question(word.id, type, prompt, note, options, options.indexOf(correct))
     }
 
-    private fun pickDistractors(word: Word, type: QuestionType): List<Word> {
+    internal fun pickDistractors(
+        word: Word,
+        type: QuestionType,
+        count: Int = 3,
+        candidates: List<Word> = pool,
+    ): List<Word> {
         val myMeanings = meanings(word)
         val correctLower = optionTextLower(word, type)
-        val seen = HashSet<String>(8).apply { add(correctLower) }
+        val seen = HashSet<String>(count * 2 + 2).apply { add(correctLower) }
         val mt = meta(word)
+        val topK = maxOf(TOP_K, count * 4)
 
-        // 2.760 adayın tamamını sıralayıp ara listeler üretmek yerine tek geçişte en iyi 12 adayı tut.
-        val topWords = arrayOfNulls<Word>(TOP_K)
-        val topScores = DoubleArray(TOP_K) { Double.NEGATIVE_INFINITY }
+        // Tüm aday havuzunu sıralayıp ara listeler üretmek yerine tek geçişte en iyi topK adayı tut.
+        val topWords = arrayOfNulls<Word>(topK)
+        val topScores = DoubleArray(topK) { Double.NEGATIVE_INFINITY }
         var topSize = 0
         var minIdx = 0
         var minScore = Double.NEGATIVE_INFINITY
 
-        for (i in pool.indices) {
-            val c = pool[i]
+        for (i in candidates.indices) {
+            val c = candidates[i]
             if (c.id == word.id) continue
             if (!hasNoOverlap(myMeanings, meanings(c))) continue
             val sc = scoreFast(word, mt, c, type) + random.nextDouble() * 1.5
-            if (topSize < TOP_K) {
+            if (topSize < topK) {
                 topWords[topSize] = c
                 topScores[topSize] = sc
                 topSize++
-                if (topSize == TOP_K) {
+                if (topSize == topK) {
                     minIdx = 0
                     minScore = topScores[0]
-                    for (j in 1 until TOP_K) if (topScores[j] < minScore) {
+                    for (j in 1 until topK) if (topScores[j] < minScore) {
                         minScore = topScores[j]; minIdx = j
                     }
                 }
@@ -149,34 +155,35 @@ class QuizGenerator(private val pool: List<Word>, private val random: Random = R
                 topScores[minIdx] = sc
                 minIdx = 0
                 minScore = topScores[0]
-                for (j in 1 until TOP_K) if (topScores[j] < minScore) {
+                for (j in 1 until topK) if (topScores[j] < minScore) {
                     minScore = topScores[j]; minIdx = j
                 }
             }
         }
 
-        // İlk 12 adayı kendi içinde karıştır (Fisher-Yates)
+        // İlk topK adayı kendi içinde karıştır (Fisher-Yates)
         for (i in topSize - 1 downTo 1) {
             val j = random.nextInt(i + 1)
             val tmp = topWords[i]; topWords[i] = topWords[j]; topWords[j] = tmp
         }
 
-        val result = ArrayList<Word>(3)
+        val result = ArrayList<Word>(count)
         for (i in 0 until topSize) {
             val c = topWords[i] ?: continue
             val text = optionTextLower(c, type)
             if (text.isBlank() || !seen.add(text)) continue
             result += c
-            if (result.size == 3) return result
+            if (result.size == count) return result
         }
-        // Çok nadir çakışma durumunda havuzun kalanından tamamla
-        for (i in pool.indices) {
-            val c = pool[i]
+        // Çok nadir çakışma veya dar alt küme durumunda tüm havuzdan tamamla
+        val fallback = if (candidates === pool) candidates else pool
+        for (i in fallback.indices) {
+            val c = fallback[i]
             if (c.id == word.id || !hasNoOverlap(myMeanings, meanings(c))) continue
             val text = optionTextLower(c, type)
             if (text.isBlank() || !seen.add(text)) continue
             result += c
-            if (result.size == 3) break
+            if (result.size == count) break
         }
         return result
     }

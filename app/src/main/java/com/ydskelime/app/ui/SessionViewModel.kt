@@ -69,6 +69,7 @@ class SessionViewModel(
     private val limit: Int? = null,
     private val userStudyId: Long? = null,
     val wordType: WordType? = null,
+    private val retakeGroup: Int? = null,
 ) : ViewModel() {
 
     private val _ui = MutableStateFlow<SessionUi>(SessionUi.Loading)
@@ -162,6 +163,18 @@ class SessionViewModel(
                     repo.byIds(order), "Henüz çalışılmış kelime yok. Önce bir çalışma tamamla.",
                     if (kind == QuizKind.TYPING_EXAM) QuestionType.TYPED else QuestionType.entries,
                 )
+            }
+            QuizKind.STUDY_RETAKE -> {
+                val batch = when {
+                    retakeGroup != null -> repo.studyGroupWords(retakeGroup)
+                    userStudyId != null -> repo.userStudyDoneWords(userStudyId)
+                    else -> emptyList()
+                }
+                setWords(batch)
+                if (words.isEmpty()) return empty("Bu çalışma için tekrar çözülecek kelime bulunamadı.")
+                val qs = withContext(Dispatchers.Default) { generator.questionsForStudy(words) }
+                run = QuizRun(qs)
+                showQuestion()
             }
         }
     }
@@ -284,7 +297,7 @@ class SessionViewModel(
             }
             val typed = r.allAnswers.filter { it.type.isTyped }
             val remaining = when {
-                userStudyId != null -> repo.openInUserStudy(userStudyId)
+                kind == QuizKind.USER_STUDY && userStudyId != null -> repo.openInUserStudy(userStudyId)
                 kind == QuizKind.TYPE_STUDY && wordType != null -> repo.openInType(wordType)
                 else -> 0
             }

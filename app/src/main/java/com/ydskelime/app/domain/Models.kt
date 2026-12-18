@@ -96,7 +96,9 @@ enum class QuizKind {
     /** Kullanıcının kendi çalışma sayfası ("Benim Çalışmam"). */
     USER_STUDY,
     /** Sözcük türüne göre çalışma ("Türüne Göre Çalış"). */
-    TYPE_STUDY;
+    TYPE_STUDY,
+    /** Tamamlanan bir çalışma sınavının tekrar çözülmesi (ilerleme ve kilit sayaçlarını değiştirmez). */
+    STUDY_RETAKE;
 
     val isStudy: Boolean get() = this == STUDY || this == USER_STUDY || this == TYPE_STUDY
 }

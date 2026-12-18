@@ -50,6 +50,17 @@ interface WordDao {
     @Query("SELECT id FROM words WHERE studied = 1")
     suspend fun studiedIds(): List<Int>
 
+    @Query("SELECT * FROM words WHERE studied = 1")
+    suspend fun studiedWords(): List<WordEntity>
+
+    /** Tamamlanmış hazır çalışma grupları (en yeniden eskiye). */
+    @Query(
+        "SELECT groupIndex, COUNT(*) AS wordCount FROM words " +
+            "WHERE isUser = 0 AND studied = 1 AND groupIndex >= 0 " +
+            "GROUP BY groupIndex ORDER BY groupIndex DESC"
+    )
+    fun completedGroupsFlow(): Flow<List<CompletedGroup>>
+
     @Query("SELECT * FROM words WHERE inReviewList = 1 ORDER BY word COLLATE NOCASE")
     fun reviewListFlow(): Flow<List<WordEntity>>
 
@@ -156,6 +167,13 @@ interface UserStudyDao {
             "WHERE u.studyId = :studyId AND u.done = 0 ORDER BY u.position LIMIT :limit"
     )
     suspend fun nextWords(studyId: Long, limit: Int): List<WordEntity>
+
+    /** Kullanıcı çalışmasındaki tamamlanmış kelimeler (tekrar sınavı için). */
+    @Query(
+        "SELECT words.* FROM words JOIN user_study_words u ON u.wordId = words.id " +
+            "WHERE u.studyId = :studyId AND u.done = 1 ORDER BY u.position"
+    )
+    suspend fun doneWords(studyId: Long): List<WordEntity>
 
     @Query("SELECT COUNT(*) FROM user_study_words WHERE studyId = :studyId AND done = 0")
     suspend fun openCount(studyId: Long): Int

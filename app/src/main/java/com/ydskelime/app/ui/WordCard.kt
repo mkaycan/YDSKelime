@@ -2,6 +2,8 @@ package com.ydskelime.app.ui
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
@@ -37,6 +40,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.semantics
@@ -51,6 +56,7 @@ import com.ydskelime.app.domain.Word
 import com.ydskelime.app.domain.WordKeys
 import com.ydskelime.app.domain.WordType
 import com.ydskelime.app.ui.theme.ActionColor
+import com.ydskelime.app.ui.theme.LocalDarkTheme
 import com.ydskelime.app.ui.theme.motion
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -195,9 +201,18 @@ private fun StuckButton(repo: Repository, w: Word) {
 private fun WordDetails(w: Word) {
     if (w.exampleEn.isNotBlank()) {
         HorizontalDivider()
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-            InterlinearSentence(w, Modifier.weight(1f).padding(top = 8.dp))
-            SpeakButton(w.exampleEn, "Örnek cümleyi dinle")
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    "Satır Altı Bire Bir Dizilim (İnterlineer)",
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f),
+                )
+                SpeakButton(w.exampleEn, "Örnek cümleyi dinle")
+            }
+            InterlinearSentence(w, Modifier.fillMaxWidth())
         }
         if (w.exampleTr.isNotBlank()) Text(
             w.exampleTr, style = MaterialTheme.typography.bodyLarge, fontStyle = FontStyle.Italic,
@@ -244,33 +259,68 @@ private fun WordDetails(w: Word) {
     }
 }
 
+private val InterlinearChipShape = RoundedCornerShape(10.dp)
+private val TargetLightBg = Color(0xFFE3F2FD)
+private val TargetLightBorder = Color(0xFF1E88E5)
+private val TargetLightText = Color(0xFF0D47A1)
+private val TargetDarkBg = Color(0xFF1A3A5C)
+private val TargetDarkBorder = Color(0xFF64B5F6)
+private val TargetDarkText = Color(0xFFBBDEFB)
+
 /**
- * Her İngilizce parçanın altında Türkçe karşılığı olan sütunlar. Satıra sığmayan sütun bütün hâlinde alt satıra iner.
+ * Her İngilizce parçanın altında Türkçe karşılığı olan yuvarlatılmış kutucuklar. Satıra sığmayan
+ * kutucuk bütün hâlinde alt satıra iner; hedef kelime mavi vurgulu kutucukla öne çıkarılır.
  * Karşılığı kayıtlı olmayan (kullanıcı) cümleler düz yazı olarak gösterilir.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun InterlinearSentence(w: Word, modifier: Modifier) {
-    val parts = remember(w.exampleEn, w.glosses, w.answerForm) { interlinear(w) }
+    val parts = remember(w.id, w.exampleEn, w.glosses, w.answerForm) { interlinear(w) }
     if (parts.isEmpty()) {
         Text(w.exampleEn, modifier, style = MaterialTheme.typography.bodyLarge)
         return
     }
+    val dark = LocalDarkTheme.current
+    val normalBg = MaterialTheme.colorScheme.surfaceContainerHigh
+    val normalBorder = MaterialTheme.colorScheme.outlineVariant
+    val normalEn = MaterialTheme.colorScheme.onSurface
+    val normalTr = MaterialTheme.colorScheme.onSurfaceVariant
+    val targetBg = if (dark) TargetDarkBg else TargetLightBg
+    val targetBorder = if (dark) TargetDarkBorder else TargetLightBorder
+    val targetText = if (dark) TargetDarkText else TargetLightText
+
     FlowRow(
-        modifier, horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
+        modifier,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         parts.forEach { p ->
+            val bg = if (p.target) targetBg else normalBg
+            val borderColor = if (p.target) targetBorder else normalBorder
+            val borderWidth = if (p.target) 1.5.dp else 1.dp
             Column(
-                Modifier.semantics(mergeDescendants = true) {}, horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .clip(InterlinearChipShape)
+                    .background(bg)
+                    .border(borderWidth, borderColor, InterlinearChipShape)
+                    .padding(horizontal = 10.dp, vertical = 6.dp)
+                    .semantics(mergeDescendants = true) {},
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Text(
-                    p.english, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center,
-                    fontWeight = if (p.target) FontWeight.Bold else FontWeight.Normal,
-                    color = if (p.target) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                    p.english,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                    color = if (p.target) targetText else normalEn,
                 )
                 Text(
-                    p.turkish, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center,
-                    color = if (p.target) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    p.turkish,
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = if (p.target) FontWeight.Bold else FontWeight.Normal,
+                    textAlign = TextAlign.Center,
+                    color = if (p.target) targetText else normalTr,
                 )
             }
         }

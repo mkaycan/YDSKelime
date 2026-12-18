@@ -124,6 +124,12 @@ data class UserStudySummary(
     val finished: Boolean get() = done >= total
 }
 
+/** Tamamlanmış hazır çalışma grubunun özeti ("Sınavlar -> Tekrar Çöz" listesi için). */
+data class CompletedGroup(
+    val groupIndex: Int,
+    val wordCount: Int,
+)
+
 @Entity(tableName = "quiz_results")
 data class QuizResultEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,

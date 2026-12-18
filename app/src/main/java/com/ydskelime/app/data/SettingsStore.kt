@@ -42,6 +42,11 @@ class SettingsStore(private val store: DataStore<Preferences>) {
         p[RECENT_EXAM_WORDS].orEmpty().split(',').mapNotNull { it.trim().toIntOrNull() }.toSet()
     }.distinctUntilChanged()
 
+    /** Ardışık YDS denemelerinde yakın zamanda sorulan banka öğelerinin kimlikleri. */
+    val recentYdsItems: Flow<Set<String>> = data.map { p ->
+        p[RECENT_YDS_ITEMS].orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+    }.distinctUntilChanged()
+
     suspend fun setTheme(mode: ThemeMode) {
         store.edit { it[THEME] = mode.name }
     }
@@ -65,10 +70,16 @@ class SettingsStore(private val store: DataStore<Preferences>) {
         store.edit { it[RECENT_EXAM_WORDS] = ids.sorted().joinToString(",") }
     }
 
+    suspend fun setRecentYdsItems(ids: Set<String>) {
+        store.edit { it[RECENT_YDS_ITEMS] = ids.sorted().joinToString(",") }
+    }
+
     /** "Çalışmaları sıfırla": kelime sayısı 10'a döner, saatler silinir, saat sorusu yeniden sorulur. Tema kalır. */
     suspend fun resetStudySettings() {
         store.edit { p ->
-            listOf(STUDY_SIZE, REMINDER_TIMES, REMINDERS_ON, REMINDER_ASKED, RECENT_EXAM_WORDS).forEach { p.remove(it) }
+            listOf(
+                STUDY_SIZE, REMINDER_TIMES, REMINDERS_ON, REMINDER_ASKED, RECENT_EXAM_WORDS, RECENT_YDS_ITEMS,
+            ).forEach { p.remove(it) }
         }
     }
 
@@ -84,6 +95,7 @@ class SettingsStore(private val store: DataStore<Preferences>) {
         private val REMINDERS_ON = booleanPreferencesKey("reminders_on")
         private val REMINDER_ASKED = booleanPreferencesKey("reminder_asked")
         private val RECENT_EXAM_WORDS = stringPreferencesKey("recent_exam_words")
+        private val RECENT_YDS_ITEMS = stringPreferencesKey("recent_yds_items")
 
         fun create(context: Context) = SettingsStore(
             PreferenceDataStoreFactory.create(ReplaceFileCorruptionHandler { emptyPreferences() }) {
