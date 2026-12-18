@@ -12,10 +12,12 @@ import com.ydskelime.app.domain.StudyRules
 import com.ydskelime.app.domain.TypingRules
 import com.ydskelime.app.domain.Word
 import com.ydskelime.app.domain.WordType
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlin.random.Random
 
 sealed interface SessionUi {
@@ -128,8 +130,10 @@ class SessionViewModel(
                 setWords(repo.mandatoryReviewWords().distinctBy { it.id }.shuffled(random))
                 if (words.isEmpty()) return empty("Zorunlu tekrar gerektiren çalışma yok.")
                 val lastType = HashMap<Int, QuestionType>()
-                val initial = words.map { w ->
-                    generator.randomQuestion(w).also { lastType[w.id] = it.type }
+                val initial = withContext(Dispatchers.Default) {
+                    words.map { w ->
+                        generator.randomQuestion(w).also { lastType[w.id] = it.type }
+                    }
                 }
                 run = QuizRun(initial, requeueWrong = true) { id ->
                     generator.randomQuestion(wordMap.getValue(id), excludeType = lastType[id]).also {
@@ -161,12 +165,14 @@ class SessionViewModel(
         }
     }
 
-    private fun startQuiz(
+    private suspend fun startQuiz(
         list: List<Word>, emptyMessage: String, types: Collection<QuestionType> = QuestionType.entries,
     ) {
         setWords(list)
         if (words.isEmpty()) return empty(emptyMessage)
-        run = QuizRun(words.map { generator.randomQuestion(it, types) })
+        val batch = words
+        val qs = withContext(Dispatchers.Default) { batch.map { generator.randomQuestion(it, types) } }
+        run = QuizRun(qs)
         showQuestion()
     }
 
@@ -184,8 +190,14 @@ class SessionViewModel(
     }
 
     fun startStudyQuiz() {
-        run = QuizRun(generator.questionsForStudy(words))
-        showQuestion()
+        if (_ui.value !is SessionUi.Cards) return
+        _ui.value = SessionUi.Loading
+        val batch = words
+        viewModelScope.launch {
+            val qs = withContext(Dispatchers.Default) { generator.questionsForStudy(batch) }
+            run = QuizRun(qs)
+            showQuestion()
+        }
     }
 
     // ---- quiz ----

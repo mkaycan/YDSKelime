@@ -295,4 +295,24 @@ class QuizGeneratorTest {
             assertFalse(q.type == QuestionType.EN_TO_TR)
         }
     }
+
+    @Test fun `buyuk havuzda 30 kelimelik calisma quizi hizli ve tutarli uretilir`() {
+        val bigPool = (1..2760).map { i ->
+            Word(
+                id = i,
+                word = "sampleword$i",
+                turkish = if (i % 2 == 0) "1) örnek anlam $i (not), yapmak" else "örnek kavram $i (ek)",
+                exampleEn = "Researchers examine sampleword$i carefully in modern studies.",
+                answerForm = "sampleword$i",
+                partOfSpeech = if (i % 2 == 0) "verb" else "noun",
+            )
+        }
+        val gen = QuizGenerator(bigPool, Random(13))
+        val qs = gen.questionsForStudy(bigPool.take(30))
+        assertEquals(120, qs.size)
+        assertTrue(qs.filter { !it.type.isTyped }.all { it.options.size == 4 && it.options.toSet().size == 4 })
+        for (i in 1 until qs.size) {
+            assertFalse(qs[i].wordId == qs[i - 1].wordId)
+        }
+    }
 }

@@ -13,7 +13,23 @@ import kotlin.random.Random
 class QuizGenerator(private val pool: List<Word>, private val random: Random = Random.Default) {
 
     private val tr = Locale("tr", "TR")
-    private val meaningCache = HashMap<Int, Set<String>>()
+    private val meaningCache = HashMap<Int, Set<String>>(pool.size)
+    private val metaCache = HashMap<Int, WordMeta>(pool.size)
+
+    private class WordMeta(
+        val lowerWord: String,
+        val hasSpace: Boolean,
+        val shortTr: String,
+        val shortTrLower: String,
+        val verbLike: Boolean,
+    )
+
+    private fun meta(w: Word): WordMeta = metaCache.getOrPut(w.id) {
+        val lw = w.word.lowercase()
+        val st = shortTurkish(w)
+        val stl = st.lowercase(tr)
+        WordMeta(lw, ' ' in lw, st, stl, verbLikeLower(stl))
+    }
 
     /**
      * Kelime başına her çoktan seçmeli türden bir soru + bir yazma sorusu (yazma ya da dinle-yaz, rastgele).
@@ -104,7 +120,7 @@ class QuizGenerator(private val pool: List<Word>, private val random: Random = R
         val correctText = optionText(word, type)
         val seen = hashSetOf(correctText.lowercase(tr))
         val candidates = pool.filter { c ->
-            c.id != word.id && meanings(c).intersect(myMeanings).isEmpty()
+            c.id != word.id && hasNoOverlap(myMeanings, meanings(c))
         }
         val ranked = candidates
             .map { it to score(word, it, type) + random.nextDouble() * 1.5 }
@@ -113,7 +129,7 @@ class QuizGenerator(private val pool: List<Word>, private val random: Random = R
         val top = ranked.take(12).shuffled(random)
         val result = ArrayList<Word>(3)
         for (c in top + ranked.drop(12)) {
-            val text = optionText(c, type).lowercase(tr)
+            val text = optionTextLower(c, type)
             if (text.isBlank() || !seen.add(text)) continue
             result += c
             if (result.size == 3) break
@@ -121,37 +137,73 @@ class QuizGenerator(private val pool: List<Word>, private val random: Random = R
         return result
     }
 
+    private fun hasNoOverlap(a: Set<String>, b: Set<String>): Boolean {
+        if (a.isEmpty() || b.isEmpty()) return true
+        val (small, large) = if (a.size <= b.size) a to b else b to a
+        for (item in small) if (item in large) return false
+        return true
+    }
+
     private fun optionText(w: Word, type: QuestionType) =
-        if (type == QuestionType.EN_TO_TR) shortTurkish(w) else w.word
+        if (type == QuestionType.EN_TO_TR) meta(w).shortTr else w.word
+
+    private fun optionTextLower(w: Word, type: QuestionType) =
+        if (type == QuestionType.EN_TO_TR) meta(w).shortTrLower else w.word.lowercase(tr)
 
     /** Çeldiricinin makullüğü: kelime türünü ve görünüşü taklit eden benzerlikler. */
     internal fun score(target: Word, c: Word, type: QuestionType): Double {
-        val a = target.word.lowercase()
-        val b = c.word.lowercase()
+        val mt = meta(target)
+        val mc = meta(c)
+        val a = mt.lowerWord
+        val b = mc.lowerWord
         var s = 0.0
-        val sharedSuffix = a.reversed().zip(b.reversed()).takeWhile { it.first == it.second }.size
-        s += minOf(sharedSuffix, 4) * 1.0          // -tion, -ate, -ly, -ment ...
-        if (a.first() == b.first()) s += 1.0
+        val sharedSuffix = sharedSuffixLength(a, b, 4)
+        s += sharedSuffix * 1.0          // -tion, -ate, -ly, -ment ...
+        if (a.isNotEmpty() && b.isNotEmpty() && a[0] == b[0]) s += 1.0
         s -= abs(a.length - b.length) * 0.3
-        if ((' ' in a) == (' ' in b)) s += 1.5 else s -= 3.0
+        if (mt.hasSpace == mc.hasSpace) s += 1.5 else s -= 3.0
         if (target.partOfSpeech.isNotBlank() && target.partOfSpeech == c.partOfSpeech) s += 2.0
         if (type == QuestionType.EN_TO_TR) {
-            val ta = shortTurkish(target); val tb = shortTurkish(c)
-            s -= abs(ta.length - tb.length) * 0.05
-            if (verbLike(ta) == verbLike(tb)) s += 2.0     // fiil ↔ fiil, isim ↔ isim
+            s -= abs(mt.shortTr.length - mc.shortTr.length) * 0.05
+            if (mt.verbLike == mc.verbLike) s += 2.0     // fiil ↔ fiil, isim ↔ isim
         }
         return s
     }
 
-    private fun verbLike(t: String) = t.lowercase(tr).split(',', ';', ')').any {
-        val x = it.trim(); x.endsWith("mak") || x.endsWith("mek")
+    private fun sharedSuffixLength(a: String, b: String, max: Int): Int {
+        var i = a.length - 1
+        var j = b.length - 1
+        var n = 0
+        while (i >= 0 && j >= 0 && n < max && a[i] == b[j]) {
+            i--; j--; n++
+        }
+        return n
+    }
+
+    private fun verbLikeLower(lower: String): Boolean {
+        var start = 0
+        val len = lower.length
+        while (start <= len) {
+            var end = start
+            while (end < len && lower[end] != ',' && lower[end] != ';' && lower[end] != ')') end++
+            var r = end - 1
+            while (r >= start && lower[r].isWhitespace()) r--
+            val partLen = r - start + 1
+            if (partLen >= 3 &&
+                lower[r] == 'k' &&
+                (lower[r - 1] == 'a' || lower[r - 1] == 'e') &&
+                lower[r - 2] == 'm'
+            ) return true
+            start = end + 1
+        }
+        return false
     }
 
     /** Anlam kümesi: numaralar, parantez içi açıklamalar atılır; virgül/; ile bölünür. */
     internal fun meanings(w: Word): Set<String> = meaningCache.getOrPut(w.id) {
         w.turkish.lowercase(tr)
-            .replace(Regex("\\([^)]*\\)"), " ")
-            .replace(Regex("\\d\\)"), ",")
+            .replace(PAREN_PLAIN_REGEX, " ")
+            .replace(NUM_PREFIX_REGEX, ",")
             .split(',', ';', '=')
             .map { it.trim() }
             .filter { it.length > 1 }
@@ -160,10 +212,14 @@ class QuizGenerator(private val pool: List<Word>, private val random: Random = R
 
     companion object {
         const val BLANK = "_____"
+        private val PAREN_PLAIN_REGEX = Regex("\\([^)]*\\)")
+        private val PAREN_SPACED_REGEX = Regex("\\s*\\([^)]*\\)")
+        private val NUM_PREFIX_REGEX = Regex("\\d\\)")
+        private val WHITESPACE_REGEX = Regex("\\s+")
 
         fun shortTurkish(w: Word): String =
-            w.turkish.replace(Regex("\\s*\\([^)]*\\)"), "")
-                .replace(Regex("\\s+"), " ")
+            w.turkish.replace(PAREN_SPACED_REGEX, "")
+                .replace(WHITESPACE_REGEX, " ")
                 .trim().trim(',', ';', ' ')
                 .ifEmpty { w.turkish }
 

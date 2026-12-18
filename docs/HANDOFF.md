@@ -3,23 +3,28 @@
 > Her oturum sonunda (veya `git push` öncesinde) bu şablondaki alanlar güncel durumla yenilenir.
 
 ## 1. Güncel Sürüm ve Ortam Özeti
-- **Son güncelleme:** 17.12.2026
-- **Uygulama sürümü:** `4.2` (`versionCode 9`)
+- **Son güncelleme:** 18.12.2026
+- **Uygulama sürümü:** `4.2.1` (`versionCode 10`)
 - **Room veritabanı sürümü:** `5` (`app/schemas/com.ydskelime.app.data.AppDatabase/5.json` — `MIGRATION_1_2`, `MIGRATION_2_3`, `MIGRATION_3_4`, `MIGRATION_4_5`)
 - **İçerik sürümü (`WordImporter.CONTENT_VERSION`):** `6`
 - **Kelime havuzu:** 2.760 kelime (7 sözcük türü; `needs_review: 0`; 71 edat/bağlaç kullanım ve tercih gerekçesi kaydı)
-- **Git / GitHub durumu:** `https://github.com/mkaycan/YDSKelime` (`main` dalı, son commit `70a3acf`)
+- **Git / GitHub durumu:** `https://github.com/mkaycan/YDSKelime` (`main` dalı)
 - **Son debug APK:** `D:\Mustafa Kemal AYCAN\YDSKelime\app\build\outputs\apk\debug\app-debug.apk`
 - **İmza anahtarı:** `C:\Users\pc\.android\debug.keystore` (telefondaki v4.1+ kurulumla uyumlu; sonraki APK'lar kaldırmadan üstüne güncellenir)
 
 ## 2. Doğrulama ve Test Durumu
-- **`.\gradlew.bat testDebugUnitTest lintDebug assembleDebug`:** Geçti (**112/112** Android birim/geçiş/UI testi, `lintDebug` temiz)
+- **`.\gradlew.bat testDebugUnitTest lintDebug assembleDebug`:** Geçti (**113/113** Android birim/geçiş/UI testi, `lintDebug` temiz)
 - **`python tools/test_merge.py`:** Geçti (**2/2**)
 - **`python tools/test_content.py`:** Geçti (**12/12**)
 - **Emülatör doğrulaması:** v4.1 → v4.2 (`MIGRATION_4_5` + `CONTENT_VERSION 6`) `Medium_Phone_API_37.0` üzerinde canlı doğrulandı.
-- **Gerçek cihaz doğrulaması:** v4.1 gerçek telefonda doğrulandı; v4.2 üstüne güncelleme test edilmeyi bekliyor.
+- **Gerçek cihaz doğrulaması:** v4.1 gerçek telefonda doğrulandı; v4.2.1 üstüne güncelleme test edilmeyi bekliyor.
 
 ## 3. Son Oturumda Yapılan Değişiklikler
+- **v4.2.1 (`versionCode 10`, Room v5 değişmedi, `CONTENT_VERSION 6` değişmedi):**
+  - Çalışma kartlarından quize geçerken yaşanan arayüz donması giderildi:
+    - `QuizGenerator` içinde tekrarlı `Regex` derlemeleri `companion object` sabitlerine alındı, kelime üst verileri (`shortTurkish`, `verbLike`, küçük harf) önbelleklendi ve `score()`/`hasNoOverlap()` sıfır geçici nesne ayıracak şekilde optimize edildi.
+    - `SessionViewModel.startStudyQuiz()` ve `load()` içindeki tüm soru üretimleri `Dispatchers.Default` arka plan iş parçacığına taşındı, geçişte `SessionUi.Loading` ve çift tıklama koruması eklendi.
+    - 2.760 kelimelik havuzda 30 kelimelik (120 soruluk) çalışma quizini doğrulayan birim testi eklendi (`RulesTest.kt`).
 - **v4.1 (`versionCode 8`, Room v4, `CONTENT_VERSION 5`):**
   - Sınav soru tekrarı düzeltmesi (oturum içi tur bazlı karıştırma, zorunlu tekrarda farklı soru türü, ardışık sınavlar için DataStore `recent_exam_words` döngüsü).
   - Tüm tekrar seçenekleri tek **"Tekrar"** butonunda ve **`ReviewHubScreen`** ekranında toplandı.
