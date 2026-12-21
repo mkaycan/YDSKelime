@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -99,7 +100,7 @@ class YdsExamViewModel(
     private var activeSourceExamId: Long? = replayExamId
     private var usedRecycledItems: Boolean = false
     private var questions: List<YdsQuestion> = emptyList()
-    private val answers = ArrayList<YdsAnswer>()
+    private val answersByIndex = HashMap<Int, YdsAnswer>()
     private var currentIdx = 0
 
     init {
@@ -130,7 +131,7 @@ class YdsExamViewModel(
             activeSourceExamId = examId
             usedRecycledItems = true
             questions = loaded.second
-            answers.clear()
+            answersByIndex.clear()
             currentIdx = 0
             _ui.value = YdsUi.QuestionUi(0, questions.size, questions[0], selected = null)
         }
@@ -175,7 +176,7 @@ class YdsExamViewModel(
             activeSourceExamId = null
             usedRecycledItems = generated.usedRecycledItems
             questions = generated.questions
-            answers.clear()
+            answersByIndex.clear()
             currentIdx = 0
             _ui.value = YdsUi.QuestionUi(0, questions.size, questions[0], selected = null)
         }
@@ -183,16 +184,29 @@ class YdsExamViewModel(
 
     fun choose(optionIndex: Int) {
         val cur = _ui.value as? YdsUi.QuestionUi ?: return
-        if (cur.selected != null) return
-        answers += YdsAnswer(cur.question, optionIndex)
+        if (cur.selected != null && cur.selected != YdsAnswer.BLANK_OPTION) return
+        answersByIndex[cur.index] = YdsAnswer(cur.question, optionIndex)
         _ui.value = cur.copy(selected = optionIndex)
     }
 
     fun skipBlank() {
         val cur = _ui.value as? YdsUi.QuestionUi ?: return
         if (cur.selected != null) return
-        answers += YdsAnswer(cur.question, YdsAnswer.BLANK_OPTION)
+        answersByIndex[cur.index] = YdsAnswer(cur.question, YdsAnswer.BLANK_OPTION)
         _ui.value = cur.copy(selected = YdsAnswer.BLANK_OPTION)
+    }
+
+    fun previous() {
+        val cur = _ui.value as? YdsUi.QuestionUi ?: return
+        if (cur.index <= 0) return
+        val prevIdx = cur.index - 1
+        currentIdx = prevIdx
+        _ui.value = YdsUi.QuestionUi(
+            index = prevIdx,
+            total = questions.size,
+            question = questions[prevIdx],
+            selected = answersByIndex[prevIdx]?.selectedIndex,
+        )
     }
 
     fun next() {
@@ -201,14 +215,21 @@ class YdsExamViewModel(
         val nextIdx = currentIdx + 1
         if (nextIdx < questions.size) {
             currentIdx = nextIdx
-            _ui.value = YdsUi.QuestionUi(nextIdx, questions.size, questions[nextIdx], selected = null)
+            _ui.value = YdsUi.QuestionUi(
+                index = nextIdx,
+                total = questions.size,
+                question = questions[nextIdx],
+                selected = answersByIndex[nextIdx]?.selectedIndex,
+            )
         } else {
             finishExam()
         }
     }
 
     private fun finishExam() {
-        val snapshot = answers.toList()
+        val snapshot = questions.mapIndexed { idx, q ->
+            answersByIndex[idx] ?: YdsAnswer(q, YdsAnswer.BLANK_OPTION)
+        }
         val breakdown = YdsSection.entries.mapNotNull { sec ->
             val list = snapshot.filter { it.question.section == sec }
             if (list.isEmpty()) null else SectionBreakdown(
@@ -318,6 +339,7 @@ fun YdsExamScreen(
                     state = s,
                     onChoose = vm::choose,
                     onSkipBlank = vm::skipBlank,
+                    onPrevious = vm::previous,
                     onNext = vm::next,
                 )
                 is YdsUi.ResultUi -> YdsResultView(
@@ -337,6 +359,7 @@ private fun YdsQuestionView(
     state: YdsUi.QuestionUi,
     onChoose: (Int) -> Unit,
     onSkipBlank: () -> Unit,
+    onPrevious: () -> Unit,
     onNext: () -> Unit,
 ) {
     val q = state.question
@@ -457,11 +480,17 @@ private fun YdsQuestionView(
         }
 
         if (!answered) {
-            TextButton(
-                onClick = onSkipBlank,
-                modifier = Modifier.align(Alignment.End),
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Boş Bırak")
+                if (state.index > 0) {
+                    TextButton(onClick = onPrevious) { Text("← Önceki") }
+                } else {
+                    Spacer(Modifier.size(1.dp))
+                }
+                TextButton(onClick = onSkipBlank) { Text("Boş Bırak") }
             }
         } else {
             val isBlank = state.selected == YdsAnswer.BLANK_OPTION
@@ -492,12 +521,26 @@ private fun YdsQuestionView(
                     Text(q.explanation, style = MaterialTheme.typography.bodyMedium)
                 }
             }
-            Button(
-                onClick = onNext,
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Text(if (state.index + 1 < state.total) "Sonraki Soru" else "Sınavı Bitir ve Kaydet")
+                if (state.index > 0) {
+                    OutlinedButton(
+                        onClick = onPrevious,
+                        modifier = Modifier.weight(0.45f),
+                        shape = RoundedCornerShape(14.dp),
+                    ) {
+                        Text("← Önceki")
+                    }
+                }
+                Button(
+                    onClick = onNext,
+                    modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(14.dp),
+                ) {
+                    Text(if (state.index + 1 < state.total) "Sonraki Soru" else "Sınavı Bitir ve Kaydet")
+                }
             }
         }
     }

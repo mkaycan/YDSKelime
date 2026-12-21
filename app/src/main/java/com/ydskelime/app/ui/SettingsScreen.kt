@@ -1,6 +1,8 @@
 package com.ydskelime.app.ui
 
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -84,6 +86,54 @@ fun SettingsScreen(
     var running by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    var syncBusy by remember { mutableStateOf(false) }
+
+    val exportLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("application/json"),
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        syncBusy = true
+        scope.launch {
+            val ok = runCatching {
+                val json = repo.exportBackupJson()
+                withContext(Dispatchers.IO) {
+                    context.contentResolver.openOutputStream(uri)?.use { it.write(json.toByteArray(Charsets.UTF_8)) }
+                        ?: error("Dosya yazılamadı")
+                }
+            }.isSuccess
+            syncBusy = false
+            Toast.makeText(
+                context,
+                if (ok) "JSON yedeği kaydedildi. Web uygulamasında 'Eski Verileri Aktar' ile yükleyebilirsin."
+                else "Yedek dosyası kaydedilemedi.",
+                Toast.LENGTH_LONG,
+            ).show()
+        }
+    }
+
+    val importLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument(),
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        syncBusy = true
+        scope.launch {
+            val res = runCatching {
+                val json = withContext(Dispatchers.IO) {
+                    context.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }
+                        ?: error("Dosya okunamadı")
+                }
+                repo.importBackupJson(json)
+            }
+            syncBusy = false
+            val msg = res.fold(
+                onSuccess = { s ->
+                    "Eşitleme tamam: ${s.progressMerged} ilerleme, ${s.userWordsAdded} yeni kelime, ${s.studiesAdded} özel çalışma."
+                },
+                onFailure = { "Yedek okunamadı: ${it.localizedMessage ?: "geçersiz dosya"}" },
+            )
+            Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+        }
+    }
 
     Scaffold(topBar = { TopBar("Ayarlar", onBack) }) { pad ->
         ResponsiveBox(Modifier.padding(pad)) {
@@ -131,6 +181,29 @@ fun SettingsScreen(
                     }
                 }
                 ReminderCard(reminders)
+                AppCard {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text("Web / Bulut ile Eşitle (JSON)", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            "İlerlemeni ve özel kelimelerini JSON olarak dışa aktarıp Web (Supabase) uygulamasına yükleyebilir ya da Web'den aldığın yedeği buraya aktarabilirsin.",
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        ActionButton(
+                            ActionColor.REVIEW,
+                            if (syncBusy) "İşleniyor…" else "JSON Yedek Dışa Aktar",
+                            rememberVectorPainter(Icons.Filled.Add),
+                            { exportLauncher.launch("yds_kelime_yedek.json") },
+                            enabled = !syncBusy,
+                        )
+                        ActionButton(
+                            ActionColor.GENERAL_REVIEW,
+                            if (syncBusy) "İşleniyor…" else "Web / JSON Yedeğini İçe Aktar",
+                            rememberVectorPainter(Icons.Filled.Refresh),
+                            { importLauncher.launch(arrayOf("application/json", "text/plain", "*/*")) },
+                            enabled = !syncBusy,
+                        )
+                    }
+                }
                 AppCard {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         if (reset == ResetStep.TYPE) TypeToReset(

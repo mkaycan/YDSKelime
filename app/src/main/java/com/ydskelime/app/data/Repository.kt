@@ -427,9 +427,19 @@ class Repository(
                 QuizKind.DAILY_REVIEW -> lastDaily = today()
                 else -> Unit
             }
-            words.clearReviewList()
-            newList.toList().chunked(500).forEach { words.markInReviewList(it) }
-            answers.forEach { if (it.correct) words.incCorrect(it.wordId) else words.incWrong(it.wordId) }
+            val toRemove = (current - newList).toList()
+            val toAdd = (newList - current).toList()
+            toRemove.chunked(500).forEach { words.unmarkInReviewList(it) }
+            toAdd.chunked(500).forEach { words.markInReviewList(it) }
+
+            val correctByWord = HashMap<Int, Int>()
+            val wrongByWord = HashMap<Int, Int>()
+            answers.forEach { a ->
+                if (a.correct) correctByWord[a.wordId] = (correctByWord[a.wordId] ?: 0) + 1
+                else wrongByWord[a.wordId] = (wrongByWord[a.wordId] ?: 0) + 1
+            }
+            correctByWord.forEach { (id, delta) -> words.addCorrect(id, delta) }
+            wrongByWord.forEach { (id, delta) -> words.addWrong(id, delta) }
 
             val next = st.withProgress(progress).copy(
                 totalAnswered = st.totalAnswered + answers.size,
@@ -562,7 +572,9 @@ class Repository(
             else -> return bitmap
         }
         val matrix = Matrix().apply { postRotate(degrees) }
-        return Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
+        val rotated = Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
+        if (rotated !== bitmap) bitmap.recycle()
+        return rotated
     }
 
     /** Kaydedilmeden vazgeçilen görsel kopyasını da temizler. Yalnızca kendi klasörümüzdeki dosya silinir. */
@@ -593,6 +605,151 @@ class Repository(
     suspend fun deleteUserStudy(id: Long) = db.withTransaction {
         studies.removeWordsOf(id)
         studies.delete(id)
+    }
+
+    // ---------------------------------------------------------------- Web / JSON Eşitleme
+
+    /**
+     * Web (Supabase) uygulamasına tek tıkla aktarılabilecek veya başka bir Android cihaza
+     * yüklenebilecek tam JSON yedeği üretir (INTERNET izni gerektirmez).
+     */
+    suspend fun exportBackupJson(): String = withContext(Dispatchers.IO) {
+        ensureInitialized()
+        val size = studySize.first()
+        val iso = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US).format(Date())
+        BackupCodec.encode(
+            words = words.all(),
+            state = state.get(),
+            studies = studies.allStudies(),
+            studyWords = studies.allStudyWords(),
+            studySize = size,
+            exportedAtIso = iso,
+        )
+    }
+
+    /**
+     * Web uygulamasından veya başka bir Android yedek dosyasından gelen JSON verisini
+     * mevcut ilerlemeyi bozmadan (non-destructive merge) Room'a birleştirir.
+     */
+    suspend fun importBackupJson(json: String): BackupCodec.ImportSummary = withContext(Dispatchers.IO) {
+        ensureInitialized()
+        val snapshot = BackupCodec.decode(json)
+        val size = studySize.first()
+        var userWordsAdded = 0
+        var progressMerged = 0
+        var studiesAdded = 0
+
+        db.withTransaction {
+            val existing = words.all()
+            val byId = existing.associateBy { it.id }.toMutableMap()
+            val byNorm = existing.associateBy { WordKeys.normalize(it.word) }.toMutableMap()
+            var nextUserId = maxOf(WordEntity.FIRST_USER_ID, (words.maxUserId() ?: 0) + 1)
+            val legacyIdToLocalId = HashMap<Int, Int>()
+            val updatedEntities = ArrayList<WordEntity>()
+
+            for (rec in snapshot.words) {
+                val norm = WordKeys.normalize(rec.word)
+                val target = if (!rec.isUser && rec.id != null && byId.containsKey(rec.id)) {
+                    byId[rec.id]
+                } else {
+                    byNorm[norm]
+                }
+
+                if (target != null) {
+                    if (rec.id != null) legacyIdToLocalId[rec.id] = target.id
+                    val merged = target.copy(
+                        studied = target.studied || rec.studied,
+                        inReviewList = if (rec.studied) rec.inReviewList else (target.inReviewList || rec.inReviewList),
+                        isFavorite = target.isFavorite || rec.isFavorite,
+                        isStuck = target.isStuck || rec.isStuck,
+                        timesCorrect = maxOf(target.timesCorrect, rec.timesCorrect),
+                        timesWrong = maxOf(target.timesWrong, rec.timesWrong),
+                    )
+                    if (merged != target) {
+                        updatedEntities += merged
+                        byId[merged.id] = merged
+                        byNorm[norm] = merged
+                        progressMerged++
+                    }
+                } else {
+                    val assignedId = nextUserId++
+                    val entity = WordEntity(
+                        id = assignedId,
+                        word = rec.word,
+                        turkish = rec.turkish,
+                        pronunciation = rec.pronunciation,
+                        exampleEn = rec.exampleEn,
+                        exampleTr = rec.exampleTr,
+                        answerForm = WordKeys.answerFormIn(rec.exampleEn, rec.word).ifBlank { rec.answerForm },
+                        imageFile = null,
+                        emoji = rec.emoji ?: "📝",
+                        needsReview = false,
+                        groupIndex = WordEntity.NO_GROUP,
+                        position = 0,
+                        studied = rec.studied,
+                        inReviewList = rec.inReviewList,
+                        timesCorrect = rec.timesCorrect,
+                        timesWrong = rec.timesWrong,
+                        exampleGlosses = rec.exampleGlosses,
+                        grammarNote = rec.grammarNote,
+                        isFavorite = rec.isFavorite,
+                        isStuck = rec.isStuck,
+                        isUser = true,
+                        frequencyRank = 0,
+                        partOfSpeech = rec.partOfSpeech,
+                        usageFunction = rec.usageFunction,
+                        usageReason = rec.usageReason,
+                    )
+                    words.insert(entity)
+                    byId[assignedId] = entity
+                    byNorm[norm] = entity
+                    if (rec.id != null) legacyIdToLocalId[rec.id] = assignedId
+                    userWordsAdded++
+                }
+            }
+
+            if (updatedEntities.isNotEmpty()) {
+                updatedEntities.chunked(500).forEach { words.insertAll(it) }
+            }
+
+            if (snapshot.userStudies.isNotEmpty()) {
+                val existingStudyNames = studies.allStudies().map { it.name.trim().lowercase(Locale.ROOT) }.toMutableSet()
+                val legacyStudyMap = HashMap<Long, Long>()
+                for (st in snapshot.userStudies) {
+                    val key = st.name.trim().lowercase(Locale.ROOT)
+                    if (key in existingStudyNames) continue
+                    val newId = studies.insert(UserStudyEntity(name = st.name.trim(), createdAt = st.createdAt))
+                    legacyStudyMap[st.id] = newId
+                    existingStudyNames += key
+                    studiesAdded++
+                }
+                val newLinks = snapshot.userStudyWords.mapNotNull { sw ->
+                    val newStudyId = legacyStudyMap[sw.studyId] ?: return@mapNotNull null
+                    val localWordId = legacyIdToLocalId[sw.wordId] ?: sw.wordId.takeIf { byId.containsKey(it) }
+                        ?: return@mapNotNull null
+                    UserStudyWordEntity(newStudyId, localWordId, sw.position, sw.done)
+                }
+                if (newLinks.isNotEmpty()) {
+                    studies.insertWords(newLinks.distinctBy { it.studyId to it.wordId })
+                }
+            }
+
+            snapshot.appState?.let { incoming ->
+                val cur = state.get() ?: AppStateEntity()
+                val mergedState = cur.copy(
+                    completedStudies = maxOf(cur.completedStudies, incoming.completedStudies),
+                    totalAnswered = maxOf(cur.totalAnswered, incoming.totalAnswered),
+                    totalCorrect = maxOf(cur.totalCorrect, incoming.totalCorrect),
+                    lastDailyReview = incoming.lastDailyReview ?: cur.lastDailyReview,
+                )
+                state.put(aligned(mergedState, size))
+            } ?: run {
+                state.get()?.let { state.put(aligned(it, size)) }
+            }
+        }
+
+        poolCache = null
+        BackupCodec.ImportSummary(userWordsAdded, progressMerged, studiesAdded)
     }
 
     private companion object {

@@ -122,8 +122,17 @@ interface WordDao {
     @Query("UPDATE words SET inReviewList = 0")
     suspend fun clearReviewList()
 
+    @Query("UPDATE words SET inReviewList = 0 WHERE id IN (:ids)")
+    suspend fun unmarkInReviewList(ids: List<Int>)
+
     @Query("UPDATE words SET inReviewList = 1 WHERE id IN (:ids)")
     suspend fun markInReviewList(ids: List<Int>)
+
+    @Query("UPDATE words SET timesCorrect = timesCorrect + :delta WHERE id = :id")
+    suspend fun addCorrect(id: Int, delta: Int)
+
+    @Query("UPDATE words SET timesWrong = timesWrong + :delta WHERE id = :id")
+    suspend fun addWrong(id: Int, delta: Int)
 
     @Query("UPDATE words SET timesCorrect = timesCorrect + 1 WHERE id = :id")
     suspend fun incCorrect(id: Int)
@@ -195,6 +204,12 @@ interface UserStudyDao {
 
     @Query("DELETE FROM user_studies")
     suspend fun deleteAll()
+
+    @Query("SELECT * FROM user_studies ORDER BY id ASC")
+    suspend fun allStudies(): List<UserStudyEntity>
+
+    @Query("SELECT * FROM user_study_words ORDER BY studyId, position")
+    suspend fun allStudyWords(): List<UserStudyWordEntity>
 
     @Query("DELETE FROM user_studies WHERE id = :studyId")
     suspend fun delete(studyId: Long)

@@ -1,0 +1,59 @@
+import rawWords from '@/data/words.json';
+import rawYdsBank from '@/data/yds_exam.json';
+import type { WordItem } from '@/domain/types';
+import type { YdsBank } from '@/domain/ydsExam';
+import type { PartOfSpeech } from '@/types/database';
+
+interface RawWordJson {
+  id: number;
+  word: string;
+  turkish: string;
+  part_of_speech?: string;
+  pronunciation_tr?: string;
+  frequency_rank?: number;
+  example_en?: string;
+  example_tr?: string;
+  answer_form?: string;
+  emoji?: string | null;
+  example_glosses?: string[][];
+  grammar_note?: string;
+  usage_function?: string;
+  usage_reason?: string;
+}
+
+const VALID_POS = new Set<string>(['noun', 'verb', 'adj', 'adv', 'prep', 'conj', 'phrasal']);
+
+let cachedWords: WordItem[] | null = null;
+
+export function getSystemWords(): WordItem[] {
+  if (cachedWords) return cachedWords;
+  cachedWords = (rawWords as RawWordJson[]).map((w) => {
+    const pos = w.part_of_speech && VALID_POS.has(w.part_of_speech) ? (w.part_of_speech as PartOfSpeech) : '';
+    return {
+      id: w.id,
+      word: w.word,
+      turkish: w.turkish,
+      pronunciation: w.pronunciation_tr ?? '',
+      partOfSpeech: pos,
+      frequencyRank: w.frequency_rank ?? 0,
+      exampleEn: w.example_en ?? '',
+      exampleTr: w.example_tr ?? '',
+      answerForm: w.answer_form || w.word,
+      exampleGlosses: Array.isArray(w.example_glosses)
+        ? w.example_glosses
+            .filter((g) => Array.isArray(g) && g.length >= 2)
+            .map((g) => [g[0], g[1]] as [string, string])
+        : [],
+      grammarNote: w.grammar_note ?? '',
+      usageFunction: w.usage_function ?? '',
+      usageReason: w.usage_reason ?? '',
+      emoji: w.emoji ?? null,
+      isUser: false,
+    };
+  });
+  return cachedWords;
+}
+
+export function getYdsBank(): YdsBank {
+  return rawYdsBank as YdsBank;
+}

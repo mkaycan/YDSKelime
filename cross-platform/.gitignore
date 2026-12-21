@@ -1,0 +1,31 @@
+# Expo / Node
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+*.tsbuildinfo
+
+# Ortam değişkenleri (gizli anahtarlar asla commit edilmez)
+.env
+.env.local
+.env.*.local
+
+# Native / EAS yerel çıktılar
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+ios/
+android/
+
+# OS
+.DS_Store
+Thumbs.db
+
+.vercel
+.env*
+
+!.env.example
