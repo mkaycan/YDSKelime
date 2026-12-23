@@ -109,6 +109,20 @@ class ResetTest {
         open { it.setTheme(ThemeMode.DARK) }
         assertEquals(ThemeMode.DARK, open { it.theme.first() })
     }
+
+    @Test fun `cumle ceviri gorunumu kalicidir ve sifirlamada korunur`() = runBlocking {
+        val file = File(context.filesDir, "ceviri_gorunumu.preferences_pb")
+        suspend fun <T> open(block: suspend (SettingsStore) -> T): T {
+            val job = Job()
+            val store = PreferenceDataStoreFactory.create(scope = CoroutineScope(Dispatchers.IO + job)) { file }
+            return block(SettingsStore(store)).also { job.cancelAndJoin() }
+        }
+        assertEquals(TranslationViewMode.INTERLINEAR, open { it.translationView.first() })
+        open { it.setTranslationView(TranslationViewMode.NORMAL) }
+        assertEquals(TranslationViewMode.NORMAL, open { it.translationView.first() })
+        open { it.resetStudySettings() }
+        assertEquals(TranslationViewMode.NORMAL, open { it.translationView.first() })
+    }
 }
 
 /** Gerçek v2 şemasıyla (2.json) kurulan veritabanının v3'e geçişi. */

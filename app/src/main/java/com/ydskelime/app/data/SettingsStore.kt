@@ -21,12 +21,20 @@ import java.io.IOException
 
 enum class ThemeMode { LIGHT, DARK, SYSTEM }
 
+/** Kelime kartlarındaki örnek cümle çeviri görünümü tercihi. */
+enum class TranslationViewMode { INTERLINEAR, NORMAL }
+
 /** Kalıcı uygulama ayarları (DataStore). İlerleme verisi burada değil, Room'dadır. */
 class SettingsStore(private val store: DataStore<Preferences>) {
     private val data = store.data.catch { if (it is IOException) emit(emptyPreferences()) else throw it }
 
     val theme: Flow<ThemeMode> = data
         .map { p -> ThemeMode.entries.firstOrNull { it.name == p[THEME] } ?: ThemeMode.SYSTEM }
+
+    /** Kelime kartlarında cümle çevirisi görünümü (varsayılan: İnterlineer). */
+    val translationView: Flow<TranslationViewMode> = data
+        .map { p -> TranslationViewMode.entries.firstOrNull { it.name == p[TRANSLATION_VIEW] } ?: TranslationViewMode.INTERLINEAR }
+        .distinctUntilChanged()
 
     /** Bir çalışmadaki kelime sayısı. */
     val studySize: Flow<Int> = data
@@ -49,6 +57,10 @@ class SettingsStore(private val store: DataStore<Preferences>) {
 
     suspend fun setTheme(mode: ThemeMode) {
         store.edit { it[THEME] = mode.name }
+    }
+
+    suspend fun setTranslationView(mode: TranslationViewMode) {
+        store.edit { it[TRANSLATION_VIEW] = mode.name }
     }
 
     suspend fun setStudySize(size: Int) {
@@ -90,6 +102,7 @@ class SettingsStore(private val store: DataStore<Preferences>) {
 
     companion object {
         private val THEME = stringPreferencesKey("theme")
+        private val TRANSLATION_VIEW = stringPreferencesKey("translation_view")
         private val STUDY_SIZE = intPreferencesKey("study_size")
         private val REMINDER_TIMES = stringPreferencesKey("reminder_times")
         private val REMINDERS_ON = booleanPreferencesKey("reminders_on")

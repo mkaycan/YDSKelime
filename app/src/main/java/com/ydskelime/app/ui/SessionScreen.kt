@@ -103,6 +103,7 @@ private fun titleFor(kind: QuizKind, wordType: WordType? = null) = when (kind) {
     QuizKind.USER_STUDY -> "Benim Çalışmam"
     QuizKind.TYPE_STUDY -> wordType?.label ?: "Türüne Göre Çalış"
     QuizKind.STUDY_RETAKE -> "Çalışma Sınavı Tekrarı"
+    QuizKind.SENTENCE_COMPLETION -> "Cümle Tamamlama Sınavı"
 }
 
 @Composable
@@ -363,6 +364,8 @@ private fun Feedback(s: SessionUi.Quiz) {
                 Text(
                     when {
                         ok -> "Doğru!"
+                        typed?.hintExhausted == true ->
+                            "3 ipucu hakkı doldu, soru yanlış sayıldı. Doğru cevap: ${q.accepted.firstOrNull()}"
                         typed?.spelledCorrectly == true ->
                             "Yazım doğru, ama ${s.typing.hints} ipucu kullandın: kelime öğrenilmedi sayıldı."
                         else -> "Yanlış. Doğru cevap: ${q.accepted.firstOrNull() ?: q.options[q.correctIndex]}"
@@ -379,16 +382,17 @@ private fun Feedback(s: SessionUi.Quiz) {
     }
 }
 
-/** Yazma sorusu: harf kutuları, metin alanı ve her basışta bir harf açan "İpucu" düğmesi. */
+/** Yazma sorusu: harf kutuları, metin alanı ve 3 haklı (ilk harf + 2 rastgele harf) "İpucu" düğmesi. */
 @Composable
 private fun TypingAnswer(q: Question, t: SessionUi.Typing, vm: SessionViewModel) {
     val target = q.accepted.first()
     val letters = TypingRules.letterCount(target)
     val open = t.outcome == null
+    val remaining = (TypingRules.MAX_HINTS - t.hints).coerceAtLeast(0)
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("$letters harf", style = MaterialTheme.typography.labelLarge)
         Text(
-            TypingRules.mask(target, t.hints),
+            TypingRules.mask(target, t.revealedIndices),
             style = MaterialTheme.typography.titleLarge, fontFamily = FontFamily.Monospace,
         )
         OutlinedTextField(
@@ -405,13 +409,17 @@ private fun TypingAnswer(q: Question, t: SessionUi.Typing, vm: SessionViewModel)
         )
         if (open) {
             OutlinedButton(
-                onClick = vm::hint, enabled = t.hints < letters, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                onClick = vm::hint, enabled = true, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
             ) {
                 Icon(Icons.Filled.Info, contentDescription = null)
-                Text(if (t.hints == 0) "  İpucu" else "  İpucu (${t.hints} kullanıldı)")
+                Text("  İpucu (${t.hints}/${TypingRules.MAX_HINTS})")
             }
             Text(
-                "En fazla ${TypingRules.MAX_HINTS_FOR_LEARNED} ipucuyla doğru bilirsen kelime öğrenildi sayılır.",
+                if (remaining > 0) {
+                    "1. ipucu ilk harfi, 2. ve 3. ipucu rastgele harf açar. Kalan ipucu hakkı: $remaining"
+                } else {
+                    "3 ipucu hakkı doldu. Tekrar ipucu istersen soru otomatik yanlış sayılır."
+                },
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -447,8 +455,7 @@ private fun ResultView(
                 Column(Modifier.padding(16.dp)) {
                     Text("Yazma soruları: ${t.correct} / ${t.total} doğru", fontWeight = FontWeight.Bold)
                     if (t.tooManyHints > 0) Text(
-                        "${t.tooManyHints} kelime doğru yazıldı ama ${TypingRules.MAX_HINTS_FOR_LEARNED} " +
-                            "ipucundan fazlası kullanıldığı için öğrenilmedi sayıldı.",
+                        "${t.tooManyHints} soru ${TypingRules.MAX_HINTS} ipucu hakkı dolduğu için yanlış sayıldı.",
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }

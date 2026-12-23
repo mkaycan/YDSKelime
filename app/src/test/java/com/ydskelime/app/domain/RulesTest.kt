@@ -214,19 +214,34 @@ class QuizGeneratorTest {
         Word(9, "truck", "Kamyon", exampleEn = "The truck stopped.", answerForm = "truck"),
     )
 
-    @Test fun `her kelime icin 4 soru turu, coktan secmelide 4 sik ve dogru cevap siklarda`() {
+    @Test fun `calisma quizi 30 soru, yalnizca 3 tur dengeli dagilir ve cumle tamamlama icermez`() {
         val gen = QuizGenerator(pool, Random(11))
-        val qs = gen.questionsForStudy(pool.take(3))
-        assertEquals(12, qs.size)
-        assertEquals(3, qs.groupBy { it.wordId }.size)
-        assertTrue(qs.groupBy { it.wordId }.values.all { l ->
-            l.map { it.type }.toSet().let { t -> t.size == 4 && t.containsAll(QuestionType.MULTIPLE_CHOICE) && t.count { it.isTyped } == 1 }
-        })
-        qs.filter { !it.type.isTyped }.forEach { q ->
-            assertEquals(4, q.options.size)
-            assertEquals(4, q.options.toSet().size)
-            assertTrue(q.correctIndex in 0..3)
+        for (count in listOf(3, 5, 9)) {
+            val picked = pool.take(count)
+            val qs = gen.questionsForStudy(picked)
+            assertEquals("Her kelime sayısında 30 soru üretilmeli (count=$count)", QuizGenerator.STUDY_QUIZ_SIZE, qs.size)
+            assertTrue("Cümle tamamlama çalışma quizinde olmamalı", qs.none { it.type == QuestionType.FILL_BLANK })
+            assertTrue("Sadece TR_TO_EN, EN_TO_TR, TYPING olmalı", qs.all { it.type in QuestionType.STUDY_TYPES })
+            assertEquals(10, qs.count { it.type == QuestionType.TR_TO_EN })
+            assertEquals(10, qs.count { it.type == QuestionType.EN_TO_TR })
+            assertEquals(10, qs.count { it.type == QuestionType.TYPING })
+            assertEquals("Tüm çalışılan kelimeler sorulmalı", picked.map { it.id }.toSet(), qs.map { it.wordId }.toSet())
+            qs.filter { !it.type.isTyped }.forEach { q ->
+                assertEquals(4, q.options.size)
+                assertEquals(4, q.options.toSet().size)
+                assertTrue(q.correctIndex in 0..3)
+            }
         }
+    }
+
+    @Test fun `cumle tamamlama sinavi yalnizca bosluk doldurma sorulari uretir`() {
+        val gen = QuizGenerator(pool, Random(6))
+        val withoutSentence = Word(99, "noexample", "örneksiz")
+        val qs = gen.questionsForSentenceCompletion(pool.take(5) + withoutSentence)
+        assertEquals(5, qs.size)
+        assertTrue(qs.all { it.type == QuestionType.FILL_BLANK })
+        assertTrue(qs.none { it.wordId == 99 })
+        assertTrue(qs.all { QuizGenerator.BLANK in it.prompt && it.options.size == 4 && it.correctIndex in 0..3 })
     }
 
     @Test fun `dinle ve yaz sorusu ingilizceyi gostermez, yazma kurallari aynidir`() {
@@ -235,8 +250,9 @@ class QuizGeneratorTest {
         assertEquals("İptal Etmek, Kaldırmak", q.prompt)
         assertFalse("abolish" in q.prompt)
         assertEquals(listOf("abolish"), q.accepted)
-        assertTrue(QuizRun(listOf(q)).answerTyped("Abolish ", 1).learned)
-        assertFalse(QuizRun(listOf(q)).answerTyped("abolish", 2).learned)
+        assertTrue(QuizRun(listOf(q)).answerTyped("Abolish ", 3).learned)
+        assertFalse(QuizRun(listOf(q)).answerTyped("abolish", 4).learned)
+        assertFalse(QuizRun(listOf(q)).answerTyped("", 3, hintExhausted = true).learned)
         // Yazma sınavında iki tür de gelir
         val types = (1..40).map { gen.randomQuestion(pool[0], QuestionType.TYPED).type }.toSet()
         assertEquals(QuestionType.TYPED.toSet(), types)
@@ -277,8 +293,9 @@ class QuizGeneratorTest {
         val duplicated = pool.take(5) + pool.take(2)
         repeat(20) {
             val qs = gen.questionsForStudy(duplicated)
-            assertEquals(20, qs.size)
-            assertEquals(20, qs.map { it.wordId to it.type }.toSet().size)
+            assertEquals(QuizGenerator.STUDY_QUIZ_SIZE, qs.size)
+            assertEquals(pool.take(5).map { it.id }.toSet(), qs.map { it.wordId }.toSet())
+            assertTrue(qs.none { it.type == QuestionType.FILL_BLANK })
             for (i in 1 until qs.size) {
                 assertFalse(
                     "soru ${i - 1} ve $i aynı kelime (${qs[i].wordId})",
@@ -308,11 +325,18 @@ class QuizGeneratorTest {
             )
         }
         val gen = QuizGenerator(bigPool, Random(13))
-        val qs = gen.questionsForStudy(bigPool.take(30))
-        assertEquals(120, qs.size)
-        assertTrue(qs.filter { !it.type.isTyped }.all { it.options.size == 4 && it.options.toSet().size == 4 })
-        for (i in 1 until qs.size) {
-            assertFalse(qs[i].wordId == qs[i - 1].wordId)
+        for (studyCount in listOf(10, 15, 20, 25, 30)) {
+            val qs = gen.questionsForStudy(bigPool.take(studyCount))
+            assertEquals(QuizGenerator.STUDY_QUIZ_SIZE, qs.size)
+            assertEquals(10, qs.count { it.type == QuestionType.TR_TO_EN })
+            assertEquals(10, qs.count { it.type == QuestionType.EN_TO_TR })
+            assertEquals(10, qs.count { it.type == QuestionType.TYPING })
+            assertTrue(qs.none { it.type == QuestionType.FILL_BLANK })
+            assertEquals(bigPool.take(studyCount).map { it.id }.toSet(), qs.map { it.wordId }.toSet())
+            assertTrue(qs.filter { !it.type.isTyped }.all { it.options.size == 4 && it.options.toSet().size == 4 })
+            for (i in 1 until qs.size) {
+                assertFalse(qs[i].wordId == qs[i - 1].wordId)
+            }
         }
     }
 }

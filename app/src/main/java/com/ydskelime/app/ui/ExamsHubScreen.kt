@@ -64,6 +64,7 @@ fun ExamsHubScreen(
     onStartYdsExam: (YdsExamSize, Boolean) -> Unit,
     onReviewYdsExam: (Long) -> Unit,
     onReplayYdsExam: (Long) -> Unit,
+    onSentenceCompletion: () -> Unit,
     onTypingExam: () -> Unit,
     onRetakeGroup: (Int) -> Unit,
     onRetakeUserStudy: (Long) -> Unit,
@@ -222,6 +223,28 @@ fun ExamsHubScreen(
                             onReview = { onReviewYdsExam(exam.id) },
                             onReplay = { onReplayYdsExam(exam.id) },
                         )
+                    }
+                }
+
+                item(key = "sentence_completion_card") {
+                    AppCard {
+                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text(
+                                "Cümle Tamamlama (Boşluk Doldurma)",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                            )
+                            Text(
+                                "Çalıştığın kelimelerin örnek cümlelerindeki boşlukları doğru kelimeyle tamamlayarak bağlam içinde pekiştir.",
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                            ActionButton(
+                                color = ActionColor.GENERAL_REVIEW,
+                                text = "Cümle Tamamlama Sınavı",
+                                icon = rememberVectorPainter(Icons.Filled.PlayArrow),
+                                onClick = onSentenceCompletion,
+                            )
+                        }
                     }
                 }
 

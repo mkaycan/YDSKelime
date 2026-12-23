@@ -28,12 +28,12 @@ class QuizRun(
         return record(q, optionIndex == q.correctIndex)
     }
 
-    /** Yazma sorusunu kaydeder; çok ipucuyla doğru yazılan kelime "öğrenilmedi" (yanlış) sayılır. */
-    fun answerTyped(text: String, hints: Int): TypingRules.Outcome {
+    /** Yazma sorusunu kaydeder; 3 ipucu hakkı dolduğunda otomatik yanlış sayılır. */
+    fun answerTyped(text: String, hints: Int, hintExhausted: Boolean = false): TypingRules.Outcome {
         val q = checkNotNull(current) { "Quiz bitti" }
-        val outcome = TypingRules.evaluate(q.accepted, text, hints)
+        val outcome = TypingRules.evaluate(q.accepted, text, hints, hintExhausted)
         record(q, outcome.learned)
-        if (outcome.spelledCorrectly && !outcome.learned) tooManyHints++
+        if (outcome.hintExhausted || (outcome.spelledCorrectly && !outcome.learned)) tooManyHints++
         return outcome
     }
 

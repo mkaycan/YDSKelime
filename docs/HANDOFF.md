@@ -4,22 +4,26 @@
 
 ## 1. Güncel Sürüm ve Ortam Özeti
 - **Son güncelleme:** 23.12.2026
-- **Uygulama sürümü:** `4.6` (`versionCode 15`)
-- **Room veritabanı sürümü:** `7` (`app/schemas/com.ydskelime.app.data.AppDatabase/7.json` — `MIGRATION_1_2` … `MIGRATION_6_7`)
-- **İçerik sürümü (`WordImporter.CONTENT_VERSION`):** `8` (`assets/words.json` + bağımsız 145 soruluk `assets/yds_exam.json` + 12 konuluk `assets/grammar_cards.json`)
-- **Kelime havuzu:** 2.886 kelime (Drive YDS PDF'lerinden +126 yeni kelime dahil; 7 sözcük türü; `needs_review: 0`; 72 edat/bağlaç kullanım ve tercih gerekçesi kaydı; 2.704 kelimede eş anlamlı) + quiz/kart cümlelerinden sıfır çakışmalı bağımsız 5 şıklı YDS bankası (145 soru) + 12 konuluk çevrimdışı Gramer kartları (48 YDS örneği, 50 sınav taktiği)
+- **Uygulama sürümü:** `4.7` (`versionCode 16`)
+- **Room veritabanı sürümü:** `7` (`app/schemas/com.ydskelime.app.data.AppDatabase/7.json` — `MIGRATION_1_2` … `MIGRATION_6_7`; v4.7'de şema değişmedi)
+- **İçerik sürümü (`WordImporter.CONTENT_VERSION`):** `9` (`assets/words.json` + bağımsız 145 soruluk `assets/yds_exam.json` + 42 alt başlıklı `assets/grammar_cards.json`)
+- **Kelime havuzu:** 2.886 kelime (Drive YDS PDF'lerinden +126 yeni kelime dahil; 7 sözcük türü; `needs_review: 0`; 72 edat/bağlaç kullanım ve tercih gerekçesi kaydı; 2.704 kelimede eş anlamlı) + 145 soruluk bağımsız 5 şıklı YDS bankası + 12 ana başlık altında 42 alt başlıklı çevrimdışı Gramer kartı (98 YDS örneği, 117 sınav taktiği)
 - **Git / GitHub durumu:** `https://github.com/mkaycan/YDSKelime` (`main` dalı; yerel commit'ler push onayı bekliyor)
 - **Son debug APK:** `C:\Users\mkema\.gemini\antigravity\scratch\YDSKelime\app\build\outputs\apk\debug\app-debug.apk`
 - **İmza anahtarı:** yerel `~/.android/debug.keystore`
 
 ## 2. Doğrulama ve Test Durumu
-- **`.\gradlew.bat testDebugUnitTest lintDebug assembleDebug`:** Geçti (**129/129** Android birim/geçiş/UI testi, 27 test sınıfı, `lintDebug` temiz)
+- **`.\gradlew.bat testDebugUnitTest lintDebug assembleDebug`:** Geçti (**132/132** Android birim/geçiş/UI testi, 27 test sınıfı, `lintDebug` temiz)
 - **`python tools/test_merge.py`:** Geçti (**2/2**)
-- **`python tools/test_content.py`:** Geçti (**17/17** — eş anlamlılar, gramer kartları ve quiz/deneme sıfır cümle çakışması doğrulamaları dahil)
-- **Görsel doğrulama:** Robolectric UI ekran görüntüleri doğrulandı (`43_interlineer_acik.png`, `44_interlineer_koyu.png`, `47_gramer_liste.png`, `48_gramer_detay_acik.png`, `49_gramer_detay_koyu.png`).
-- **Gerçek cihaz doğrulaması:** v4.1 gerçek telefonda doğrulandı; v4.6 APK'sı gerçek cihazda test edilmeyi bekliyor.
+- **`python tools/test_content.py`:** Geçti (**17/17** — 42 alt başlıklı gramer kartı, eş anlamlılar ve sıfır cümle çakışması doğrulamaları dahil)
+- **Görsel doğrulama:** Robolectric UI ekran görüntüleri doğrulandı (`06_yazma.png`, `47_gramer_liste.png`, `48_gramer_detay_acik.png`, `49_gramer_detay_koyu.png`, `50_normal_ceviri_karti.png`).
+- **Gerçek cihaz doğrulaması:** v4.1 gerçek telefonda doğrulandı; v4.7 APK'sı gerçek cihazda test edilmeyi bekliyor.
 
 ## 3. Son Oturumda Yapılan Değişiklikler
+- **v4.7 (`versionCode 16`, Room v7 değişmedi, `CONTENT_VERSION 9`):**
+  - **42 Alt Başlıklı Bağımsız Gramer Kartları (`data/grammar_cards.json`, `tools/grammar_cards.py`, `GrammarScreen.kt`):** 12 ana başlık altındaki genel gramer konuları 42 bağımsız alt başlık kartına bölündü (Tenses: 8, Modals: 4, Passive & Causatives: 3, Conjunctions: 5, Prepositions: 3, Relative Clauses: 3, Noun Clauses: 3, Reduction: 3, Conditionals: 4, Gerund & Infinitive: 2, Quantifiers: 2, Inversion: 2 — toplam 98 YDS örneği, 117 sınav taktiği). Liste ekranına yatay `LazyRow` ana başlık filtre çipleri eklendi.
+  - **30 Soruluk Çalışma Sonrası Quiz, 3 İpucu Kuralı ve Cümle Tamamlama Taşıması (`QuizGenerator.kt`, `TypingRules.kt`, `QuizRun.kt`, `SessionViewModel.kt`, `SessionScreen.kt`, `ExamsHubScreen.kt`):** Çalışma sonrası quizden `FILL_BLANK` tamamen çıkarılıp **Sınavlar → Cümle Tamamlama Sınavı** (`QuizKind.SENTENCE_COMPLETION`) olarak taşındı. Çalışma quizi sabit 30 soruya (10 TR→EN + 10 EN→TR + 10 Yazdırma) uyarlandı. Yazdırma sorusunda 3 ipucu hakkı (`İpucu (x/3)`: 1. ipucu ilk harf, 2. ve 3. ipucu açılmamış rastgele harfler, 3 hak dolduktan sonra yeni ipucunda otomatik yanlış + doğru cevap gösterimi) eklendi.
+  - **Ayarlar'da Cümle Çeviri Görünümü (`SettingsStore.kt`, `SettingsScreen.kt`, `WordCard.kt`, `AppNav.kt`):** DataStore'da kalıcı `TranslationViewMode` (**İnterlineer** / **Normal Cümle Çevirisi**) ve `LocalTranslationView` ile hem `FlipWordCard` hem `WordCardScreen`'de anlık geçiş eklendi.
 - **v4.6 (`versionCode 15`, Room v6 → v7 `MIGRATION_6_7`, `CONTENT_VERSION 8`):**
   - **Drive PDF Kelime Taraması (+126 Yeni Kelime, 2.760 → 2.886):** Google Drive `Sınav Hazırlık/YDS Hazırlık` altındaki metin okunabilir PDF'ler (38 Udemy Kelime/Phrasal PDF'i, `YDS_YOKDIL_Gramer_Kitapcigi.pdf` ve `Hafıza teknikleri ile kelimeler.pdf`) taranarak mevcut havuzda olmayan 126 YDS kelimesi (`id 2761..2886`) içerik hattından (`data/merged_words.json`, `data/gen/drive_yds.txt`, `data/pronunciation_fix.txt`, `data/gloss/interlinear.txt`, `data/pos_overrides.txt`, `data/prep_conj_usage.txt`) eklendi (`needs_review: 0`). Tarama görüntüsü içeren 11 PDF (`chars=0`) uydurulmadan raporlandı.
   - **Eş Anlamlılar (`data/synonyms.txt`, `tools/synonyms.py`, Room `words.synonyms`):** 2.704/2.886 kelimeye eş anlamlı eklendi (`Listeler/` PDF'leri + YDS akademik eş anlamlılar + WordNet POS eşleşmesi). Hem çalışma kartı arka yüzünde hem de tam kelime kartında (`WordCard.kt`) `"Eş Anlamlılar"` kutusu ve etiketleri eklendi; `QuizGenerator` eş anlamlıları çeldiricilerden çıkarır.
@@ -59,8 +63,8 @@
 
 ## 5. Bir Sonraki Oturumda Yapılacak İlk Adım
 - [ ] `docs/ARCHITECTURE.md` ve `docs/HANDOFF.md` dosyalarını oku, `git status` kontrol et.
-- [ ] `v4.6` (`versionCode 15`, Room v7 `MIGRATION_6_7`) APK'sını emülatörde veya gerçek telefonda deneyip onay sonrası `git push origin main` yap.
-- [ ] Gerekirse taranmış görüntü tabanlı 11 PDF için OCR taraması veya web (`cross-platform/`) tarafına eş anlamlı/gramer senkronizasyonu planla.
+- [ ] `v4.7` (`versionCode 16`, Room v7, `CONTENT_VERSION 9`) APK'sını gerçek telefonda deneyip onay sonrası `git push origin main` yap.
+- [ ] Gerekirse taranmış görüntü tabanlı 11 PDF için OCR taraması veya web (`cross-platform/`) tarafına v4.6–v4.7 özelliklerinin senkronizasyonunu planla.
 
 ---
 

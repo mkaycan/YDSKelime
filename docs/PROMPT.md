@@ -1,6 +1,6 @@
 # YDS Kelime: hazır promptlar
 
-Son güncelleme: 23.12.2026, uygulama sürümü 4.6.
+Son güncelleme: 23.12.2026, uygulama sürümü 4.7.
 
 İki prompt var. Hangisini kullanacağın amacına bağlı:
 
@@ -53,13 +53,13 @@ Her kelimenin alanları:
 
 ## 4. Çalışma akışı
 - Kelimeler `frequency_rank` sırasıyla gruplara bölünür. Grup boyu "Bir çalışmadaki kelime sayısı" ayarıdır (10/15/20/25/30, varsayılan 10). Ayar değişince yalnız çalışılmamış kelimeler yeniden gruplanır; süren çalışma ve tamamlanan gruplar değişmez. Çalışılmış kelime tekrar yeni çalışmaya girmez.
-- Bir çalışma: ayardaki sayı kadar kart, ardından aynı kelimelerle quiz. Her kelime için 4 soru: 3 çoktan seçmeli tür ve 1 yazma sorusu. Örnek cümlesi olmayan kullanıcı kelimesinde boşluk doldurma atlanır.
+- Bir çalışma: ayardaki sayı kadar kart, ardından aynı kelimelerle **toplam 30 soruluk** quiz. Çalışma quizi yalnızca 3 soru türünü dengeli (10 + 10 + 10) içerir: Türkçe→İngilizce, İngilizce→Türkçe ve Yazdırma. Çalışılan kelime sayısı 30'un altındaysa mevcut kelimelerden farklı soru türleriyle 30 soruya tamamlanır; cümle tamamlama (boşluk doldurma) soruları Sınavlar bölümünde ayrı sınav olarak yer alır.
 - Süren çalışma, ayar o sırada değişse bile başladığı kelimelerle biter. Sonucu grup numarasına göre değil, oturumun kelimelerine göre kaydet.
 - Yarıda çıkmak isteyene "ilerleme kaydedilmez" uyarısı göster; çalışma yalnızca quiz bitince tamamlanmış sayılır.
 
 ## 5. Kelime kartı
 - Çevrilen kart. Ön yüz: emoji, kelime, hoparlör, Türkçe okunuş, sözcük türü rozeti, favori yıldızı, "Takıldım" düğmesi. Arka yüz: Türkçe karşılık, varsa `"Eş Anlamlılar"` kutusu, örnek cümle, akıcı çeviri, dilbilgisi notu, (edat/bağlaç ise) kullanım durumu ve tercih edilme gerekçesi kutusu, cümle için ayrı hoparlör.
-- Örnek cümle **`Satır Altı Bire Bir Dizilim (İnterlineer)`** başlığı altında, her İngilizce parça üstte kalın, Türkçe karşılığı altta daha küçük ve soluk olacak şekilde yuvarlatılmış iki satırlı kutucuklar (`FlowRow`) içinde yan yana gösterilir; satıra sığmayan kutucuk bütün hâlinde alt satıra iner. Çalışılan ana kelime hem aydınlık hem karanlık temada mavi vurgulu kutucuk, belirgin kenarlık ve kalın Türkçe karşılıkla öne çıkarılır.
+- Örnek cümle görünümü Ayarlar'dan seçilebilir: **İnterlineer** modda **`Satır Altı Bire Bir Dizilim (İnterlineer)`** başlığı altında yuvarlatılmış iki satırlı kutucuklar (`FlowRow`) + hedef kelime mavi vurgusu + akıcı çeviri; **Normal Cümle Çevirisi** modunda hedef kelimesi vurgulu normal İngilizce örnek cümle ve hemen altında Türkçe çevirisi gösterilir (değişiklik kartlara anında yansır).
 - "Önceki / Sonraki" düğmeleri ve ilerleme çubuğu bulunur. Boş alanlar gösterilmez, çökme yaratmaz.
 
 ## 6. Soru türleri
@@ -72,7 +72,7 @@ Yazma (kelime başına rastgele biri):
 4. Türkçesi verilir, İngilizcesi yazılır.
 5. "Dinle ve yaz": kelime okunur, duyulan kelime yazılır. İngilizcesi ekranda görünmez, Türkçesi küçük ipucu olarak görünür.
 
-Yazma kuralları: harf sayısı baştan görünür. "İpucu" her basışta sırayla bir harf açar. Büyük/küçük harf ve baştaki/sondaki boşluk önemsizdir, yazım tam doğru olmalıdır. En fazla 1 ipucuyla doğru bilinirse kelime öğrenilmiş sayılır; daha çok ipucunda doğru yazılsa da "öğrenilmedi" olur. Bu eşik tek bir sabitte dursun.
+Yazma kuralları: harf sayısı baştan görünür. Toplam **3 ipucu hakkı** bulunur (`İpucu (x/3)`): 1. ipucu kelimenin **ilk harfini**, 2. ve 3. ipucu açılmamış harflerden **rastgele** birer harf daha açar. 3 ipucu hakkı dolduktan sonra tekrar ipucu istenirse soru otomatik **yanlış** kabul edilir, doğru cevap ekranda gösterilir ve sonraki soruya geçilir. Büyük/küçük harf ve baştaki/sondaki boşluk önemsizdir, yazım tam doğru olmalıdır.
 
 Sonuç ekranı: doğru/yanlış sayısı, yazma sorularının sonucu ve yanlış kelimelerin listesi. Her kelimenin yanında "Kartı Aç" olur, geri tuşu sonuca döner.
 
@@ -93,11 +93,12 @@ Sonuç ekranı: doğru/yanlış sayısı, yazma sorularının sonucu ve yanlış
 ## 9. Ekranlar
 - Ana menü (sade düzen): ilerleme kartı, "Yeni Çalışma" (+ kilitliyse neden kartı), 2×2 ızgarada Tekrar, Türüne Göre Çalış, Benim Çalışmam, Sınavlar; altta Gramer ve İstatistik; sağ üstte Ayarlar. Geniş ekranlarda içerik ortalanır (max 600dp).
 - Gramer Bölümü (`GrammarScreen` + `assets/grammar_cards.json`):
-  - YDS'nin temel gramer konularını (Tenses, Modals, Passive, Conjunctions, Prepositions, Relative Clauses, Noun Clauses, Reduction, Conditionals, Gerund & Infinitive, Quantifiers, Inversion) kategori filtreleri ve anlık arama ile listeler (`LazyColumn` + `key`).
-  - Her gramer kartı: teknik boğuculuktan uzak hafızada kalıcı Türkçe özet, belirgin zemin/kenarlık ve yüksek kontrastlı **"YDS Taktiği / Sınav İpucu"** vurgu kutusu (açık ve koyu temada okunaklı), temel kalıplar, sesli okunabilen YDS akademik örnek cümleleri ve sık düşülen tuzaklar içerir; tamamen çevrimdışı çalışır.
+  - 12 ana YDS gramer başlığını (Tenses, Modals, Passive & Causatives, Conjunctions, Prepositions, Relative Clauses, Noun Clauses, Reduction, Conditionals, Gerund & Infinitive, Quantifiers, Inversion) **42 bağımsız alt başlıklı kart** hâlinde (ör. Tenses altında Simple Present, Present Continuous, Simple Past, Past Continuous, Present Perfect, Past Perfect, Future Tenses, Zaman Uyumu) yatay ana başlık filtreleri (`LazyRow`) ve anlık arama ile listeler (`LazyColumn` + `key`).
+  - Her alt başlık kartı: teknik boğuculuktan uzak hafızada kalıcı Türkçe özet, belirgin zemin/kenarlık ve yüksek kontrastlı **"YDS Taktiği / Sınav İpucu"** vurgu kutusu (açık ve koyu temada okunaklı), temel kalıplar, sesli okunabilen YDS akademik örnek cümleleri ve sık düşülen tuzaklar içerir; tamamen çevrimdışı çalışır.
 - Sınavlar Merkezi (`ExamsHubScreen`):
   - **YDS Deneme Sınavı (5 Şıklı — Bağımsız Havuz):** En az 5 kelime çalışıldıysa açılır (aksi hâlde pasif olup nedeni yazar). 5 bölümün tamamı (Cümlede Boşluk Doldurma, Edat ve Bağlaç, Çeviri EN→TR & TR→EN, En Yakın Anlamlı Cümle, Paragraf Anlama) çalışma kartları ve quiz cümlelerinden **tamamen bağımsız** 145 özgün YDS sorusundan (`data/yds_exam_bank.json` → `assets/yds_exam.json`) üretilir (Mini 15 / Orta 26 / Tam 41 soru; boş bırakma destekli). Her seferinde daha önce çözülmemiş yeni sorular öncelikli seçilir; yeni sorular tükendiğinde kullanıcı açıkça bilgilendirilir ve en eski/en az çözülenlerden dengeli devam seçeneği sunulur.
   - **Geçmiş Deneme Sınavları:** Tamamlanan her YDS denemesi Room veritabanında (`yds_exams`, `yds_exam_questions`) tarih, soru sayısı, doğru/yanlış/boş, puan/yüzde ve tüm soru+kullanıcı cevaplarıyla saklanır. Kullanıcı eski bir denemeyi açıp filtreleyerek inceleyebilir veya aynı sınavı yeniden çözebilir.
+  - **Cümle Tamamlama Sınavı:** Çalışılmış ve örnek cümlesi olan kelimelerden yalnızca boşluk doldurma (`FILL_BLANK`) soruları (20 / 50 / tümü).
   - **Yazma Sınavı:** Çalışılmış kelimelerden yalnız yazma/dinle-yaz soruları; ardışık sınavlarda yakın zamanda sorulmamış kelimeler önceliklidir (20 / 50 / tümü).
   - **Tamamlanan Çalışma Sınavları:** Önceden tamamlanan hazır çalışma grupları ve "Benim Çalışmam" sayfaları listelenip istendiği zaman tekrar çözülebilir (`STUDY_RETAKE`); tekrar çözmek yeni çalışma kilit sayacını değiştirmez.
 - Tekrar Merkezi: Ana menüdeki tek "Tekrar" düğmesinden açılır; Genel Tekrar, Yanlış Cevap, Takılan ve Favori listelerini (ve aktifse kilit açan tekrarı) tek ekranda sunar.
@@ -115,6 +116,7 @@ Sonuç ekranı: doğru/yanlış sayısı, yazma sorularının sonucu ve yanlış
 - Ayarlar:
   - Kelime Yönetimi: Kelime Bul ve Kelime Ekle düğmeleri Ayarlar ekranı içindedir.
   - Tema: Aydınlık / Karanlık / Sistem. Anında uygulanır, kalıcıdır.
+  - Cümle Çeviri Görünümü: İnterlineer (Satır Altı Bire Bir Dizilim) / Normal Cümle Çevirisi. Anında uygulanır, kalıcıdır.
   - Bir çalışmadaki kelime sayısı: 10 ("Tavsiye edilen"), 15, 20, 25, 30.
   - Hatırlatma saatleri: ekle, düzenle, sil (en fazla 3), tümünü aç/kapat. Pil tasarrufu hakkında kısa bilgi.
   - Çalışmaları sıfırla: önce ne silineceğini yazan onay penceresi, sonra "SIFIRLA" yazarak son onay. Çalışmalar, quiz sonuçları, üç liste, istatistikler, sınav geçmişi ve kilit sayaçları silinir. Hatırlatmalar iptal olur, kelime sayısı 10'a döner, saat sorusu yeniden sorulur. Kelime havuzu ve tema seçimi kalır. "Kendi eklediğim kelimeleri de sil" kutusu baştan işaretsizdir.
@@ -148,7 +150,7 @@ Sonuç ekranı: doğru/yanlış sayısı, yazma sorularının sonucu ve yanlış
 ## Prompt B: var olan projeye devam etme
 
 ```text
-Rol: Kıdemli Android geliştiricisi. Çalışan bir uygulamaya devam ediyorsun: "YDS Kelime" (Kotlin, Jetpack Compose, Room), sürüm 4.6 (versionCode 15).
+Rol: Kıdemli Android geliştiricisi. Çalışan bir uygulamaya devam ediyorsun: "YDS Kelime" (Kotlin, Jetpack Compose, Room), sürüm 4.7 (versionCode 16).
 
 Proje klasörü: D:\Mustafa Kemal AYCAN\YDSKelime
 
@@ -158,10 +160,11 @@ Başlamadan önce oku:
 - docs/PROMPT.md içindeki Prompt A: uygulamanın tam özellik tanımı
 
 Bugünkü durum:
-- 2.886 kelime (Drive YDS PDF'lerinden +126 yeni kelime dahil; 7 sözcük türü; 72 edat/bağlaç kullanım/gerekçe analizi; 2.704 kelimede eş anlamlılar; `needs_review: 0`) + 145 soruluk bağımsız YDS deneme havuzu + 12 konuluk çevrimdışı Gramer kartları (48 YDS örnek cümlesi, 50 sınav taktiği).
-- Room şema sürümü 7 (`MIGRATION_1_2`..`MIGRATION_6_7`), içerik sürümü (`CONTENT_VERSION`) 8. GitHub deposuna bağlı (`mkaycan/YDSKelime`).
+- 2.886 kelime (Drive YDS PDF'lerinden +126 yeni kelime dahil; 7 sözcük türü; 72 edat/bağlaç kullanım/gerekçe analizi; 2.704 kelimede eş anlamlılar; `needs_review: 0`) + 145 soruluk bağımsız YDS deneme havuzu + 12 ana başlık altında 42 alt başlıklı çevrimdışı Gramer kartı (98 YDS örnek cümlesi, 117 sınav taktiği).
+- Çalışma sonrası quiz 30 sorudur (10 TR→EN + 10 EN→TR + 10 Yazdırma; 3 ipucu kuralı: 1. ilk harf, 2-3. rastgele harf, 3 hak dolunca otomatik yanlış); Cümle Tamamlama soruları Sınavlar bölümünde ayrı sınav olarak yer alır.
+- Room şema sürümü 7 (`MIGRATION_1_2`..`MIGRATION_6_7`), içerik sürümü (`CONTENT_VERSION`) 9. GitHub deposuna bağlı (`mkaycan/YDSKelime`).
 - Android birim/geçiş/UI testleri, `test_merge.py` (2/2) ve `test_content.py` (17/17) geçiyor.
-- Ayarlar DataStore'da: `theme`, `study_size`, `reminder_times`, `reminders_on`, `reminder_asked`, `recent_exam_words`, `recent_yds_items`. İlerleme Room'da.
+- Ayarlar DataStore'da: `theme`, `translation_view`, `study_size`, `reminder_times`, `reminders_on`, `reminder_asked`, `recent_exam_words`, `recent_yds_items`. İlerleme Room'da.
 - İzinler yalnızca hatırlatma için: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`. `INTERNET` izni yok.
 - Açık konu: hatırlatma bildirimi ve çevrimdışı TTS gerçek telefonda henüz tam doğrulanmadı.
 

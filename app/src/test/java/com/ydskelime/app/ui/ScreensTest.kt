@@ -166,42 +166,30 @@ class ScreensTest {
         repeat(9) { click("Sonraki"); rule.waitForIdle() }
         waitText("Quize Başla")
         click("Quize Başla")
-        waitText("Soru 1 / 40")
+        waitText("Soru 1 / 30")
         var typingShot = false
         var optionShot = false
         ShadowTextToSpeech.addLanguageAvailability(Locale.US)
         val tts = shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance())
         rule.runOnUiThread { tts.onInitListener.onInit(TextToSpeech.SUCCESS) }
-        val pool = runBlocking { repo.pool() }
-        val seen = HashSet<String>()
         var spokenSoFar = 0
-        repeat(40) { i ->
-            waitText("Soru ${i + 1} / 40")
+        repeat(30) { i ->
+            waitText("Soru ${i + 1} / 30")
             rule.waitForIdle()
             if (rule.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty()) {
                 val before = tts.spokenTextList.size
-                val listening = rule.onAllNodesWithText("Dinle ve yaz", substring = true).fetchSemanticsNodes().isNotEmpty()
-                if (listening) {
-                    // Soru açılınca kendiliğinden okundu; ekranda İngilizcesi yok, tekrar çalınabiliyor
-                    val spoken = tts.lastSpokenText
-                    assertTrue(spoken, pool.any { it.word.startsWith(spoken.take(3)) })
-                    rule.onNodeWithText(spoken, substring = true).assertDoesNotExist()
-                    rule.onNodeWithContentDescription("Kelimeyi tekrar dinle").performClick()
-                    assertEquals(before + 1, tts.spokenTextList.size)
-                    if (seen.add("dinle")) shot("20_dinle_yaz")
-                } else {
-                    assertEquals("cevaptan önce kendiliğinden çalmamalı", spokenSoFar, before)
-                    rule.onNodeWithContentDescription("Kelimeyi dinle").assertIsEnabled().performClick()
-                    assertEquals(before + 1, tts.spokenTextList.size)
-                    seen += "yaz"
-                }
+                assertEquals("cevaptan önce kendiliğinden çalmamalı", spokenSoFar, before)
+                rule.onNodeWithContentDescription("Kelimeyi dinle").assertIsEnabled().performClick()
+                assertEquals(before + 1, tts.spokenTextList.size)
                 val count = tts.spokenTextList.size
                 if (!typingShot) {
-                    rule.onNodeWithText("  İpucu").performScrollTo().performClick()
-                    rule.onNodeWithText("  İpucu (1 kullanıldı)").performScrollTo().performClick()
-                    rule.onNode(hasSetTextAction()).performTextInput("xyz")
+                    // 3 ipucu hakkı + 4. basışta otomatik yanlış ve doğru cevap gösterimi
+                    rule.onNodeWithText("  İpucu (0/3)").performScrollTo().performClick()
+                    rule.onNodeWithText("  İpucu (1/3)").performScrollTo().performClick()
+                    rule.onNodeWithText("  İpucu (2/3)").performScrollTo().performClick()
                     shot("06_yazma")
-                    rule.onNodeWithText("Cevapla").performScrollTo().performClick()
+                    rule.onNodeWithText("  İpucu (3/3)").performScrollTo().performClick()
+                    waitText("3 ipucu hakkı doldu, soru yanlış sayıldı.")
                     typingShot = true
                 } else rule.onNodeWithText("Bilmiyorum").performScrollTo().performClick()
                 waitText("Doğru cevap: ")
@@ -217,6 +205,7 @@ class ScreensTest {
             rule.onNodeWithText("Devam").performClick()
         }
         waitText("Yazma soruları: 0 / 10 doğru")
+        waitText("1 soru 3 ipucu hakkı dolduğu için yanlış sayıldı.")
         shot("07_calisma_sonuc")
         click("Kartı Aç")
         waitText("Kelime Kartı")
@@ -295,7 +284,7 @@ class ScreensTest {
         click("Çalış (1 kelime)")
         waitText("Kart 1 / 1")
         click("Quize Başla")
-        waitText("Soru 1 / 3")
+        waitText("Soru 1 / 30")
     }
 
     @Test @Config(qualifiers = "+night") fun `koyu tema ve secim ekranlari`() {
@@ -324,11 +313,11 @@ class ScreensTest {
         shot("18_kart_arka_koyu")
         repeat(9) { click("Sonraki"); rule.waitForIdle() }
         click("Quize Başla")
-        waitText("Soru 1 / 40")
+        waitText("Soru 1 / 30")
         var i = 1
         while (rule.onAllNodesWithText("A)", substring = true).fetchSemanticsNodes().isEmpty()) {
             rule.onNodeWithText("Bilmiyorum").performScrollTo().performClick()
-            waitText("Devam"); rule.onNodeWithText("Devam").performClick(); waitText("Soru ${++i} / 40")
+            waitText("Devam"); rule.onNodeWithText("Devam").performClick(); waitText("Soru ${++i} / 30")
         }
         click("A)", substring = true)
         waitText("Devam")
@@ -424,7 +413,7 @@ class ScreensTest {
         waitText("Kart 1 / 10")
         repeat(9) { click("Sonraki"); rule.waitForIdle() }
         click("Quize Başla")
-        waitText("Soru 1 / 40")
+        waitText("Soru 1 / 30")
         val page = runBlocking { repo.userStudiesFlow().first().single() }
         assertEquals("Seçtiğim 10 kelime" to 10, page.name to page.total)
     }
@@ -563,7 +552,7 @@ class ScreensTest {
         assertEquals(2, rule.onAllNodesWithText("Edat").fetchSemanticsNodes().size)
         repeat(9) { click("Sonraki"); rule.waitForIdle() }
         click("Quize Başla")
-        waitText("Soru 1 / 40")
+        waitText("Soru 1 / 30")
     }
 
     @Test @Config(qualifiers = "w375dp-h812dp-xhdpi") fun `ana ekran 375dp dar ekranda tasmasiz gorunur`() {
@@ -641,7 +630,20 @@ class ScreensTest {
         back(); waitText("Sınavdan çıkılsın mı?"); click("Çık")
         waitText("YDS Deneme Sınavı (5 Şıklı)")
 
-        // Yazma Sınavı ve Tamamlanan Çalışma 1 sınavı listede görünür ve tekrar çözülebilir
+        // Cümle Tamamlama Sınavı, Yazma Sınavı ve Tamamlanan Çalışma 1 sınavı listede görünür
+        rule.onNode(androidx.compose.ui.test.hasScrollAction())
+            .performScrollToNode(hasText("Cümle Tamamlama Sınavı"))
+        click("Cümle Tamamlama Sınavı")
+        waitText("Tümü (10 soru)")
+        click("Tümü (10 soru)")
+        waitText("Cümle Tamamlama Sınavı")
+        waitText("Boşluğa uygun kelimeyi seçin.")
+        waitText("Soru 1 / 10")
+        back(); waitText("Çıkmak istiyor musun?"); click("Çık")
+        waitText("Yeni Çalışma (10 kelime)")
+        click("Sınavlar")
+        waitText("YDS Deneme Sınavı (5 Şıklı)")
+
         rule.onNode(androidx.compose.ui.test.hasScrollAction())
             .performScrollToNode(hasText("Yazma Sınavı"))
         rule.onNodeWithText("Yazma Sınavı").assertExists()
@@ -649,7 +651,7 @@ class ScreensTest {
             .performScrollToNode(hasText("Tekrar Çöz"))
         click("Tekrar Çöz")
         waitText("Çalışma Sınavı Tekrarı")
-        waitText("Soru 1 / 40")
+        waitText("Soru 1 / 30")
     }
 
     @Test fun `yds denemesi bitince gecmise kaydedilir, incelenir ve yeniden cozulur`() {
@@ -704,16 +706,16 @@ class ScreensTest {
         shot("44_interlineer_koyu")
     }
 
-    @Test fun `gramer bolumu listelenir, filtrelenir ve vurgulu taktik kutusu ile acilir`() {
+    @Test fun `gramer bolumu alt basliklara gore listelenir, filtrelenir ve vurgulu taktik kutusu ile acilir`() {
         launch()
         rule.onNodeWithText("Gramer").performScrollTo().performClick()
         waitText("Sınav Odaklı Gramer Özet Kartları")
-        waitText("Tenses — Zamanlar ve Zaman Uyumu")
+        waitText("Simple Present Tense (Geniş Zaman)")
         shot("47_gramer_liste")
 
         rule.onNode(hasSetTextAction()).performTextInput("passive")
-        waitText("Passive Voice & Causatives")
-        click("Passive Voice & Causatives", substring = true)
+        waitText("Passive Voice Temelleri (be + V3)")
+        click("Passive Voice Temelleri (be + V3)", substring = true)
         waitText("Hafızada Kalıcı Özet")
         waitText("YDS Taktiği / Sınav İpucu")
         shot("48_gramer_detay_acik")
@@ -722,5 +724,24 @@ class ScreensTest {
         waitTheme(ThemeMode.DARK)
         waitText("YDS Taktiği / Sınav İpucu")
         shot("49_gramer_detay_koyu")
+    }
+
+    @Test fun `ayarlarda cumle ceviri gorunumu interlineer ve normal arasinda aninda degisir`() {
+        launch()
+        rule.onNodeWithContentDescription("Ayarlar").performClick()
+        waitText("Cümle Çeviri Görünümü")
+        rule.onNodeWithText("Normal Cümle Çevirisi").performScrollTo().performClick()
+        rule.waitUntil(5_000) {
+            shadowOf(android.os.Looper.getMainLooper()).idle()
+            runBlocking { settings.translationView.first() == com.ydskelime.app.data.TranslationViewMode.NORMAL }
+        }
+        back()
+        waitText("Yeni Çalışma (10 kelime)")
+        click("Yeni Çalışma (10 kelime)")
+        waitText("Kart 1 / 10")
+        click("Anlamı görmek için karta dokun")
+        waitText("Örnek Cümle")
+        assertEquals(0, count("Satır Altı Bire Bir Dizilim (İnterlineer)"))
+        shot("50_normal_ceviri_karti")
     }
 }

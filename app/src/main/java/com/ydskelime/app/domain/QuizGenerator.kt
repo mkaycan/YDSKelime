@@ -39,20 +39,42 @@ class QuizGenerator(private val pool: List<Word>, private val random: Random = R
             (mc.synonymKeys.isNotEmpty() && mt.lowerWord in mc.synonymKeys)
 
     /**
-     * Kelime başına her çoktan seçmeli türden bir soru + bir yazma sorusu (yazma ya da dinle-yaz, rastgele).
-     * Sorular turlar hâlinde karıştırılır: birden çok kelime varsa aynı kelimenin iki sorusu art arda gelmez.
+     * Çalışma sonrası quiz: toplam [STUDY_QUIZ_SIZE] (30) sorudan oluşur ve yalnızca 3 soru türünü
+     * (TR→EN, EN→TR, Yazdırma) dengeli (10 + 10 + 10) dağıtır. Cümle tamamlama (FILL_BLANK) içermez.
+     * Çalışılan kelime sayısı 30'un altındaysa mevcut kelimelerden farklı soru türleriyle 30 soruya tamamlar.
+     * Birden çok kelime varsa aynı kelimenin iki sorusu art arda gelmez.
      */
     fun questionsForStudy(words: List<Word>): List<Question> {
         val unique = words.distinctBy { it.id }
         if (unique.isEmpty()) return emptyList()
-        val perWord = unique.map { w ->
-            val types = (typesFor(w).filter { !it.isTyped } + QuestionType.TYPED.random(random)).shuffled(random)
-            types.map { question(w, it) }
+
+        val base = unique.shuffled(random)
+        val studyTypes = QuestionType.STUDY_TYPES
+        val baseQuota = STUDY_QUIZ_SIZE / studyTypes.size
+        val extraQuota = STUDY_QUIZ_SIZE % studyTypes.size
+        val quotas = LinkedHashMap<QuestionType, Int>(studyTypes.size)
+        studyTypes.forEachIndexed { idx, t -> quotas[t] = baseQuota + if (idx < extraQuota) 1 else 0 }
+
+        val usedByWord = HashMap<Int, MutableSet<QuestionType>>(base.size)
+        val rounds = ArrayList<MutableList<Question>>()
+        for (slot in 0 until STUDY_QUIZ_SIZE) {
+            val w = base[slot % base.size]
+            val roundIdx = slot / base.size
+            while (rounds.size <= roundIdx) rounds.add(ArrayList())
+            val used = usedByWord.getOrPut(w.id) { HashSet() }
+            val available = quotas.entries.filter { it.value > 0 }.map { it.key }
+            val unused = available.filter { it !in used }
+            val poolTypes = unused.ifEmpty { available }
+            val maxQuota = poolTypes.maxOf { quotas.getValue(it) }
+            val chosen = poolTypes.filter { quotas.getValue(it) == maxQuota }.random(random)
+            quotas[chosen] = quotas.getValue(chosen) - 1
+            used += chosen
+            rounds[roundIdx].add(question(w, chosen))
         }
-        val maxRounds = perWord.maxOf { it.size }
-        val result = ArrayList<Question>(perWord.sumOf { it.size })
-        for (round in 0 until maxRounds) {
-            val batch = perWord.mapNotNull { it.getOrNull(round) }.shuffled(random).toMutableList()
+
+        val result = ArrayList<Question>(STUDY_QUIZ_SIZE)
+        for (round in rounds) {
+            val batch = round.shuffled(random).toMutableList()
             if (batch.isEmpty()) continue
             val prevId = result.lastOrNull()?.wordId
             if (prevId != null && batch.first().wordId == prevId) {
@@ -61,8 +83,7 @@ class QuizGenerator(private val pool: List<Word>, private val random: Random = R
                     val tmp = batch[0]
                     batch[0] = batch[swap]
                     batch[swap] = tmp
-                } else if (unique.size > 1) {
-                    // Tek kalan soru öncekiyle aynı kelimeyse uygun bir ara konuma yerleştir.
+                } else if (base.size > 1) {
                     val q = batch.removeAt(0)
                     val pos = (0 until result.size).firstOrNull { i ->
                         result[i].wordId != q.wordId && (i == 0 || result[i - 1].wordId != q.wordId)
@@ -75,6 +96,12 @@ class QuizGenerator(private val pool: List<Word>, private val random: Random = R
         }
         return result
     }
+
+    /** Sınavlar bölümündeki Cümle Tamamlama sınavı için yalnızca boşluk doldurma soruları üretir. */
+    fun questionsForSentenceCompletion(words: List<Word>): List<Question> =
+        words.distinctBy { it.id }
+            .filter { WordKeys.rangeOf(it.exampleEn, it.answerForm) != null }
+            .map { question(it, QuestionType.FILL_BLANK) }
 
     /** Örnek cümlesi olmayan (kullanıcı) kelimelerde boşluk doldurma sorulamaz. */
     fun typesFor(word: Word): List<QuestionType> =
@@ -298,6 +325,7 @@ class QuizGenerator(private val pool: List<Word>, private val random: Random = R
 
     companion object {
         const val BLANK = "_____"
+        const val STUDY_QUIZ_SIZE = 30
         private const val TOP_K = 12
         private val PAREN_SPACED_REGEX = Regex("\\s*\\([^)]*\\)")
         private val WHITESPACE_REGEX = Regex("\\s+")

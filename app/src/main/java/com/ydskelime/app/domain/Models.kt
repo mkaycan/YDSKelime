@@ -69,6 +69,8 @@ enum class QuestionType {
     companion object {
         val TYPED = listOf(TYPING, LISTENING)
         val MULTIPLE_CHOICE = listOf(EN_TO_TR, TR_TO_EN, FILL_BLANK)
+        /** Çalışma sonrası 30 soruluk quizde kullanılan 3 soru türü (cümle tamamlama hariç). */
+        val STUDY_TYPES = listOf(TR_TO_EN, EN_TO_TR, TYPING)
     }
 }
 
@@ -102,7 +104,9 @@ enum class QuizKind {
     /** Sözcük türüne göre çalışma ("Türüne Göre Çalış"). */
     TYPE_STUDY,
     /** Tamamlanan bir çalışma sınavının tekrar çözülmesi (ilerleme ve kilit sayaçlarını değiştirmez). */
-    STUDY_RETAKE;
+    STUDY_RETAKE,
+    /** Sınavlar bölümündeki bağımsız Cümle Tamamlama (boşluk doldurma) sınavı. */
+    SENTENCE_COMPLETION;
 
     val isStudy: Boolean get() = this == STUDY || this == USER_STUDY || this == TYPE_STUDY
 }

@@ -83,21 +83,51 @@ class TypingRulesTest {
         assertFalse(eval("").spelledCorrectly)
     }
 
-    @Test fun `1 ipucuyla dogru sayilir, 2 ve fazlasinda dogru yazsa da ogrenilmedi`() {
-        assertEquals(1, TypingRules.MAX_HINTS_FOR_LEARNED)
-        assertEquals(TypingRules.Outcome(true, true), eval("abolish", 1))
-        assertEquals(TypingRules.Outcome(true, false), eval("abolish", 2))
-        assertEquals(TypingRules.Outcome(true, false), eval("abolish", 5))
-        assertEquals(TypingRules.Outcome(false, false), eval("abolis", 1))
+    @Test fun `3 ipucu hakki vardir, 3 hak asilinca veya tukenince yanlis sayilir`() {
+        assertEquals(3, TypingRules.MAX_HINTS)
+        assertEquals(TypingRules.Outcome(true, true, false), eval("abolish", 0))
+        assertEquals(TypingRules.Outcome(true, true, false), eval("abolish", 1))
+        assertEquals(TypingRules.Outcome(true, true, false), eval("abolish", 3))
+        assertEquals(TypingRules.Outcome(false, false, true), eval("abolish", 4))
+        assertEquals(TypingRules.Outcome(false, false, true), TypingRules.evaluate(accepted, "abolish", 3, hintExhausted = true))
+        assertEquals(TypingRules.Outcome(false, false, false), eval("abolis", 1))
     }
 
-    @Test fun `ipucu harfleri sirayla acar, harf sayisi bastan gorunur`() {
-        assertEquals("_ _ _ _", TypingRules.mask("rely", 0))
-        assertEquals("r _ _ _", TypingRules.mask("rely", 1))
-        assertEquals("r e _ _", TypingRules.mask("rely", 2))
-        assertEquals("r e l y", TypingRules.mask("rely", 9))
+    @Test fun `1 ipucu ilk harfi, 2 ve 3 ipucu rastgele harfleri acar, 4 istekte hak dolar`() {
+        val word = "sustainable"
+        val r = Random(42)
+        val s1 = TypingRules.nextHint(word, 0, emptySet(), r)
+        assertFalse(s1.exhausted)
+        assertEquals(1, s1.hintsUsed)
+        assertEquals(setOf(0), s1.revealedIndices)
+        assertTrue(TypingRules.mask(word, s1.revealedIndices).startsWith("s "))
+
+        val s2 = TypingRules.nextHint(word, s1.hintsUsed, s1.revealedIndices, r)
+        assertFalse(s2.exhausted)
+        assertEquals(2, s2.hintsUsed)
+        assertEquals(2, s2.revealedIndices.size)
+        assertTrue(0 in s2.revealedIndices)
+
+        val s3 = TypingRules.nextHint(word, s2.hintsUsed, s2.revealedIndices, r)
+        assertFalse(s3.exhausted)
+        assertEquals(3, s3.hintsUsed)
+        assertEquals(3, s3.revealedIndices.size)
+        assertTrue(0 in s3.revealedIndices)
+
+        // 4. ipucu isteği: hak doldu -> otomatik yanlış tetiklenir
+        val s4 = TypingRules.nextHint(word, s3.hintsUsed, s3.revealedIndices, r)
+        assertTrue(s4.exhausted)
+        assertEquals(3, s4.hintsUsed)
+        assertEquals(s3.revealedIndices, s4.revealedIndices)
+
+        // Farklı rastgele tohumlarla 2. harfin farklı konumlar seçebildiği doğrulanır
+        val secondPicks = (1..20).map { seed ->
+            (TypingRules.nextHint(word, 1, setOf(0), Random(seed)).revealedIndices - 0).single()
+        }.toSet()
+        assertTrue("2. ipucu sabit sırada değil rastgele açmalı: $secondPicks", secondPicks.size > 1)
+
         assertEquals(6, TypingRules.letterCount("set off"))
-        assertFalse(TypingRules.mask("set off", 0).any { it.isLetter() })
+        assertFalse(TypingRules.mask("set off", emptySet()).any { it.isLetter() })
     }
 
     @Test fun `sozluk bicimindeki girdilerden beklenen yazimlar`() {
@@ -110,14 +140,18 @@ class TypingRulesTest {
         assertEquals("range from", TypingRules.acceptedAnswers("range from … to").first())
     }
 
-    @Test fun `cok ipuclu dogru cevap quizde yanlis sayilir ve yanlis cevap listesine duser`() {
+    @Test fun `3 ipucu hakki dolunca quizde otomatik yanlis sayilir ve yanlis cevap listesine duser`() {
         fun q(id: Int) = Question(id, QuestionType.TYPING, "anlam", null, emptyList(), -1, accepted = listOf("word"))
         val run = QuizRun(listOf(q(1), q(2), q(3)))
-        run.answerTyped("word", 1); run.next()
-        run.answerTyped("word", 2); run.next()
-        run.answerTyped("wrod", 0); run.next()
+        assertTrue(run.answerTyped("word", 3).learned); run.next()
+        val exhausted = run.answerTyped("", 3, hintExhausted = true)
+        assertFalse(exhausted.learned)
+        assertTrue(exhausted.hintExhausted)
+        run.next()
+        assertFalse(run.answerTyped("wrod", 0).learned); run.next()
         assertTrue(run.isFinished)
         assertEquals(1, run.correctCount)
+        assertEquals(2, run.wrongCount)
         assertEquals(1, run.tooManyHints)
         assertEquals(listOf(2, 3), run.wrongWordIds)
         assertEquals(setOf(2, 3), StudyRules.reviewListAfterReview(setOf(1), run.allAnswers))
@@ -146,8 +180,9 @@ class WordKeysTest {
         val pool = (1..8).map { Word(it, "word$it", "anlam$it") }
         val gen = QuizGenerator(pool, Random(1))
         val qs = gen.questionsForStudy(pool.take(2))
-        assertEquals(6, qs.size)
+        assertEquals(QuizGenerator.STUDY_QUIZ_SIZE, qs.size)
         assertTrue(qs.none { it.type == QuestionType.FILL_BLANK })
+        assertTrue(gen.questionsForSentenceCompletion(pool).isEmpty())
     }
 
     @Test fun `satir alti karsiliklar sirasiyla kodlanip geri okunur`() {

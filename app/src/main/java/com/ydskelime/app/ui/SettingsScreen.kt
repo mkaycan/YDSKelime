@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import com.ydskelime.app.data.Repository
 import com.ydskelime.app.data.SettingsStore
 import com.ydskelime.app.data.ThemeMode
+import com.ydskelime.app.data.TranslationViewMode
 import com.ydskelime.app.domain.Grouping
 import com.ydskelime.app.reminder.Reminders
 import com.ydskelime.app.ui.theme.ActionColor
@@ -67,6 +68,12 @@ private val ThemeMode.label: String
         ThemeMode.SYSTEM -> "Sistem"
     }
 
+private val TranslationViewMode.label: String
+    get() = when (this) {
+        TranslationViewMode.INTERLINEAR -> "İnterlineer (Satır Altı Bire Bir Dizilim)"
+        TranslationViewMode.NORMAL -> "Normal Cümle Çevirisi"
+    }
+
 private enum class ResetStep { EXPLAIN, TYPE }
 
 @Composable
@@ -80,6 +87,7 @@ fun SettingsScreen(
     onAddWord: () -> Unit,
 ) {
     val mode by remember { settings.theme }.collectAsState(null, Dispatchers.Main.immediate)
+    val translationView by remember { settings.translationView }.collectAsState(null, Dispatchers.Main.immediate)
     val size by remember { settings.studySize }.collectAsState(null, Dispatchers.Main.immediate)
     var reset by remember { mutableStateOf<ResetStep?>(null) }
     var deleteMine by remember { mutableStateOf(false) }
@@ -162,9 +170,25 @@ fun SettingsScreen(
                 }
                 AppCard {
                     Column(Modifier.padding(16.dp).selectableGroup()) {
+                        Text("Cümle Çeviri Görünümü", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            "Kelime kartlarındaki örnek cümlelerin nasıl gösterileceğini seç. Değişiklik anında uygulanır.",
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        TranslationViewMode.entries.forEach { v ->
+                            RadioRow(
+                                v.label,
+                                v == translationView,
+                                { scope.launch(Dispatchers.Main) { settings.setTranslationView(v) } },
+                            )
+                        }
+                    }
+                }
+                AppCard {
+                    Column(Modifier.padding(16.dp).selectableGroup()) {
                         Text("Bir çalışmadaki kelime sayısı", style = MaterialTheme.typography.titleMedium)
                         Text(
-                            "Quiz de aynı kelimeleri sorar. Değişiklik yeni başlayacak çalışmalarda geçerli olur.",
+                            "Çalışma sonrası quiz 30 sorudan oluşur (TR→EN, EN→TR, Yazdırma). Değişiklik yeni başlayacak çalışmalarda geçerli olur.",
                             style = MaterialTheme.typography.bodyMedium,
                         )
                         Grouping.SIZES.forEach { n ->

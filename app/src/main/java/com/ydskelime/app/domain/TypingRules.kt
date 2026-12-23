@@ -1,19 +1,74 @@
 package com.ydskelime.app.domain
 
-/** Yazma sınavı kuralları. */
+import kotlin.random.Random
+
+/** Yazma sınavı ve çalışma quizi yazdırma sorusu kuralları. */
 object TypingRules {
     /**
-     * Kelimenin "öğrenildi" sayılması için kullanılabilecek en fazla ipucu.
-     * Bundan fazla ipucu kullanılırsa doğru yazılsa bile kelime "öğrenilmedi" sayılır.
+     * Bir yazdırma sorusunda kullanılabilecek en fazla ipucu hakkı (1. ipucu: ilk harf; 2. ve 3. ipucu:
+     * açılmamış rastgele birer harf). 3 hak dolduktan sonra yeni ipucu istenirse soru otomatik yanlış sayılır.
      */
-    const val MAX_HINTS_FOR_LEARNED = 1
+    const val MAX_HINTS = 3
 
-    data class Outcome(val spelledCorrectly: Boolean, val learned: Boolean)
+    /** Geriye dönük uyumluluk için sabit takma ad. */
+    const val MAX_HINTS_FOR_LEARNED = MAX_HINTS
 
-    fun evaluate(accepted: List<String>, typed: String, hints: Int): Outcome {
+    data class Outcome(
+        val spelledCorrectly: Boolean,
+        val learned: Boolean,
+        val hintExhausted: Boolean = false,
+    )
+
+    data class HintStep(
+        val hintsUsed: Int,
+        val revealedIndices: Set<Int>,
+        val exhausted: Boolean,
+    )
+
+    fun evaluate(
+        accepted: List<String>,
+        typed: String,
+        hints: Int,
+        hintExhausted: Boolean = false,
+    ): Outcome {
+        if (hintExhausted || hints > MAX_HINTS) {
+            return Outcome(spelledCorrectly = false, learned = false, hintExhausted = true)
+        }
         val key = WordKeys.normalize(typed)
         val ok = key.isNotEmpty() && accepted.any { WordKeys.normalize(it) == key }
-        return Outcome(ok, ok && hints <= MAX_HINTS_FOR_LEARNED)
+        return Outcome(ok, ok && hints <= MAX_HINTS, hintExhausted = false)
+    }
+
+    /**
+     * Bir sonraki ipucu adımını hesaplar:
+     *  - 1. ipucu: kelimenin ilk harfini açar.
+     *  - 2. ve 3. ipucu: henüz açılmamış harflerden rastgele birer harf açar.
+     *  - 3 hak dolduğunda (4. istekte veya açılacak başka harf kalmadığında) [HintStep.exhausted] = true döner.
+     */
+    fun nextHint(
+        answer: String,
+        currentHints: Int,
+        revealedIndices: Set<Int>,
+        random: Random = Random.Default,
+    ): HintStep {
+        if (currentHints >= MAX_HINTS) {
+            return HintStep(currentHints, revealedIndices, exhausted = true)
+        }
+        val letters = letterIndices(answer)
+        val remaining = letters.filter { it !in revealedIndices }
+        if (remaining.isEmpty()) {
+            return HintStep(currentHints, revealedIndices, exhausted = true)
+        }
+        val pick = if (currentHints == 0) {
+            letters.first()
+        } else {
+            remaining.random(random)
+        }
+        return HintStep(
+            hintsUsed = currentHints + 1,
+            revealedIndices = revealedIndices + pick,
+            exhausted = false,
+        )
     }
 
     /**
@@ -43,18 +98,23 @@ object TypingRules {
             .ifEmpty { listOf(word) }
     }
 
+    fun letterIndices(answer: String): List<Int> = answer.indices.filter { answer[it].isLetter() }
+
     fun letterCount(answer: String): Int = answer.count { it.isLetter() }
 
-    /** Açılmamış harfler "_"; boşluk, tire ve noktalama baştan görünür. Harfler arası boşlukludur. */
-    fun mask(answer: String, hints: Int): String {
-        var opened = 0
-        return answer.map { c ->
+    /** Yalnızca [revealedIndices] konumundaki harfleri açar; boşluk ve noktalama baştan görünür. */
+    fun mask(answer: String, revealedIndices: Set<Int>): String =
+        answer.indices.map { i ->
+            val c = answer[i]
             when {
                 c == ' ' -> "  "
                 !c.isLetter() -> c.toString()
-                opened < hints -> { opened++; c.toString() }
+                i in revealedIndices -> c.toString()
                 else -> "_"
             }
         }.joinToString(" ")
-    }
+
+    /** Baştan [hints] adet harfi açan yardımcı maske. */
+    fun mask(answer: String, hints: Int): String =
+        mask(answer, letterIndices(answer).take(hints).toSet())
 }

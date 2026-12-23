@@ -25,16 +25,17 @@ import com.ydskelime.app.ui.theme.ActionColor
 import kotlinx.coroutines.Dispatchers
 import java.util.Locale
 
-/** Genel Tekrar ve Yazma Sınavı için soru sayısı seçimi. */
+/** Genel Tekrar, Cümle Tamamlama Sınavı ve Yazma Sınavı için soru sayısı seçimi. */
 @Composable
 fun CountPickerScreen(
     repo: Repository, title: String, intro: String, color: ActionColor,
     onBack: () -> Unit, onStart: (Int?) -> Unit,
+    eligibleCount: (suspend () -> Int)? = null,
 ) {
     var studied by remember { mutableStateOf<Int?>(null) }
     var wrongCount by remember { mutableStateOf(0) }
     LaunchedEffect(Unit) {
-        studied = repo.studiedWordIds().size
+        studied = eligibleCount?.invoke() ?: repo.studiedWordIds().size
         wrongCount = repo.reviewListIds().size
     }
     Scaffold(topBar = { TopBar(title, onBack) }) { pad ->

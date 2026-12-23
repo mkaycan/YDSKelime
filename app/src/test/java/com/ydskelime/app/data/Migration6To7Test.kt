@@ -123,14 +123,17 @@ class Migration6To7Test {
 
     @Test fun `gramer kartlari cevrimdisi yuklenir ve tum zorunlu alanlari tasir`() = runBlocking {
         val topics = repo.grammarTopics()
-        assertTrue("En az 12 gramer konusu olmalı: ${topics.size}", topics.size >= 12)
+        assertTrue("En az 40 alt başlıklı gramer kartı olmalı: ${topics.size}", topics.size >= 40)
         assertEquals(topics.map { it.order }.sorted(), topics.map { it.order })
+        val categories = topics.map { it.category }.toSet()
+        assertTrue("En az 12 ana gramer başlığı olmalı: ${categories.size}", categories.size >= 12)
+        assertTrue(topics.count { it.category == "Tenses" } >= 6)
         for (t in topics) {
             assertTrue(t.title.isNotBlank())
             assertTrue(t.summary.isNotBlank())
             assertTrue(t.keyPatterns.size >= 3)
-            assertTrue(t.examples.size >= 3)
-            assertTrue(t.tactics.size >= 3)
+            assertTrue(t.examples.size >= 2)
+            assertTrue(t.tactics.size >= 2)
             assertTrue(t.commonTraps.size >= 2)
             assertTrue(t.sources.isNotEmpty())
         }

@@ -11,6 +11,7 @@ import com.ydskelime.app.domain.QuizRun
 import com.ydskelime.app.domain.StudyRules
 import com.ydskelime.app.domain.TypingRules
 import com.ydskelime.app.domain.Word
+import com.ydskelime.app.domain.WordKeys
 import com.ydskelime.app.domain.WordType
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
@@ -43,6 +44,7 @@ sealed interface SessionUi {
     data class Typing(
         val text: String = "",
         val hints: Int = 0,
+        val revealedIndices: Set<Int> = emptySet(),
         val outcome: TypingRules.Outcome? = null,
     )
     /** Oturumdaki yazma sorularının özeti. [tooManyHints]: doğru yazılıp ipucu yüzünden sayılmayanlar. */
@@ -176,6 +178,22 @@ class SessionViewModel(
                 run = QuizRun(qs)
                 showQuestion()
             }
+            QuizKind.SENTENCE_COMPLETION -> {
+                val eligible = withContext(Dispatchers.Default) {
+                    repo.studiedWords().filter { WordKeys.rangeOf(it.exampleEn, it.answerForm) != null }
+                }
+                val eligibleIds = eligible.map { it.id }
+                examPoolIds = eligibleIds
+                val order = StudyRules.generalReviewOrder(
+                    eligibleIds, repo.reviewListIds(), limit, random, repo.recentExamWordIds(),
+                )
+                val byId = eligible.associateBy { it.id }
+                startQuiz(
+                    order.mapNotNull { byId[it] },
+                    "Örnek cümlesi olan çalışılmış kelime yok. Önce bir çalışma tamamla.",
+                    listOf(QuestionType.FILL_BLANK),
+                )
+            }
         }
     }
 
@@ -241,10 +259,29 @@ class SessionViewModel(
 
     fun onType(text: String) = updateTyping { it.copy(text = text) }
 
-    /** Her basışta bir harf daha açılır. */
-    fun hint() = updateTyping { t ->
-        val max = (_ui.value as SessionUi.Quiz).question.accepted.first().let(TypingRules::letterCount)
-        t.copy(hints = minOf(t.hints + 1, max))
+    /**
+     * 1. ipucu ilk harfi, 2. ve 3. ipucu açılmamış rastgele birer harfi gösterir.
+     * 3 hak dolduktan sonra tekrar ipucu istenirse soru otomatik yanlış sayılır ve doğru cevap gösterilir.
+     */
+    fun hint() {
+        val s = _ui.value as? SessionUi.Quiz ?: return
+        val t = s.typing ?: return
+        val r = run ?: return
+        if (t.outcome != null) return
+        val target = s.question.accepted.first()
+        val step = TypingRules.nextHint(target, t.hints, t.revealedIndices, random)
+        if (step.exhausted) {
+            val outcome = r.answerTyped("", t.hints, hintExhausted = true)
+            _ui.value = s.copy(
+                typing = t.copy(outcome = outcome),
+                total = r.total,
+                correctSoFar = r.correctCount,
+            )
+        } else {
+            _ui.value = s.copy(
+                typing = t.copy(hints = step.hintsUsed, revealedIndices = step.revealedIndices),
+            )
+        }
     }
 
     private fun updateTyping(change: (SessionUi.Typing) -> SessionUi.Typing) {

@@ -3,6 +3,8 @@ package com.ydskelime.app.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -16,7 +18,9 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.ydskelime.app.data.Repository
 import com.ydskelime.app.data.SettingsStore
+import com.ydskelime.app.data.TranslationViewMode
 import com.ydskelime.app.domain.QuizKind
+import com.ydskelime.app.domain.WordKeys
 import com.ydskelime.app.domain.WordType
 import com.ydskelime.app.domain.YdsExamSize
 import com.ydskelime.app.reminder.Reminders
@@ -40,6 +44,7 @@ object Routes {
     const val WORD = "word/{id}"
     const val GENERAL = "general"
     const val TYPING = "typing"
+    const val SENTENCE_COMPLETION = "sentenceCompletion"
     const val WORD_FORM = "wordForm?id={id}"
     const val MY_STUDIES = "myStudies"
     const val CREATE_STUDY = "createStudy"
@@ -68,7 +73,12 @@ object Routes {
 
 @Composable
 fun AppNav(repo: Repository, settings: SettingsStore) {
-    CompositionLocalProvider(LocalSpeaker provides rememberSpeaker()) { AppNavHost(repo, settings) }
+    val translationView by remember(settings) { settings.translationView }
+        .collectAsState(TranslationViewMode.INTERLINEAR, Dispatchers.Main.immediate)
+    CompositionLocalProvider(
+        LocalSpeaker provides rememberSpeaker(),
+        LocalTranslationView provides translationView,
+    ) { AppNavHost(repo, settings) }
 }
 
 @Composable
@@ -160,6 +170,7 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
                 onStartYdsExam = { size, recycle -> nav.navigate(Routes.ydsExam(size, recycle = recycle)) },
                 onReviewYdsExam = { id -> nav.navigate(Routes.ydsReview(id)) },
                 onReplayYdsExam = { id -> nav.navigate(Routes.ydsExam(YdsExamSize.MINI, replayExamId = id)) },
+                onSentenceCompletion = { nav.navigate(Routes.SENTENCE_COMPLETION) },
                 onTypingExam = { nav.navigate(Routes.TYPING) },
                 onRetakeGroup = { start(QuizKind.STUDY_RETAKE, group = it) },
                 onRetakeUserStudy = { start(QuizKind.STUDY_RETAKE, study = it) },
@@ -230,6 +241,21 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
             CountPickerScreen(
                 repo, "Yazma Sınavı", "Türkçesi verilen ya da seslendirilen kelimenin İngilizcesini yazarsın.",
                 ActionColor.EXAM, onBack = goBack, onStart = { start(QuizKind.TYPING_EXAM, it) },
+            )
+        }
+        composable(Routes.SENTENCE_COMPLETION) {
+            CountPickerScreen(
+                repo,
+                "Cümle Tamamlama Sınavı",
+                "Çalıştığın kelimelerin örnek cümlelerindeki boşluklara uygun kelimeyi seçersin.",
+                ActionColor.GENERAL_REVIEW,
+                onBack = goBack,
+                onStart = { start(QuizKind.SENTENCE_COMPLETION, it) },
+                eligibleCount = {
+                    withContext(Dispatchers.Default) {
+                        repo.studiedWords().count { WordKeys.rangeOf(it.exampleEn, it.answerForm) != null }
+                    }
+                },
             )
         }
         composable(

@@ -39,6 +39,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,12 +47,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.ydskelime.app.R
 import com.ydskelime.app.data.Repository
+import com.ydskelime.app.data.TranslationViewMode
 import com.ydskelime.app.domain.Glosses
 import com.ydskelime.app.domain.Word
 import com.ydskelime.app.domain.WordKeys
@@ -62,6 +67,9 @@ import com.ydskelime.app.ui.theme.motion
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.util.Locale
+
+/** Ayarlar'dan seçilen cümle çeviri görünümü (İnterlineer / Normal); tüm kartlarda anında güncellenir. */
+val LocalTranslationView = staticCompositionLocalOf { TranslationViewMode.INTERLINEAR }
 
 /** Listelerden ve sonuç ekranından açılan tam kelime kartı. Geri tuşu gelinen ekrana döner. */
 @Composable
@@ -241,24 +249,48 @@ private fun WordDetails(w: Word) {
         }
     }
     if (w.exampleEn.isNotBlank()) {
+        val viewMode = LocalTranslationView.current
         HorizontalDivider()
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    "Satır Altı Bire Bir Dizilim (İnterlineer)",
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.weight(1f),
-                )
-                SpeakButton(w.exampleEn, "Örnek cümleyi dinle")
+        if (viewMode == TranslationViewMode.INTERLINEAR) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        "Satır Altı Bire Bir Dizilim (İnterlineer)",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f),
+                    )
+                    SpeakButton(w.exampleEn, "Örnek cümleyi dinle")
+                }
+                InterlinearSentence(w, Modifier.fillMaxWidth())
             }
-            InterlinearSentence(w, Modifier.fillMaxWidth())
+            if (w.exampleTr.isNotBlank()) Text(
+                w.exampleTr, style = MaterialTheme.typography.bodyLarge, fontStyle = FontStyle.Italic,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        } else {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        "Örnek Cümle",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f),
+                    )
+                    SpeakButton(w.exampleEn, "Örnek cümleyi dinle")
+                }
+                NormalExampleSentence(w, Modifier.fillMaxWidth())
+                if (w.exampleTr.isNotBlank()) Text(
+                    w.exampleTr,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontStyle = FontStyle.Italic,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
         }
-        if (w.exampleTr.isNotBlank()) Text(
-            w.exampleTr, style = MaterialTheme.typography.bodyLarge, fontStyle = FontStyle.Italic,
-            modifier = Modifier.fillMaxWidth(),
-        )
     }
     if (w.grammarNote.isNotBlank()) Surface(
         color = MaterialTheme.colorScheme.secondaryContainer,
@@ -366,6 +398,27 @@ private fun InterlinearSentence(w: Word, modifier: Modifier) {
             }
         }
     }
+}
+
+/** Normal görünüm: hedef kelimeyi kalın ve belirgin renkle vurgulayan akıcı İngilizce örnek cümle. */
+@Composable
+private fun NormalExampleSentence(w: Word, modifier: Modifier) {
+    val highlightColor = MaterialTheme.colorScheme.primary
+    val annotated = remember(w.id, w.exampleEn, w.answerForm, highlightColor) {
+        val range = WordKeys.rangeOf(w.exampleEn, w.answerForm)
+        buildAnnotatedString {
+            if (range == null) {
+                append(w.exampleEn)
+            } else {
+                append(w.exampleEn.substring(0, range.first))
+                withStyle(SpanStyle(color = highlightColor, fontWeight = FontWeight.Bold)) {
+                    append(w.exampleEn.substring(range.first, range.last + 1))
+                }
+                append(w.exampleEn.substring(range.last + 1))
+            }
+        }
+    }
+    Text(annotated, modifier = modifier, style = MaterialTheme.typography.bodyLarge)
 }
 
 internal data class GlossPart(val english: String, val turkish: String, val target: Boolean)
