@@ -31,6 +31,7 @@ object BackupCodec {
         val frequencyRank: Int,
         val usageFunction: String,
         val usageReason: String,
+        val synonyms: String = "",
         val emoji: String?,
         val groupIndex: Int,
         val position: Int,
@@ -91,6 +92,7 @@ object BackupCodec {
                     put("frequencyRank", w.frequencyRank)
                     put("usageFunction", w.usageFunction)
                     put("usageReason", w.usageReason)
+                    put("synonyms", w.synonyms)
                     if (w.emoji != null) put("emoji", w.emoji)
                     put("groupIndex", w.groupIndex)
                     put("position", w.position)
@@ -188,6 +190,7 @@ object BackupCodec {
                 frequencyRank = intVal(o, "frequencyRank", "frequency_rank", 0),
                 usageFunction = str(o, "usageFunction", "usage_function"),
                 usageReason = str(o, "usageReason", "usage_reason"),
+                synonyms = str(o, "synonyms", "synonyms"),
                 emoji = if (o.isNull("emoji")) null else o.optString("emoji").takeIf { it.isNotBlank() },
                 groupIndex = intVal(o, "groupIndex", "group_index", WordEntity.NO_GROUP),
                 position = intVal(o, "position", "position", 0),

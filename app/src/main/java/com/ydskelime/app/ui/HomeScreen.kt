@@ -18,6 +18,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Create
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlayArrow
@@ -90,6 +91,7 @@ fun HomeScreen(
     onByType: () -> Unit,
     onMyStudies: () -> Unit,
     onExams: () -> Unit,
+    onGrammar: () -> Unit,
     onStats: () -> Unit,
     onSettings: () -> Unit,
 ) {
@@ -138,7 +140,10 @@ fun HomeScreen(
                     ActionTile(ActionColor.NEW_STUDY, "Benim Çalışmam", rememberVectorPainter(Icons.Filled.Person), onMyStudies, it)
                     ActionTile(ActionColor.EXAM, "Sınavlar", rememberVectorPainter(Icons.Filled.Create), onExams, it)
                 }
-                ActionButton(ActionColor.STATS, "İstatistik", painterResource(R.drawable.ic_stats), onStats)
+                TileRow {
+                    ActionTile(ActionColor.GRAMMAR, "Gramer", rememberVectorPainter(Icons.Filled.Info), onGrammar, it)
+                    ActionTile(ActionColor.STATS, "İstatistik", painterResource(R.drawable.ic_stats), onStats, it)
+                }
             }
         }
     }

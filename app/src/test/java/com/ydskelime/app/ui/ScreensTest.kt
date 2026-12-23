@@ -366,7 +366,7 @@ class ScreensTest {
         // Sıfırlamadan sonra saat sorusu yeniden gelir
         waitText("Günün hangi saatinde çalışmak istersin?")
         click("Daha sonra")
-        waitText("Çalışma 0 / 276")
+        waitText("Çalışma 0 / 289")
         rule.onNodeWithText("Yeni Çalışma (10 kelime)").assertIsEnabled()
         assertEquals(0, runBlocking { repo.reviewListsFlow().first().favorite.size })
         assertEquals(1, runBlocking { repo.userWordsFlow().first().size })
@@ -384,7 +384,7 @@ class ScreensTest {
         waitText("Kelime Yönetimi")
         shot("27_ayarlar_kelime_yonetimi")
         rule.onNodeWithText("Kelime Bul").performScrollTo().performClick()
-        waitText("2760 kelime bulundu")
+        waitText("2886 kelime bulundu")
         rule.onNodeWithText("Seçilenlerle çalışma başlat").assertIsNotEnabled()
         rule.onNode(hasSetTextAction()).performTextInput("  ABOLISH ")
         waitText("1 kelime bulundu")
@@ -412,7 +412,7 @@ class ScreensTest {
         shot("29_bul_secim")
         // 5 kelime tek çalışma; 16 kelime iki çalışma
         click("Çalışılmadı")
-        waitText("2750 kelime bulundu")
+        waitText("2876 kelime bulundu")
         rule.onNode(hasSetTextAction()).performTextInput("ab")
         rule.waitForIdle()
         val more = runBlocking { com.ydskelime.app.domain.WordSearch(repo.allWordsFlow().first()) }
@@ -504,7 +504,7 @@ class ScreensTest {
         rule.onNodeWithText("20 kelime").performScrollTo().performClick()
         rule.waitUntil(5_000) {
             shadowOf(android.os.Looper.getMainLooper()).idle()
-            runBlocking { repo.status().progress.groupCount == 138 }
+            runBlocking { repo.status().progress.groupCount == 145 }
         }
         shot("34_ayar_kelime_sayisi_koyu")
         runBlocking { settings.updateReminders { it.add(com.ydskelime.app.domain.ReminderTime(8, 30)) } }
@@ -695,10 +695,32 @@ class ScreensTest {
             }
         }
         waitText("Satır Altı Bire Bir Dizilim (İnterlineer)")
+        rule.onNodeWithText("Eş Anlamlılar").assertExists()
         shot("43_interlineer_acik")
         dark = true
         rule.waitForIdle()
         waitText("Satır Altı Bire Bir Dizilim (İnterlineer)")
+        rule.onNodeWithText("Eş Anlamlılar").assertExists()
         shot("44_interlineer_koyu")
+    }
+
+    @Test fun `gramer bolumu listelenir, filtrelenir ve vurgulu taktik kutusu ile acilir`() {
+        launch()
+        rule.onNodeWithText("Gramer").performScrollTo().performClick()
+        waitText("Sınav Odaklı Gramer Özet Kartları")
+        waitText("Tenses — Zamanlar ve Zaman Uyumu")
+        shot("47_gramer_liste")
+
+        rule.onNode(hasSetTextAction()).performTextInput("passive")
+        waitText("Passive Voice & Causatives")
+        click("Passive Voice & Causatives", substring = true)
+        waitText("Hafızada Kalıcı Özet")
+        waitText("YDS Taktiği / Sınav İpucu")
+        shot("48_gramer_detay_acik")
+
+        runBlocking { settings.setTheme(ThemeMode.DARK) }
+        waitTheme(ThemeMode.DARK)
+        waitText("YDS Taktiği / Sınav İpucu")
+        shot("49_gramer_detay_koyu")
     }
 }

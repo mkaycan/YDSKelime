@@ -45,6 +45,8 @@ object Routes {
     const val CREATE_STUDY = "createStudy"
     const val FIND = "find"
     const val REMINDER_QUESTION = "reminderQuestion"
+    const val GRAMMAR = "grammar"
+    const val GRAMMAR_DETAIL = "grammar/{id}"
     const val STATS = "stats"
     const val SETTINGS = "settings"
 
@@ -61,6 +63,7 @@ object Routes {
     fun ydsReview(examId: Long) = "ydsReview/$examId"
     fun word(id: Int) = "word/$id"
     fun wordForm(id: Int? = null) = "wordForm?id=${id ?: -1}"
+    fun grammarDetail(id: String) = "grammar/$id"
 }
 
 @Composable
@@ -107,6 +110,7 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
                 onByType = { nav.navigate(Routes.BY_TYPE) },
                 onMyStudies = { nav.navigate(Routes.MY_STUDIES) },
                 onExams = { nav.navigate(Routes.EXAMS_HUB) },
+                onGrammar = { nav.navigate(Routes.GRAMMAR) },
                 onStats = { nav.navigate(Routes.STATS) },
                 onSettings = { nav.navigate(Routes.SETTINGS) },
             )
@@ -257,6 +261,20 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
                 onFind = { nav.navigate(Routes.FIND) },
                 onAddWord = { nav.navigate(Routes.wordForm()) },
             )
+        }
+        composable(Routes.GRAMMAR) {
+            GrammarListScreen(
+                repo = repo,
+                onBack = goBack,
+                onOpenTopic = { id -> nav.navigate(Routes.grammarDetail(id)) },
+            )
+        }
+        composable(
+            Routes.GRAMMAR_DETAIL,
+            arguments = listOf(navArgument("id") { type = NavType.StringType }),
+        ) { entry ->
+            val id = entry.arguments?.getString("id") ?: ""
+            GrammarDetailScreen(repo = repo, topicId = id, onBack = goBack)
         }
         composable(Routes.STATS) { StatsScreen(repo, onBack = goBack) }
     }

@@ -1,6 +1,6 @@
 # YDS Kelime: hazır promptlar
 
-Son güncelleme: 18.12.2026, uygulama sürümü 4.4.
+Son güncelleme: 23.12.2026, uygulama sürümü 4.6.
 
 İki prompt var. Hangisini kullanacağın amacına bağlı:
 
@@ -45,6 +45,7 @@ Her kelimenin alanları:
 - `example_glosses`: cümledeki sırayla [İngilizce parça, kısa Türkçe karşılık] çiftleri. Bütün cümleyi kapsar. Kalıplar ("carry out") tek parçadır. Karşılık, cümledeki anlama göre seçilir.
 - `grammar_note`: cümledeki yapının kısa Türkçe açıklaması. YDS'de sık sorulan yapıları öne çıkar.
 - `usage_function`, `usage_reason`: yalnızca edat, bağlaç ve örnek cümlesinde edat/bağlaç işleviyle kullanılan kelimeler için cümledeki kullanım durumu ve o yapının tercih edilme gerekçesi (mevcut `grammar_note` korunarak kartta altında ayrı kutuda gösterilir).
+- `synonyms`: virgülle ayrılmış İngilizce eş anlamlı listesi. PDF'lerden ve güvenilir sözlük bilgisinden üretilir; çalışma kartının arka yüzünde ve tam kelime kartında `"Eş Anlamlılar"` kutusu olarak gösterilir, çoktan seçmeli sorularda çeldirici olamaz.
 - `emoji`: hatırlatıcı görsel. İleride resim koyabilmek için `image_file` alanı da olsun.
 - `needs_review`, `review_note`.
 
@@ -57,7 +58,7 @@ Her kelimenin alanları:
 - Yarıda çıkmak isteyene "ilerleme kaydedilmez" uyarısı göster; çalışma yalnızca quiz bitince tamamlanmış sayılır.
 
 ## 5. Kelime kartı
-- Çevrilen kart. Ön yüz: emoji, kelime, hoparlör, Türkçe okunuş, sözcük türü rozeti, favori yıldızı, "Takıldım" düğmesi. Arka yüz: Türkçe karşılık, örnek cümle, akıcı çeviri, dilbilgisi notu, (edat/bağlaç ise) kullanım durumu ve tercih edilme gerekçesi kutusu, cümle için ayrı hoparlör.
+- Çevrilen kart. Ön yüz: emoji, kelime, hoparlör, Türkçe okunuş, sözcük türü rozeti, favori yıldızı, "Takıldım" düğmesi. Arka yüz: Türkçe karşılık, varsa `"Eş Anlamlılar"` kutusu, örnek cümle, akıcı çeviri, dilbilgisi notu, (edat/bağlaç ise) kullanım durumu ve tercih edilme gerekçesi kutusu, cümle için ayrı hoparlör.
 - Örnek cümle **`Satır Altı Bire Bir Dizilim (İnterlineer)`** başlığı altında, her İngilizce parça üstte kalın, Türkçe karşılığı altta daha küçük ve soluk olacak şekilde yuvarlatılmış iki satırlı kutucuklar (`FlowRow`) içinde yan yana gösterilir; satıra sığmayan kutucuk bütün hâlinde alt satıra iner. Çalışılan ana kelime hem aydınlık hem karanlık temada mavi vurgulu kutucuk, belirgin kenarlık ve kalın Türkçe karşılıkla öne çıkarılır.
 - "Önceki / Sonraki" düğmeleri ve ilerleme çubuğu bulunur. Boş alanlar gösterilmez, çökme yaratmaz.
 
@@ -90,7 +91,10 @@ Sonuç ekranı: doğru/yanlış sayısı, yazma sorularının sonucu ve yanlış
 - Kilitler kullanıcının kendi çalışmalarında da geçerlidir.
 
 ## 9. Ekranlar
-- Ana menü (sade düzen): ilerleme kartı, "Yeni Çalışma" (+ kilitliyse neden kartı), 2×2 ızgarada Tekrar, Türüne Göre Çalış, Benim Çalışmam, Sınavlar; altta İstatistik; sağ üstte Ayarlar. Geniş ekranlarda içerik ortalanır (max 600dp).
+- Ana menü (sade düzen): ilerleme kartı, "Yeni Çalışma" (+ kilitliyse neden kartı), 2×2 ızgarada Tekrar, Türüne Göre Çalış, Benim Çalışmam, Sınavlar; altta Gramer ve İstatistik; sağ üstte Ayarlar. Geniş ekranlarda içerik ortalanır (max 600dp).
+- Gramer Bölümü (`GrammarScreen` + `assets/grammar_cards.json`):
+  - YDS'nin temel gramer konularını (Tenses, Modals, Passive, Conjunctions, Prepositions, Relative Clauses, Noun Clauses, Reduction, Conditionals, Gerund & Infinitive, Quantifiers, Inversion) kategori filtreleri ve anlık arama ile listeler (`LazyColumn` + `key`).
+  - Her gramer kartı: teknik boğuculuktan uzak hafızada kalıcı Türkçe özet, belirgin zemin/kenarlık ve yüksek kontrastlı **"YDS Taktiği / Sınav İpucu"** vurgu kutusu (açık ve koyu temada okunaklı), temel kalıplar, sesli okunabilen YDS akademik örnek cümleleri ve sık düşülen tuzaklar içerir; tamamen çevrimdışı çalışır.
 - Sınavlar Merkezi (`ExamsHubScreen`):
   - **YDS Deneme Sınavı (5 Şıklı — Bağımsız Havuz):** En az 5 kelime çalışıldıysa açılır (aksi hâlde pasif olup nedeni yazar). 5 bölümün tamamı (Cümlede Boşluk Doldurma, Edat ve Bağlaç, Çeviri EN→TR & TR→EN, En Yakın Anlamlı Cümle, Paragraf Anlama) çalışma kartları ve quiz cümlelerinden **tamamen bağımsız** 145 özgün YDS sorusundan (`data/yds_exam_bank.json` → `assets/yds_exam.json`) üretilir (Mini 15 / Orta 26 / Tam 41 soru; boş bırakma destekli). Her seferinde daha önce çözülmemiş yeni sorular öncelikli seçilir; yeni sorular tükendiğinde kullanıcı açıkça bilgilendirilir ve en eski/en az çözülenlerden dengeli devam seçeneği sunulur.
   - **Geçmiş Deneme Sınavları:** Tamamlanan her YDS denemesi Room veritabanında (`yds_exams`, `yds_exam_questions`) tarih, soru sayısı, doğru/yanlış/boş, puan/yüzde ve tüm soru+kullanıcı cevaplarıyla saklanır. Kullanıcı eski bir denemeyi açıp filtreleyerek inceleyebilir veya aynı sınavı yeniden çözebilir.
@@ -127,7 +131,7 @@ Sonuç ekranı: doğru/yanlış sayısı, yazma sorularının sonucu ve yanlış
 
 ## 11. Tasarım
 - Modern Material 3: yuvarlak köşeli kartlar, yumuşak gölge, tutarlı boşluk ve yazı hiyerarşisi. Açık ve koyu tema. Dokunma hedefleri en az 48dp.
-- Renkler tek bir tema dosyasında: Yeni Çalışma yeşil, Sınav turuncu, Tekrar mavi, Favori sarı, Takılan mor, Yanlış Cevap kırmızı, Genel Tekrar turkuaz, İstatistik gri, Kelime Ekle indigo, Kelime Bul kahverengi. Her düğmede renge ek olarak ikon ve metin bulunur. Yazı/zemin karşıtlığı iki temada da en az 4,5:1.
+- Renkler tek bir tema dosyasında: Yeni Çalışma yeşil, Sınav turuncu, Tekrar mavi, Favori sarı, Takılan mor, Yanlış Cevap kırmızı, Genel Tekrar turkuaz, Gramer bordo, İstatistik gri, Kelime Ekle indigo, Kelime Bul kahverengi. Her düğmede renge ek olarak ikon ve metin bulunur. Yazı/zemin karşıtlığı iki temada da en az 4,5:1.
 - Kısa animasyonlar (yaklaşık 300 ms): kart çevirme, doğru/yanlış geri bildirimi, ilerleme çubuğu, ekran geçişi. Cihazda animasyonlar kapalıysa hiçbiri oynamaz.
 - Pasif görünen her düğmenin nedeni ekranda yazsın; kullanıcı onu bozuk sanmasın.
 
@@ -144,7 +148,7 @@ Sonuç ekranı: doğru/yanlış sayısı, yazma sorularının sonucu ve yanlış
 ## Prompt B: var olan projeye devam etme
 
 ```text
-Rol: Kıdemli Android geliştiricisi. Çalışan bir uygulamaya devam ediyorsun: "YDS Kelime" (Kotlin, Jetpack Compose, Room), sürüm 4.2 (versionCode 9).
+Rol: Kıdemli Android geliştiricisi. Çalışan bir uygulamaya devam ediyorsun: "YDS Kelime" (Kotlin, Jetpack Compose, Room), sürüm 4.6 (versionCode 15).
 
 Proje klasörü: D:\Mustafa Kemal AYCAN\YDSKelime
 
@@ -154,17 +158,16 @@ Başlamadan önce oku:
 - docs/PROMPT.md içindeki Prompt A: uygulamanın tam özellik tanımı
 
 Bugünkü durum:
-- 3 PDF'den 2760 kelime (10'arlı 276 çalışma; boyut ayarlanabilir; 7 sözcük türüne sınıflandırılmış; 71 edat/bağlaç kullanım ve gerekçe analizi ekli). needs_review: 0. Düzeltilen karşılıklar bir sözlükle karşılaştırılmadı.
-- Room şema sürümü 5, içerik sürümü (CONTENT_VERSION) 6. GitHub deposuna bağlı (`mkaycan/YDSKelime`).
-- Android birim/UI testleri ve 14 veri testi geçiyor.
-- Ayarlar DataStore'da: theme, study_size, reminder_times, reminders_on, reminder_asked, recent_exam_words. İlerleme Room'da.
-- İzinler yalnızca hatırlatma için: POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED, SCHEDULE_EXACT_ALARM.
-- Açık konu: hatırlatma bildirimi gerçek telefonda henüz doğrulanmadı.
-- Açık konu: sesli okuma gerçek telefonda henüz doğrulanmadı. "Dinle ve yaz"da ses gelmediği bildirildi; v3.2'de ses hataları ele alındı, v3.3'te normal yazma sorusundaki pasif hoparlör açıldı.
+- 2.886 kelime (Drive YDS PDF'lerinden +126 yeni kelime dahil; 7 sözcük türü; 72 edat/bağlaç kullanım/gerekçe analizi; 2.704 kelimede eş anlamlılar; `needs_review: 0`) + 145 soruluk bağımsız YDS deneme havuzu + 12 konuluk çevrimdışı Gramer kartları (48 YDS örnek cümlesi, 50 sınav taktiği).
+- Room şema sürümü 7 (`MIGRATION_1_2`..`MIGRATION_6_7`), içerik sürümü (`CONTENT_VERSION`) 8. GitHub deposuna bağlı (`mkaycan/YDSKelime`).
+- Android birim/geçiş/UI testleri, `test_merge.py` (2/2) ve `test_content.py` (17/17) geçiyor.
+- Ayarlar DataStore'da: `theme`, `study_size`, `reminder_times`, `reminders_on`, `reminder_asked`, `recent_exam_words`, `recent_yds_items`. İlerleme Room'da.
+- İzinler yalnızca hatırlatma için: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`. `INTERNET` izni yok.
+- Açık konu: hatırlatma bildirimi ve çevrimdışı TTS gerçek telefonda henüz tam doğrulanmadı.
 
 Kurallar:
 - İlerlemeyi bozma. Şema değişirse migration yaz ve test et. `fallbackToDestructiveMigration` kullanma.
-- assets/words.json dosyasını elle düzenleme. Kaynakları data/ altında değiştir (karşılıklar: data/turkish_fix.txt, satır altı çeviri: data/gloss/interlinear.txt, okunuş: data/pronunciation_fix.txt), sonra `python tools/build_words.py` çalıştır ve CONTENT_VERSION değerini artır; yoksa kurulu uygulama yeni içeriği almaz.
+- `assets/words.json`, `assets/yds_exam.json` ve `assets/grammar_cards.json` dosyalarını elle düzenleme. Kaynakları `data/` altında değiştir (karşılıklar: `data/turkish_fix.txt`, eş anlamlılar: `data/synonyms.txt`, gramer: `data/grammar_cards.json`, satır altı çeviri: `data/gloss/interlinear.txt`, okunuş: `data/pronunciation_fix.txt`), sonra `python tools/build_words.py` çalıştır ve `CONTENT_VERSION` değerini artır; yoksa kurulu uygulama yeni içeriği almaz.
 - Önce ilgili kodu oku ve kısa bir plan yaz, sonra uygula. Var olan altyapıyı yeniden kullan, kod tekrarı yapma.
 - Pasif görünen her düğmenin nedeni ekranda yazsın.
 - Davranış değişirse docs/ARCHITECTURE.md ve docs/PROMPT.md dosyalarını güncelle.

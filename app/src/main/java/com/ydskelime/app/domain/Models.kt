@@ -43,8 +43,12 @@ data class Word(
     val usageFunction: String = "",
     /** Edat/bağlaç tercih edilme gerekçesi; yalnızca ilgili kelimelerde doludur. */
     val usageReason: String = "",
+    /** Virgülle ayrılmış İngilizce eş anlamlılar (boş olabilir). */
+    val synonyms: String = "",
 ) {
     val wordType: WordType? get() = WordType.fromCode(partOfSpeech)
+    val synonymList: List<String>
+        get() = if (synonyms.isBlank()) emptyList() else synonyms.split(',').mapNotNull { it.trim().takeIf(String::isNotEmpty) }
 }
 
 enum class QuestionType {

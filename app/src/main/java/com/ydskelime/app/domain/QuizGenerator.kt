@@ -22,14 +22,21 @@ class QuizGenerator(private val pool: List<Word>, private val random: Random = R
         val shortTr: String,
         val shortTrLower: String,
         val verbLike: Boolean,
+        val synonymKeys: Set<String>,
     )
 
     private fun meta(w: Word): WordMeta = metaCache.getOrPut(w.id) {
         val lw = w.word.lowercase()
         val st = shortTurkish(w)
         val stl = st.lowercase(tr)
-        WordMeta(lw, ' ' in lw, st, stl, verbLikeLower(stl))
+        val syns = if (w.synonyms.isBlank()) emptySet()
+        else w.synonymList.mapTo(HashSet()) { it.lowercase(Locale.US) }
+        WordMeta(lw, ' ' in lw, st, stl, verbLikeLower(stl), syns)
     }
+
+    private fun isKnownSynonym(mt: WordMeta, mc: WordMeta): Boolean =
+        (mt.synonymKeys.isNotEmpty() && mc.lowerWord in mt.synonymKeys) ||
+            (mc.synonymKeys.isNotEmpty() && mt.lowerWord in mc.synonymKeys)
 
     /**
      * Kelime başına her çoktan seçmeli türden bir soru + bir yazma sorusu (yazma ya da dinle-yaz, rastgele).
@@ -138,6 +145,7 @@ class QuizGenerator(private val pool: List<Word>, private val random: Random = R
             val c = candidates[i]
             if (c.id == word.id) continue
             if (!hasNoOverlap(myMeanings, meanings(c))) continue
+            if (isKnownSynonym(mt, meta(c))) continue
             val sc = scoreFast(word, mt, c, type) + random.nextDouble() * 1.5
             if (topSize < topK) {
                 topWords[topSize] = c
@@ -179,7 +187,7 @@ class QuizGenerator(private val pool: List<Word>, private val random: Random = R
         val fallback = if (candidates === pool) candidates else pool
         for (i in fallback.indices) {
             val c = fallback[i]
-            if (c.id == word.id || !hasNoOverlap(myMeanings, meanings(c))) continue
+            if (c.id == word.id || !hasNoOverlap(myMeanings, meanings(c)) || isKnownSynonym(mt, meta(c))) continue
             val text = optionTextLower(c, type)
             if (text.isBlank() || !seen.add(text)) continue
             result += c

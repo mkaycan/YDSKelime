@@ -66,7 +66,7 @@ class StudySizeTest {
         setSize(25)
         assertEquals(before, db.words().byIds(first).associate { it.id to (it.groupIndex to it.position) })
         assertEquals(setOf(first[0], first[1]), repo.reviewListIds())
-        assertEquals(1 + 110, repo.status().progress.groupCount)      // 2750 / 25
+        assertEquals(1 + 116, repo.status().progress.groupCount)      // 2876 / 25
         assertOpenGroups(25)
         val (g, words) = repo.nextStudyWords()!!
         assertEquals(1 to 25, g to words.size)
@@ -150,7 +150,7 @@ class StudySizeTest {
         val ids = study(wrong = 1)
         repo.setFavorite(ids[3], true)
         val all = repo.allWordsFlow().first()
-        assertEquals(2760, all.size)
+        assertEquals(2886, all.size)
         assertEquals(ids.toSet(), all.filter { it.studied }.map { it.id }.toSet())
         assertEquals(listOf(ids[0]), all.filter { it.inReviewList }.map { it.id })
         assertEquals(listOf(ids[3]), all.filter { it.isFavorite }.map { it.id })

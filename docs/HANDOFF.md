@@ -3,23 +3,28 @@
 > Her oturum sonunda (veya `git push` öncesinde) bu şablondaki alanlar güncel durumla yenilenir.
 
 ## 1. Güncel Sürüm ve Ortam Özeti
-- **Son güncelleme:** 18.12.2026
-- **Uygulama sürümü:** `4.4` (`versionCode 13`)
-- **Room veritabanı sürümü:** `6` (`app/schemas/com.ydskelime.app.data.AppDatabase/6.json` — `MIGRATION_1_2` … `MIGRATION_5_6`)
-- **İçerik sürümü (`WordImporter.CONTENT_VERSION`):** `7` (`assets/words.json` + bağımsız 145 soruluk `assets/yds_exam.json`)
-- **Kelime havuzu:** 2.760 kelime (7 sözcük türü; `needs_review: 0`; 71 edat/bağlaç kullanım ve tercih gerekçesi kaydı) + quiz/kart cümlelerinden sıfır çakışmalı bağımsız 5 şıklı YDS bankası (35 boşluk, 25 edat/bağlaç, 30 çeviri, 25 yakın anlam, 10 paragraf / 30 soru = 145 soru)
+- **Son güncelleme:** 23.12.2026
+- **Uygulama sürümü:** `4.6` (`versionCode 15`)
+- **Room veritabanı sürümü:** `7` (`app/schemas/com.ydskelime.app.data.AppDatabase/7.json` — `MIGRATION_1_2` … `MIGRATION_6_7`)
+- **İçerik sürümü (`WordImporter.CONTENT_VERSION`):** `8` (`assets/words.json` + bağımsız 145 soruluk `assets/yds_exam.json` + 12 konuluk `assets/grammar_cards.json`)
+- **Kelime havuzu:** 2.886 kelime (Drive YDS PDF'lerinden +126 yeni kelime dahil; 7 sözcük türü; `needs_review: 0`; 72 edat/bağlaç kullanım ve tercih gerekçesi kaydı; 2.704 kelimede eş anlamlı) + quiz/kart cümlelerinden sıfır çakışmalı bağımsız 5 şıklı YDS bankası (145 soru) + 12 konuluk çevrimdışı Gramer kartları (48 YDS örneği, 50 sınav taktiği)
 - **Git / GitHub durumu:** `https://github.com/mkaycan/YDSKelime` (`main` dalı; yerel commit'ler push onayı bekliyor)
-- **Son debug APK:** `D:\Mustafa Kemal AYCAN\YDSKelime\app\build\outputs\apk\debug\app-debug.apk`
-- **İmza anahtarı:** `C:\Users\pc\.android\debug.keystore` (telefondaki v4.1+ kurulumla uyumlu; sonraki APK'lar kaldırmadan üstüne güncellenir)
+- **Son debug APK:** `C:\Users\mkema\.gemini\antigravity\scratch\YDSKelime\app\build\outputs\apk\debug\app-debug.apk`
+- **İmza anahtarı:** yerel `~/.android/debug.keystore`
 
 ## 2. Doğrulama ve Test Durumu
-- **`.\gradlew.bat testDebugUnitTest lintDebug assembleDebug`:** Geçti (**124/124** Android birim/geçiş/UI testi, `lintDebug` temiz)
+- **`.\gradlew.bat testDebugUnitTest lintDebug assembleDebug`:** Geçti (**129/129** Android birim/geçiş/UI testi, 27 test sınıfı, `lintDebug` temiz)
 - **`python tools/test_merge.py`:** Geçti (**2/2**)
-- **`python tools/test_content.py`:** Geçti (**14/14** — quiz/deneme sıfır cümle çakışması doğrulaması dahil)
-- **Görsel doğrulama:** Robolectric UI ekran görüntüleri doğrulandı (`41_sinavlar.png`, `42_yds_deneme.png`, `43_interlineer_acik.png`, `44_interlineer_koyu.png`, `45_yds_inceleme.png`, `46_sinavlar_gecmis.png`).
-- **Gerçek cihaz doğrulaması:** v4.1 gerçek telefonda doğrulandı; v4.4 üstüne güncelleme test edilmeyi bekliyor.
+- **`python tools/test_content.py`:** Geçti (**17/17** — eş anlamlılar, gramer kartları ve quiz/deneme sıfır cümle çakışması doğrulamaları dahil)
+- **Görsel doğrulama:** Robolectric UI ekran görüntüleri doğrulandı (`43_interlineer_acik.png`, `44_interlineer_koyu.png`, `47_gramer_liste.png`, `48_gramer_detay_acik.png`, `49_gramer_detay_koyu.png`).
+- **Gerçek cihaz doğrulaması:** v4.1 gerçek telefonda doğrulandı; v4.6 APK'sı gerçek cihazda test edilmeyi bekliyor.
 
 ## 3. Son Oturumda Yapılan Değişiklikler
+- **v4.6 (`versionCode 15`, Room v6 → v7 `MIGRATION_6_7`, `CONTENT_VERSION 8`):**
+  - **Drive PDF Kelime Taraması (+126 Yeni Kelime, 2.760 → 2.886):** Google Drive `Sınav Hazırlık/YDS Hazırlık` altındaki metin okunabilir PDF'ler (38 Udemy Kelime/Phrasal PDF'i, `YDS_YOKDIL_Gramer_Kitapcigi.pdf` ve `Hafıza teknikleri ile kelimeler.pdf`) taranarak mevcut havuzda olmayan 126 YDS kelimesi (`id 2761..2886`) içerik hattından (`data/merged_words.json`, `data/gen/drive_yds.txt`, `data/pronunciation_fix.txt`, `data/gloss/interlinear.txt`, `data/pos_overrides.txt`, `data/prep_conj_usage.txt`) eklendi (`needs_review: 0`). Tarama görüntüsü içeren 11 PDF (`chars=0`) uydurulmadan raporlandı.
+  - **Eş Anlamlılar (`data/synonyms.txt`, `tools/synonyms.py`, Room `words.synonyms`):** 2.704/2.886 kelimeye eş anlamlı eklendi (`Listeler/` PDF'leri + YDS akademik eş anlamlılar + WordNet POS eşleşmesi). Hem çalışma kartı arka yüzünde hem de tam kelime kartında (`WordCard.kt`) `"Eş Anlamlılar"` kutusu ve etiketleri eklendi; `QuizGenerator` eş anlamlıları çeldiricilerden çıkarır.
+  - **Yeni Çevrimdışı "Gramer" Bölümü ve Vurgulu YDS Taktik Kutuları (`data/grammar_cards.json`, `tools/grammar_cards.py`, `GrammarImporter.kt`, `GrammarScreen.kt`):** Drive gramer PDF'leri ve doğrulanmış YouTube YDS kaynaklarından (Sınav Kampı — Hakkı Hoca & Ece Hoca, Akın Dil Eğitim, Modadil, Berk Hoca) derlenen 12 temel YDS gramer kartı (48 akademik YDS örneği, 50 sınav taktiği) eklendi. Ana ekrana `ActionColor.GRAMMAR` ile **Gramer** düğmesi, liste ekranına kategori filtreleri ve `Dispatchers.Default` araması (`LazyColumn` + `key`), detay ekranına ise hem açık hem koyu temada yüksek kontrastlı amber/altın zeminli **"YDS Taktiği / Sınav İpucu"** `Surface` kutusu eklendi.
+  - **Testler:** `Migration6To7Test` (Room v6→v7 geçişi, ilerleme korunması, `CONTENT_VERSION 8` senkronu, `grammarTopics()`, `QuizGenerator` eş anlamlı filtresi) ve `ScreensTest` (Eş Anlamlılar + Gramer liste/filtre/vurgulu taktik kutusu açık/koyu tema) eklendi; mevcut testlerin havuz büyüklüğü beklentileri 2.886 kelime / 289 gruba güncellendi.
 - **v4.4 (`versionCode 13`, Room v5 → v6 `MIGRATION_5_6`, `CONTENT_VERSION 7`):**
   - **Quiz Cümlelerinden Tamamen Bağımsız YDS Deneme Havuzu:** `data/yds_exam_bank.json` 5 bölümün tamamını kapsayacak biçimde 145 özgün soruya genişletildi (35 boşluk doldurma, 25 edat/bağlaç, 30 EN↔TR çeviri, 25 yakın anlam, 10 paragraf / 30 soru). `tools/yds_exam.py` ve `tools/test_content.py` içine `words.json` ile katı sıfır cümle çakışması denetimi eklendi.
   - **Her Seferinde Tekrarsız Yeni Soru Üretimi ve Tükenme Bildirimi:** `YdsExamGenerator` artık `words.json` örnek cümlelerini hiç kullanmadan, Room'daki indeksli `GROUP BY bankGroupId` kullanım geçmişine göre çözülmemiş soruları öncelikli seçer; tükendiğinde kullanıcıyı bilgilendirip **"En Eski / En Az Çözülenlerden Devam Et"** seçeneği sunar.
@@ -53,9 +58,9 @@
 3. **Sözlük çapraz kontrolü:** `docs/RAPOR.md` içindeki 70 düzeltilmiş Türkçe karşılık henüz basılı bir sözlükle karşılaştırılmadı.
 
 ## 5. Bir Sonraki Oturumda Yapılacak İlk Adım
-- [ ] `D:\Mustafa Kemal AYCAN\YDSKelime` klasörünü aç, `docs/ARCHITECTURE.md` ve `docs/HANDOFF.md` dosyalarını oku, `git status` kontrol et.
-- [ ] `v4.4` (`versionCode 13`, Room v6 `MIGRATION_5_6`) APK'sını gerçek telefonda veya emülatörde deneyip onay sonrası `git push origin main` yap (tüm yerel commit'ler birlikte gönderilir).
-- [ ] Kullanıcıdan gelecek yeni geliştirme isteğini plana döküp uygula.
+- [ ] `docs/ARCHITECTURE.md` ve `docs/HANDOFF.md` dosyalarını oku, `git status` kontrol et.
+- [ ] `v4.6` (`versionCode 15`, Room v7 `MIGRATION_6_7`) APK'sını emülatörde veya gerçek telefonda deneyip onay sonrası `git push origin main` yap.
+- [ ] Gerekirse taranmış görüntü tabanlı 11 PDF için OCR taraması veya web (`cross-platform/`) tarafına eş anlamlı/gramer senkronizasyonu planla.
 
 ---
 

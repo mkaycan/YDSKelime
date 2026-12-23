@@ -1,6 +1,7 @@
 package com.ydskelime.app.ui
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -196,9 +197,49 @@ private fun StuckButton(repo: Repository, w: Word) {
     else OutlinedButton(onClick = onClick) { Icon(icon, null, Modifier.size(18.dp)); Text("  $label") }
 }
 
-/** Satır altı çevirili örnek cümle, akıcı çeviri ve dilbilgisi. Boş alanlar hiç gösterilmez. */
+/** Eş anlamlılar, satır altı çevirili örnek cümle, akıcı çeviri ve dilbilgisi. Boş alanlar hiç gösterilmez. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun WordDetails(w: Word) {
+    val synonyms = remember(w.id, w.synonyms) { w.synonymList }
+    if (synonyms.isNotEmpty()) {
+        Surface(
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            shape = MaterialTheme.shapes.small,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    "Eş Anlamlılar",
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    synonyms.forEach { syn ->
+                        Surface(
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            shape = RoundedCornerShape(8.dp),
+                        ) {
+                            Text(
+                                syn,
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.Medium,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
     if (w.exampleEn.isNotBlank()) {
         HorizontalDivider()
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {

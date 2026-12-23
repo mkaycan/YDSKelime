@@ -45,11 +45,14 @@ data class WordEntity(
     @ColumnInfo(defaultValue = "") val usageFunction: String = "",
     /** Edat/bağlaç tercih edilme gerekçesi. */
     @ColumnInfo(defaultValue = "") val usageReason: String = "",
+    // --- v7 ---
+    /** Virgülle ayrılmış İngilizce eş anlamlılar. */
+    @ColumnInfo(defaultValue = "") val synonyms: String = "",
 ) {
     fun toDomain() = Word(
         id, word, turkish, pronunciation, exampleEn, exampleTr, answerForm, imageFile, emoji, needsReview,
         grammarNote, exampleGlosses, isFavorite, isStuck, isUser, studied, inReviewList, partOfSpeech,
-        usageFunction, usageReason,
+        usageFunction, usageReason, synonyms,
     )
 
     companion object {

@@ -8,6 +8,7 @@ import android.media.ExifInterface
 import android.net.Uri
 import androidx.room.withTransaction
 import com.ydskelime.app.domain.Answer
+import com.ydskelime.app.domain.GrammarTopic
 import com.ydskelime.app.domain.Grouping
 import com.ydskelime.app.domain.QuizKind
 import com.ydskelime.app.domain.StudyGate
@@ -94,6 +95,7 @@ class Repository(
     @Volatile private var initialized = false
     @Volatile private var poolCache: List<Word>? = null
     @Volatile private var ydsBankCache: YdsBank? = null
+    @Volatile private var grammarTopicsCache: List<GrammarTopic>? = null
     private val day = MutableStateFlow(today())
     private val memoryRecentExam = MutableStateFlow<Set<Int>>(emptySet())
 
@@ -271,6 +273,11 @@ class Repository(
     /** Çevrimdışı bağımsız 5 şıklı YDS soru bankası; bir kez IO üzerinde okunup önbelleğe alınır. */
     suspend fun ydsBank(): YdsBank = ydsBankCache ?: withContext(Dispatchers.IO) {
         ydsBankCache ?: YdsExamImporter.parse(YdsExamImporter.readAsset(context)).also { ydsBankCache = it }
+    }
+
+    /** Çevrimdışı YDS Gramer özet kartları; bir kez IO üzerinde okunup önbelleğe alınır. */
+    suspend fun grammarTopics(): List<GrammarTopic> = grammarTopicsCache ?: withContext(Dispatchers.IO) {
+        grammarTopicsCache ?: GrammarImporter.parse(GrammarImporter.readAsset(context)).also { grammarTopicsCache = it }
     }
 
     /** Geçmiş YDS deneme sınavları (en yeniden eskiye). */

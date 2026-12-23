@@ -9,8 +9,8 @@ import org.json.JSONObject
 
 /** assets/words.json içeriğini ayrıştırır. Kullanıcı ilerlemesi alanları sonradan atanır. */
 object WordImporter {
-    /** words.json veya yds_exam.json içeriği değiştiğinde artırılır; kurulu uygulamalar bir sonraki açılışta eşitlenir. */
-    const val CONTENT_VERSION = 7
+    /** words.json, yds_exam.json veya grammar_cards.json içeriği değiştiğinde artırılır; kurulu uygulamalar bir sonraki açılışta eşitlenir. */
+    const val CONTENT_VERSION = 8
 
     data class Raw(
         val id: Int, val word: String, val turkish: String, val pronunciation: String = "",
@@ -18,6 +18,7 @@ object WordImporter {
         val imageFile: String? = null, val emoji: String? = null, val needsReview: Boolean = false,
         val glosses: String = "", val grammarNote: String = "", val frequencyRank: Int = 0,
         val partOfSpeech: String = "", val usageFunction: String = "", val usageReason: String = "",
+        val synonyms: String = "",
     )
 
     fun parse(json: String): List<Raw> {
@@ -43,6 +44,7 @@ object WordImporter {
                 partOfSpeech = text(o, "part_of_speech"),
                 usageFunction = text(o, "usage_function"),
                 usageReason = text(o, "usage_reason"),
+                synonyms = text(o, "synonyms"),
             )
         }
     }
@@ -91,6 +93,7 @@ object ContentSync {
         r.imageFile, r.emoji, r.needsReview, groupIndex = 0, position = 0,
         exampleGlosses = r.glosses, grammarNote = r.grammarNote, frequencyRank = r.frequencyRank,
         partOfSpeech = r.partOfSpeech, usageFunction = r.usageFunction, usageReason = r.usageReason,
+        synonyms = r.synonyms,
     )
 
     private fun complete(e: WordEntity, r: WordImporter.Raw): WordEntity {
@@ -112,6 +115,7 @@ object ContentSync {
             partOfSpeech = r.partOfSpeech,
             usageFunction = if (sameSentence) r.usageFunction else e.usageFunction,
             usageReason = if (sameSentence) r.usageReason else e.usageReason,
+            synonyms = r.synonyms.ifBlank { e.synonyms },
         )
     }
 }

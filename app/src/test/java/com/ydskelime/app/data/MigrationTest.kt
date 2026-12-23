@@ -84,7 +84,7 @@ class MigrationTest {
         val before = (1..20).associateWith { (it - 1) / 10 to (it - 1) % 10 }
         repo.ensureInitialized()
         val all = db.words().all()
-        assertEquals(2760, all.size)
+        assertEquals(2886, all.size)
         assertEquals((1..20).toSet(), all.filter { it.studied }.map { it.id }.toSet())
         assertEquals((1..5).toSet(), repo.reviewListIds())
         all.filter { it.id <= 20 }.forEach {
@@ -94,15 +94,15 @@ class MigrationTest {
         val st = db.state().get()!!
         assertEquals(listOf(2, 2, 2, 60, 55), listOf(st.nextGroup, st.studiesSinceReview, st.completedStudies, st.totalAnswered, st.totalCorrect))
         assertEquals("0,1", st.pendingGroups)
-        assertEquals(276, st.groupCount)
+        assertEquals(289, st.groupCount)
         assertEquals(1, db.results().countFlow().first())
         val open = all.filter { !it.studied }.groupBy { it.groupIndex }
-        assertEquals((2..275).toSet(), open.keys)
-        assertTrue(open.values.all { it.size == 10 })
+        assertEquals((2..288).toSet(), open.keys)
+        assertTrue(open.toSortedMap().values.toList().dropLast(1).all { it.size == 10 } && open.getValue(288).size == 6)
         // v1 → v3: çalışılmamışlar tahmini sıklık sırasında, hiçbiri kaybolmadı
         val order = open.toSortedMap().values.flatMap { g -> g.sortedBy { it.position } }.map { it.frequencyRank }
         assertEquals(order.sorted(), order)
-        assertEquals((1..2760).toList(), all.map { it.frequencyRank }.sorted())
+        assertEquals((1..2886).toList(), all.map { it.frequencyRank }.sorted())
         assertTrue(all.all { it.pronunciation.isNotBlank() })
         assertTrue(all.all { it.exampleGlosses.isNotBlank() && it.grammarNote.isNotBlank() })
         assertTrue(all.none { it.isFavorite || it.isStuck || it.isUser })
@@ -188,7 +188,7 @@ class FreshInstallTest {
         val repo = Repository(context, db) { day }
         repo.ensureInitialized()
         assertEquals(StudyGate.OPEN, repo.status().gate)
-        assertEquals(276, repo.status().progress.groupCount)
+        assertEquals(289, repo.status().progress.groupCount)
         val (g, words) = repo.nextStudyWords()!!
         repo.finishQuiz(QuizKind.STUDY, g, words.map { Answer(it.id, QuestionType.EN_TO_TR, true) }, emptyList())
         repo.onAppOpened()

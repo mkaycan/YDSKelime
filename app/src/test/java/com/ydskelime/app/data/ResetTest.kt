@@ -62,7 +62,7 @@ class ResetTest {
         assertTrue(all.none { it.studied || it.inReviewList || it.isFavorite || it.isStuck || it.timesCorrect > 0 || it.timesWrong > 0 })
         assertEquals(0, db.results().countFlow().first())
         assertEquals(
-            AppStateEntity(groupCount = 276, contentVersion = WordImporter.CONTENT_VERSION, lastDailyReview = "2026-12-14"),
+            AppStateEntity(groupCount = 289, contentVersion = WordImporter.CONTENT_VERSION, lastDailyReview = "2026-12-14"),
             db.state().get(),
         )
         assertEquals(StudyGate.OPEN, repo.status().gate)
@@ -85,7 +85,7 @@ class ResetTest {
         assertTrue(image.exists())
         assertEquals(0 to 1, repo.userStudiesFlow().first().single().let { it.done to it.total })
         assertTrue(repo.pool().any { it.id == mine })
-        assertClean(2761)
+        assertClean(2887)
     }
 
     @Test fun `istenirse kullanici kelimeleri, gorselleri ve sayfalari da silinir`() = runBlocking {
@@ -95,7 +95,7 @@ class ResetTest {
         assertFalse(image.exists())
         assertTrue(repo.userStudiesFlow().first().isEmpty())
         assertTrue(repo.pool().none { it.isUser })
-        assertClean(2760)
+        assertClean(2886)
     }
 
     @Test fun `tema secimi kalicidir, varsayilan sistemdir`() = runBlocking {
@@ -160,7 +160,7 @@ class Migration2To3Test {
         val repo = Repository(context, db) { "2026-12-14" }
         repo.ensureInitialized()
         val all = db.words().all()
-        assertEquals(2761, all.size)
+        assertEquals(2887, all.size)
         val byId = all.associateBy { it.id }
         raw.take(40).forEachIndexed { i, r ->
             val w = byId.getValue(r.id)
@@ -177,11 +177,11 @@ class Migration2To3Test {
         assertEquals(0, mine.frequencyRank)
         assertEquals(1, repo.userStudiesFlow().first().single().total)
         val open = all.filter { !it.studied && !it.isUser }.sortedBy { it.groupIndex * 10 + it.position }
-        assertEquals(2720, open.size)
+        assertEquals(2846, open.size)
         assertEquals(open.map { it.frequencyRank }.sorted(), open.map { it.frequencyRank })
         assertEquals(4, open.first().groupIndex)
         val st = db.state().get()!!
-        assertEquals(listOf(4, 1, 4, 160, 150, 276, WordImporter.CONTENT_VERSION), listOf(st.nextGroup, st.studiesSinceReview, st.completedStudies, st.totalAnswered, st.totalCorrect, st.groupCount, st.contentVersion))
+        assertEquals(listOf(4, 1, 4, 160, 150, 289, WordImporter.CONTENT_VERSION), listOf(st.nextGroup, st.studiesSinceReview, st.completedStudies, st.totalAnswered, st.totalCorrect, st.groupCount, st.contentVersion))
         // Eski sürümdeki yanlış karşılık ve yazım düzeldi, ilerleme durdu
         raw.forEach { r -> assertEquals(r.turkish, byId.getValue(r.id).turkish) }
         assertEquals("turn one's back on", byId.getValue(2631).word)
@@ -241,7 +241,7 @@ class Migration3To4Test {
         val repo = Repository(context, db) { "2026-12-14" }
         repo.ensureInitialized()
         val all = db.words().all()
-        assertEquals(2761, all.size)
+        assertEquals(2887, all.size)
         val byId = all.associateBy { it.id }
         assertEquals(20, all.count { it.studied })
         assertEquals(3, repo.reviewListIds().size)
@@ -304,7 +304,7 @@ class Migration4To5Test {
         val repo = Repository(context, db) { "2026-12-16" }
         repo.ensureInitialized()
         val all = db.words().all()
-        assertEquals(2761, all.size)
+        assertEquals(2887, all.size)
         val byId = all.associateBy { it.id }
         assertEquals(15, all.count { it.studied })
         assertEquals(2, repo.reviewListIds().size)
