@@ -20,10 +20,12 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import grammar  # noqa: E402
+import grammar_cards  # noqa: E402
 import interlinear  # noqa: E402
 import pos  # noqa: E402
 import pronounce  # noqa: E402
 import rank  # noqa: E402
+import synonyms  # noqa: E402
 import usage  # noqa: E402
 import yds_exam  # noqa: E402
 from glosses import Glosser  # noqa: E402
@@ -110,7 +112,9 @@ def main():
     order = rank.ranks(raw, json.load(open(rank.COUNTS, encoding="utf-8")), rank.load_estimate())
     pos_overrides = pos.load_overrides(ROOT)
     usages = usage.load(ROOT)
+    syns = synonyms.load(ROOT)
     pos_by_id = {}
+    words_by_id = {}
     notes = grammar.load_overrides(os.path.join(ROOT, "data", "grammar_overrides.txt"))
     for r in raw:
         sn = r["sn"]
@@ -139,6 +143,7 @@ def main():
             review = " ".join(filter(None, [review, "Satır altı çeviride kontrol edin (cümledeki anlam PDF anlamından farklı): " + ", ".join(missing) + "."]))
         word_pos = pos.classify(sn, word_display, turkish, r.get("pos"), pos_overrides)
         pos_by_id[sn] = word_pos
+        words_by_id[sn] = word_display
         usage_fn, usage_why = usages.get(sn, ("", ""))
         words.append({
             "id": sn,
@@ -156,10 +161,12 @@ def main():
             "grammar_note": notes.get(sn) or grammar.note(sentence),
             "usage_function": usage_fn,
             "usage_reason": usage_why,
+            "synonyms": syns.get(sn, ""),
             "needs_review": review is not None,
             "review_note": review,
         })
     usage.validate(usages, pos_by_id)
+    synonyms.validate(syns, words_by_id)
     extra = sorted(set(gen) - {r["sn"] for r in raw})
     if extra:
         errors.append(f"PDF'de olmayan S.N: {extra}")
@@ -181,6 +188,8 @@ def main():
         f"yds_exam.json yazıldı: {cl_n} boşluk, {pc_n} edat/bağlaç, {tr_n} çeviri, "
         f"{rs_n} yakın anlam, {pg_n} paragraf ({pq_n} soru) -> {yds_out}"
     )
+    gram_out, (gt_n, ge_n, gtc_n) = grammar_cards.build(ROOT)
+    print(f"grammar_cards.json yazıldı: {gt_n} konu, {ge_n} YDS örneği, {gtc_n} taktik -> {gram_out}")
 
 
 if __name__ == "__main__":

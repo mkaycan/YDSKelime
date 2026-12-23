@@ -74,3 +74,6 @@
 1948|İkili zaman bağlacı kalıbı ('Scarcely ... when'); cümle başında devrik yapıyla ('Scarcely had ... begun') ilk olayın hemen ardından ikinci olayın gerçekleştiğini bildirir.|Düz 'as soon as' yerine iki olay arasındaki ani ardışıklığı güçlü ve edebi/akademik vurguyla anlatmak için devrik 'Scarcely ... when' yapısı seçilmiştir.
 2039|Zaman ve sonuç bildiren edat öbeği; cümle başında isim öbeği ('the earthquake') alarak büyük bir olayın hemen ardından doğan sonucu ifade eder.|Sıradan zaman sıralaması bildiren 'after' yerine depremin yarattığı sarsıcı etkinin doğrudan ardından gelen göçü vurgulamak için 'in the wake of' kullanılmıştır.
 2047|Yakınlık/eşik bildiren edat öbeği; ardından isim ('bankruptcy') alarak bir durumun gerçekleşmek üzere olduğunu bildirir.|Yalnızca 'near' demek yerine şirketin iflasın tam eşiğinde olduğu kritik durumu canlı biçimde ifade etmek için 'on the verge of' seçilmiştir.
+
+# Drive YDS PDF yeni edat/bağlaç kayıtları
+2771|Sebep ve gerekçe bildiren edat öbeği (arkasından isim / V-ing alır).|Cümlede bir karara veya gelişmeye yol açan mevcut durumu gerekçe olarak bağlamak için 'because of' yerine daha resmi/akademik tonla 'in view of' tercih edilir.

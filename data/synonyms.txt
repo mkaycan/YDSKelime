@@ -1,0 +1,2706 @@
+# YDS Kelime eş anlamlılar kaynak dosyası (id|syn1, syn2, syn3)
+# Kaynak: Listeler PDF'leri (YDS_1000 + 60 Günde) + YDS akademik/phrasal seçki + Princeton WordNet
+1|eliminate, do away with, Put an end, eradicate
+2|abolishment
+3|soak up, take in, use up
+4|Misuse, maltreat, exploit
+5|pedantic, donnish
+6|gas, gun, throttle
+7|emphasis, stress, speech pattern
+8|entry, admission, admittance
+9|reachable, available, approachable
+10|accountancy, accounting system, method of accounting
+11|gather, amass, collect, pile up
+13|habituate
+14|customary, habitual, wonted
+15|Succeed, accomplish, attain, acquire
+16|accomplishment
+17|dose, Zen, dot
+18|admit, recognize, accept, confess
+19|obtain, gain, earn, win
+20|gaining, purchase
+21|nut, freak, junky
+22|full admiral
+23|admittance, access, entrance fee
+24|embrace, take up, Assume, approve
+25|harmful, unfavourable, unfavorable, opposite
+26|drome, airdrome, aerodrome
+27|record album
+28|inebriant, intoxicant, alcoholic drink
+29|assign, distribute, allot, set apart
+30|allotment, parceling, parcelling
+31|margin, adjustment, leeway
+33|ABC, ABCs, ABC's
+34|change, modify, shift, convert
+35|option, choice
+38|revise, modify
+39|abundant, plentiful, extensive, generous
+40|ground, cast anchor, drop anchor
+41|saint, holy man, holy person
+42|see red
+43|slant
+44|expect, foresee, await, forecast
+45|gaffer, oldtimer, old-timer
+46|uneasily, apprehensively
+47|flat
+48|seemingly, evidently, ostensibly
+50|feature, side
+51|resource, advantage, benefit, possession
+52|connection, connexion
+53|authority, confidence, pledge
+54|guarantee, reassure, Ensure, warrant
+56|fond regard, bond
+57|tender, attender, meeter
+58|auction bridge, vendue, auction sale
+59|hearing, interview, consultation
+60|increase, supplement, launch, rise
+62|writer, source, generator
+63|power, control
+64|honor, laurels, honour
+65|Clumsy, uncomfortable
+66|sitter, baby-sitter
+67|unmarried man, bachelor-at-arms, knight bachelor
+68|anchor, keystone, linchpin
+69|Basel, Basle
+70|stock, trite, timeworn
+71|patch
+72|deadly, pestilent, pernicious
+73|ban, ostracize, shun
+74|savage, cruel, vicious
+75|Samuel Barber
+76|basinful, watershed, river basin
+77|bastardise
+78|electric battery
+79|bellow, yawp
+80|ahead, in advance
+81|prejudice, partiality, prejudgment
+82|natal day
+83|vesica
+84|leaf blade, steel, brand
+85|bleb, bulla
+86|encirclement
+88|escort
+89|steam boiler, kettle
+90|thunderbolt, bolt of lightning, deadbolt
+91|poke bonnet, cowling, cowl
+92|gaunt, emaciated, haggard
+93|brochure, pamphlet, folder
+94|Boost, increase, expand, develop
+95|thrill, kick, bang
+96|dull, tedious, irksome
+97|Trouble
+98|bound, spring, rebound
+99|Inevitable, unavoidable
+100|limit, bound, bounds
+102|subdivision, arm, offset
+103|marque, trade name, brand name
+104|bran-new, spic-and-span, spick-and-span
+105|fail, decompose
+107|chest, tit, boob
+108|corrupt, buy, grease one's palms
+109|Brigid, Bridget, Saint Bride
+111|Clever, smart, intelligent
+112|booklet, pamphlet, folder
+113|crushed, low, humbled
+114|factor, agent
+115|broach, breastpin
+117|eyebrow, forehead, supercilium
+118|pail, bucketful
+119|Samson, bruiser, strapper
+120|slug, bullet train, fastball
+121|office, authority, agency
+122|bureaucratism
+123|incidentally, apropos, by the bye
+124|lettuce, chou, kale
+126|console, locker, storage locker
+127|sura, calfskin
+129|fink, sneak, snitch
+132|open, subject, adequate to
+134|unworried, slaphappy, freewheeling
+135|deliberate, heedful, measured
+136|regardless
+137|freight, shipment, load
+138|bearer, toter, flattop
+139|cultivated carrot, Daucus carota sativa
+141|magazine, pickup
+142|register
+143|nonchalant, insouciant, chance
+144|cat
+145|Brassica oleracea botrytis
+146|precaution, carefulness, cautiousness
+148|stop, end
+149|truce, armistice
+150|jubilation, festivity, solemnisation
+152|fundamental, key, cardinal
+153|center, middle, heart
+154|cereal grass, grain, food grain
+156|bubbly, Champagne-Ardenne
+157|transmission channel, groove
+159|Assistance, help
+160|mountebank
+163|track, trail, dog
+164|gossip, jaw, visit
+165|impudence, impertinence, buttock
+166|brash, nervy
+167|upbeat, pollyannaish
+169|check, bank check
+170|breast, pectus, thorax
+171|bureau, chest, dresser
+172|chestnut tree
+173|chilly, chile, chili
+174|parky
+175|lamp chimney
+176|PRC, Cathay, Red China
+177|bit, fleck, scrap
+178|cocoa, hot chocolate, drinking chocolate
+179|alternative, option, selection
+180|choke coil, choking coil
+181|chop up
+182|chortle
+184|electric circuit, electrical circuit, tour
+186|acclaim, applaud, spat
+187|mud, Lucius Clay, Lucius DuBignon Clay
+188|Customer, consumer
+189|mood, clime
+191|nip, snip, trot
+192|fabric, textile, material
+193|buffoon, goof, goofball
+194|cue, hint, clew
+195|grasp, grip, hold
+196|carbon monoxide, carbon monoxide gas, cobalt
+198|seacoast, seashore, sea-coast
+199|tool, dick, putz
+200|chocolate, hot chocolate, drinking chocolate
+201|codification, computer code
+202|break down, fall, breakdown, failure
+203|fellow, co-worker, workfellow
+204|labor contract, labor agreement
+206|chromatography column, tower, pillar
+207|comatoseness
+208|encounter, find
+210|Celebrate, honor
+212|Perform, assign, carry out
+213|loyalty, committedness, allegiance
+214|transmit, pass, convey
+215|transpose, convert, permute
+216|make up for, offset
+217|reimbursement, payment
+219|element, factor, part
+220|make up, constitute
+221|constitution, composing, makeup
+222|Agree on sth
+223|data processor, computing device, computing machine
+224|focus, centre
+225|idea, notion
+226|worry, interest
+227|decision, determination, close
+228|denounce, criticize
+229|carry out, perform
+230|conoid, cone shape, strobile
+231|league, group discussion
+232|restrict, limit
+233|Hostility
+234|agree, approve, Agreement, acceptance
+235|therefore, hence
+236|charge
+237|steady, compatible, constant
+238|make up, form, Compose
+239|establishment, fundamental law, organic law
+240|build, erect
+241|use up, eat, deplete, expend
+242|use, intake
+243|physical contact, impinging, striking
+244|Challenge, dispute, compete for
+246|undertake, squeeze, sign
+247|add to, help
+248|condemn, sentence, Find guilty
+249|persuade, satisfy, win over, bring round
+250|deal, contend, get by
+252|phellem, bottle cork
+253|clay, stiff, cadaver
+254|letter writer, newspaperman, pressman
+256|corruptness, putridness, rottenness
+260|voucher
+261|redneck, firecracker, banger
+262|spasm, muscle spasm, cramp iron
+263|stretch out
+264|recognition, credit entry
+265|emergency, predicament
+266|sharp, crispy, nippy
+267|standard, measure
+268|vital
+270|crossword puzzle
+271|Corvus
+272|vital, essential, Important, significant
+273|raw, rough, unrefined, unprocessed
+275|shock, shock absorber
+276|piston chamber
+278|Harm, injury
+279|favorite, pet, deary
+280|escort, engagement, appointment
+282|impasse, standstill, stalemate
+283|indifferent
+284|problematic, problematical, moot
+285|Discuss, argue, dispute
+287|rot, decompose
+288|Appropriate, suitable, proper
+289|decrease, refuse, fall
+290|reduce, diminish
+291|nonpayment, nonremittal, default option
+292|postpone, delay, Put off
+293|shortfall, deficiency
+295|intentionally, on purpose
+296|corrupt, dismay, deprave
+297|qualified, dependant, subordinate
+298|commission, delegation, mission
+299|deputy sheriff, lieutenant, surrogate
+300|despairing, do-or-die, heroic
+301|in spite of, notwithstanding
+302|goal, finish, address
+303|separate, remove
+304|investigator, tec, police detective
+307|diam
+308|die
+310|bear, suffer, tolerate
+311|Not bright, darkish
+312|dunk, douse, souse
+314|catastrophe, calamity
+315|reveal, divulge
+316|disco music, discotheque
+318|Discouragement, wonder, disappointment
+319|inequality, gap, Difference
+320|complete, discharge, despatch
+321|uproot, replace
+322|differentiation, eminence, note
+323|plunge, plunk
+324|frogman, underwater diver, plunger
+325|disjoint, disunite, dissociate
+326|control, prevail, Manage, rule smb
+327|contribute, give
+328|contribution
+329|giver, bestower, conferrer
+330|doomsday, day of reckoning
+331|doom, eschaton, Judgement Day
+332|dosage, acid, VD
+333|deposit
+334|drowse, snooze
+335|twelve, XII
+336|draught, bill of exchange, order of payment
+337|haul, cart, hale
+338|firedrake, tartar, Draco
+339|empty, deplete
+340|play, dramatic play, dramatic event
+341|draft, tipple, potation
+342|draft, checkers, tipple
+343|draftsman
+344|overwhelm, submerge
+346|tympan, membranophone, barrel
+347|dip, evade, elude
+349|affaire d'honneur
+350|ashbin, ashcan, ash-bin
+355|bird of Jove
+356|quake, seism, temblor
+358|pass, go by, lapse
+359|venture, ship, enter
+360|overplus, plethora, superfluity
+361|adopt, welcome
+363|stress, importance
+364|stress, highlight
+365|emphasised, emphasized, exclamatory
+366|imperium, conglomerate
+367|huge, immense, Tremendous, vast
+368|Warrant, give right to, qualify, authorize
+370|equalise, get even, equal
+371|furnish, supply
+373|see
+374|acres, land, demesne
+375|empty, clear
+376|proof, data
+377|development, progress
+378|antique, old-fashioned, outmoded
+379|surpass, go beyond, surmount
+380|proclaim, cry, call out
+381|sole, restricted, Special, private
+382|carry out, put to death, implement
+383|deplete, tire, use up
+384|display, show
+385|expo, exposition
+386|grow, enlarge
+387|growth, enlargement
+388|experimentation
+389|End, terminate
+391|exportation
+392|put out, quench
+393|severe, intense
+394|brow, supercilium
+395|lash, cilium
+396|lid, palpebra
+397|fiction, legend, fabrication
+398|mythological, fab, mythic
+400|False, imitation
+401|renown, celebrity
+402|rooter, sports fan, buff
+403|Imagine, suppose
+404|characteristic, trait, Property
+405|tired of, disgusted, sick
+406|Union
+407|ferryboat
+408|fruitful, productive, rich, prolific
+409|feed, fertilise, fecundate
+410|fete
+411|groom-to-be
+412|fable, fabrication
+413|figure, common fig, Ficus carica
+415|financial
+416|clenched fist
+418|fly, take flight
+420|fin
+421|florist shop, flower store
+422|smooth, fluid, liquid
+423|froth
+425|common people, tribe, family
+426|football game
+427|step, footmark
+428|chief, boss, gaffer
+429|everlastingly, eternally, evermore
+430|devise, fake, formulate
+431|counterfeiter
+432|conventional, schematic
+433|immediately, at once, instantly
+434|loathsome, disgusting, yucky
+435|establish, set up, launch
+436|delicate, breakable
+437|blunt, forthright, candid
+438|cargo, shipment, load
+439|electric refrigerator
+441|electrocute
+442|period, stop, point
+443|basic, essential
+445|moreover, in addition
+446|safety fuse, electrical fuse, fuze
+447|fret, niggle, mother
+448|jail, poky, clink
+449|cheery, sunny, merry
+450|cogwheel, gear wheel, geared wheel
+451|source, seed, bug
+452|specter, shade, spook
+454|powdered ginger, gingerroot, pep
+455|Earth, world, ball
+456|gum, mucilage
+457|end, destination, finish
+458|chat, dish the dirt, jaw
+459|Citrus paradisi
+460|Thankful, appreciative
+461|headstone, tombstone
+462|cemetery, necropolis, burial site
+464|bridegroom, ostler, hostler
+465|Complain
+466|warrant, warranty, warrantee
+469|disconnect, disconnection
+470|cat, bozo, hombre
+471|home, environment
+472|styler, stylist, hairstylist
+474|stop, cease
+475|gammon, jambon, ham actor
+477|disability, impairment, disablement
+478|persist, persevere, hold on
+479|occur, take place, go on
+480|home base, home office, main office
+481|newspaper headline
+482|earphone, phone, earpiece
+484|legacy, tradition, inheritance HARDLY
+485|flexible joint
+486|persist, wait, cling
+487|Sacred
+488|lure, crotchet, bait
+489|Parallel, flat
+490|hosiery, hosepipe
+491|uproar, brouhaha, katzenjammer
+492|embrace, squeeze, bosom
+493|vast, immense, Brobdingnagian
+494|man, human being, homo
+495|stillness, still
+496|army hut, field hut, shack
+497|retard, imbecile, moron
+498|ignition system, firing, kindling
+499|Disregard, overlook
+500|demonstrate, exemplify, Explain, clarify
+501|vision, resource, imaginativeness
+502|suppose, envisage, guess
+503|copy, mimic
+504|caricature, impersonation
+505|base
+506|damage, weaken, Spoil, worsen
+507|carry out, execute
+508|suggest, indicate, Say indirectly, hint
+509|Affect, influence, impact
+510|telling
+511|motivation, inducement, stimulus, encouragement
+512|by the way, apropos, by the bye
+514|Forever GUILT
+515|compensate, repair, recompense
+516|insurance, redress, amends
+517|indicator, indicant, power
+518|person, someone, soul
+519|approve, support, ratify
+520|sanction, blurb, warrant
+521|unavoidable, certain
+522|Unlimited, endless
+523|flammable
+524|expand, amplify, blow up
+525|rising prices, pompousness, pomposity
+526|rigid, uncompromising, sturdy
+527|first, early, beginning
+528|plan, scheme
+529|insert, introduce
+530|guiltless, clean-handed, innocuous
+531|unsafe
+533|motivate, stimulate, encourage
+534|instantaneous, inst, insistent
+535|isolate
+536|Offend, look down on, humiliate
+537|Untouchable
+538|strong, extreme, intensified
+540|intervene, meddle
+541|gut, bowel
+542|occupy, attack, enter by force
+543|bill, account
+544|entail, include, require
+546|Anger, annoy
+547|scratch, rub, spoil
+548|point, detail, particular
+549|jack up, jacklight
+550|Canis aureus
+551|cap, crown, crownwork
+552|panther, Felis onca, Panthera onca
+553|jarful, jolt, shock
+554|denim, blue jean, dungaree
+555|gelatin, jellify
+556|man-of-war, Portuguese man-of-war
+559|Eager, willing
+560|catsup, cetchup, tomato ketchup
+561|Abduct
+563|family, kinsperson, clan
+564|horse
+565|boss, node, thickening
+566|recording label
+567|lab, science lab, research lab
+570|lamp shade
+572|strap, whip, slash
+573|start, initiate, begin, set off
+575|conference
+576|leak out
+577|rental, letting
+578|talk, chide, scold
+579|duration, distance
+580|cabbage, kale, loot
+581|lever tumbler
+582|prevaricator
+583|solve, figure out, bat
+584|eyelid, hat, palpebra
+586|bound, boundary, terminal point
+587|neutralize, waste, neutralise
+588|lit
+589|Rubbish, garbage
+591|linger, bum, loll
+592|lend
+594|find, situate
+595|solitary, alone, lonesome
+596|camion
+597|Faithful
+598|commitment, trueness, allegiance
+599|mag, cartridge, magazine publisher
+600|attraction, attracter, attractor
+601|Splendid, impressive
+603|amah, housemaid, maidservant
+604|keep, preserve, claim, continue
+606|most, bulk
+607|madman, lunatic
+609|Make, produce, generate
+610|border, perimeter, security deposit
+612|Genocide, slaughter
+613|huge, enormous, tremendous, vast
+614|matting, gym mat
+615|first mate, teammate, partner
+616|math, maths
+618|develop, ripen, grown, developed
+619|adulthood, matureness, due date
+620|utmost, upper limit, uttermost
+621|hayfield
+622|machinist, shop mechanic, car-mechanic
+623|aesculapian
+624|only, simply, solely, just
+625|combine, join, Unite
+626|worth, value
+627|power, mightiness
+628|microphone
+629|modest, meek, soft
+630|Jean Francois Millet
+632|moderate, soften
+633|Wonder, marvel
+635|Unhappy, cheerless, awful
+636|wretchedness, miserableness
+637|lose, misplace
+638|wandering, roving, nomadic
+639|wet
+640|mol, gram molecule, counterspy
+641|memorial, repository
+642|humor, temper, climate
+643|Ethical, virtuos
+644|esprit de corps, team spirit
+648|gesture, movement, move
+649|reason, incentive
+651|breed, reproduce, manifold
+652|mutter, grumble, croak
+653|musculus, muscular tissue, muscleman
+655|mushroom cloud, mushroom-shaped cloud
+656|Moslem
+657|table mustard, leaf mustard, Indian mustard
+658|unspoken, wordless, tongueless
+659|grumble, murmur, mumble
+660|reciprocal, shared, common
+661|serviette, table napkin, diaper
+662|tell, recount, recite
+663|foul, awful, tight
+664|blue, gamy, racy
+665|gratuitous, uncalled-for
+666|bargain, discuss, talk
+667|web, net, mesh
+668|byname, moniker, cognomen
+669|incubus
+670|Appoint, elect, select
+671|Irrational, ridiculous, absurd
+672|infamous, disreputable
+673|new, original
+674|naked, bare, au naturel
+677|haven
+678|compel, obligate, accommodate
+679|happen, take place
+680|Strange, weird, peculiar
+681|approve, sanction, OK
+682|antique, ex, outmoded
+683|omelet
+684|leave out, exclude, Delete
+685|Allium cepa, onion plant
+686|Choice, alternative, preference
+687|unwritten
+688|range, scope, domain
+689|grove, woodlet, plantation
+691|ovate, ovoid, oviform
+692|exaggerate
+693|delinquent
+694|catch up with, overcome, catch
+695|extra time
+696|exploit
+697|hooter, bird of night, bird of Minerva
+699|huitre
+700|jammed, jam-packed
+701|thenar, palm tree, medal
+702|jury, venire
+703|drawers, bloomers, knickers
+704|chute
+706|take part, engage
+707|inactive, submissive
+708|alimentary paste
+709|library paste, spread
+710|pursuit, interest
+711|way, route, way of life
+713|frequenter, sponsor, supporter
+714|suspension, break, intermission
+715|hand, mitt, manus
+716|pea plant
+717|peach tree, Prunus persica, beauty
+718|Summit, zenith
+719|peanut vine, Arachis hypogaea, goober
+720|ivory, bone, off-white
+721|bucolic, provincial, Goth
+722|pedal point, treadle, foot lever
+723|footer, walker
+724|pare, skin, flake
+727|essence, scent, fragrance
+728|hazard, risk, jeopardy
+729|time, era
+730|perennial, perpetual, long-lasting, continuous
+731|continue, persevere
+733|filling station, gas station, gasoline station
+734|doctrine, ism, school of thought
+736|scout, sentry, sentinel
+737|fix, mess, jam
+739|case, slip, pillow slip
+740|squeeze, nip, hook
+741|tweezer, pair of pincers, pair of tweezers
+742|innovator, trailblazer, groundbreaker
+743|handgun, side arm, shooting iron
+744|compassionate, sympathize with, feel for
+745|charge card, credit card, charge plate
+746|program, political platform, political program
+747|resort area, vacation spot
+748|plum tree
+749|pipe fitter
+750|rod, perch
+752|doorman, ostiary, doorkeeper
+753|stamp, postage stamp
+754|poorness, impoverishment
+757|cherished, treasured, wanted
+758|exactly, accurately, absolutely
+759|ethical drug, prescription drug, prescription medicine
+760|conserve, maintain
+761|mainly, chiefly
+762|main, principal
+763|crude, rude, naive
+764|preference, precedence
+765|perquisite, prerogative, exclusive right
+766|procedure, operation, mental process
+767|forbid, ban
+768|encourage, foster, aid
+769|publicity, packaging, promotional material
+770|propellor
+771|ratio, share
+772|pursue, engage
+773|harlotry, whoredom
+774|saw, adage, byword
+775|irritation, aggravation, incitation
+776|cause, incite
+777|promotion, packaging, promotional material
+778|extract, haul up, draw up
+779|beat, impulse, pulsation
+780|pumpkin vine, Cucurbita pepo, autumn pumpkin
+781|On time, prompt
+782|complete, utter, gross
+783|handbag, bag, pocketbook
+784|Great Pyramid, Pyramids of Egypt
+785|certified, restricted
+786|limitation, restriction GRADUAL
+787|cite
+788|fraudulent scheme, illegitimate enterprise, noise
+789|radiolocation, microwave radar
+791|drive, pound, ram down
+792|Hasty, reckless, thoughtless
+793|scab, blackleg, strikebreaker
+794|Bring up, raise, care for REPEL
+795|downturn, depression, Decline, slump
+796|formula
+797|recall, remember, retrieve
+798|harmonize, settle
+799|Agreement, settlement
+800|ref, reviewer, reader
+802|replenish, fill again
+803|recreation
+804|icebox
+805|part, area, neighborhood
+806|registry
+807|rule, ordinance
+808|concern, associate, link
+809|pertinent, related
+810|dependable, trustworthy
+811|unwilling, hesitant
+812|correct, rectify, cure, solution
+813|postpone, defer, put off
+814|remittal, remission, remitment
+815|Fame, prominence, eminence
+816|inquiry, enquiry
+817|Feel angry, feel offended
+818|live, dwell
+819|occupant, occupier, house physician
+820|reply, react, take action
+821|repair, renew
+822|limit, confine
+823|Start again, go back
+825|revenge
+826|income, earnings
+827|invert, overturn
+828|amend, modify
+829|gyration, rotation
+830|free, disembarrass
+832|projectile, rocket engine, arugula
+833|circuitous, devious
+834|path, road, itinerary
+835|caoutchouc, gum elastic, India rubber
+836|carpet, carpeting
+837|Destroy, collapse
+838|rust fungus
+839|Relinguish, abandon
+840|campaign, hunting expedition
+843|Salmon River
+844|bar, ginmill, barroom
+845|pledge, drink, toast
+846|sampling, sample distribution
+847|sand
+848|pilchard, sard, sardius
+849|orbiter, artificial satellite, planet
+853|disk, disc, dish
+854|blimp, sausage balloon
+855|cruel, barbarous, vicious
+856|relish, flavor, nip
+857|realize, understand, see
+858|sax
+859|dirt, malicious gossip, outrage
+860|frighten, fright, affright
+861|scarf joint
+862|aspect, prospect, view
+863|strategy, system, dodge
+864|learning, erudition, eruditeness
+866|Scorpio, Scorpio the Scorpion
+867|clamber, struggle, beat
+868|nape, nucha
+869|seal off
+870|seaboard
+872|mediocre
+873|ensure, obtain, safe, protected
+875|section
+876|US Senate, United States Senate
+877|elderly, older, fourth-year
+878|police sergeant, serjeant, sergeant-at-law
+879|napkin, table napkin
+880|spark, trigger, take off
+881|assault, assail, attack
+882|sex activity, sexual activity, sexual practice
+886|marksman, crack shot
+887|trim, knock off, plane
+888|ledge
+889|buckler, shell, cuticle
+890|change, move, alter, modify
+891|shoestring, shoe lace, shoe string
+892|charge, defeat, tear
+893|cutoff, crosscut
+894|lack, deficit, scarcity
+895|contract, diminish, become smaller
+896|important, considerable, Crucial, vital
+897|guidepost
+898|ridiculous, wacky, zany
+900|earnest, solemn
+901|remarkable, peculiar, odd
+902|Delilah, temptress, enchantress
+903|plane, scan, skim over
+905|slit, slice up
+906|carpet slipper, slider, skidder
+907|time slot
+908|chic, voguish, bright
+910|nosh
+911|split, rent, tear
+912|ignore, disregard, repel
+913|hitherto, yet, as yet
+914|hook, rob, pluck
+915|association football
+916|societal
+917|bop, bash, bonk
+918|Unity, cohesion
+919|advanced, complex, Cultivated, developed
+920|token, keepsake, relic
+921|Distance, length
+922|wrench
+923|dramatic, striking, prominent
+924|witness, viewer, watcher
+925|speed indicator
+926|spicery, spiciness
+927|wanderer
+928|Leak, overturn, splash about
+929|helix, volute
+930|spew, spue, ptyalise
+931|plash, stir, dab
+932|squeeze, crush, mash
+933|Press
+934|steady, balance
+935|steady, constant
+936|bowl, arena, sports stadium
+937|booth, kiosk, cubicle
+938|stapling machine
+939|letter paper
+942|blade, brand, sword
+943|Sharp, vertical
+945|sanitized, infertile
+946|sterilise, fix, desex
+948|flight attendant, shop steward
+949|stock
+950|toilet, BM, feces
+951|violent storm, tempest
+952|Force, exertion, burden, tension
+954|shoulder strap
+955|capstone, copestone, coping stone
+956|construction, body structure, bodily structure
+957|studio apartment
+958|stammer, falter, bumble
+959|way, manner, fashion
+960|present, yield, Hand in
+961|sign, support, pledge
+962|fund, finance
+963|Financial support
+964|material, matter
+965|replace, exchange
+966|take off, deduct
+967|adequate, enough
+968|self-destruction, self-annihilation, felo-de-se
+969|bag, grip, traveling bag
+970|sum-up
+971|Zenith, top, peak
+972|sundown
+973|better, higher
+974|monitor, manage, superintend
+975|supply, provision, supplying
+976|repress, restrain
+977|sovereign
+978|sawbones, operating surgeon
+979|OR, operating room, operating theater
+980|give up, deliver, cede
+981|postpone, halt, Hang, hang up
+982|pause, break, intermission
+983|intuition, hunch, distrust
+985|Perspire
+986|jumper, perspirer
+987|vain, self-conceited, conceited
+988|sirup
+989|pad, pad of paper, pill
+990|tabu
+991|Ability, gift, aptitude
+992|bronze
+993|tangerine tree
+995|prey, mark, quarry
+996|duty
+997|whore, prostitute, bawd
+998|badger, pester, bug
+999|proficiency
+1000|adolescent, teen, stripling
+1001|synagogue, tabernacle
+1002|short-term, provisional, interim
+1003|Allure, appeal
+1004|renter
+1005|incline, run, lean
+1006|collapsible shelter
+1007|pole, end, depot
+1008|patio, bench
+1009|terrorise, terrorize
+1010|district, dominion, territorial dominion
+1011|subject, topic, motif
+1012|hypothesis, possibility
+1014|tertiary
+1017|completely, carefully, totally
+1018|serious-minded, heedful, attentive
+1019|uncaring, unthinking
+1020|hitch, hitchhike, flick
+1021|check, check mark
+1022|lunar time period
+1023|Panthera tigris
+1024|Very small, petty
+1025|stool, john, lavatory
+1026|item, souvenir, keepsake
+1027|love apple, tomato plant, Lycopersicon esculentum
+1028|net ton, short ton, long ton
+1029|quality, spirit, tone of voice
+1030|instrument, cock, creature
+1032|Aaron's rod, great mullein, common mullein
+1033|gunman, gunslinger, gun
+1035|Torment, make suffer
+1036|Severe, strict, rigid
+1037|tourney
+1038|custom
+1039|disaster, calamity, catastrophe
+1040|convert, change
+1041|lucid, limpid, pellucid
+1042|snare
+1043|enormous, huge
+1044|cause, set off
+1046|scout group, scout troop, flock
+1047|soldiery, military personnel, scout group
+1048|motortruck, hand truck
+1049|tuition fee, tutelage, tutorship
+1051|stomach, pot, potbelly
+1052|toque, pillbox
+1053|screw, gaoler, jailer
+1054|turnover rate, employee turnover, dollar volume
+1056|Sur, tire
+1057|flying saucer, unidentified flying object
+1058|experience, go through, live
+1059|emphasize, underscore, emphasise
+1060|unjust
+1061|unit of measurement, social unit
+1064|inverted
+1065|metropolitan, city
+1067|holiday
+1068|vacuum
+1069|vanguard, avant-garde, new wave
+1070|vanilla extract
+1071|evaporate, zap, aerify
+1073|head covering, velum, caul
+1074|vena, venous blood vessel, nervure
+1076|undertaking, enterprise, Business enterprise
+1078|Decision UNSUBSTANTIATED
+1079|Perpendicular
+1080|waistcoat, undershirt, singlet
+1081|veterinary, veterinarian, veteran
+1083|feasible, workable, possible
+1084|frailty
+1085|vicious cycle
+1086|swindle, victimise, defraud
+1087|acetum
+1088|fiddle
+1089|crucial, essential
+1090|vent
+1091|volleyball game
+1092|optional, unpaid
+1093|throw up, retch, cat
+1094|vowel sound
+1095|susceptible, exposed, sensitive, fragile
+1096|predator, piranha, marauder
+1097|bet, play
+1098|waggon, police van, black Maria
+1099|waistline, shank
+1100|vest
+1101|billfold, notecase, pocketbook
+1102|walnut tree
+1104|closet, press
+1105|product, merchandise
+1106|storage warehouse
+1107|Justify, necessitate, guarantee
+1108|white Anglo-Saxon Protestant
+1109|rainproof
+1110|watercolor, water-color, watercolour
+1111|hulk, giant, heavyweight
+1115|steering wheel
+1116|notion, impulse, caprice
+1118|windshield
+1119|trachea
+1120|backstage, offstage
+1121|Common sense, prudence, insight
+1122|adoration
+1123|carpus, wrist joint, radiocarpal joint
+1124|soar, whizz, zoom along
+1125|give up, forsake, leave, desert
+1126|refrain from, avoid
+1127|speed up, hasten, Increase in rate, amount
+1128|house, adapt to
+1129|go with, attend, escort, follow
+1130|achieve, fulfil, perform, complete
+1131|explain, constitute, make up, Be responsible for
+1132|charge, blame, indict, reproach
+1133|adjust, modify
+1134|tackle, deal with
+1135|comply with, follow, Stick to, be attached
+1136|adapt, regulate, Set, mend
+1137|manage, give
+1138|confess, concede, Accept, acknowledge
+1139|support, champion, counsel, back up
+1140|influence, impact, impress
+1141|manage, provide
+1142|worsen, exacerbate, intensify, deteriorate
+1143|warn, notify, attentive, watchful
+1144|claim, assert, charge
+1145|relieve, ease
+1146|increase, magnify
+1147|examine, study
+1148|request, attract, Invoke, provoke attention
+1149|value, increase in value, Admire, esteem
+1150|endorse, sanction
+1151|emerge, occur
+1152|provoke, stir up
+1153|determine, establish
+1154|gather, put together, Compile, come together
+1155|claim, maintain, Put forward
+1156|evaluate, judge, appraise, value
+1157|allocate, appoint, allot
+1158|absorb, integrate
+1159|help, aid
+1160|suppose, undertake, Presume, take for granted
+1161|fasten, connect, join, tie
+1162|achieve, reach
+1163|try, endeavour
+1164|ascribe to, credit to, Ascribe, assign
+1165|prevent, avoid, turn away
+1166|increase, enhance
+1167|reproduce, raise, Produce
+1168|widen, expand
+1169|compute, estimate
+1170|question, dispute, Defy
+1171|spread, flow
+1172|quote, mention, talk about, refer to
+1173|assert, demand
+1174|explain, elucidate, Make it clear
+1175|categorize, sort
+1176|occur simultaneously
+1177|cooperate, work together
+1178|fight, tackle
+1179|begin, start, embark on
+1180|Force
+1181|contend, rival
+1182|gather, assemble, Collect
+1183|supplement, complete
+1184|obey, adhere to, conform to, abide by
+1185|understand, grasp, apprehend
+1186|consist of, include, be composed of
+1187|hide, cover up
+1188|admit, acknowledge, accept
+1189|devise, imagine, think of, visualize
+1190|deduce, end
+1191|grant, consult
+1192|verify, validate, affirm, endorse
+1193|comply with, follow
+1194|face, tackle, face up to, encounter
+1195|preserve, save, protect
+1196|strengthen, unify, Strenghten, fortify
+1197|restrict, limit, Force, compel
+1198|refer to, seek advice
+1199|pollute, infect
+1200|consider, ponder, Think of
+1201|argue, struggle, Claim, assert
+1202|refute, oppose, Counter
+1203|transform, change, Turn into, alter
+1204|communicate, transmit, transfer, Carry
+1205|collaborate, work together
+1206|organize, harmonize
+1207|deal with, handle, battle, fight
+1208|correspond, relate
+1209|match, write
+1210|oppose, offset
+1211|grow, develop, Refine
+1212|restrain, limit, Control, check
+1213|heal, remedy, Treat, find remedy
+1214|reduce, discourage
+1215|mislead, trick
+1216|devote, commit
+1217|infer, conclude
+1218|consider, regard
+1219|beat, overcome
+1220|protect, safeguard
+1221|describe, specify
+1222|deteriorate, debase
+1223|postpone, hold up, Defer, put off
+1224|assign, entrust
+1225|hand over, present
+1226|destroy, tear down, pull down, collapse
+1227|show, prove, display, indicate
+1228|indicate, signify
+1229|refute, reject
+1230|portray, represent, Show, draw
+1231|exhaust, use up, consume
+1232|position, utilize
+1233|deny, strip of, Take away, be devoid of
+1234|stem from, obtain
+1235|go down, originate, Drop, fall
+1236|appoint, name
+1237|discover, identify, Notice
+1238|discourage, prevent
+1239|worsen, decline, Get worse
+1240|establish, decide, ascertain
+1241|destroy, ruin, wreck
+1242|diverge, depart, Move away
+1243|invent, design
+1244|dedicate, commit
+1245|identify, detect
+1246|determine, command
+1247|distinguish, discriminate
+1248|spread, disperse, Scatter
+1249|weaken, thin
+1250|decrease, lessen, abate, allay
+1251|throw away, reject
+1252|perceive, detect, notice, see
+1253|release, emit
+1254|deter, dissuade
+1255|reject, fire, sack
+1256|scatter, spread, dispel, diffuse
+1257|get rid of, discard, Throw out
+1258|ignore, overlook
+1259|interrupt, disturb, break, upset
+1260|melt, terminate, thaw
+1261|differentiate, discern, discriminate, diffirentiate
+1262|misrepresent, twist
+1263|divert, sidetrack
+1264|allocate, share out
+1265|bother, interrupt
+1266|split, differ, Deviate, move away
+1267|redirect, distract, deviate, shift
+1268|reside, linger on, Live, inhabit
+1269|expand on, detail, detailed, intricate
+1270|raise, lift, heighten, lift up
+1271|evoke, draw out, Obtain, get
+1272|remove, eradicate, wipe out, get rid of
+1273|begin, undertake, Start, initiate
+1274|represent, personify, Symbolize, stand for
+1275|appear, arise
+1276|migrate, move abroad
+1277|release, give off, send out
+1278|use, hire
+1279|allow, permit
+1280|pass, legislate
+1281|include, cover
+1282|come across, meet, Face, confront
+1283|promote, foster
+1284|threaten, jeopardize
+1285|attempt, strive
+1286|withstand, tolerate, Bear, put up with
+1287|implement, impose
+1288|participate in, take part
+1289|improve, boost, Increase
+1290|expand, extend
+1291|enhance, improve
+1292|guarantee, secure, make sure, make certain
+1293|involve, require, necessitate
+1294|list, itemize
+1295|foresee, imagine
+1296|eliminate, wipe out, Get rid of
+1297|wear away, undermine
+1298|explode, break out, emit
+1299|intensify, increase
+1300|found, prove, set up
+1301|calculate, assess, assessment, approximation
+1302|avoid, escape
+1303|assess, appraise
+1304|vaporize, disappear, Vanish, dissolve
+1305|arouse, elicit, Bring to mind, remind
+1306|develop, progress
+1307|worsen, aggravate
+1308|overstate, inflate
+1309|omit, rule out, keep out, leave out
+1310|apply, exercise, Use, make use of
+1311|eject, banish, Dismiss
+1312|abuse, utilize, Misuse
+1313|investigate, examine, Research, probe
+1314|subject, reveal
+1315|prolong, expand, Stretch
+1316|remove, obtain, Draw, pull out
+1317|invent, manufacture
+1318|ease, enable, Make it easy
+1319|diminish, weaken
+1320|thrive, prosper, grow
+1321|vary, oscillate, wave
+1322|prohibit, ban, not allow
+1323|predict, foresee
+1324|devise, develop
+1325|encourage, promote, nurture, bring up
+1326|accomplish, satisfy
+1327|produce, create
+1328|rule, control
+1329|award, give, Scholarship, funding
+1330|hinder, obstruct, Prevent, impede
+1331|exploit, utilize
+1332|cure, mend
+1333|emphasize, stress
+1334|impede, obstruct, hamper, prevent
+1335|suppose, postulate
+1336|recognize, determine
+1337|set fire to, spark
+1338|light up, clarify, shed light on
+1339|submerge, absorb
+1340|hinder, obstruct, Prevent, hamper
+1341|enforce, levy, Place on, lay upon
+1342|enhance, upgrade
+1343|include, integrate, Blend, cover
+1344|show, suggest
+1345|cause, bring about, Persuade, tempt
+1346|enjoy, give in to
+1347|contaminate
+1348|deduce, conclude
+1349|impose, cause, Lead to, bring about
+1350|affect, shape, effect, impact
+1351|live in, occupy, Live on
+1352|receive, be left
+1353|restrain, suppress, Prevent, hamper
+1354|begin, launch, start, commence
+1355|invent, modernize
+1356|ask, investigate
+1357|put in, introduce
+1358|demand, persist
+1359|examine, check
+1360|set up, fit
+1361|direct, teach
+1362|combine, incorporate
+1363|plan, aim
+1364|strengthen, escalate
+1365|communicate, interrelate
+1366|stop, block
+1367|explain, construe, Elucidate
+1368|disrupt, break
+1369|step in, interfere, Interfere INTERPRET
+1370|launch, present
+1371|put money into, fund
+1372|examine, probe, Look into, explore
+1373|cite, appeal to
+1374|water
+1375|separate, detach, Seperate, segregate
+1376|vindicate, warrant, acquit
+1377|enact, pass laws, Make laws, enforce laws
+1378|free, release
+1379|persist, remain
+1380|show, display, exhibit
+1381|control, influence
+1382|increase, optimize
+1383|negotiate, arbitrate
+1384|move, relocate
+1385|reduce, diminish
+1386|alleviate, reduce, Lessen, ease
+1387|alter, adjust, Change, shift
+1388|observe, track
+1389|inspire, encourage
+1390|change, alter
+1391|ignore, overlook
+1392|counteract, cancel
+1393|feed, nurture
+1394|foster, cultivate, Look after, rear
+1395|comply with, follow, Abide by
+1396|conceal, cloud, unclear, unknown
+1397|watch, comply with
+1398|block, hinder, impede
+1399|acquire, get
+1400|inhabit, take up, reside, lodge in
+1401|counterbalance, compensate
+1402|resist, object to
+1403|improve, maximize
+1404|arise, stem from
+1405|summarize, sketch
+1406|exceed
+1407|exceed, override, be more than
+1408|surmount, conquer, beat, surmount RELISH
+1409|overrate
+1410|coincide, intersect, Cover by extension
+1411|miss, neglect, Ignore, disregard
+1412|overpower, swamp
+1413|notice, recognize, See
+1414|carry out, execute
+1415|convince, induce
+1416|relate to, concern, bear upon
+1417|permeate, spread through, Spread, penetrate
+1418|present, constitute, Create JUST
+1419|own, have
+1420|delay, put off, deter, discourage
+1421|come before, antedate
+1422|forecast, foresee
+1423|prevail, dominate
+1424|order, stipulate
+1425|assume, suppose, Think
+1426|predominate, triumph, Abound, exist thoroughly
+1427|avert, stop, Obstruct, hamper
+1428|continue, advance
+1429|declare, announce
+1430|extend, lengthen
+1431|trigger, cause, urge, motivate
+1432|spread, reproduce
+1433|suggest, put forward
+1434|thrive, flourish
+1435|defend, safeguard, preserve, conserve
+1436|issue, release
+1437|follow, seek, chase, succeed
+1438|measure, calculate
+1439|approve, endorse
+1440|respond
+1441|remember, withdraw
+1442|retreat, withdraw
+1443|recuperate, regain
+1444|enlist, hire, Employ, enroll
+1445|correct, remedy
+1446|decrease, cut
+1447|purify, improve
+1448|mirror, show
+1449|abstain from, avoid, avoid doing sth
+1450|disprove, rebut
+1451|recover, retrieve
+1452|control, adjust, set, fix
+1453|strengthen, support, make stronger
+1454|refuse, decline
+1455|free, emit
+1456|ease, alleviate
+1457|move, transfer
+1458|depend on, count on, trust
+1459|stay, continue
+1460|make, cause to be
+1461|restore, extend
+1462|substitute, supersede
+1463|refill, restock
+1464|reproduce, duplicate
+1465|stand for, depict
+1466|breed, copy
+1467|need, demand
+1468|look like, be similar to
+1469|quit, step down
+1470|withstand, oppose
+1471|settle, solve
+1472|control, curb, Restrict, check
+1473|keep, preserve, maintain, hold
+1474|withdraw, leave work
+1475|recover, regain, bring back
+1476|disclose, show
+1477|restore, renew
+1478|recompense, compensate, Prize
+1479|fulfil, meet
+1480|disperse, spread
+1481|examine, inspect, Examine in detail
+1482|grab, capture
+1483|choose, pick
+1484|colonize, resolve
+1485|form, mould
+1486|cast off, give off
+1487|indicate, mean
+1488|imitate, model
+1489|rise sharply, rocket, Rise, climb
+1490|state, stipulate, Identify, indicate
+1491|guess, theorize
+1492|encourage, boost, prompt, trigger
+1493|specify, require
+1494|reinforce, fortify
+1495|endeavour, try hard, Try, attempt
+1496|achieve, follow, come after
+1497|yield, give in, Yield in
+1498|endure, undergo
+1499|exceed, outdo, go beyond
+1500|encircle, enclose
+1501|endure, outlive
+1502|maintain, support, keep
+1503|address, deal with, handle
+1504|end, conclude
+1505|flourish, prosper
+1506|bear, endure
+1507|track, follow, Sign, mark
+1508|move, convey
+1509|pass on, convey
+1510|underrate, misjudge, Minimize, belittle
+1511|weaken, sabotage, ruin, frustrate
+1512|take on, embark on, Assume
+1513|unite, integrate, join, combine
+1514|maintain, support
+1515|use, employ
+1516|disappear, fade
+1517|differ, fluctuate
+1518|confirm, validate
+1519|breach, infringe, Break, disregard
+1520|undermine, diminish, cripple, impair
+1521|remove, retreat, Take back, pull back
+1522|resist, endure, Stand against, oppose
+1523|produce, give in, Harvest, crop
+1524|Sudden, unexpected, hasty
+1525|ridiculous, irrational, Highly unreasonable, illogical
+1526|plentiful, ample, in large quantities, abounding
+1527|precise, exact, Correct, careful
+1528|severe, sharp, Critical, serious
+1529|sufficient, enough, Competent, capable
+1530|neighbouring, adjoining
+1531|wealthy, prosperous, Rich, well-off
+1532|vague, unclear, Doubtful, dubious
+1533|aspiring, determined
+1534|old, archaic, Antique, obsolete
+1535|evident, obvious, clear, noticable
+1536|suitable, proper, fitting
+1537|rough, estimated
+1538|random, capricious, chance, dictatorial
+1539|dry, barren
+1540|synthetic, man-made, Unnatural, unreal
+1541|genuine, real
+1542|obtainable, accessible
+1543|conscious of, informed
+1544|advantageous, useful
+1545|strange, odd
+1546|dull, frank
+1547|short, concise
+1548|fragile, breakable
+1549|able, competent
+1550|careful, prudent, attentive
+1551|persistent, long-lasting
+1552|consistent, logical, Connected, rational
+1553|consistent, suitable
+1554|capable, skilled
+1555|complicated, intricate
+1556|thorough, extensive
+1557|mandatory, obligatory, must
+1558|possible, imaginable
+1559|brief, succinct
+1560|decisive, definitive, indisputable
+1561|tangible, specific, real
+1562|successive, sequential, subsequent
+1563|substantial, significant, great
+1564|noticeable, obvious
+1565|continuous, stable, permanent, consistent
+1566|modern, current
+1567|opposite, contradictory
+1568|debatable, disputed, arguable
+1569|traditional, customary
+1570|accumulative, collective
+1571|present, existing
+1572|conclusive, crucial
+1573|lacking, inadequate
+1574|intentional, conscious
+1575|thick, compact
+1576|reliant on, contingent on
+1577|harmful, damaging
+1578|lacking, free of
+1579|hard-working, industrious, Hardworking, studious
+1580|separate, distinct
+1581|different, clear
+1582|characteristic, unique, distinguishing
+1583|varied, various
+1584|national, household, Native, indigenous
+1585|prevailing, primary
+1586|extreme, radical, far-reaching, strict
+1587|doubtful, questionable
+1588|long-lasting, sturdy, strong, enduring
+1589|active, energetic
+1590|keen, enthusiastic, willing
+1591|cost-effective, thrifty
+1592|efficient, successful
+1593|productive, effective
+1594|aged, old
+1595|qualified, entitled, Suitable, appropriate
+1596|distinguished, renowned, Famous, well-known
+1597|experimental, observed, empiric
+1598|threatened, at risk
+1599|whole, complete
+1600|equal, comparable, corresponding
+1601|incorrect, mistaken, wrong
+1602|vital, crucial, Necessary, indispensable
+1603|final, ultimate, consequent
+1604|obvious, apparent
+1605|extraordinary, outstanding
+1606|extreme, undue, Immoderate, disproportionate
+1607|clear, unambiguous
+1608|comprehensive, wide
+1609|outer, exterior
+1610|vanished, dead, died out
+1611|remarkable, exceptional
+1612|deadly, lethal, Mortal
+1613|advantageous, positive
+1614|practicable, viable, Possible
+1615|limited, restricted
+1616|adaptable, elastic
+1617|common, recurrent
+1618|authentic, real
+1619|worldwide, universal
+1620|steady, progressive, Step by step
+1621|damaging, detrimental
+1622|dangerous, risky
+1623|unfriendly, antagonistic, aggressive
+1624|theoretical, supposed
+1625|same, alike
+1626|vast, huge, massive, gigantic
+1627|impending, approaching
+1628|resistant to, protected
+1629|neutral, unbiased
+1630|essential, vital, Urgent
+1631|implied, tacit
+1632|insufficient, deficient, not enough
+1633|inconsistent, conflicting
+1634|contradictory, erratic, illogical, conflicting
+1635|unbelievable, amazing, Unbeliavable
+1636|essential, vital, Necessary
+1637|contagious, communicable
+1638|lower, poorer, Low, subordinate
+1639|intrinsic, innate, Inborn
+1640|inborn, natural, inherited
+1641|creative, original
+1642|inadequate, lacking
+1643|undamaged, whole
+1644|essential, fundamental
+1645|irregular, sporadic, Periodic
+1646|complex, elaborate
+1647|inherent, essential, inborn, basic
+1648|priceless, precious
+1649|unrelated, immaterial, unconnected, Impertinent
+1650|permanent, irreparable
+1651|lawful, valid, Legal, illegitimate
+1652|deadly, fatal, mortal
+1653|profitable, rewarding, remunerative
+1654|compulsory, obligatory, required
+1655|minor, slight
+1656|simple, bare
+1657|slight, negligible
+1658|reasonable, average, Mild
+1659|small, humble, Decent
+1660|innocent, unsophisticated, Foolish, credulous
+1661|insignificant, minor, Unimportant
+1662|impartial, unbiased
+1663|remarkable, significant
+1664|many, countless
+1665|outdated, out of date, Old-fashioned
+1666|evident, clear
+1667|best, ideal
+1668|normal, common
+1669|overpowering, vast
+1670|supreme, primary
+1671|incomplete, biased
+1672|strange, unique, odd, weird
+1673|constant, continuing
+1674|credible, reasonable
+1675|possible, prospective
+1676|feasible, realistic
+1677|exact, accurate, definite
+1678|main, prevailing
+1679|initial, introductory, First, early
+1680|early, untimely
+1681|widespread, common
+1682|prior, former
+1683|before, preceding
+1684|lucrative, rewarding
+1685|deep, intense
+1686|lengthy, extended
+1687|leading, noticeable, Famous, well-known
+1688|liable to, susceptible to
+1689|wealthy, thriving
+1690|fundamental, extreme
+1691|arbitrary, chance
+1692|fast, swift
+1693|logical, reasonable
+1694|superfluous, unnecessary, inessential
+1695|extraordinary, notable
+1696|distant, isolated
+1697|sustainable
+1698|tough, adaptable
+1699|strict, inflexible
+1700|thorough, strict, Severe, harsh
+1701|strong, sturdy
+1702|rustic, agricultural
+1703|rare, insufficient
+1704|inactive, sitting
+1705|discriminating, choosy
+1706|serious, acute
+1707|concurrent, coinciding
+1708|scattered, scarce, Thin, bare
+1709|unplanned, natural
+1710|stationary, unchanging
+1711|rigid, rigorous
+1712|personal, biased
+1713|following, later, successive
+1714|considerable, significant, extensive
+1715|slight, delicate, indirect, ingenious
+1716|shallow, surface
+1717|vulnerable to, prone to, Sensitive, vulnerable
+1718|renewable, viable, maintainable, Continuous
+1719|rapid, quick
+1720|boring, monotonous
+1721|provisional, uncertain
+1722|complete, meticulous
+1723|poisonous, harmful
+1724|insignificant, minor
+1725|omnipresent, pervasive
+1726|final, eventual
+1727|united, undivided
+1728|distinctive, singular, Exclusive, only
+1729|general, worldwide
+1730|unparalleled, new, Unique, unmatched
+1731|pressing, critical, Immediate, imperative
+1732|legitimate, sound
+1733|immense, huge
+1734|energetic, intense, Powerful
+1735|noticeable, apparent
+1736|unstable, unpredictable
+1737|prevalent, extensive, Plenty, abundant
+1738|copiousness, teemingness
+1739|build-up, collection
+1740|adjustment, modification
+1741|arrival, emergence
+1742|hardship, difficulty
+1743|wealth, prosperity
+1744|programme, plan
+1745|hostility, violence
+1746|coalition, union
+1747|vagueness, uncertainty
+1748|examination, study
+1749|irregularity, abnormality
+1750|worry, concern
+1751|method, strategy
+1752|talent, ability, gift, knack
+1753|evaluation, appraisal
+1754|presumption, supposition
+1755|air, ambience
+1756|stance, outlook, Manner, posture APATHY
+1757|consciousness, knowledge
+1758|obstacle, hurdle
+1759|conduct, manner
+1760|advantage, gain
+1761|discovery, advance
+1762|load, weight, strain
+1763|ability, volume
+1764|disaster, calamity
+1765|condition, situation
+1766|culture, society
+1767|alliance, union
+1768|perception, understanding
+1769|product, goods
+1770|element, part, Constituent, factor
+1771|agreement, unanimity
+1772|result, outcome, effect
+1773|restriction, limitation
+1774|pollution, infection
+1775|setting, background
+1776|input, donation
+1777|dispute, debate
+1778|signal, hint
+1779|shortage, lack, Inadequacy, insufficiency
+1780|deterioration, decline
+1781|request, need
+1782|compactness, thickness, Solidity, massiveness
+1783|poverty, hardship
+1784|factor, cause
+1785|predicament, quandary, Controversy
+1786|aspect, size, shape
+1787|field, self-control
+1788|inconsistency, difference
+1789|allocation, spread
+1790|variety, range, assortment, difference
+1791|field, area
+1792|disadvantage, downside, Pitfall, shortcoming
+1793|dry spell, aridity, Dry season
+1794|length, period
+1795|effectiveness, productivity
+1796|component, factor
+1797|appearance, rise
+1798|discharge, release
+1799|being, organization
+1800|surroundings, setting
+1801|outbreak, plague, Prevalent, widespread
+1802|balance, stability
+1803|period, age, period ADDICTED
+1804|wearing away, decline
+1805|spending, expense, expenses, cost
+1806|skill, knowledge
+1807|contact, subjection
+1808|dying out, disappearance
+1809|building, ease
+1810|element, cause
+1811|starvation, hunger, shortage of food
+1812|variation, change
+1813|structure, system
+1814|role, purpose
+1815|age group, production
+1816|danger, risk
+1817|ranking, order
+1818|theory, assumption
+1819|effect, influence
+1820|consequence, suggestion
+1821|occurrence, frequency
+1822|earnings, revenue
+1823|sign, signal
+1824|disparity, imbalance
+1825|contamination, disease
+1826|foundation, facilities
+1827|invention, novelty, Change, alteration
+1828|understanding, perception, comprehension
+1829|intuition, impulse, Natural feeling
+1830|consumption
+1831|honesty, wholeness
+1832|communication, interplay
+1833|interference, involvement
+1834|funding, financing, Asset, purchasing RESPECTIVELY
+1835|law, regulation
+1836|responsibility, burden, inclination, proneness
+1837|restriction, constraint
+1838|size, extent
+1839|process, system
+1840|technique, approach
+1841|movement, relocation, Immigration
+1842|smaller group
+1843|alteration, change
+1844|idea, concept
+1845|barrier, hindrance, obstruction, impediment
+1846|event, incidence
+1847|children, descendants
+1848|source, beginning
+1849|epidemic, eruption
+1850|result, consequence, consequence OVERLAP
+1851|production, yield
+1852|subject, contributor
+1853|awareness, view
+1854|viewpoint, outlook
+1855|occurrence, event
+1856|strategy, plan
+1857|contamination
+1858|safeguard, measure, action, step
+1859|hunter, carnivore
+1860|requirement, precondition
+1861|frequency, extent
+1862|quarry, victim
+1863|rule, doctrine
+1864|process, method
+1865|possibility, outlook, probability, expectation
+1866|supply, clause
+1867|emission, rays
+1868|variety, scope
+1869|proportion, rate
+1870|improvement, change
+1871|government, system
+1872|remainder, remnant
+1873|opposition, immunity
+1874|supply, asset
+1875|reaction, reply
+1876|shortage, lack
+1877|range, extent, Range MERELY
+1878|area, branch
+1879|reversal, problem, Defeat, difficulty
+1880|importance, meaning
+1881|origin, supply
+1882|kind, type, variety STICK to
+1883|conjecture, guess
+1884|incentive, trigger
+1885|plan, approach
+1886|excess, surfeit, Extra
+1887|poll, study
+1888|endurance, continuation
+1889|sign, indication
+1890|inclination, trend, propensity
+1891|danger, menace
+1892|limit, point
+1893|characteristic, feature, Property, feature SEEK
+1894|change, shift
+1895|therapy, cure
+1896|tendency, pattern, fashion
+1897|doubt, unpredictability
+1898|city growth
+1899|factor, element
+1900|difference, change
+1901|weakness, susceptibility
+1902|well-being, prosperity, affluence
+1903|Appropriately, consequently, therefore, hence
+1904|precisely, exactly
+1905|negatively, harmfully, abnormally
+1906|reportedly, supposedly
+1907|instead, otherwise
+1908|roughly, about
+1909|possibly, probably
+1910|hardly, scarcely
+1911|generally, widely
+1912|significantly, substantially, dramatically, enormously
+1913|constantly, regularly
+1915|accordingly, similarly
+1916|severely, radically
+1917|efficiently, in effect
+1918|completely, wholly
+1919|basically, fundamentally
+1920|finally, ultimately, in the end, at last
+1921|clearly, obviously
+1922|solely, only
+1923|clearly, plainly
+1924|widely, thoroughly
+1925|possibly, practicably
+1926|often, regularly
+1927|basically, essentially
+1928|slowly, progressively, step by step
+1929|barely, scarcely, almost not
+1930|accidentally, unintentionally, involuntarily
+1931|progressively, more and more
+1932|unavoidably, necessarily
+1933|at first, originally
+1934|mostly, mainly
+1935|noticeably, significantly
+1936|reciprocally, jointly
+1937|especially, particularly, in particular
+1938|predominantly, massively
+1939|partly, incompletely
+1940|mainly, mostly, chiefly
+1941|probably, supposedly
+1942|deeply, greatly
+1943|seldom, infrequently
+1944|easily, willingly
+1945|comparatively, fairly, comparably, somewhat CONVEY
+1946|surprisingly, notably
+1947|approximately, about, nearly, almost
+1948|barely, hardly
+1949|apparently, outwardly
+1950|seriously, badly, firmly
+1951|considerably, markedly, substantially, dramatically
+1952|concurrently
+1953|only, exclusively
+1954|gradually, constantly
+1955|considerably, significantly
+1956|finally, eventually
+1957|almost, practically, nearly, approximately
+1958|extensively, commonly
+1960|though, even though
+1961|consequently, therefore
+1962|provided that, so long as
+1963|in contrast to, rather than
+1964|in addition to, besides
+1965|due to, owing to
+1966|apart from, moreover
+1967|conversely
+1968|owing to, because of
+1969|even though, whether or not
+1970|for example, such as
+1971|considering that, since
+1972|therefore, thus
+1973|nevertheless, but
+1974|besides, as well as
+1975|lest, as a precaution
+1976|unlike, as opposed to
+1977|so as to
+1978|despite, notwithstanding
+1979|regarding, with respect to
+1980|because, since
+1982|rather than, in place of
+1983|in case
+1984|similarly
+1985|in the meantime, simultaneously
+1986|furthermore, besides
+1987|that is, specifically
+1988|nonetheless, however
+1989|nevertheless, still
+1990|despite, in spite of
+1991|since, as
+1992|because of, due to
+1993|conversely, quite the opposite
+1994|as soon as, after
+1995|or else, if not
+1996|due to, because of
+1997|as long as, on condition that
+1998|irrespective of, despite
+1999|likewise, equally
+2000|in order that
+2001|like, for example
+2002|thus, by that means
+2003|thus, consequently
+2004|hence, therefore
+2005|if not, except if
+2006|while, but
+2007|if
+2008|whereas, although
+2009|concerning, regarding
+2012|be ascribed to
+2013|be able to
+2014|be subjected to
+2015|participate in, engage in
+2016|be apt to, be probable
+2017|be liable to
+2018|erupt, start
+2019|cause, produce, lead to, result in
+2020|accumulate, increase
+2021|through, by way of
+2022|require, demand, ask for, need
+2023|cancel
+2024|conduct, perform, fulfill, do
+2025|reach, keep pace
+2026|devise, propose, discover, create
+2027|rely on, depend on
+2028|reduce, decrease, diminish, lower
+2029|handle, cope with, tackle LAYER
+2030|abolish, eliminate, put an end, nullify
+2031|use, utilize
+2032|understand, solve
+2033|substitute for, replace
+2034|cause, lead to
+2035|quit, abandon
+2036|experience, undergo
+2037|restrain, hinder
+2038|eventually, ultimately
+2039|following, after
+2040|keep pace with
+2041|dismiss, fire
+2042|cause, result in
+2043|investigate, examine, inquire, inspect
+2044|constitute, invent
+2045|compensate for, offset
+2046|for, representing
+2048|gradually remove
+2049|indicate, mention
+2050|propose, suggest
+2051|postpone, delay, adjourn, hold up
+2052|tolerate, endure
+2053|lead to, cause
+2054|exclude, eliminate
+2055|exhaust, use up, fall short of
+2056|trigger, depart
+2057|establish, found
+2058|arise from, originate, develop out of, originate from
+2059|consider, allow for
+2060|assume control, acquire, assume, take control
+2061|occur, happen
+2062|prove, emerge
+2063|Trivial, unimportant, insignificant
+2064|Deceiving, dishonesty, trickery
+2065|Correct, precise, definite
+2066|Challenging, difficult, invincible
+2067|Attractive, charming
+2068|Snatch, grab, perceive
+2069|Damp, moist, wet
+2070|Uninterested
+2071|Fill, inspire
+2072|Decay, rotten
+2073|Accelerate, hasten
+2074|Extract, excerpt, citation, saying
+2075|Area, region, field LEGITIMATE
+2076|Continuously, constantly
+2077|Cancel, annul, invalidate, abolish
+2078|Fatness, plumpness
+2079|Venom, toxin
+2080|replace, supersede, supercede
+2081|Expand, enlarge
+2082|Agreement
+2083|decennary, decennium, ten
+2084|Abhorance, disdain
+2085|Satisfied, pleased, contended
+2086|break up, retire, withdraw
+2087|Follow, trace
+2088|Cherish, value, prize
+2089|Unconcern, indifference, insensibility
+2090|Extermination, eradication, destruction
+2091|Force, compel
+2092|Race
+2093|Fault, error
+2094|Equivalent, matching, parallel
+2095|Look down on, scorn, dislike, humiliate
+2096|Use up, exhaust
+2097|Flood, arrival
+2098|Compulsion, requirement
+2099|Speed, velocity, impetus MENACE
+2100|Threaten
+2101|Fair
+2102|Impressive, splendid
+2103|Enormously, tremendously
+2104|differentiate, distinguish
+2105|Confinement, jail
+2106|Shared
+2107|Trade, traffic, business, exchange
+2108|Desire, aspiration, goal, objective
+2109|Anxiety, fear, dread, concern
+2110|Go up, climb, rise, mount
+2111|Attack, invasion, charge, agression
+2112|Connect, associate
+2114|Measure, estimate, evaluate
+2115|Close observation, scrutiny SPARSE
+2116|Promise
+2117|Attack, assault
+2118|Comparative
+2119|Exploration, investigation, inquiry
+2120|Counterfeiting, being fake
+2121|Knowlegable, learned
+2122|Thoughtful
+2123|Conceited, self-admiring, egoistic
+2124|Instability
+2125|Enter
+2126|Slow-moving
+2127|Consist of, include, control
+2128|Brave, bold, courageous, dauntless
+2129|Reduce, decrease, abate, lessen
+2130|Believable
+2131|Debate, argue
+2132|Wise, discerning, considerate
+2133|Cannot be read
+2134|Foretell, see ahead
+2136|Effective, powerful
+2137|Repair, fix
+2138|Stubborn
+2139|Hurried, speedy
+2140|Very short person
+2141|Capitalist, industrialist, investor
+2142|Infer from
+2143|Be used to, be addicted to
+2144|Originate from, proceed, spring, result from
+2145|Defeat, strike, hit
+2146|Condition, situation
+2147|Prohibit, forbid
+2148|Associate, connect, incorporate
+2149|Meet, assemble
+2150|Match, correspond, agree
+2151|Storm
+2152|Crime, offence
+2153|Amount, greatness, bulk, extent
+2154|Heaven
+2155|Revoke, annul
+2156|Tender, lender, forgiving
+2157|Damp, humid, wet
+2158|Trouble, problem
+2159|Divide
+2160|Massive, immense
+2161|Boring, tedious
+2162|Scorn, despise, disregard
+2163|Work together, cooperate
+2164|Talent, ability, gift, knack
+2165|Illusion, fallacy, deception
+2166|Height, elevation, ascent
+2167|Skill, talent, gift, knack
+2168|Delivery
+2169|Reserve, hold back
+2170|Opponent, competitor
+2171|Excitement, enthusiasm, eagerness, smack
+2172|Old, antique
+2173|Parasites, pest
+2174|One-sided
+2175|Empty space
+2176|Awkward, unskilled
+2177|Dig, dig up
+2178|Shed light on, illuminate
+2179|Widespread, increasing, prevalent PERPLEX
+2180|Bewilder, confuse, astonish
+2181|Revolt, rise up
+2182|Fame, reputation
+2183|Tidy
+2184|Characteristic, property, excellence
+2185|Simple
+2186|Shine
+2187|Stare, look
+2188|Instinctive, intuitive, sudden
+2189|Up till now, so far, to date, thus far DILIGENT
+2190|False notion, deception, mistake
+2191|Movement, vividness
+2192|Connect, relate, link, join
+2193|Severe, serious, strict, stern
+2194|Frankly, honestly
+2195|Illness, disease, complaint, disorder
+2196|Kidnap, seize, drag away
+2197|Worldly
+2198|Route, way, direction, drift
+2199|Leave, set off
+2200|Religious
+2201|Execute, carry out, implement
+2202|Bother, pester
+2203|Increase, rear, bring up, mention
+2204|Please, satisfy
+2205|illegal, unlawful
+2206|Declare, announce, order
+2207|Cancel, annul, repeal
+2208|Destroy, exterminate WISDOM
+2209|Uneasiness, restlessness
+2210|Edge, threshold
+2211|Accumulate, gather up, heap up, pile up
+2212|Deception, fraud, cheating
+2213|force, coercion, urge
+2214|Be related to, with, be interested in
+2215|Compromise, giving in
+2216|Destroy, eradicate
+2217|Elusive
+2218|Curious, inquiring
+2219|Extreme tiredness, exhaustion
+2220|Go and bring
+2221|Essential
+2222|Love, desire, greed
+2223|Enter, go in
+2224|Constantly, always
+2225|Reappearance, repetition
+2226|Incredible, fantastic, unbelievable
+2227|Clever, creative, highly skilled
+2228|Uprising, rebellion, disruption, turmoil UTMOST
+2229|Greatest, maximum, highest
+2230|Dispute, argue
+2231|See, observe
+2232|Give in to, accept
+2233|Shout, cry, scream
+2234|Pointless, meaningless
+2235|Feeling
+2236|Cut off, break
+2237|Assent to, agree to, accept, comply
+2238|Employ, exercise, use, have VERDICT
+2239|Unproven, unconfirmed, questionable
+2240|Can be touched, concrete
+2241|Soft, gentle
+2242|Venture, project
+2243|Briefly, shortly, in brief
+2244|Main, principal, leading, major
+2245|Vary
+2246|Advocate, defender, exponent
+2247|Overcome, conquer
+2248|Instinctive knowledge
+2249|Closeness, sincerity
+2250|Put down
+2251|Collectively
+2252|Conversely, reversely VICIOUS CYCLE
+2253|Vicious circle
+2254|Conduct, carry on
+2255|Prevent, hinder SANE
+2256|Plausible, sensible, sound, reasonable
+2257|Shelter, protection APPRAISE
+2258|Assess, evaluate, estimate, value
+2259|Praise, extol, commend
+2260|Eager, earnest
+2261|Fate, lot, fortune
+2262|Impress, astonish, surprise, perplex
+2263|Invent, devise, manage
+2264|Unwilling, reluctant
+2265|Deal with, manage, direct
+2266|Break, violate, disobey
+2267|Ability, talent, gift, knack
+2268|Misfortune, unfortunate accident RELEVANT
+2269|Inheritance, bequest LEGIBLE
+2270|Well-written
+2271|Reach the top, finalize
+2272|Misdeed, misconduct
+2273|Secondary, indirect
+2274|Compress, compact
+2275|Desire, long for, hope, wish
+2276|Penalty, punishment, restriction TEND to
+2277|Be inclined to, apt to TESTIMONY
+2278|Evidence, statement
+2279|Classify, arrange
+2280|Terrifying, shocking, frightful, dreadful
+2281|Worried, concerned, troubled, apprehensive
+2282|Develope out of, arise from, result from
+2283|Crash, strike, bump into
+2284|Confirm, back up, support
+2285|Deception, mirage
+2286|Immobile, at rest
+2287|Generate, produce, initiate
+2288|Deliberate, on purpose, planned
+2289|Deficiency, shortness
+2290|Scarce
+2291|Question, inquire, ask, suspect
+2292|Nourishment, nutrition STIMULATE
+2293|Careful
+2294|Sunrise
+2295|Arrest, custody
+2296|Belief, conviction, confidence, trust
+2297|Yearly, every year, once a year
+2298|Cancel, repeal, revoke, call off
+2299|Obey, comply with, accept, conform to
+2300|Infinite, endless
+2301|Make easier, facilitate, lessen, alleviate
+2302|Brutal, merciless, pitiless
+2303|Crawl, sneak, wriggle
+2304|Fragile, subtle, sensitive
+2305|Random
+2306|Brief look, quick view
+2307|Make poor, deprive
+2308|Resistant, protected
+2309|Unacceptable, null and void
+2310|Insatiable
+2311|Gloomy, bleak, pessimistic
+2312|Smell
+2313|Clearness, lucidity, precision
+2314|Search, leisure activity CALAMITY
+2315|Disaster, catastrophe
+2316|Accuse of, blame for
+2317|Structure EMIT
+2318|Unaware, unconscious
+2320|Vain, without result
+2321|Obstinate, inflexible
+2322|Young, childish, immature
+2323|Productive, fertile, fruitful
+2324|Special
+2325|Complaint
+2326|Rule, power, govern
+2327|Annoy
+2328|Suppress, trouble
+2329|Guilty, criminal, cause, reason
+2330|Respect, regard
+2331|Subject to, make liable
+2332|Walk about, go aimlessly, roam
+2333|Inoculate
+2334|Most likely, hopeful SACRED
+2335|Holy
+2336|assent, comply, approve, accede
+2337|Amaze, startle, perplex, astound
+2338|Compete, race TEMPERATE
+2339|Moderate, mild, calm
+2340|Anger, annoyance
+2341|Abandon, give up
+2342|Regret, feel sorry
+2343|Make up for
+2344|Regret, feel sorry
+2345|Bias, prejudgement
+2346|Stingy, selfish
+2347|Dark, pessimistic
+2348|Obedient, compliant
+2349|Marsh
+2350|Become bigger
+2351|Knack, ability, talent, skill
+2352|Folk, tale, myth
+2353|Food, nutriment, nourishment
+2354|Controversial
+2355|Interest, inquisitive
+2356|Strive, try hard
+2357|Discomfort, restlessness
+2358|Perpetual, constant, continuous
+2359|Look for, search for
+2360|Be plentiful, be rich in, teem with, multiply
+2361|Extra
+2362|Comfort, consolation
+2363|Agreement, pack TYRANNY
+2364|Dictatorship, despotism
+2365|Discourage, dissuade
+2366|Connected with thinking
+2367|Unified, interconnected
+2368|Night, dark
+2369|Irritable
+2370|Chance game, yol, gelir, para
+2371|Property, good
+2372|Appreciation, gratefulness
+2373|Endurance STAPLE
+2374|Chief, main, principal
+2375|Always, constantly
+2376|Survival, continuation
+2377|Assume, presume INSANE
+2378|Crazy, mad
+2379|Joking
+2380|Academic, researcher
+2381|Counter-attack, retaliation OSTENSIBLY
+2382|Apparently, seemingly
+2383|Match, relate, correspond
+2384|Decline in value
+2385|Ancestry, origin
+2386|Unused, untouched, maiden, virgin
+2387|Not clean, polluted
+2388|Absurd, funny
+2389|Ceremony
+2390|Copy, deceive, swindle, trick
+2391|Confuse, astonish
+2392|Go off
+2393|Die out, disappear
+2394|Inform
+2395|Collect, gather, assemble
+2396|Attract, allure, entice
+2397|Angry
+2398|Disappoint
+2399|Decision REMINISCENT
+2400|Remindful
+2401|One, for each CONFORM
+2402|Obey, comply with, abide by
+2403|Morality, propriety, modesty
+2404|Godlike, heavenly
+2405|Fight, war, conflict
+2406|Incline
+2407|Separate
+2408|Intrigue, trickery COMPASSION
+2409|Sympathy, tenderness, kindness, pity
+2410|Expense, expenditure
+2411|Conformable, abiding
+2412|Revolt, rebellion
+2413|Vengeance
+2415|Argument, dispute, disagreement, fight
+2416|Endanger
+2417|Exposed to SURPLUS
+2418|Firm, rigid, inflexible, severe
+2419|Scare, frighten, threaten
+2420|Stage, period
+2421|Open-handed
+2422|Charm
+2423|Specific, particular, exact, precise
+2424|Encourage, stimulate, warn
+2425|Decrease, diminish, alleviate
+2426|Disorder, chaos
+2427|Win, triumph
+2428|Eagerness, enthusiasm
+2429|Destroy, ruin
+2430|Determination, decision
+2431|Suitable, appropriate
+2432|Slope
+2433|Serious, crucial, solemn, severe
+2434|Food, groceries, preparation STEM from
+2435|Step, tempo
+2436|Contradiction, inconsistency
+2437|Probable, possible
+2438|Severe, pitiless
+2439|Compliment, praise
+2440|High temperature
+2441|Stiff, rigid
+2442|Massacre
+2443|Show, exhibit, portray
+2444|Give away, do without
+2445|Dependent, attached
+2446|Attract, entice, seduce, charm
+2447|Separate, estrange
+2448|Likely, prone to, liable to, inclined to
+2449|Stand, endure, tolerate
+2450|Call off, annul, revoke, abandon
+2451|Ruling, reigning
+2452|Secret, intimate
+2453|Harmonious
+2454|Question
+2455|Provisional, temporary
+2456|Like, enjoy
+2457|Repeal, annulment
+2458|Wise, sensible, cautious
+2459|Modest
+2460|Icy, oily
+2461|Corruption
+2462|Proceed, progress, promote, improve
+2463|Counting, demography BETRAY
+2464|Deceive, to be disloyal
+2465|Build up, put up
+2466|Escape, evade, avoid EMBEZZLE
+2467|Steal
+2468|Comfort
+2469|Brave, bold, daring
+2470|Baseless, without basis
+2471|Infringe
+2472|Hidden, concealed
+2473|Intervene in, Prevent, inhibit POSTERITY
+2474|Commodity, property FEATURE
+2475|ignorant
+2476|Major, principal
+2477|Remarkable, extraordinary
+2478|Prevent, hamper
+2479|Simultaneous
+2480|Lose all hope
+2481|Grant, provide, supply
+2482|Expectation, hope, anticipation
+2483|Blossom, flower
+2484|Scold, reprimand, rebuke
+2485|Pardon
+2486|Hate, detest, disgust, loathe
+2487|Certain, definite
+2488|Penniless, ruined
+2489|Manure
+2490|Influence, impact
+2491|Challenge, dare, oppose
+2492|Disapprove, protest
+2493|Comfort, aid
+2494|Suitable, approving
+2495|Interim, temporary
+2496|Break, gap
+2497|Astounding, surprising, sluggish
+2498|Sluggish, inactive
+2499|Step, precaution, action
+2500|Corruption
+2501|Merit
+2502|Acquainted
+2503|Lonely, lonesome
+2504|Doubtful, dubious, disbelieving
+2505|Unprejudiced, fair, impartial
+2506|Ground, territory TENET
+2507|Belief, opinion ACCUMULATE
+2508|Value, relish, enjoy too much
+2509|Support, endorse, back up, favor
+2510|Statue
+2511|Renewal, restoration
+2512|Force out, evict
+2513|Limit, restrict
+2514|Turn to, adopt OVERLOOK
+2515|Splendid, brilliant, dazzling
+2516|Future generation
+2517|Possession, belonging, feature, characteristic PERTAIN to
+2518|Layer
+2519|Inability, powerlessness
+2520|Persevere, continue
+2521|Dependability, trustworthiness
+2522|Preservation, maintenance
+2523|Get revenge, strike back
+2524|Burning
+2525|Commercial
+2526|Enliven, invigorate
+2527|Calm down, pacify, soothe, reconcile
+2528|permit, let, authorize
+2529|Pain, torture, torment, misery
+2530|Peak, summit UNIFICATION
+2531|Union, merger
+2532|Devote to
+2533|Powerful, strong
+2534|Keep away, drive back
+2535|Preoccupy
+2536|Formidable, overwhelming
+2537|Enjoy too much
+2538|Bit, tiny portion
+2539|Deceive, cheat
+2540|Line, line up, stand in line
+2541|Fairness, equity
+2542|Innate
+2543|Unoccupied
+2544|Degrade, disgrace, look down on
+2545|Leisure, pastime, amusement
+2546|Describe, portray
+2547|Praise, extol, acclaim
+2548|Excessive, lavish
+2549|Assign, allot, direct
+2550|Victory, achievement, success
+2551|Govern, reign
+2552|Special journey, trip
+2553|Can be eaten
+2554|Occupy
+2555|Dishonest, immoral
+2556|Provide, supply
+2557|Position, title, status
+2558|Verify, confirm
+2559|Hopeful, encouraging
+2560|Certify, entitle, suit, fit
+2561|Sensitive, thoughtful
+2562|Consider
+2563|Irregular, intermittent
+2564|Equitably, justly
+2565|Sorrow, sadness
+2566|Bad, negative
+2567|Harm, damage
+2568|Reasonable, rational, logical
+2569|Prosperity, affluence
+2570|Many-skilled, ingenious
+2571|Usefulness, effectiveness
+2572|Shake, tremble, oscillate
+2573|Resolute, obstinate, unyielding
+2574|Basic nature, essential quality DRAWBACK
+2575|mediaeval, gothic, knightly
+2576|Delay, impede, obstruct
+2577|Rotate, turn
+2578|Extensive, broad, comprehensive
+2579|Inappropriate
+2580|Accuse, blame
+2581|Assure, confide
+2582|Persist, continue
+2583|Rainfall, snow OBSOLETE
+2584|Diminish, decrease, reduce, lessen
+2585|Negotiate
+2586|Only, unique
+2587|Exciting
+2588|Worthless, useless
+2589|Stratum
+2590|Sweat
+2591|Various, diverse
+2592|Represent, display PERVADE
+2593|Abide by, comply with, adhere to
+2594|Shock, make unconscious
+2595|Surprise, astonish, frighten
+2596|Ability, talent, gift, skill
+2597|Rebellious
+2598|Mutual
+2599|Trial, preparation
+2600|Abuse, maltreat
+2601|Average
+2602|Condemn
+2603|Liberated, free
+2604|Hopeless, gloomy
+2605|Fire, dismiss
+2606|decline, decrease, drop down, precipitate
+2607|replacement, switch, Exchange, change
+2608|need, requirement, requisite IMMENSE
+2609|make believe, fake, act, play EXPENDITURE
+2610|completing, interconnected, Integral
+2611|Offensively
+2612|By chance
+2613|Obtainable, reachable
+2614|Undertaking, duty, assignment
+2615|Additional, subsidiary RECKLESSLY
+2616|Carelessly
+2617|Consecutively, subsequently, successively OWE
+2619|Aid, assist, provide, lead to
+2620|Reestablish, restore
+2621|depart, remove, surge
+2622|pass on, bequeath, transmit
+2623|vomit, retch, cat
+2624|avoid, stay off
+2625|eradicate, exterminate, uproot
+2626|exhaust, deplete, consume
+2627|save, set aside
+2628|let down, lower, inflict
+2629|estimate, calculate, forecast
+2631|abandon, reject, forsake
+2632|lag, trail, drop back
+2634|exclude, omit, except
+2635|reach, contact, clear up
+2636|deliver, submit
+2637|extinguish, publish, issue
+2638|hand, reach, pass
+2639|die, perish, decease
+2640|admire, respect, esteem
+2641|discern, distinguish, comprehend
+2642|yield, surrender, concede
+2643|enact, reenact
+2644|repel, repulse, rebuff
+2645|result in, culminate in
+2646|call
+2647|support, corroborate, reinforce
+2648|continue, persist, proceed
+2650|settle, win back, get even
+2651|emit, give off, release
+2652|bolt, discharge, decamp
+2653|solve, devise, succeed
+2654|resign, weaken, quit
+2655|distribute, hand out, faint
+2657|recover, survive
+2658|resolve, organize, classify
+2659|raise, mention, introduce
+2660|embark, begin, start out
+2661|hoist, sew, stitch
+2662|die off, die
+2663|watch, watch out
+2664|fancy, go for
+2665|survey, check, go off
+2666|establish, make
+2668|disappoint, fail
+2669|resemble, look like
+2670|appear, arrive, increase
+2672|crack, erupt, come through
+2674|humiliate, insult
+2676|find, queue, adjust
+2677|excel, be prominent, distinguish
+2678|decline
+2679|send out, emit, release
+2680|explode, set off, enlarge
+2681|occur, happen, take place
+2682|kick about, knock about, bandy
+2683|escape, get by, break loose
+2684|retouch
+2685|cross, track, cover
+2686|appear, arrive, turn up
+2687|expectorate, drive out, clean out
+2688|start, commence, begin
+2689|induce, produce, bring out
+2691|exhaust, deplete, erode
+2692|scatter, disperse, dissipate
+2693|turn
+2694|calm, cool off, settle down
+2695|discover, uncover, learn
+2696|deal, cope, contend
+2697|get along with, get along, get on
+2698|donate
+2699|distribute, dispense, allocate
+2700|linger, loaf, lurk
+2701|continue, persist, go on
+2702|care for, tend to, attend to
+2704|seek, search, anticipate
+2705|anticipate, await eagerly
+2706|select, recognize, take
+2707|acquire, collect, improve
+2708|encounter, see, meet
+2709|brush down
+2710|test, prove, try
+2711|prove to be, emerge, produce
+2712|consent, authorization
+2713|foreseeable, expected, anticipated
+2714|uncertainly, hesitantly
+2715|thoughtfully, contemplatively
+2716|on the exterior, outwardly
+2717|unclearly, vaguely, ambiguously
+2718|reject, refuse, turn down
+2719|understand, comprehend, become aware
+2720|necessity, supply
+2721|noticeable, visible
+2722|extra, spare
+2723|deceptive, fallacious
+2724|preferred, favorite
+2725|distinctly, unconnectedly
+2726|hazardously, perilously
+2727|carefully, vigilantly, watchfully
+2728|elucidation, illumination, clearing
+2729|investigation, scrutiny
+2730|getting worse
+2731|noticing, actualisation
+2732|hindrance, obstruction
+2733|demanding
+2734|ceaseless, continual
+2735|hastily, instantly, rapidly
+2736|take, get, obtain
+2737|rely on
+2739|uniformity, consistency
+2740|requirement, precondition
+2741|authorized
+2742|by mistake, erroneously, falsely
+2743|relatively, comparably
+2744|reach, have access
+2745|leave, remove
+2746|attribute to
+2747|agree, get on with
+2748|represent, embody, symbolize
+2749|encounter, bump into, meet by chance
+2750|research, try to find
+2751|remember, recollect, recall
+2752|return
+2753|disappointment
+2754|realization, attainment
+2755|impressive, powerful
+2756|habitual
+2757|together, unitedly
+2758|fully
+2759|recklessly, extremely
+2760|build on, depend on
+2761|contemplate, evaluate, regard
+2762|concur, consent, accord
+2763|resolve, settle, work out
+2764|matter, topic, problem
+2765|assume, presume, hypothesize
+2766|observe, perceive, detect
+2767|identify, acknowledge, distinguish
+2768|comprehend, grasp, fathom
+2769|question, distrust, suspect
+2770|favor, choose, opt for
+2771|considering, due to, in light of
+2772|stock exchange, equity market, bourse
+2773|respect, esteem, revere
+2774|defend, support, back up
+2775|note down, record, jot down
+2776|rivalrous, ambitious, cutthroat
+2777|excerpt, section, corridor
+2778|occupation, hiring, work
+2779|hirer, proprietor, recruiter
+2780|worker, staff member, personnel
+2781|diverse, numerous, assorted
+2782|covet, begrudge, resent
+2783|aspiration, longing, wish
+2784|pardon, excuse, absolve
+2785|pertain to, be owned by
+2786|program, application, code
+2787|conventional, customary, classic
+2788|fall short, flounder, miscarry
+2789|amuse, host, divert
+2790|sincere, serious, diligent
+2791|provide, furnish, deliver
+2792|ponder, marvel, question
+2793|ability, proficiency, competence
+2794|accountable, liable, answerable
+2795|deplete, exhaust, use up
+2796|latest, current, modern
+2797|efficiency, output, yield
+2798|let down, dismay, frustrate
+2799|anticipate, foresee, await
+2800|expense, expenditure, price
+2801|striking, remarkable, astonishing
+2802|continue, proceed, persist
+2803|dedicated, devoted, pledged
+2804|prevail, subsist, occur
+2805|counsel, recommend, guide
+2806|pledge, vow, assure
+2807|decline, reject, turn down
+2808|comprise, be composed of
+2809|close, familiar, profound
+2810|comprise, encompass, incorporate
+2811|perplexed, bewildered, puzzled
+2812|concealed, latent, obscure
+2813|division, ministry, branch
+2814|vocation, occupation, career
+2815|devise, formulate, craft
+2816|evasion, abstention, elusion
+2817|draw, entice, appeal to
+2818|convey, articulate, voice
+2819|collect, accumulate, assemble
+2820|innovation, creation, device
+2821|shortage, deficiency, scarcity
+2822|supply, furnish, offer
+2823|endorse, back, uphold
+2824|boost, elevate, expand
+2825|cite, refer to, note
+2826|depict, portray, characterize
+2827|evolve, cultivate, advance
+2828|finish, accomplish, conclude
+2829|advise, endorse, propose
+2830|gain, merit, acquire
+2831|clarify, elucidate, account for
+2832|determine, resolve, conclude
+2833|uncover, detect, find out
+2834|propose, imply, indicate
+2835|attain, achieve, arrive at
+2836|obtain, acquire, attain
+2837|participate in, be present at, frequent
+2838|expertise, background, practice
+2839|remedy, resolution, answer
+2840|instruction, schooling, training
+2841|inhabitants, populace, demographics
+2842|achievement, triumph, accomplishment
+2843|endeavor, exertion, attempt
+2844|opportunity, likelihood, prospect
+2845|outcome, consequence, effect
+2846|ready, arrange, equip
+2847|hint at, refer to, imply
+2848|improve, alleviate, mitigate
+2849|abnormal, irregular, atypical
+2850|express, enunciate, convey
+2851|self-satisfied, smug, unconcerned
+2852|conform, obey, adhere
+2853|agree, coincide, assent
+2854|overlook, excuse, tolerate
+2855|speculation, hypothesis, guess
+2856|peak, climax, conclude
+2857|weaken, impair, enfeeble
+2858|respect, regard, reverence
+2859|strip, divest, bereave
+2860|stem, originate, obtain
+2861|undermine, disparage, refute
+2862|disagreement, opposition, discord
+2863|disperse, scatter, vanish
+2864|differing, contrasting, disparate
+2865|principle, tenet, creed
+2866|inactive, latent, quiescent
+2867|evasive, intangible, hard to grasp
+2868|liberate, free, release
+2869|intrude, infringe, trespass
+2870|unpredictable, irregular, inconsistent
+2871|immune, excused, free from
+2872|comprehensive, thorough, complete
+2873|surrender, relinquish, lose
+2874|thrifty, economical, sparing
+2875|pay attention to, mind, obey
+2876|mourn, bemoan, deplore
+2877|clear, coherent, intelligible
+2878|authority, directive, decree
+2879|imitate, emulate, replicate
+2880|appease, soothe, placate
+2881|nullify, invalidate, cancel
+2882|token, symbolic, minimal
+2883|harmful, toxic, poisonous
+2884|subtlety, distinction, shade
+2885|impartial, unbiased, neutral
+2886|foreboding, threatening, sinister

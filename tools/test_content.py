@@ -6,10 +6,12 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_words  # noqa: E402
+import grammar_cards  # noqa: E402
 import interlinear  # noqa: E402
 import pos  # noqa: E402
 import pronounce  # noqa: E402
 import rank  # noqa: E402
+import synonyms  # noqa: E402
 import usage  # noqa: E402
 import yds_exam  # noqa: E402
 
@@ -178,6 +180,34 @@ class ContentTest(unittest.TestCase):
         overlap_cloze["cloze"][0]["correct_index"] = 0
         with self.assertRaises(ValueError):
             yds_exam.validate(overlap_cloze, valid_ids, forbidden)
+
+    def test_synonyms_are_valid_and_synced_with_asset(self):
+        syns = synonyms.load(ROOT)
+        words_by_id = {w["id"]: w["word"] for w in self.words}
+        synonyms.validate(syns, words_by_id)
+        self.assertGreaterEqual(len(syns), 2400)
+        for w in self.words:
+            self.assertEqual(w.get("synonyms", ""), syns.get(w["id"], ""))
+
+    def test_synonyms_parser_rejects_malformed_lines(self):
+        for bad in (
+            ["100"],
+            ["100|a|b"],
+            ["100|   "],
+            ["abc|syn1"],
+            ["100|syn1", "100|syn2"],
+        ):
+            with self.assertRaises(ValueError):
+                synonyms.parse_lines(bad)
+
+    def test_grammar_cards_are_valid_and_synced_with_asset(self):
+        src = load("data", "grammar_cards.json")
+        asset = load("app", "src", "main", "assets", "grammar_cards.json")
+        self.assertEqual(src, asset)
+        gt_n, ge_n, gtc_n = grammar_cards.validate(asset)
+        self.assertGreaterEqual(gt_n, 10)
+        self.assertGreaterEqual(ge_n, 36)
+        self.assertGreaterEqual(gtc_n, 36)
 
 
 if __name__ == "__main__":
