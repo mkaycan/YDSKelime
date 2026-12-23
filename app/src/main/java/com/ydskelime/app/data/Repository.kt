@@ -117,7 +117,7 @@ class Repository(
     private suspend fun syncContent() {
         val st = state.get()
         if (st != null && st.contentVersion >= WordImporter.CONTENT_VERSION && words.count() > 0) return
-        val raw = WordImporter.parse(WordImporter.readAsset(context))
+        val raw = WordImporter.parseAsset(context)
         val size = studySize.first()
         db.withTransaction {
             val current = state.get() ?: AppStateEntity()

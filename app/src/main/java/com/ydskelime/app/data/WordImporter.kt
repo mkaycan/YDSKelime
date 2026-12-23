@@ -1,13 +1,15 @@
 package com.ydskelime.app.data
 
 import android.content.Context
+import android.util.JsonReader
+import android.util.JsonToken
 import com.ydskelime.app.domain.Glosses
 import com.ydskelime.app.domain.Grouping
 import com.ydskelime.app.domain.WordKeys
-import org.json.JSONArray
-import org.json.JSONObject
+import java.io.Reader
+import java.io.StringReader
 
-/** assets/words.json içeriğini ayrıştırır. Kullanıcı ilerlemesi alanları sonradan atanır. */
+/** assets/words.json içeriğini akış tabanlı (düşük bellekli) ayrıştırır. Kullanıcı ilerlemesi alanları sonradan atanır. */
 object WordImporter {
     /** words.json, yds_exam.json veya grammar_cards.json içeriği değiştiğinde artırılır; kurulu uygulamalar bir sonraki açılışta eşitlenir. */
     const val CONTENT_VERSION = 8
@@ -21,35 +23,108 @@ object WordImporter {
         val synonyms: String = "",
     )
 
-    fun parse(json: String): List<Raw> {
-        val arr = JSONArray(json)
-        return (0 until arr.length()).map { i ->
-            val o = arr.getJSONObject(i)
-            Raw(
-                id = o.getInt("id"),
-                word = o.getString("word"),
-                turkish = o.getString("turkish"),
-                pronunciation = text(o, "pronunciation_tr"),
-                exampleEn = o.getString("example_en"),
-                exampleTr = o.getString("example_tr"),
-                answerForm = o.optString("answer_form", o.getString("word")),
-                imageFile = if (o.isNull("image_file")) null else o.getString("image_file"),
-                emoji = if (o.isNull("emoji")) null else o.getString("emoji"),
-                needsReview = o.optBoolean("needs_review", false),
-                glosses = o.optJSONArray("example_glosses")?.let { g ->
-                    Glosses.encode((0 until g.length()).map { g.getJSONArray(it).run { getString(0) to getString(1) } })
-                } ?: "",
-                grammarNote = text(o, "grammar_note"),
-                frequencyRank = o.optInt("frequency_rank", 0),
-                partOfSpeech = text(o, "part_of_speech"),
-                usageFunction = text(o, "usage_function"),
-                usageReason = text(o, "usage_reason"),
-                synonyms = text(o, "synonyms"),
-            )
+    fun parse(json: String): List<Raw> = parse(StringReader(json))
+
+    fun parseAsset(context: Context): List<Raw> =
+        context.assets.open("words.json").bufferedReader(Charsets.UTF_8).use(::parse)
+
+    fun parse(reader: Reader): List<Raw> {
+        val list = ArrayList<Raw>(2900)
+        JsonReader(reader).use { jr ->
+            jr.beginArray()
+            while (jr.hasNext()) list.add(readWord(jr))
+            jr.endArray()
         }
+        return list
     }
 
-    private fun text(o: JSONObject, key: String) = if (o.isNull(key)) "" else o.getString(key)
+    private fun readWord(jr: JsonReader): Raw {
+        var id = 0
+        var word = ""
+        var turkish = ""
+        var pronunciation = ""
+        var exampleEn = ""
+        var exampleTr = ""
+        var answerForm: String? = null
+        var imageFile: String? = null
+        var emoji: String? = null
+        var needsReview = false
+        var glosses = ""
+        var grammarNote = ""
+        var frequencyRank = 0
+        var partOfSpeech = ""
+        var usageFunction = ""
+        var usageReason = ""
+        var synonyms = ""
+
+        jr.beginObject()
+        while (jr.hasNext()) {
+            when (jr.nextName()) {
+                "id" -> id = jr.nextInt()
+                "word" -> word = nextStringOrEmpty(jr)
+                "turkish" -> turkish = nextStringOrEmpty(jr)
+                "pronunciation_tr" -> pronunciation = nextStringOrEmpty(jr)
+                "example_en" -> exampleEn = nextStringOrEmpty(jr)
+                "example_tr" -> exampleTr = nextStringOrEmpty(jr)
+                "answer_form" -> answerForm = nextStringOrNull(jr)
+                "image_file" -> imageFile = nextStringOrNull(jr)
+                "emoji" -> emoji = nextStringOrNull(jr)
+                "needs_review" -> needsReview = if (jr.peek() == JsonToken.NULL) { jr.nextNull(); false } else jr.nextBoolean()
+                "example_glosses" -> glosses = readGlosses(jr)
+                "grammar_note" -> grammarNote = nextStringOrEmpty(jr)
+                "frequency_rank" -> frequencyRank = if (jr.peek() == JsonToken.NULL) { jr.nextNull(); 0 } else jr.nextInt()
+                "part_of_speech" -> partOfSpeech = nextStringOrEmpty(jr)
+                "usage_function" -> usageFunction = nextStringOrEmpty(jr)
+                "usage_reason" -> usageReason = nextStringOrEmpty(jr)
+                "synonyms" -> synonyms = nextStringOrEmpty(jr)
+                else -> jr.skipValue()
+            }
+        }
+        jr.endObject()
+        return Raw(
+            id = id,
+            word = word,
+            turkish = turkish,
+            pronunciation = pronunciation,
+            exampleEn = exampleEn,
+            exampleTr = exampleTr,
+            answerForm = answerForm ?: word,
+            imageFile = imageFile,
+            emoji = emoji,
+            needsReview = needsReview,
+            glosses = glosses,
+            grammarNote = grammarNote,
+            frequencyRank = frequencyRank,
+            partOfSpeech = partOfSpeech,
+            usageFunction = usageFunction,
+            usageReason = usageReason,
+            synonyms = synonyms,
+        )
+    }
+
+    private fun readGlosses(jr: JsonReader): String {
+        if (jr.peek() == JsonToken.NULL) {
+            jr.nextNull()
+            return ""
+        }
+        val pairs = ArrayList<Pair<String, String>>()
+        jr.beginArray()
+        while (jr.hasNext()) {
+            jr.beginArray()
+            val en = if (jr.hasNext()) nextStringOrEmpty(jr) else ""
+            val tr = if (jr.hasNext()) nextStringOrEmpty(jr) else ""
+            while (jr.hasNext()) jr.skipValue()
+            jr.endArray()
+            pairs.add(en to tr)
+        }
+        jr.endArray()
+        return Glosses.encode(pairs)
+    }
+
+    private fun nextStringOrNull(jr: JsonReader): String? =
+        if (jr.peek() == JsonToken.NULL) { jr.nextNull(); null } else jr.nextString()
+
+    private fun nextStringOrEmpty(jr: JsonReader): String = nextStringOrNull(jr) ?: ""
 
     fun readAsset(context: Context): String =
         context.assets.open("words.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
