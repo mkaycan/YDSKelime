@@ -5,7 +5,7 @@ insert into public.decks (
   slug, name, description, deck_type, part_of_speech,
   color_key, icon, is_system, is_public, sort_order, tags
 ) values
-  ('yds-core', 'YDS Temel Havuz', 'Sıklık sırasına göre tüm 2.760 YDS kelimesi', 'system_pool', '', 'NEW_STUDY', '📚', true, true, 0, array['yds','system','all']::text[]),
+  ('yds-core', 'YDS Temel Havuz', 'Sıklık sırasına göre tüm 2.886 YDS kelimesi', 'system_pool', '', 'NEW_STUDY', '📚', true, true, 0, array['yds','system','all']::text[]),
   ('pos-noun', 'İsim (Noun)', 'YDS isim türündeki kelimeler', 'part_of_speech', 'noun', 'BY_TYPE', '🏷️', true, true, 1, array['yds','system','noun']::text[]),
   ('pos-verb', 'Fiil (Verb)', 'YDS fiil türündeki kelimeler', 'part_of_speech', 'verb', 'BY_TYPE', '⚡', true, true, 2, array['yds','system','verb']::text[]),
   ('pos-adj', 'Sıfat (Adjective)', 'YDS sıfat türündeki kelimeler', 'part_of_speech', 'adj', 'BY_TYPE', '🎨', true, true, 3, array['yds','system','adj']::text[]),

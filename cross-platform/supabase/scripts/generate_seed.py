@@ -19,11 +19,11 @@ ROOT = Path(__file__).resolve().parents[3]
 ASSETS_DIR = ROOT / "app" / "src" / "main" / "assets"
 SEED_DIR = ROOT / "cross-platform" / "supabase" / "seed"
 
-CONTENT_VERSION = 7
+CONTENT_VERSION = 9
 BATCH_SIZE = 250
 
 SYSTEM_DECKS = [
-    ("yds-core", "YDS Temel Havuz", "Sıklık sırasına göre tüm 2.760 YDS kelimesi", "system_pool", "", "NEW_STUDY", "📚", 0),
+    ("yds-core", "YDS Temel Havuz", "Sıklık sırasına göre tüm 2.886 YDS kelimesi", "system_pool", "", "NEW_STUDY", "📚", 0),
     ("pos-noun", "İsim (Noun)", "YDS isim türündeki kelimeler", "part_of_speech", "noun", "BY_TYPE", "🏷️", 1),
     ("pos-verb", "Fiil (Verb)", "YDS fiil türündeki kelimeler", "part_of_speech", "verb", "BY_TYPE", "⚡", 2),
     ("pos-adj", "Sıfat (Adjective)", "YDS sıfat türündeki kelimeler", "part_of_speech", "adj", "BY_TYPE", "🎨", 3),
