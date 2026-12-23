@@ -718,6 +718,7 @@ class ScreensTest {
         click("Passive Voice Temelleri (be + V3)", substring = true)
         waitText("Hafızada Kalıcı Özet")
         waitText("YDS Taktiği / Sınav İpucu")
+        assertEquals(0, count("İçerik Kaynakları"))
         shot("48_gramer_detay_acik")
 
         runBlocking { settings.setTheme(ThemeMode.DARK) }

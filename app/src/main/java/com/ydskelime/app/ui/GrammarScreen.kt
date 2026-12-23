@@ -403,32 +403,6 @@ fun GrammarDetailScreen(
                         CommonTrapsBox(t.commonTraps)
                     }
                 }
-
-                if (t.sources.isNotEmpty()) {
-                    item(key = "sources") {
-                        Surface(
-                            color = MaterialTheme.colorScheme.surfaceContainerLow,
-                            shape = MaterialTheme.shapes.medium,
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                Text(
-                                    "İçerik Kaynakları (Çevrimdışı Derleme)",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                                t.sources.forEach { src ->
-                                    Text(
-                                        "• $src",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
             }
         }
     }
