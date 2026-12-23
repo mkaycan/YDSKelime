@@ -1,19 +1,220 @@
 {
-  "version": 1,
+  "version": 2,
   "topics": [
     {
-      "id": "tenses",
-      "order": 1,
-      "title": "Tenses — Zamanlar ve Zaman Uyumu",
-      "subtitle": "Zaman zarfını yakala, metindeki zaman paralelliğini koru",
-      "category": "Temel Yapılar",
-      "summary": "YDS'de zaman soruları uzun uzun çeviri yaparak değil, cümle içindeki zaman ipuçları ve 'zaman paralelliği' (Present ailesi kendi içinde, Past ailesi kendi içinde) mantığıyla çözülür. Tüm Continuous (süreç) zamanlar '-ing', tüm Perfect (sonuç/bitiş) zamanlar ise 'V3' taşır. Future zamanlar uyum hesabında Present tarafına sayılır.",
+      "id": "tenses_simple_present",
+      "title": "Simple Present Tense (Geniş Zaman)",
+      "subtitle": "Bilimsel gerçekler, genel geçer yasalar ve köken bildiren fiiller",
+      "category": "Tenses",
+      "summary": "Simple Present yalnızca günlük alışkanlıkları değil, YDS akademik metinlerinde bilimsel kanunları, tanım cümlelerini, istatistiksel eğilimleri ve bir şeyin tarihsel kökenini ('date back to') anlatmak için en sık kullanılan zamandır. Zaman zarfı olmayan genel yargılarda ilk bakılacak kapıdır.",
       "key_patterns": [
-        {"pattern": "since / for / over the last decade / so far", "meaning": "Present Perfect (have/has V3) veya Present Perfect Continuous"},
-        {"pattern": "in 1995 / historically / previously / ago", "meaning": "Net bitmiş geçmiş → Simple Past (V2)"},
-        {"pattern": "by + gelecek zaman / by the time + V1", "meaning": "Future Perfect (will have V3) — gelecekte tamamlanacak"},
-        {"pattern": "by + geçmiş zaman / by the time + V2", "meaning": "Past Perfect (had V3) — geçmişin geçmişi"},
-        {"pattern": "Present Perfect + since + Simple Past", "meaning": "İstisnai ama %100 doğru uyum kalıbı"}
+        {
+          "pattern": "Özne + V1 / V-s  (Olumsuz: do/does not + V1)",
+          "meaning": "Genel gerçekler, bilimsel olgular ve tanımlamalar"
+        },
+        {
+          "pattern": "date back to / go back to / stem from / originate from",
+          "meaning": "Tarihi bir döneme atıf yapsa bile Daima Simple Present alır"
+        },
+        {
+          "pattern": "usually / generally / consistently / predominantly",
+          "meaning": "Akademik metinlerde geniş zaman sıklık zarfları"
+        }
+      ],
+      "examples": [
+        {
+          "en": "The origins of Mediterranean olive cultivation date back to the Bronze Age.",
+          "tr": "Akdeniz zeytin tarımının kökenleri Tunç Çağı'na dayanmaktadır.",
+          "focus": "date back to geçmiş çağı anlatsa da V1 (Simple Present) alır"
+        },
+        {
+          "en": "Photosynthetic bacteria convert solar radiation into chemical energy even in low-light habitats.",
+          "tr": "Fotosentetik bakteriler düşük ışıklı yaşam alanlarında bile güneş ışınımını kimyasal enerjiye dönüştürür.",
+          "focus": "Bilimsel genel gerçek → Simple Present (convert)"
+        },
+        {
+          "en": "Chronic sleep deprivation impairs prefrontal memory consolidation in healthy adults.",
+          "tr": "Kronik uyku yoksunluğu sağlıklı yetişkinlerde prefrontal bellek pekiştirmesini zayıflatır.",
+          "focus": "Zaman zarfsız genel tıbbi bulgu → Simple Present (impairs)"
+        }
+      ],
+      "tactics": [
+        "'date back to, go back to, stem from, originate from, derive from' fiillerinin yanında 'in the Bronze Age / centuries ago' görsen bile Simple Past'a gitme — bu fiiller YDS'de Geniş Zaman ister!",
+        "Cümlede hiçbir geçmiş tarih veya süreç ipucu yoksa ve evrensel bir bilimsel/akademik tanım yapılıyorsa ilk önceliğin Simple Present (V1/Vs) olsun.",
+        "Zaman bağlaçlarının (when, before, after, until, as soon as) yan cümlesinde gelecek anlamı için 'will' yerine daima Simple Present kullanılır."
+      ],
+      "common_traps": [
+        "Geçmişten söz eden 'originate from / date back to' ifadelerini görüp refleksle V2 (dated back) işaretlemek YDS'nin klasik tuzağıdır.",
+        "Özne uzun bir isim öbeğiyse (The rate of coastal erosion...) fiil tekil/çoğul uyumunu 'of' edatından ÖNCEKİ baş isme göre kur."
+      ],
+      "sources": [
+        "Drive PDF: 23- Tense Uyumu.pdf, 14- Present Perfect Tense konu anlatımı.pdf, Gramer Özet.pdf, YDS_YOKDIL_Gramer_Kitapcigi.pdf",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca), Akın Dil Eğitim, Berk Hoca"
+      ],
+      "order": 1
+    },
+    {
+      "id": "tenses_present_continuous",
+      "title": "Present Continuous Tense (Şimdiki Zaman)",
+      "subtitle": "Günümüzde süren değişim, artış-azalış ve geçici süreçler",
+      "category": "Tenses",
+      "summary": "Present Continuous (am/is/are + V-ing) YDS'de 'şu an konuşma anı'ndan çok günümüzde devam eden küresel değişimleri, hızlanan trendleri ('increasingly, currently, at present') ve geçici bilimsel süreçleri anlatmak için kullanılır.",
+      "key_patterns": [
+        {
+          "pattern": "am / is / are + V-ing",
+          "meaning": "Şu an veya günümüz döneminde sürmekte olan eylem/değişim"
+        },
+        {
+          "pattern": "currently / at present / nowadays / increasingly / today",
+          "meaning": "Şimdiki zamanı güçlü biçimde işaret eden akademik zarflar"
+        },
+        {
+          "pattern": "get / become / grow + comparative (more and more)",
+          "meaning": "Giderek artan veya değişen süreç vurgusu"
+        }
+      ],
+      "examples": [
+        {
+          "en": "Urban planners are currently redesigning stormwater drainage networks to withstand extreme rainfall.",
+          "tr": "Şehir plancıları aşırı yağışlara dayanabilmek için şu anda yağmur suyu drenaj ağlarını yeniden tasarlıyor.",
+          "focus": "currently → Present Continuous (are redesigning)"
+        },
+        {
+          "en": "Global glacier volumes are shrinking faster than earlier climate models predicted.",
+          "tr": "Küresel buzul hacimleri önceki iklim modellerinin öngördüğünden daha hızlı küçülmektedir.",
+          "focus": "Günümüzde devam eden değişim süreci → are shrinking"
+        }
+      ],
+      "tactics": [
+        "Cümlede 'currently, at present, at the moment, right now, increasingly' zarflarından biri varsa Present Continuous güçlü adaydır.",
+        "Süreç şıkkına (am/is/are V-ing) gitmeden önce fiilin durum fiili (know, believe, belong, consist, contain, own, seem) olmadığını mutlaka kontrol et — durum fiilleri '-ing' almaz!"
+      ],
+      "common_traps": [
+        "'Consist of, belong to, contain, possess' gibi durum (stative) fiillerini 'is consisting / are belonging' biçiminde işaretleme.",
+        "'Today' her zaman Present Continuous demek değildir; 'geçmişe kıyasla günümüzde genel durum' anlatıyorsa Simple Present da doğru olabilir."
+      ],
+      "sources": [
+        "Drive PDF: 23- Tense Uyumu.pdf, 14- Present Perfect Tense konu anlatımı.pdf, Gramer Özet.pdf, YDS_YOKDIL_Gramer_Kitapcigi.pdf",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca), Akın Dil Eğitim, Berk Hoca"
+      ],
+      "order": 2
+    },
+    {
+      "id": "tenses_simple_past",
+      "title": "Simple Past Tense (Geçmiş Zaman)",
+      "subtitle": "Tarihi net, bitmiş ve günümüzle bağı kopmuş olaylar",
+      "category": "Tenses",
+      "summary": "Simple Past (V2) geçmişte belirli bir anda başlayıp bitmiş, bugüne uzanmayan olayları anlatır. YDS'de cümlede tek bir net geçmiş tarih, yüzyıl veya 'previously / formerly / once / ago' zarfı görmek Present Perfect şıklarını anında eleyip Simple Past'a gitmeyi sağlar.",
+      "key_patterns": [
+        {
+          "pattern": "Özne + V2  (Olumsuz: did not + V1)",
+          "meaning": "Belirli bir geçmiş zamanda tamamlanmış eylem"
+        },
+        {
+          "pattern": "in 1969 / during the 19th century / in ancient times / ago",
+          "meaning": "Net bitmiş geçmiş zaman ifadeleri → kesinlikle V2"
+        },
+        {
+          "pattern": "previously / formerly / historically / originally",
+          "meaning": "Geçmişe kapatan akademik zarflar → V2"
+        }
+      ],
+      "examples": [
+        {
+          "en": "In 1928, Alexander Fleming accidentally discovered penicillin while examining bacterial cultures.",
+          "tr": "1928'de Alexander Fleming bakteri kültürlerini incelerken tesadüfen penisilini keşfetti.",
+          "focus": "Net geçmiş yıl (In 1928) → Simple Past (discovered)"
+        },
+        {
+          "en": "Historically, caravan cities flourished along desert trade corridors until maritime shipping expanded.",
+          "tr": "Tarihsel olarak kervan şehirleri deniz ticareti genişleyene kadar çöl ticaret koridorları boyunca gelişti.",
+          "focus": "Historically + until + V2 → Simple Past (flourished)"
+        }
+      ],
+      "tactics": [
+        "Cümlede 'in 1995, last decade, two centuries ago, during World War II, in antiquity' gibi kapalı bir geçmiş zaman varsa Present Perfect (have/has V3) şıklarını saniyede ele — cevap Simple Past (V2) olur!",
+        "Bir kişi ölmüşse veya bir imparatorluk/uygarlık sona ermişse (The Romans, Ottoman architects, Newton...) geçmiş eylemleri için Present Perfect değil Simple Past kullanılır.",
+        "'Since + Simple Past (V2)' kalıbında 'since'in hemen sağındaki boşluk daima V2 ister."
+      ],
+      "common_traps": [
+        "'In the last decade' (= son on yılda, bugüne kadar → Present Perfect) ile 'last decade' (= geçen on yılda, bitti → Simple Past) arasındaki 'in the' farkına dikkat et!",
+        "Past Perfect (had V3) seçmek için tek bir geçmiş olay yetmez; geçmişte daha eski bir ikinci olay veya 'by + geçmiş tarih' yoksa sade Simple Past seçilir."
+      ],
+      "sources": [
+        "Drive PDF: 23- Tense Uyumu.pdf, 14- Present Perfect Tense konu anlatımı.pdf, Gramer Özet.pdf, YDS_YOKDIL_Gramer_Kitapcigi.pdf",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca), Akın Dil Eğitim, Berk Hoca"
+      ],
+      "order": 3
+    },
+    {
+      "id": "tenses_past_continuous",
+      "title": "Past Continuous Tense (Geçmişte Süreç)",
+      "subtitle": "Geçmişte sürerken başka bir kısa eylemle kesilen veya paralel giden eylemler",
+      "category": "Tenses",
+      "summary": "Past Continuous (was/were + V-ing) geçmişte belirli bir anda devam etmekte olan arka plan eylemini anlatır. YDS'de en çok 'while / as / just as' bağlaçlarıyla bir uzun eylem sürerken aniden gerçekleşen kısa eylemi (Simple Past) eşleştirirken test edilir.",
+      "key_patterns": [
+        {
+          "pattern": "was / were + V-ing",
+          "meaning": "Geçmişte belirli bir anda sürmekte olan süreç"
+        },
+        {
+          "pattern": "While / As + Past Continuous, Simple Past (V2)",
+          "meaning": "Uzun eylem sürerken kısa eylem onu kesti"
+        },
+        {
+          "pattern": "While + Past Continuous, Past Continuous",
+          "meaning": "Geçmişte aynı anda paralel süren iki eylem"
+        }
+      ],
+      "examples": [
+        {
+          "en": "While geologists were mapping the fault line, a series of minor tremors shook the valley.",
+          "tr": "Jeologlar fay hattını haritalandırırken bir dizi küçük sarsıntı vadiyi sarstı.",
+          "focus": "While + was/were V-ing (uzun süreç) + V2 (kesen kısa olay)"
+        },
+        {
+          "en": "At that time, rival pharmaceutical firms were competing aggressively to synthesize the compound.",
+          "tr": "O dönemde rakip ilaç firmaları bileşiği sentezlemek için yoğun biçimde rekabet ediyordu.",
+          "focus": "At that time + geçmişte süren süreç → were competing"
+        }
+      ],
+      "tactics": [
+        "'While' zaman bağlacı olarak kullanıldığında yan ve ana cümlesinde Perfect Tense (have/had V3) sevmez; Past bağlamda 'while + was/were V-ing' ikilisi en güçlü adaydır.",
+        "Cümlede 'when + V2' varsa ve diğer taraf o anda devam eden bir arka plan eylemini anlatıyorsa Past Continuous (was/were V-ing) doğru eşleşmedir."
+      ],
+      "common_traps": [
+        "YDS'de 'while' her zaman zaman bağlacı değildir; iki farklı özneyi karşılaştırıyorsa ('oysa') zıtlık bağlacıdır ve iki tarafta Simple Present/Past alabilir.",
+        "Anlık gerçekleşen fiiller (discover, explode, arrive) genellikle Past Continuous değil Simple Past (V2) alır."
+      ],
+      "sources": [
+        "Drive PDF: 23- Tense Uyumu.pdf, 14- Present Perfect Tense konu anlatımı.pdf, Gramer Özet.pdf, YDS_YOKDIL_Gramer_Kitapcigi.pdf",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca), Akın Dil Eğitim, Berk Hoca"
+      ],
+      "order": 4
+    },
+    {
+      "id": "tenses_present_perfect",
+      "title": "Present Perfect & Continuous (have/has V3)",
+      "subtitle": "Geçmişte başlayıp bugüne ulaşan etkiler ve süreçler",
+      "category": "Tenses",
+      "summary": "Present Perfect (have/has V3) geçmişte başlayıp etkisi hâlâ süren olayları, tam zamanı belirtilmemiş deneyimleri ve 'since / for / over the past ...' ile bugüne kadar uzanan süreçleri anlatır. Sürecin kesintisiz devamı vurgulanıyorsa Present Perfect Continuous (have/has been V-ing) kullanılır.",
+      "key_patterns": [
+        {
+          "pattern": "have / has + V3  |  have / has been + V-ing",
+          "meaning": "Geçmiş → bugün köprüsü (sonuç vs kesintisiz süreç)"
+        },
+        {
+          "pattern": "since + başlangıç / V2  ·  for + süre",
+          "meaning": "Present Perfect'in en temel iki zaman işareti"
+        },
+        {
+          "pattern": "over/in/during the last/past + süre, so far, recently, yet",
+          "meaning": "Bugüne kadar uzanan süreç → Present Perfect"
+        },
+        {
+          "pattern": "This is the first/second/only time + Present Perfect",
+          "meaning": "Sabit YDS sınav kalıbı"
+        }
       ],
       "examples": [
         {
@@ -22,66 +223,368 @@
           "focus": "Since + V2 (began) → ana cümle Present Perfect (has declined)"
         },
         {
-          "en": "By the time rescue teams reached the coastal town, the storm had already destroyed the harbor.",
-          "tr": "Kurtarma ekipleri kıyı kasabasına ulaştığında fırtına limanı çoktan tahrip etmişti.",
-          "focus": "By the time + V2 (reached) → ana cümle Past Perfect (had destroyed)"
+          "en": "Over the past two decades, coastal biologists have been tracking coral bleaching across tropical reefs.",
+          "tr": "Son yirmi yılda kıyı biyologları tropikal resiflerde mercan beyazlaşmasını takip etmektedir.",
+          "focus": "Over the past two decades + süren takip → have been tracking"
         },
         {
-          "en": "The origins of Mediterranean olive cultivation date back to the Bronze Age.",
-          "tr": "Akdeniz zeytin tarımının kökenleri Tunç Çağı'na dayanmaktadır.",
-          "focus": "date back to / originate from fiilleri geçmişten bahsetse bile Simple Present alır"
-        },
-        {
-          "en": "By 2035, automated sorting centers will have replaced most manual postal routes.",
-          "tr": "2035'e gelindiğinde otomatik ayrıştırma merkezleri manuel posta hatlarının çoğunun yerini almış olacak.",
-          "focus": "By + gelecek yıl → Future Perfect (will have V3)"
+          "en": "So far, clinical trials have yielded promising data regarding the new antiviral therapy.",
+          "tr": "Şimdiye kadar klinik deneyler yeni antiviral tedaviye ilişkin umut verici veriler ortaya koymuştur.",
+          "focus": "So far → Present Perfect (have yielded)"
         }
       ],
       "tactics": [
-        "Zaman bağlaçlarının (when, before, after, until, as soon as, by the time) hemen yanına ASLA 'will', 'would' veya 'be going to' gelmez — bu şıkları saniyede ele.",
-        "İki boşluklu soruda önce zaman uyumuna bak: Past bir bağlaç cümlesi yanında Present/Future şıkları genellikle doğrudan elenir (genel bilimsel gerçekler hariç).",
-        "'date back to', 'go back to', 'stem from', 'originate from' fiilleri tarihten söz etse de daima Geniş Zaman (Simple Present) ister.",
-        "Zaman bağlacı yanında Present Perfect varsa ana cümleye Future veya Present Modal (will / can / may) gelmesi doğrudur; uyumsuz sanıp eleme.",
-        "Süreç vurgulayan Continuous şıklara giderken fiilin durum fiili (know, belong, consist, believe) olmadığından emin ol."
+        "'Since + Simple Past (V2) → Present Perfect (have/has V3)' kuralı zaman uyumunun en meşhur İSTİSNASIDIR; bir taraf Past diye bu kalıbı sakın eleme!",
+        "'In/Over/During the last (past) 10 years, so far, up to now, until now, recently, lately' görür görmez Present Perfect / Present Perfect Continuous şıklarına odaklan.",
+        "Cümlede sayısal sonuç/miktar (three papers, 40%, twice) vurgulanıyorsa Continuous yerine yalın Present Perfect (have/has V3) seç."
       ],
       "common_traps": [
-        "Aynı zaman bağlacı cümlesinde iki tarafta birden Perfect Tense (After I have done ..., I have gone ...) kullanılmaz.",
-        "'While' zaman bağlacı olarak kullanıldığında yan ve temel cümlesine Perfect Tense almaz; 'when' ise hem kısa eylem hem Continuous alabilir."
+        "'Since' yalnızca zaman değil bazen 'because' (çünkü) anlamında sebep bağlacıdır; sebep anlamındaysa Present Perfect zorunlu değildir!",
+        "'Ago' ile Present Perfect ASLA yan yana gelmez (has arrived two years ago ❌ → arrived two years ago ✅)."
       ],
       "sources": [
-        "Drive PDF: 23- Tense Uyumu.pdf, Gramer Özet.pdf, YDS_YOKDIL_Gramer_Kitapcigi.pdf, Tense çıkmış sorular.pdf",
+        "Drive PDF: 23- Tense Uyumu.pdf, 14- Present Perfect Tense konu anlatımı.pdf, Gramer Özet.pdf, YDS_YOKDIL_Gramer_Kitapcigi.pdf",
         "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca), Akın Dil Eğitim, Berk Hoca"
-      ]
+      ],
+      "order": 5
     },
     {
-      "id": "modals",
-      "order": 2,
-      "title": "Modals — Kip Fiilleri ve Past Modals",
-      "subtitle": "Şimdi mi geçmiş mi? Çıkarım mı pişmanlık mı?",
-      "category": "Temel Yapılar",
-      "summary": "Modal fiiller cümleye yetenek, zorunluluk, olasılık, tavsiye veya güçlü çıkarım anlamı katar. YDS'de asıl puan getiren kısım 'Modal + have + V3' (Past Modals) yapılarıdır: bunların bir bölümü geçmişe dair güçlü tahmin/çıkarım yaparken (must have V3), bir bölümü 'yapmalıydı ama yapmadı' şeklinde eleştiri veya pişmanlık bildirir (should have V3).",
+      "id": "tenses_past_perfect",
+      "title": "Past Perfect & Continuous (had V3)",
+      "subtitle": "Geçmişin geçmişi: iki geçmiş olaydan önce gerçekleşen",
+      "category": "Tenses",
+      "summary": "Past Perfect (had V3) tek başına değil, geçmişte yaşanan İKİ olaydan daha önce gerçekleşeni göstermek için kullanılır. 'By + geçmiş tarih' veya 'by the time + V2' ifadeleri Past Perfect'in en kesin sinyalidir.",
       "key_patterns": [
-        {"pattern": "must have V3 / can't have V3", "meaning": "Geçmişe güçlü çıkarım: 'mış olmalı' / 'mış olamaz'"},
-        {"pattern": "should have V3 / ought to have V3", "meaning": "Geçmiş pişmanlık/eleştiri: 'yapmalıydı (ama yapmadı)'"},
-        {"pattern": "could have V3", "meaning": "Geçmişte gerçekleşmemiş olasılık: 'yapabilirdi (ama yapmadı)'"},
-        {"pattern": "needn't have V3 vs didn't need to V1", "meaning": "Gerek yoktu ama yaptı vs gerek yoktu ve yapmadı"},
-        {"pattern": "used to V1 vs be/get used to V-ing", "meaning": "Eski alışkanlık (V1) vs bir şeye alışık olmak (V-ing / isim)"}
+        {
+          "pattern": "had + V3  |  had been + V-ing",
+          "meaning": "Geçmişteki başka bir noktadan ÖNCE tamamlanmış veya sürmüş eylem"
+        },
+        {
+          "pattern": "By + geçmiş yıl (by 1950) / By the time + V2 → had V3",
+          "meaning": "Geçmişte belirli bir ana kadar çoktan bitmiş olma"
+        },
+        {
+          "pattern": "After + had V3, V2  |  Before + V2, had V3",
+          "meaning": "Önce olan eylem 'had V3', sonra olan 'V2'"
+        }
+      ],
+      "examples": [
+        {
+          "en": "By the time rescue teams reached the coastal town, the storm had already destroyed the harbor.",
+          "tr": "Kurtarma ekipleri kıyı kasabasına ulaştığında fırtına limanı çoktan tahrip etmişti.",
+          "focus": "By the time + V2 (reached) → had already destroyed"
+        },
+        {
+          "en": "By the end of the eighteenth century, industrial looms had largely replaced hand weaving in Britain.",
+          "tr": "On sekizinci yüzyılın sonuna gelindiğinde endüstriyel tezgâhlar Britanya'da el dokumacılığının yerini büyük ölçüde almıştı.",
+          "focus": "By + geçmiş dönem → had replaced"
+        },
+        {
+          "en": "Before the treaty collapsed, diplomats had been negotiating border tariffs for nearly three years.",
+          "tr": "Antlaşma çökmeden önce diplomatlar yaklaşık üç yıldır sınır tarifelerini müzakere etmekteydi.",
+          "focus": "Before + V2 + for + süre → Past Perfect Continuous (had been negotiating)"
+        }
+      ],
+      "tactics": [
+        "'By + geçmiş tarih' (by 1990, by the end of the war) veya 'By the time + V2' gördüğünde cevabın neredeyse kesinlikle 'had V3' (veya süreç varsa 'had been V-ing') olur!",
+        "Past Perfect seçebilmek için cümlede mutlaka başka bir Past referans noktası bulunmalıdır — Present cümlede durduk yere 'had V3' seçilmez.",
+        "'Before / After' zaten sırayı belli ettiği için iki taraf da V2 olabilir; ancak şıklarda 'had V3' ile doğru öncelik sırası kurulmuşsa öncelikle onu kontrol et."
+      ],
+      "common_traps": [
+        "Sırayı ters çevirme tuzağı: 'Before + had V3' ❌ olmaz! Önce olan eylem 'Before'un yanında değil, ana cümlededir (had V3 + before + V2).",
+        "Aynı zaman cümlesinde iki tarafta birden 'had V3' (After he had left, she had cried ❌) kullanılmaz."
+      ],
+      "sources": [
+        "Drive PDF: 23- Tense Uyumu.pdf, 14- Present Perfect Tense konu anlatımı.pdf, Gramer Özet.pdf, YDS_YOKDIL_Gramer_Kitapcigi.pdf",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca), Akın Dil Eğitim, Berk Hoca"
+      ],
+      "order": 6
+    },
+    {
+      "id": "tenses_future",
+      "title": "Future Tenses (will, going to, Future Perfect)",
+      "subtitle": "Gelecek tahminleri ve belirli bir gelecek ana kadar tamamlanacak eylemler",
+      "category": "Tenses",
+      "summary": "YDS'de gelecek zaman soruları çoğunlukla 'by + gelecek tarih / by the time + V1' kalıbıyla kurulan Future Perfect (will have V3) ve bilimsel öngörülerde kullanılan Simple Future (will V1) üzerinden gelir. Future zamanlar zaman uyumunda Present grubuna sayılır.",
+      "key_patterns": [
+        {
+          "pattern": "will + V1  /  be going to + V1",
+          "meaning": "Gelecek tahmini, akademik öngörü ve planlı niyet"
+        },
+        {
+          "pattern": "by + gelecek yıl (by 2040) / by the time + V1 → will have V3",
+          "meaning": "Gelecekteki bir ana gelindiğinde tamamlanmış olacak (Future Perfect)"
+        },
+        {
+          "pattern": "by + gelecek yıl + for + süre → will have been V-ing",
+          "meaning": "Gelecekte belirli bir ana kadar sürmüş olacak (Future Perfect Continuous)"
+        },
+        {
+          "pattern": "at this time tomorrow / in the coming years → will be V-ing",
+          "meaning": "Gelecekte belirli bir anda sürmekte olacak (Future Continuous)"
+        }
+      ],
+      "examples": [
+        {
+          "en": "By 2035, automated sorting centers will have replaced most manual postal routes.",
+          "tr": "2035'e gelindiğinde otomatik ayrıştırma merkezleri manuel posta hatlarının çoğunun yerini almış olacak.",
+          "focus": "By + gelecek yıl → Future Perfect (will have replaced)"
+        },
+        {
+          "en": "Once the orbital telescope enters service, astronomers will observe fainter exoplanets in unprecedented detail.",
+          "tr": "Yörünge teleskobu hizmete girer girmez gökbilimciler daha sönük ötegezegenleri benzersiz ayrıntıyla gözlemleyecek.",
+          "focus": "Once + V1 (Present) → ana cümle Future (will observe)"
+        }
+      ],
+      "tactics": [
+        "Altın Kural: Zaman bağlaçlarının (when, before, after, until, as soon as, once, by the time) hemen YANINA asla 'will / would / be going to' gelmez — bu şıkları saniyede ele!",
+        "'By + gelecek tarih' (by 2050, by the end of this century) görürsen doğrudan Future Perfect (will have V3) ara.",
+        "Zaman bağlacı içinde Present Perfect (has/have V3) varsa ana cümlede 'will / can / may' gelmesi %100 doğrudur."
+      ],
+      "common_traps": [
+        "'When' bir Noun Clause (I don't know when the funding will arrive) kuruyorsa yanına 'will' alabilir; kural yalnızca ZAMAN BAĞLACI içindir!",
+        "'In 2040' (basit gelecek → will V1) ile 'By 2040' (o tarihe kadar bitmiş → will have V3) arasındaki 'in / by' farkını kaçırma."
+      ],
+      "sources": [
+        "Drive PDF: 23- Tense Uyumu.pdf, 14- Present Perfect Tense konu anlatımı.pdf, Gramer Özet.pdf, YDS_YOKDIL_Gramer_Kitapcigi.pdf",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca), Akın Dil Eğitim, Berk Hoca"
+      ],
+      "order": 7
+    },
+    {
+      "id": "tenses_agreement",
+      "title": "Tense Agreement (Zaman Uyumu Stratejisi)",
+      "subtitle": "İki boşluklu YDS sorularında 5 saniyede şık eleme kuralı",
+      "category": "Tenses",
+      "summary": "İki boşluklu YDS tense sorularında cümleyi baştan sona çevirmek yerine önce ZAMAN PARALELLİĞİNE bakılır: Present ve Future zamanlar kendi aralarında (Present ailesi), Past zamanlar ise kendi aralarında (Past ailesi) eşleşir.",
+      "key_patterns": [
+        {
+          "pattern": "Present Ailesi: V1 / am-is-are V-ing / have-has V3 / will V1",
+          "meaning": "Kendi içinde uyum sağlar (Present ↔ Present/Future)"
+        },
+        {
+          "pattern": "Past Ailesi: V2 / was-were V-ing / had V3 / would V1",
+          "meaning": "Kendi içinde uyum sağlar (Past ↔ Past)"
+        },
+        {
+          "pattern": "İstisna 1: Present Perfect + since + Simple Past",
+          "meaning": "Geçmişte başlayıp bugüne uzanan köprü"
+        },
+        {
+          "pattern": "İstisna 2: Past ana fiil + Genel bilimsel gerçek (Simple Present)",
+          "meaning": "Keşfedilen bilimsel gerçek hâlâ doğruysa V1 kalabilir"
+        }
+      ],
+      "examples": [
+        {
+          "en": "Early astronomers proved that planetary orbits follow elliptical rather than circular paths.",
+          "tr": "İlk dönem gökbilimcileri gezegen yörüngelerinin dairesel değil eliptik yollar izlediğini kanıtladı.",
+          "focus": "Geçmiş keşif (proved) + hâlâ geçerli bilimsel gerçek (follow)"
+        },
+        {
+          "en": "Before researchers introduced genomic sequencing, epidemiologists relied primarily on field surveys.",
+          "tr": "Araştırmacılar genom dizilemesini kullanmaya başlamadan önce epidemiyologlar öncelikle saha taramalarına güveniyordu.",
+          "focus": "Past + Past paralelliği (introduced ↔ relied)"
+        }
+      ],
+      "tactics": [
+        "İki boşluklu soruda şıklara dikey bak: 'Present + Past' veya 'Past + Future' karıştıran şıkları (since veya bilimsel gerçek ipucu yoksa) anında ele — genellikle 3 şık tek bakışta gider!",
+        "'Would + V1' zaman uyumunda 'will'in PAST karşılığıdır; geçmişteki bir beklenti/aktarım cümlesinde (predicted that ... would V1) kullanılır.",
+        "Cümlede hem 'previously/ago' hem 'now/today/currently' varsa bilinçli zaman kayması vardır (Past → Present); bu zıt zaman zarflarını yakala!"
+      ],
+      "common_traps": [
+        "Zıtlık bağlaçları (whereas, while, although) iki farklı dönemi kıyaslayabilir (In 1980 ... V2, whereas today ... V1); burada zaman kayması kasıtlıdır.",
+        "Tek boşluklu zaman bağlacında 'Perfect + Perfect' kombinasyonunu (When he has finished, he has left ❌) ele."
+      ],
+      "sources": [
+        "Drive PDF: 23- Tense Uyumu.pdf, 14- Present Perfect Tense konu anlatımı.pdf, Gramer Özet.pdf, YDS_YOKDIL_Gramer_Kitapcigi.pdf",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca), Akın Dil Eğitim, Berk Hoca"
+      ],
+      "order": 8
+    },
+    {
+      "id": "modals_ability_permission",
+      "title": "Modals: Ability, Possibility & Permission",
+      "subtitle": "can, could, be able to, may, might — yetenek ve olasılık",
+      "category": "Modals",
+      "summary": "Yetenek, izin ve olasılık bildiren modallar cümlenin şimdiki mi yoksa geçmiş mi olduğuna göre ayrılır. YDS'de özellikle genel geçmiş yetenek ('could') ile tek bir zor durumda başarma ('was/were able to') ve olasılık dereceleri ('may / might / could') sorgulanır.",
+      "key_patterns": [
+        {
+          "pattern": "can / be able to + V1",
+          "meaning": "Şimdiki veya genel yetenek ve olasılık"
+        },
+        {
+          "pattern": "could + V1  vs  was/were able to + V1",
+          "meaning": "Geçmiş genel yetenek vs tek seferde zor işi başarma"
+        },
+        {
+          "pattern": "may / might / could + V1",
+          "meaning": "Şimdi veya geleceğe dair belirsiz olasılık ('-ebilir')"
+        },
+        {
+          "pattern": "may / might / could + be + V-ing",
+          "meaning": "Şu anda sürmekte olma olasılığı"
+        }
+      ],
+      "examples": [
+        {
+          "en": "Despite severe signal interference, engineers were able to restore telemetry from the lunar lander.",
+          "tr": "Şiddetli sinyal parazitine rağmen mühendisler ay iniş aracından telemetriyi yeniden kurmayı başardı.",
+          "focus": "Geçmişte tek seferlik zor başarı → were able to (could değil)"
+        },
+        {
+          "en": "Microplastic fibers from synthetic textiles may persist in deep marine sediments for centuries.",
+          "tr": "Sentetik tekstillerden kaynaklanan mikroplastik lifler derin deniz tortullarında yüzyıllarca kalabilir.",
+          "focus": "Akademik olasılık bildirimi → may persist"
+        }
+      ],
+      "tactics": [
+        "Geçmişte zor bir engeli aşarak tek seferde 'başardı' anlamı varsa (managed to / succeeded in eşdeğeri) olumlu cümlede 'could' yerine 'was/were able to' seç!",
+        "Akademik YDS metinlerinde kesin olmayan bilimsel olasılıklar için 'may / might / could' çok yüksek sıklıkla doğru cevap olur.",
+        "Cümlede iki modal arka arkaya gelemez (will can ❌); başka bir modal veya 'will'den sonra mutlaka 'be able to' kullanılır (will be able to ✅)."
+      ],
+      "common_traps": [
+        "'Could' her zaman geçmiş zaman değildir! Şimdiki/gelecek olasılık ('The drought could worsen next year') için de yaygın kullanılır.",
+        "Olumsuz geçmiş yetenekte 'couldn't' ve 'wasn't able to' her ikisi de tekil olayda kullanılabilir; ayrım yalnızca OLUMLU geçmiş başarıdadır."
+      ],
+      "sources": [
+        "Drive PDF: YDS_YOKDIL_Gramer_Kitapcigi.pdf, Raymond Murphy English Grammar in Use",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca — Modal & Aktif-Pasif Kampı), Akın Dil Eğitim, Berk Hoca"
+      ],
+      "order": 9
+    },
+    {
+      "id": "modals_obligation",
+      "title": "Modals: Obligation, Prohibition & Advice",
+      "subtitle": "must, have to, should, ought to, had better, mustn't vs don't have to",
+      "category": "Modals",
+      "summary": "Zorunluluk, yasaklama ve tavsiye modallarında YDS'nin en sık ölçtüğü nokta 'yasaklama' (mustn't) ile 'gereksizlik' (don't have to / needn't) arasındaki keskin anlam farkı ve geçmiş zorunluluğun yalnızca 'had to' ile kurulmasıdır.",
+      "key_patterns": [
+        {
+          "pattern": "must / have to / need to + V1",
+          "meaning": "Şimdiki/genel zorunluluk ('-meli / zorunda')"
+        },
+        {
+          "pattern": "had to + V1",
+          "meaning": "GEÇMİŞTE zorunluluk (tek doğru kalıp!)"
+        },
+        {
+          "pattern": "mustn't + V1  vs  don't have to / needn't + V1",
+          "meaning": "Yasak ('yapmamalısın') vs gereksizlik ('yapmana gerek yok')"
+        },
+        {
+          "pattern": "should / ought to / had better + V1",
+          "meaning": "Tavsiye, beklenti ve güçlü uyarı"
+        }
+      ],
+      "examples": [
+        {
+          "en": "Before automated sensors existed, technicians had to inspect high-voltage cables manually every week.",
+          "tr": "Otomatik sensörler ortaya çıkmadan önce teknisyenler yüksek gerilim kablolarını her hafta elle kontrol etmek zorundaydı.",
+          "focus": "Geçmiş zorunluluk → had to (must have V3 değil!)"
+        },
+        {
+          "en": "Patients enrolled in the trial need not discontinue their routine blood-pressure medication.",
+          "tr": "Deneye katılan hastaların rutin tansiyon ilaçlarını bırakmalarına gerek yoktur.",
+          "focus": "Zorunluluk yokluğu → need not + yalın V1"
+        }
+      ],
+      "tactics": [
+        "Altın Kural: Geçmişte zorunluluk anlatmak için ASLA 'must have V3' kullanılmaz — geçmiş zorunluluk yalnızca 'had to V1' ile ifade edilir!",
+        "'Mustn't' (= yasak) ile 'don't have to / needn't' (= zorunlu değil) cümle anlamını tamamen değiştirir; bağlamda yasak mı serbestlik mi olduğuna bak.",
+        "'Needn't' modal gibi davranıp doğrudan V1 alır (needn't wait), 'don't need' ise arkasından 'to V1' ister (don't need to wait)."
+      ],
+      "common_traps": [
+        "'Had better' yapısındaki 'had' geçmiş zaman DEĞİLDİR! Şimdiye/geleceğe dair güçlü uyarı bildirir ve arkasına yalın V1 alır (had better consult).",
+        "'Be supposed to + V1' bir görev/beklenti bildirir; geçmişte 'was/were supposed to' ise 'yapması bekleniyordu ama yapmadı' anlamı taşır."
+      ],
+      "sources": [
+        "Drive PDF: YDS_YOKDIL_Gramer_Kitapcigi.pdf, Raymond Murphy English Grammar in Use",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca — Modal & Aktif-Pasif Kampı), Akın Dil Eğitim, Berk Hoca"
+      ],
+      "order": 10
+    },
+    {
+      "id": "modals_past_deduction",
+      "title": "Past Modals: Geçmişe Çıkarım (must/can't have V3)",
+      "subtitle": "Kanıta dayalı geçmiş tahminleri: '-mış olmalı' / '-mış olamaz'",
+      "category": "Modals",
+      "summary": "Bir Modal + have + V3 yapısının en çok puan getiren birinci grubu geçmişe dair mantıksal çıkarımdır (deduction). Tarihsel, arkeolojik veya bilimsel bir kanıta dayanarak geçmişte ne olduğunu tahmin ederken kullanılır.",
+      "key_patterns": [
+        {
+          "pattern": "must have + V3",
+          "meaning": "Geçmişe güçlü olumlu çıkarım ('-mış olmalı')"
+        },
+        {
+          "pattern": "can't have + V3 / couldn't have + V3",
+          "meaning": "Geçmişe güçlü olumsuz çıkarım ('-mış olamaz')"
+        },
+        {
+          "pattern": "may / might / could have + V3",
+          "meaning": "Geçmişe dair zayıf/açık olasılık ('-mış olabilir')"
+        }
       ],
       "examples": [
         {
           "en": "The ancient builders must have used complex pulley systems to lift the massive limestone blocks.",
           "tr": "Antik inşaatçılar devasa kireçtaşı blokları kaldırmak için karmaşık makara sistemleri kullanmış olmalı.",
-          "focus": "must have V3 → geçmişteki kanıta dayalı güçlü çıkarım"
+          "focus": "Tarihi kanıttan güçlü çıkarım → must have used"
         },
+        {
+          "en": "Such widespread marine fossils cannot have formed without prolonged oceanic submersion of the plateau.",
+          "tr": "Bu denli yaygın deniz fosilleri platonun uzun süre okyanus altında kalması olmaksızın oluşmuş olamaz.",
+          "focus": "Geçmişe güçlü olumsuz çıkarım → cannot have formed"
+        }
+      ],
+      "tactics": [
+        "Cümlede 'ancient, prehistoric, fossils, archaeologists, evidence suggests' gibi geçmişe dair kanıt ifadeleri varsa yalın Present modalları (must V1, may V1) ele; 'must/may/might/can't have V3' grubuna yönel!",
+        "'Must have V3' ün olumsuz karşılığı 'mustn't have V3' DEĞİLDİR! Olumsuz güçlü çıkarım daima 'can't have V3' veya 'couldn't have V3' ile yapılır.",
+        "Boşluktan sonra nesne yoksa pasif biçimi olan 'must have been V3 / might have been V3' şıkkını kontrol et."
+      ],
+      "common_traps": [
+        "'Must have V3'ü zorunluluk sanıp 'had to' yerine işaretleme; biri mantıksal tahmin, diğeri zorunluluktur.",
+        "Geçmişte kesin bilinen tarihi olgular için çıkarım modalı değil, doğrudan Simple Past (V2) kullanılır."
+      ],
+      "sources": [
+        "Drive PDF: YDS_YOKDIL_Gramer_Kitapcigi.pdf, Raymond Murphy English Grammar in Use",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca — Modal & Aktif-Pasif Kampı), Akın Dil Eğitim, Berk Hoca"
+      ],
+      "order": 11
+    },
+    {
+      "id": "modals_past_regret_habits",
+      "title": "Past Modals: Pişmanlık ve Alışkanlıklar",
+      "subtitle": "should/could/needn't have V3 ve used to / be used to farkı",
+      "category": "Modals",
+      "summary": "Geçmişte yapılmamış görevleri eleştirirken (should have V3), gerçekleşmemiş fırsatları anlatırken (could have V3) veya gereksiz yere yapılmış eylemleri vurgularken (needn't have V3) kullanılır. Ayrıca YDS'nin klasik tuzağı olan 'used to' ailesi bu kartta netleşir.",
+      "key_patterns": [
+        {
+          "pattern": "should have V3 / ought to have V3",
+          "meaning": "Yapmalıydı ama YAPMADI (eleştiri/pişmanlık)"
+        },
+        {
+          "pattern": "could have V3",
+          "meaning": "Yapabilirdi ama YAPMADI (gerçekleşmemiş olasılık)"
+        },
+        {
+          "pattern": "needn't have V3  vs  didn't need to V1",
+          "meaning": "Gerek yoktu ama YAPTI vs gerek yoktu ve yapmadı"
+        },
+        {
+          "pattern": "used to + V1  vs  be/get used to + V-ing / İsim",
+          "meaning": "Eski alışkanlık vs bir şeye alışık olmak / alışmak"
+        }
+      ],
+      "examples": [
         {
           "en": "Regulators should have inspected the reservoir walls long before the heavy autumn rains began.",
           "tr": "Denetçiler yoğun sonbahar yağmurları başlamadan çok önce baraj duvarlarını incelemeliydi (ama incelemediler).",
-          "focus": "should have V3 → geçmişe yönelik eleştiri / yapılmamış görev"
+          "focus": "Geçmiş eleştiri / yapılmamış görev → should have inspected"
         },
         {
           "en": "Early vaccination campaigns could have prevented thousands of avoidable hospitalizations.",
           "tr": "Erken aşılama kampanyaları binlerce önlenebilir hastane yatışını engelleyebilirdi.",
-          "focus": "could have V3 → geçmişte mümkün olup gerçekleşmemiş sonuç"
+          "focus": "Geçmişte mümkün olup gerçekleşmemiş sonuç → could have prevented"
         },
         {
           "en": "Researchers working in polar stations quickly get used to enduring months of continuous darkness.",
@@ -90,84 +593,192 @@
         }
       ],
       "tactics": [
-        "Cümle geçmişteki tarihi bir olaydan veya bitmiş bir süreçten bahsediyorsa şıklardaki yalın Present modalları (can, may, must V1) ele; 'could / might / had to / modal + have V3' grubuna yönel.",
-        "'Must have V3' zorunluluk DEĞİLDİR! Geçmişte zorunluluk anlatmak için yalnızca 'had to V1' kullanılır — ÖSYM bunu sıkça çeldirici yapar.",
-        "Cümlede 'fortunately, luckily, yet, instead, however' gibi ipuçları varsa gerçekleşmemiş geçmiş eylem (should have V3 / could have V3 / needn't have V3) ihtimali çok yüksektir.",
-        "'Be used to' ve 'get used to' kalıplarından sonra 'to' edattır; arkasına mutlaka isim veya V-ing gelir (yalın V1 gelmez)."
+        "Cümlede 'fortunately, luckily, yet, instead, however, unfortunately' gibi ipuçları varsa gerçekleşmemiş geçmiş eylem (should have V3 / could have V3 / needn't have V3) ihtimali çok yüksektir!",
+        "'Be used to' ve 'get used to' kalıplarındaki 'to' edattır; arkasına mutlaka V-ing veya isim gelir (yalın V1 gelmez!). 'Used to' (geçmiş alışkanlık) ise yalın V1 alır.",
+        "'Would + V1' geçmiş alışkanlıklarda yalnızca eylem fiilleriyle kullanılır; durum fiilleriyle (live, have, be) sadece 'used to' kullanılır."
       ],
       "common_traps": [
-        "'Mustn't' yasaklama bildirir ('yapmamalısın'); 'don't have to / needn't' ise zorunluluk olmadığını ('yapmana gerek yok') anlatır — anlamları tamamen farklıdır.",
-        "'Would rather + V1' yalın fiil alır, ancak özne değişirse (I would rather you studied...) arkasına Past (V2) gelir."
+        "'Be used to + V1' ifadesi 'bir şey için kullanılmak' (pasif use: Lasers are used to cut metal) anlamındaysa V1 alır; 'alışık olmak' anlamındaysa V-ing alır! Özne canlı mı cansız mı bak.",
+        "'Would rather + V1' aynı öznede yalın fiil alır, ancak özne değişirse (I would rather you studied...) arkasına Past (V2) alır."
       ],
       "sources": [
         "Drive PDF: YDS_YOKDIL_Gramer_Kitapcigi.pdf, Raymond Murphy English Grammar in Use",
         "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca — Modal & Aktif-Pasif Kampı), Akın Dil Eğitim, Berk Hoca"
-      ]
+      ],
+      "order": 12
     },
     {
-      "id": "passive",
-      "order": 3,
-      "title": "Passive Voice & Causatives — Edilgen ve Ettirgen",
-      "subtitle": "Boşluktan sonra nesne yoksa Pasif kapısı açılır",
-      "category": "Temel Yapılar",
-      "summary": "Edilgen çatı (be + V3) işi yapanı değil, işten etkileneni öne çıkarır; akademik YDS metinlerinde bilimsel süreçler anlatılırken çok sık kullanılır. Ettirgen yapılar (have/get something done, make someone do) ise bir işi başkasına yaptırmayı ifade eder.",
+      "id": "passive_basics",
+      "title": "Passive Voice Temelleri (be + V3)",
+      "subtitle": "Altın Nesne Testi: boşluktan sonra nesne yoksa Pasif kapısı açılır",
+      "category": "Passive & Causatives",
+      "summary": "Edilgen çatı (be + V3) işi yapanı değil, işten etkileneni öne çıkarır; akademik YDS metinlerinde deneyler, süreçler ve politikalar anlatılırken son derece yaygındır. Zaman veya modal yalnızca 'be' fiili üzerinde değişir, ana fiil daima V3 kalır.",
       "key_patterns": [
-        {"pattern": "be (am/is/are/was/were/has been/will be) + V3", "meaning": "Temel edilgen formül — zaman yalnızca 'be' üzerinde değişir"},
-        {"pattern": "modal + be + V3  /  modal + have been + V3", "meaning": "Modal ile edilgen (present ve past)"},
-        {"pattern": "have / get + nesne + V3", "meaning": "Bir şeyi (birine) yaptırmak (pasif ettirgen)"},
-        {"pattern": "have + kişi + V1  /  get + kişi + to V1", "meaning": "Birine bir iş yaptırmak / ikna etmek (aktif ettirgen)"},
-        {"pattern": "make + kişi + V1  →  be made + to V1", "meaning": "Aktif 'make' to almaz; pasif olunca mutlaka 'to' alır!"}
+        {
+          "pattern": "am/is/are/was/were/has been/will be + V3",
+          "meaning": "Tüm zamanlarda temel edilgen formül"
+        },
+        {
+          "pattern": "modal + be + V3  /  modal + have been + V3",
+          "meaning": "Present ve Past modal edilgen kalıbı"
+        },
+        {
+          "pattern": "by + yapan (agent)  |  with + araç/malzeme",
+          "meaning": "Edilgen cümlede etken ve araç edatları"
+        }
       ],
       "examples": [
         {
           "en": "Nearly forty percent of global food output is wasted before it ever reaches retail shelves.",
           "tr": "Küresel gıda üretiminin neredeyse yüzde kırkı perakende raflarına ulaşmadan önce israf edilmektedir.",
-          "focus": "Boşluktan sonra nesne yok ('before...' geliyor) → Pasif (is wasted)"
+          "focus": "Boşluktan sonra nesne yok ('before...' geliyor) → is wasted"
         },
         {
           "en": "The archaeological site has been excavated continuously by an international team since 2018.",
           "tr": "Arkeolojik alan 2018'den beri uluslararası bir ekip tarafından kesintisiz olarak kazılmaktadır.",
-          "focus": "by + agent ve since 2018 → Present Perfect Passive (has been excavated)"
+          "focus": "by + agent ve since 2018 → has been excavated"
+        }
+      ],
+      "tactics": [
+        "Altın Nesne Testi: Boşluktan hemen sonra doğrudan bir isim/nesne varsa yapı büyük ihtimalle AKTİF; nesne yok ve hemen edat (in, on, by, to, with, for), bağlaç veya noktalama geliyorsa yapı PASİF olur!",
+        "Özne cansızsa ve fiil insan iradesi gerektiriyorsa (The policy ___ implement, The samples ___ analyze) aktif şıkları saniyede ele.",
+        "Geçişsiz (nesne almayan) fiiller (happen, occur, die, disappear, emerge, exist, consist, last, remain) ASLA pasif olmaz — 'was occurred / is consisted' şıklarını anında ele!"
+      ],
+      "common_traps": [
+        "'Give, offer, send, show, award, grant' gibi çift nesne alan fiiller pasif olduktan sonra bile yanlarında ikinci nesneyi tutabilirler (She was awarded a grant).",
+        "'Be composed of, be located in, be associated with' Türkçeye etken çevrilse de İngilizcede edilgendir."
+      ],
+      "sources": [
+        "Drive PDF: YDS_YOKDIL_Gramer_Kitapcigi.pdf, Building Skills for Proficiency",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca — Tense & Passive), Berk Hoca"
+      ],
+      "order": 13
+    },
+    {
+      "id": "passive_reporting",
+      "title": "Impersonal & Reporting Passive",
+      "subtitle": "It is believed that ... / ... is believed to V1 & to have V3",
+      "category": "Passive & Causatives",
+      "summary": "Bilimsel metinlerde 'inanılmaktadır, tahmin edilmektedir, bilinmektedir' gibi genel aktarım yapıları iki şekilde kurulur: 'It is said that + tam cümle' veya özneyi başa alarak 'Özne + is said + to V1 / to have V3'. YDS'de özellikle iki eylem arasındaki zaman farkı ('to V1' vs 'to have V3') ölçülür.",
+      "key_patterns": [
+        {
+          "pattern": "It is said / believed / thought / estimated + that + S + V",
+          "meaning": "Kişisiz (Impersonal) aktarım edilgeni"
         },
+        {
+          "pattern": "Özne + is believed / known + to V1 (pasif: to be V3)",
+          "meaning": "Ana fiille AYNI zamanda veya genel geçer olay"
+        },
+        {
+          "pattern": "Özne + is believed / known + to have V3 (pasif: to have been V3)",
+          "meaning": "Ana fiilden DAHA ÖNCE (geçmişte) gerçekleşmiş olay"
+        }
+      ],
+      "examples": [
+        {
+          "en": "Ancient coastal settlements are believed to have traded obsidian across the eastern Mediterranean.",
+          "tr": "Antik kıyı yerleşimlerinin Doğu Akdeniz boyunca obsidyen ticareti yaptığına inanılmaktadır.",
+          "focus": "Şu an inanılıyor (are believed), ticaret geçmişte oldu → to have traded"
+        },
+        {
+          "en": "The newly identified enzyme is thought to accelerate cellular repair under extreme cold.",
+          "tr": "Yeni tanımlanan enzimin aşırı soğukta hücresel onarımı hızlandırdığı düşünülmektedir.",
+          "focus": "Genel geçer şimdiki işlev → is thought to accelerate (to V1)"
+        }
+      ],
+      "tactics": [
+        "Zaman Farkı Taktiği: Ana fiil Present (is known, is believed, is estimated) ama cümlede geçmiş tarih/dönem (centuries ago, in antiquity, in 1900) varsa 'to V1' şıklarını ele; 'to have V3' (pasifse 'to have been V3') seç!",
+        "Aktarım fiilleri (believe, think, claim, report, estimate, allege, expect) pasif hâle geçince arkasından 'V-ing' değil, daima 'to-infinitive' alır."
+      ],
+      "common_traps": [
+        "'It is believed that...' yapısında 'that'ten sonra çekimli fiil (V1/V2) gelir; özne başa alındığında (The site is believed...) 'that' kullanılmaz, 'to' kullanılır.",
+        "Boşluktan sonra nesne yoksa pasif infinitive biçimini unutma: 'to have been built' (inşa edilmiş olduğu)."
+      ],
+      "sources": [
+        "Drive PDF: YDS_YOKDIL_Gramer_Kitapcigi.pdf, Building Skills for Proficiency",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca — Tense & Passive), Berk Hoca"
+      ],
+      "order": 14
+    },
+    {
+      "id": "passive_causatives",
+      "title": "Causatives — Ettirgen Yapılar",
+      "subtitle": "have/get something done, have someone do, get someone to do, make/let",
+      "category": "Passive & Causatives",
+      "summary": "Ettirgen yapılar bir işi kendimiz yapmayıp başkasına yaptırmayı veya birini bir işi yapmaya yönlendirmeyi anlatır. YDS'de çözüm son derece mekaniktir: ettirgen fiilden sonra CANLI (kişi) mı yoksa CANSIZ (nesne) mı geldiğine bakılır.",
+      "key_patterns": [
+        {
+          "pattern": "have / get + NESNE + V3",
+          "meaning": "Bir şeyi (birine) yaptırmak — pasif ettirgen"
+        },
+        {
+          "pattern": "have + KİŞİ + V1  (yalın fiil)",
+          "meaning": "Birine bir iş yaptırmak (to almaz!)"
+        },
+        {
+          "pattern": "get + KİŞİ + to V1",
+          "meaning": "Birini bir iş yapmaya ikna etmek ('to' alır!)"
+        },
+        {
+          "pattern": "make + KİŞİ + V1  →  be made + to V1",
+          "meaning": "Aktif 'make' yalın V1 alır; pasif 'be made' mutlaka 'to V1' alır!"
+        }
+      ],
+      "examples": [
         {
           "en": "The hospital had its diagnostic scanners calibrated by certified technicians before reopening.",
           "tr": "Hastane yeniden açılmadan önce tanı tarayıcılarını yetkili teknisyenlere kalibre ettirdi.",
-          "focus": "have + nesne (scanners) + V3 (calibrated) → ettirgen yapı"
+          "focus": "have + cansız nesne (scanners) + V3 (calibrated)"
         },
         {
           "en": "Factory workers were made to wear protective respirators throughout the chemical inspection.",
           "tr": "Fabrika işçilerine kimyasal denetim boyunca koruyucu maske takmaları zorunlu kılındı.",
           "focus": "Pasif 'make' → were made + to V1"
+        },
+        {
+          "en": "The director got an external audit firm to review the municipal energy contracts.",
+          "tr": "Müdür belediyenin enerji sözleşmelerini incelemesi için dış bir denetim firmasını görevlendirdi.",
+          "focus": "get + canlı/kurum (firm) + to V1"
         }
       ],
       "tactics": [
-        "Altın Nesne Testi: Boşluktan hemen sonra doğrudan bir isim/nesne (noun phrase) varsa yapı çok büyük ihtimalle AKTİF; nesne yok ve hemen edat (in, on, by, to, with, for) ya da bağlaç/noktalama geliyorsa yapı PASİF olur.",
-        "Özne cansızsa ve fiil insan iradesi gerektiriyorsa (The policy ___ implement, The samples ___ analyze) aktif şıkları anında ele.",
-        "Geçişsiz (nesne almayan) fiiller (happen, occur, die, disappear, emerge, exist, consist, last) ASLA pasif olmaz — 'was occurred / is consisted' gibi şıkları görür görmez ele.",
-        "Ettirgen (Causative) sorusunda boşluğun hemen önündeki kelime CANLI (kişi) ise aktif (V1 / to V1), CANSIZ (nesne) ise mutlaka V3 seç."
+        "Canlı/Cansız Kilidi: Boşluğun hemen önündeki kelime CANSIZ bir nesne ise (its scanners ___, the report ___) have de olsa get de olsa cevap %100 V3 olur!",
+        "Önündeki kelime CANLI (kişi/ekip) ise fiile bak: 'have / make / let' → yalın V1; 'get / force / cause / allow' → to V1!",
+        "'Make' pasif olduğunda ('was/were made') arkasından mutlaka 'to V1' gelir — yalın V1 şıkkını anında ele!"
       ],
       "common_traps": [
-        "'Give, offer, send, show, award' gibi çift nesne alan fiiller pasif olduktan sonra bile yanlarında ikinci nesneyi tutabilirler (She was awarded a grant).",
-        "'be composed of', 'be located in', 'be associated with' gibi kalıplar Türkçeye etken çevrilse de İngilizcede edilgen kullanılır."
+        "'Let' pasif yapılmaz; pasif anlamda yerine 'be allowed to V1' kullanılır.",
+        "'Help' hem yalın V1 hem de 'to V1' alabilir; YDS'de ikisi birlikte çeldirici verilmez."
       ],
       "sources": [
         "Drive PDF: YDS_YOKDIL_Gramer_Kitapcigi.pdf, Building Skills for Proficiency",
         "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca — Tense & Passive), Berk Hoca"
-      ]
+      ],
+      "order": 15
     },
     {
-      "id": "conjunctions",
-      "order": 4,
-      "title": "Conjunctions & Transitions — Bağlaçlar",
-      "subtitle": "Önce yapı (cümle mi isim mi?), sonra yön (+ / - analizi)",
-      "category": "Bağlantı & İleri Yapılar",
-      "summary": "YDS'nin en çok soru çıkaran konusudur. Bağlaçları ezberlerken yalnızca Türkçe anlamlarına değil, arkalarından TAM CÜMLE (S+V) mi yoksa İSİM/V-ING (Noun Phrase) mi aldıklarına göre iki sütun halinde ayırmak sınavda en az 2-3 şıkkı okumadan eletir.",
+      "id": "conj_contrast",
+      "title": "Zıtlık Bağlaçları (Contrast & Concession)",
+      "subtitle": "although / whereas (+ cümle) vs despite / unlike (+ isim) vs however",
+      "category": "Conjunctions",
+      "summary": "YDS'de en çok soru çıkan bağlaç grubudur. İki taraf arasında zıt yön (+ / -) veya doğrudan iki özne karşılaştırması olduğunda kullanılır. Çözümde önce boşluktan sonra TAM CÜMLE mi İSİM ÖBEĞİ mi geldiğine bakılır.",
       "key_patterns": [
-        {"pattern": "Although / Even though / Whereas + S + V", "meaning": "Zıtlık bağlacı → arkasına tam cümle alır"},
-        {"pattern": "Despite / In spite of / Unlike + İsim / V-ing", "meaning": "Zıtlık edatı → arkasına isim öbeği alır (asla tam cümle almaz!)"},
-        {"pattern": "Because / Since / As + S + V", "meaning": "Sebep bağlacı → tam cümle alır"},
-        {"pattern": "Because of / Due to / Owing to / In view of + İsim", "meaning": "Sebep edatı → isim öbeği alır"},
-        {"pattern": "However / Nevertheless / Therefore / Consequently", "meaning": "Geçiş zarfları — nokta/noktalı virgül ve virgül ile iki cümleyi bağlar"}
+        {
+          "pattern": "Although / Even though / Though / Whereas / While + S + V",
+          "meaning": "Zıtlık bağlaçları → arkasına TAM CÜMLE alır"
+        },
+        {
+          "pattern": "Despite / In spite of / Unlike / Contrary to + İsim / V-ing",
+          "meaning": "Zıtlık edatları → arkasına yalnızca İSİM / V-ing alır"
+        },
+        {
+          "pattern": "However / Nevertheless / Nonetheless / Still / Yet",
+          "meaning": "Geçiş zarfları — nokta/noktalı virgül + virgülle iki cümleyi bağlar"
+        },
+        {
+          "pattern": "Much as + S + V  |  Adjective + as/though + S + V",
+          "meaning": "Vurgulu akademik zıtlık ('-mesine rağmen')"
+        }
       ],
       "examples": [
         {
@@ -181,44 +792,368 @@
           "focus": "Despite + isim öbeği (strict emission regulations)"
         },
         {
-          "en": "Northern glaciers are retreating rapidly; consequently, downstream river basins face seasonal shortages.",
-          "tr": "Kuzey buzulları hızla geri çekilmektedir; sonuç olarak nehir havzaları mevsimsel kıtlıklarla karşılaşmaktadır.",
-          "focus": "Noktalı virgül + geçiş zarfı (consequently,) → sebep-sonuç paralelliği"
-        },
-        {
-          "en": "In addition to lowering blood pressure, regular aerobic exercise enhances cognitive resilience.",
-          "tr": "Kan basıncını düşürmenin yanı sıra düzenli aerobik egzersiz bilişsel dayanıklılığı artırır.",
-          "focus": "In addition to + V-ing → ekleme / paralellik (+ / +)"
+          "en": "Northern conifers tolerate subzero winters, whereas tropical palms fail below ten degrees Celsius.",
+          "tr": "Kuzey iğne yapraklıları sıfırın altındaki kışlara dayanırken tropikal palmiyeler on derecenin altında başarısız olur.",
+          "focus": "İki öznenin doğrudan kıyaslanması → whereas"
         }
       ],
       "tactics": [
-        "1. Adım — Yapı Elemesi (3 saniye): Boşluktan sonra sadece isim/V-ing varsa tam cümle isteyenleri (although, because, whereas, so that) anında ele; tam cümle varsa edatları (despite, due to, in view of, unlike) anında ele.",
-        "2. Adım — Artı/Eksi (+ / -) Yön Analizi: İki taraf aynı yönde (+/+ veya -/-) ise sebep-sonuç/ekleme (because, therefore, moreover); zıt yönde (+/-) ise zıtlık (although, despite, however, whereas) grubuna git.",
-        "3. Adım — İkiz Şık Elemesi: Şıklarda aynı gramer yapısına ve aynı anlama sahip iki bağlaç (ör. 'Although' ile 'Even though' veya 'Because of' ile 'Due to') birlikte verilmişse ikisi de doğru olamaz, ikisini birden ele!",
-        "'Despite the fact that' ve 'due to the fact that' kalıpları 'the fact that' eklendiği için arkasına TAM CÜMLE alır — tuzağa düşme."
+        "3 Saniyede Yapı Elemesi: Boşluktan sonra sadece isim/V-ing varsa 'although, even though, whereas' şıklarını ele; tam cümle (S+V) varsa 'despite, in spite of, unlike' şıklarını ele!",
+        "İkiz Şık Elemesi: Şıklarda aynı gramer yapısında ve aynı anlamda iki bağlaç (ör. 'Although' ile 'Even though' veya 'Despite' ile 'In spite of') birlikteyse ikisi de doğru olamaz — ikisini birden ele!",
+        "'Despite the fact that' ve 'in spite of the fact that' kalıpları 'the fact that' eklendiği için arkasına TAM CÜMLE alır — tuzağa düşme."
       ],
       "common_traps": [
-        "'While' ve 'Whereas' YDS'de çoğunlukla zaman değil, iki özne/durum arasında doğrudan karşılaştırmalı zıtlık ('-iken, oysa') bildirir.",
-        "'Even if' koşul zıtlığı ('-sa bile'), 'Even though' ise gerçekleşmiş kesin durum zıtlığı ('-mesine rağmen') anlatır."
+        "'Even if' koşul zıtlığı ('-sa bile'), 'Even though' ise gerçekleşmiş kesin durum zıtlığı ('-mesine rağmen') bildirir.",
+        "'However + sıfat/zarf + S + V' (However costly it may be...) 'ne kadar ... olursa olsun' anlamında bağlaçlaşır ve arkasına cümle alır!"
       ],
       "sources": [
-        "Drive: İngilizce Bağlaçlar Sınav Rehberi, 15- Kelimeler+set+9.pdf (in view of)",
+        "Drive PDF: İngilizce Bağlaçlar Sınav Rehberi, YDS_YOKDIL_Gramer_Kitapcigi.pdf, 15- Kelimeler+set+9.pdf",
         "YouTube YDS Taktikleri: Sınav Kampı (Ece Hoca Bağlaç Kampı), Akın Dil Eğitim, Modadil"
-      ]
+      ],
+      "order": 16
     },
     {
-      "id": "prepositions",
-      "order": 5,
-      "title": "Prepositions — Edatlar ve Kalıp Kullanımlar",
-      "subtitle": "Türkçeden bire bir çevirme; fiil/sıfat + edat ikilisini tanı",
-      "category": "Bağlantı & İleri Yapılar",
-      "summary": "YDS'de her sınavda 2-3 doğrudan edat sorusu çıkar. Edatlar Türkçe düşünerek değil; zaman-yer-yön mantığı ve özellikle akademik İngilizcede belirli sıfat/fiil/isimlerle kalıplaşmış eşdizimler (collocations: rely on, vulnerable to, stem from, result in) üzerinden çözülür.",
+      "id": "conj_cause_effect",
+      "title": "Sebep-Sonuç Bağlaçları (Cause & Effect)",
+      "subtitle": "because / since (+ cümle) vs due to / in view of (+ isim) vs therefore",
+      "category": "Conjunctions",
+      "summary": "İki ifade aynı yönde (+ / + veya - / -) ilerleyip biri diğerinin nedeni ya da sonucu olduğunda sebep-sonuç grubu kullanılır. Nedenin mi yoksa sonucun mu boşluk tarafında kaldığını belirlemek cevabı netleştirir.",
       "key_patterns": [
-        {"pattern": "result in (yol açmak) vs result from (-den kaynaklanmak)", "meaning": "YDS'nin en sevdiği yön ayrımlı edat ikilisi"},
-        {"pattern": "vulnerable / prone / susceptible / immune + to", "meaning": "Etkiye açıklık veya direnç bildiren sıfatlar → 'to'"},
-        {"pattern": "consist of / stem from / derive from / deprive of", "meaning": "Köken, bileşen ve yoksunluk → 'of / from'"},
-        {"pattern": "throughout + zaman/alan  /  across + geniş bölge", "meaning": "Bir dönemin veya bölgenin tamamı boyunca"},
-        {"pattern": "in (yıl/ay/yüzyıl) · on (gün/tarih) · at (saat/nokta)", "meaning": "Temel zaman ve mekan kapsam hiyerarşisi"}
+        {
+          "pattern": "Because / Since / As / Now that / Seeing that + S + V",
+          "meaning": "Sebep bağlaçları → tam cümle alır"
+        },
+        {
+          "pattern": "Because of / Due to / Owing to / On account of / In view of + İsim",
+          "meaning": "Sebep edatları → isim öbeği / V-ing alır"
+        },
+        {
+          "pattern": "Therefore / Thus / Hence / Consequently / As a result",
+          "meaning": "Sonuç geçiş zarfları ('bu nedenle / sonuç olarak')"
+        },
+        {
+          "pattern": "so + sıfat/zarf + that  |  such + (a/an) sıfat + isim + that",
+          "meaning": "'O kadar ... ki' sebep-sonuç kalıbı"
+        }
+      ],
+      "examples": [
+        {
+          "en": "Northern glaciers are retreating rapidly; consequently, downstream river basins face seasonal shortages.",
+          "tr": "Kuzey buzulları hızla geri çekilmektedir; sonuç olarak nehir havzaları mevsimsel kıtlıklarla karşılaşmaktadır.",
+          "focus": "Noktalı virgül + geçiş zarfı (consequently,) → sonuç"
+        },
+        {
+          "en": "In view of mounting groundwater depletion, the ministry restricted industrial borehole permits.",
+          "tr": "Artan yeraltı suyu tükenmesi göz önünde bulundurularak bakanlık endüstriyel sondaj izinlerini kısıtladı.",
+          "focus": "In view of + isim öbeği → sebep edatı"
+        },
+        {
+          "en": "The volcanic ash cloud was so dense that regional aviation remained grounded for six days.",
+          "tr": "Volkanik kül bulutu o kadar yoğundu ki bölgesel havacılık altı gün boyunca uçuşa kapalı kaldı.",
+          "focus": "so + sıfat (dense) + that + tam cümle"
+        }
+      ],
+      "tactics": [
+        "Yön Testi: 'Neden → Sonuç' sırasındaysa ikinci cümle başında 'therefore, thus, hence, consequently'; 'Sonuç ← Neden' sırasındaysa nedenin başında 'because, since, due to, owing to' bulunur.",
+        "'So ... that' ile 'Such ... that' ayrımı: Boşluktan sonra yalnızca sıfat/zarf (veya many/much/few/little + isim) varsa 'so'; sıfat + isim öbeği varsa 'such' seç!",
+        "'Thanks to' genellikle olumlu nedenlerde ('sayesinde'), 'due to / because of' hem olumlu hem olumsuz nedenlerde kullanılır."
+      ],
+      "common_traps": [
+        "'Therefore' ve 'Consequently' bağlaç değil geçiş zarfıdır; iki tam cümleyi tek başına virgülsüz bağlayamaz, nokta/noktalı virgül veya 'and' ile gelir.",
+        "'For' cümle ortasında virgülden sonra 'çünkü' anlamında bağlaç olabilir ama cümle başına gelmez."
+      ],
+      "sources": [
+        "Drive PDF: İngilizce Bağlaçlar Sınav Rehberi, YDS_YOKDIL_Gramer_Kitapcigi.pdf, 15- Kelimeler+set+9.pdf",
+        "YouTube YDS Taktikleri: Sınav Kampı (Ece Hoca Bağlaç Kampı), Akın Dil Eğitim, Modadil"
+      ],
+      "order": 17
+    },
+    {
+      "id": "conj_addition_purpose",
+      "title": "Ekleme, Amaç ve Örnekleme Bağlaçları",
+      "subtitle": "moreover, in addition to, so that, in order to, lest, for instance",
+      "category": "Conjunctions",
+      "summary": "Aynı yönde yeni bir argüman eklerken (Addition), bir eylemin amacını bildirirken (Purpose) veya tedbir/korku anlamı verirken (lest / for fear that) kullanılan akademik bağlaçlardır.",
+      "key_patterns": [
+        {
+          "pattern": "Moreover / Furthermore / Besides / In addition",
+          "meaning": "Aynı yönde ek argüman ('üstelik / bunun yanı sıra')"
+        },
+        {
+          "pattern": "In addition to / Besides / Apart from / As well as + İsim / V-ing",
+          "meaning": "Ekleme edatları → isim / V-ing alır"
+        },
+        {
+          "pattern": "in order to / so as to / to + V1",
+          "meaning": "Amaç bildirimi → aynı öznede yalın fiil (V1)"
+        },
+        {
+          "pattern": "so that / in order that + S + can/could/may/might/will/would + V1",
+          "meaning": "Amaç bağlacı → tam cümle + modal alır"
+        },
+        {
+          "pattern": "lest / for fear that + S + (should) V1",
+          "meaning": "'-masın diye / korkusuyla' (olumsuz amaç)"
+        }
+      ],
+      "examples": [
+        {
+          "en": "In addition to lowering blood pressure, regular aerobic exercise enhances cognitive resilience.",
+          "tr": "Kan basıncını düşürmenin yanı sıra düzenli aerobik egzersiz bilişsel dayanıklılığı artırır.",
+          "focus": "In addition to + V-ing → ekleme (+ / +)"
+        },
+        {
+          "en": "Engineers insulated the battery pack carefully so that subzero temperatures would not reduce its range.",
+          "tr": "Mühendisler sıfırın altındaki sıcaklıklar menzilini düşürmesin diye batarya paketini özenle yalıttı.",
+          "focus": "so that + S + would not V1 (amaç bağlacı)"
+        }
+      ],
+      "tactics": [
+        "Amaç sorularında boşluktan sonra sadece V1 varsa 'in order to / so as to'; boşluktan sonra 'Özne + can/could/may/might/will/would' varsa 'so that / in order that' seç!",
+        "'In addition' (virgüllü geçiş zarfı) ile 'In addition to' (+ isim/V-ing edatı) arasındaki 'to' farkına dikkat et!",
+        "'Lest' kendi içinde olumsuzluk taşır ('-masın diye'); arkasına tekrar 'not' almaz ve genellikle yalın fiil veya 'should + V1' alır."
+      ],
+      "common_traps": [
+        "'Besides' hem geçiş zarfı (virgülle) hem de edat (+ isim/V-ing) olarak çalışabilir; 'Beside' (s'siz) ise sadece yer edatıdır ('yanında').",
+        "'So that' (bitişik = -sın diye, amaç) ile 'so ... that' (aralı = o kadar ... ki, sonuç) yapılarını karıştırma."
+      ],
+      "sources": [
+        "Drive PDF: İngilizce Bağlaçlar Sınav Rehberi, YDS_YOKDIL_Gramer_Kitapcigi.pdf, 15- Kelimeler+set+9.pdf",
+        "YouTube YDS Taktikleri: Sınav Kampı (Ece Hoca Bağlaç Kampı), Akın Dil Eğitim, Modadil"
+      ],
+      "order": 18
+    },
+    {
+      "id": "conj_time",
+      "title": "Zaman Bağlaçları (Time Conjunctions)",
+      "subtitle": "when, while, by the time, until, as soon as, once, since",
+      "category": "Conjunctions",
+      "summary": "Zaman bağlaçları iki eylem arasındaki öncelik, sonralık, eşzamanlılık ve bitiş sınırı ilişkisini kurar. YDS'de hem bağlaç sorularında hem de Tense sorularında belirleyici rol oynar.",
+      "key_patterns": [
+        {
+          "pattern": "as soon as / once / the moment + S + V",
+          "meaning": "'-ar -maz / bir kez ... olunca' (hemen ardından)"
+        },
+        {
+          "pattern": "by the time + V1 → will have V3  |  by the time + V2 → had V3",
+          "meaning": "'-dığında çoktan ... olmuş olacak / olmuştu'"
+        },
+        {
+          "pattern": "until / till + S + V",
+          "meaning": "'-e kadar' (süreç bitiş sınırı)"
+        },
+        {
+          "pattern": "as / while + S + V",
+          "meaning": "'-iken / -dıkça' (eşzamanlı süreç veya paralel değişim)"
+        }
+      ],
+      "examples": [
+        {
+          "en": "Once a glacier retreats past its bedrock threshold, meltwater acceleration becomes largely irreversible.",
+          "tr": "Bir buzul ana kaya eşiğini geçerek geri çekildiğinde erime suyunun hızlanması büyük ölçüde geri döndürülemez olur.",
+          "focus": "Once + V1 → genel sonuç (V1)"
+        },
+        {
+          "en": "Public trust in the vaccine program did not recover until independent safety audits were published.",
+          "tr": "Aşı programına yönelik kamu güveni bağımsız güvenlik denetimleri yayımlanana kadar toparlanmadı.",
+          "focus": "Olumsuz ana cümle + until + V2"
+        }
+      ],
+      "tactics": [
+        "Ana cümlede 'had V3' veya 'will have V3' (Perfect) varsa yan cümle bağlacı için ilk bakacağın seçenek 'by the time' olsun!",
+        "Ana cümle olumsuzsa ('did not recover, cannot begin, remained unknown') bitiş noktası veren 'until' çok güçlü adaydır.",
+        "Zaman bağlaçlarının hemen yanına 'will / would / be going to' GELMEZ!"
+      ],
+      "common_traps": [
+        "'Once' zaman bağlacı olarak 'bir kez ... olunca' anlamı taşır; zaman zarfı olarak 'bir zamanlar' (Simple Past) anlamında da çıkar — cümle başında arkasına S+V alıyorsa bağlaçtır.",
+        "'Until' ile 'By' farkı: 'until' bir eylemin o ana kadar SÜRDÜĞÜNÜ, 'by' ise o ana kadar TAMAMLANMIŞ OLACAĞINI anlatır."
+      ],
+      "sources": [
+        "Drive PDF: İngilizce Bağlaçlar Sınav Rehberi, YDS_YOKDIL_Gramer_Kitapcigi.pdf, 15- Kelimeler+set+9.pdf",
+        "YouTube YDS Taktikleri: Sınav Kampı (Ece Hoca Bağlaç Kampı), Akın Dil Eğitim, Modadil"
+      ],
+      "order": 19
+    },
+    {
+      "id": "conj_paired",
+      "title": "İkili (Correlative) Bağlaçlar",
+      "subtitle": "both...and, either...or, neither...nor, not only...but also, whether...or",
+      "category": "Conjunctions",
+      "summary": "İkili bağlaçlar cümlede iki paralel öğeyi (iki isim, iki sıfat, iki fiil veya iki cümlecik) birbirine bağlar. YDS'de paralel yapı uyumu ve özne-fiil uyumu (özellikle 'neither...nor' ve 'not only...but also') çok sık test edilir.",
+      "key_patterns": [
+        {
+          "pattern": "both A and B  →  daima ÇOĞUL fiil",
+          "meaning": "Hem A hem B"
+        },
+        {
+          "pattern": "neither A nor B  /  either A or B  /  not only A but also B",
+          "meaning": "Fiil YAKIN OLAN ÖZNEYE (B'ye) göre tekil/çoğul olur!"
+        },
+        {
+          "pattern": "whether A or B",
+          "meaning": "İster A ister B (olasılık / seçenek kapsama)"
+        },
+        {
+          "pattern": "the more ... , the more ...",
+          "meaning": "Ne kadar ... o kadar ... (orantılı artış/azalış)"
+        }
+      ],
+      "examples": [
+        {
+          "en": "Not only the coastal wetlands but also the inland aquifer depends on seasonal snowmelt.",
+          "tr": "Yalnızca kıyı sulak alanları değil, aynı zamanda iç kesimdeki akifer de mevsimsel kar erimesine bağlıdır.",
+          "focus": "not only A but also B → fiil yakın özneye (aquifer → depends) uyar"
+        },
+        {
+          "en": "The more diverse an ecosystem's plant canopy is, the more resilient it becomes against drought.",
+          "tr": "Bir ekosistemin bitki örtüsü ne kadar çeşitliyse kuraklığa karşı o kadar dayanıklı hâle gelir.",
+          "focus": "The more ... , the more ... paralel yapısı"
+        }
+      ],
+      "tactics": [
+        "Eşleşme Kontrolü: Cümlede 'nor' varsa solunda 'neither'; 'or' varsa 'either / whether'; 'but also' varsa 'not only'; 'and' varsa 'both' ara — uyumsuz çiftleri anında ele!",
+        "Paralellik Testi: İkili bağlacın birinci parçasından sonra ne tür yapı (edat, sıfat, V-ing, isim) geliyorsa ikinci parçasından sonra da aynı tür yapı gelmelidir.",
+        "'Both ... and' bağlaç grubu olumlu cümle sever; olumsuz cümlede 'neither ... nor' kullanılır."
+      ],
+      "common_traps": [
+        "'Neither ... nor' zaten olumsuz anlam taşır; fiil bir kez daha olumsuz (don't/isn't) yapılmaz!",
+        "'Not only' cümlenin en başında tam bir cümleyi bağlıyorsa birinci cümle devrik olur (Not only does it reduce...)."
+      ],
+      "sources": [
+        "Drive PDF: İngilizce Bağlaçlar Sınav Rehberi, YDS_YOKDIL_Gramer_Kitapcigi.pdf, 15- Kelimeler+set+9.pdf",
+        "YouTube YDS Taktikleri: Sınav Kampı (Ece Hoca Bağlaç Kampı), Akın Dil Eğitim, Modadil"
+      ],
+      "order": 20
+    },
+    {
+      "id": "prep_time_place",
+      "title": "Zaman ve Yer Edatları (in, on, at, by, during, throughout)",
+      "subtitle": "Genişten dara kapsam mantığı: in > on > at ve süreç edatları",
+      "category": "Prepositions",
+      "summary": "Zaman ve yer edatları ezberden çok kapsam mantığıyla çözülür: 'in' geniş dönem ve kapalı alanları, 'on' gün/tarih ve yüzeyleri, 'at' ise tam nokta/saatleri gösterir. Akademik metinlerde 'throughout' ve 'within' de çok sık çıkar.",
+      "key_patterns": [
+        {
+          "pattern": "in (yıl, ay, yüzyıl, mevsim, ülke) · on (gün, tarih, yüzey) · at (saat, nokta)",
+          "meaning": "Temel kapsam piramidi (geniş → dar)"
+        },
+        {
+          "pattern": "during + olay/dönem  vs  for + sayısal süre",
+          "meaning": "during the war / for three years"
+        },
+        {
+          "pattern": "throughout + zaman/alan",
+          "meaning": "Bir dönemin veya coğrafyanın baştan sona tamamı boyunca"
+        },
+        {
+          "pattern": "by + son tarih  |  within + süre sınırı",
+          "meaning": "O tarihe kadar (bitiş) vs o süre içinde"
+        }
+      ],
+      "examples": [
+        {
+          "en": "Throughout the nineteenth century, steam navigation transformed trade routes between Europe and Asia.",
+          "tr": "On dokuzuncu yüzyıl boyunca buharlı denizcilik Avrupa ile Asya arasındaki ticaret yollarını dönüştürdü.",
+          "focus": "throughout + yüzyıl (baştan sona) + between A and B"
+        },
+        {
+          "en": "Soil moisture levels recovered within three weeks after the autumn monsoon arrived.",
+          "tr": "Sonbahar musonu geldikten sonra üç hafta içinde toprak nem seviyeleri toparlandı.",
+          "focus": "within + süre sınırı (üç hafta içinde)"
+        }
+      ],
+      "tactics": [
+        "'Between' iki belirgin unsur veya karşılıklı sınırlar arasında (between A and B); 'among' ise üç ve daha fazla belirsiz grup içinde kullanılır.",
+        "'During' asla arkasından sayısal süre ('during three years' ❌) almaz; belirli bir dönem/olay ismi alır ('during the Renaissance / during the experiment').",
+        "Yüzde veya sayısal değişim miktarlarında 'by + oran' (rose by 15%), başlangıç-bitiş aralığında ise 'from ... to ...' kalıbını ara."
+      ],
+      "common_traps": [
+        "Tarih sadece yıl ise 'in 1995', ay+gün içeriyorsa 'on May 14, 1995' kullanılır.",
+        "'At the end of' (bir şeyin bitiş noktasında) ile 'in the end' (sonunda, nihayetinde — 'of' almaz) farkına dikkat et."
+      ],
+      "sources": [
+        "Drive PDF: Building Skills for Proficiency, Raymond Murphy English Grammar in Use",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca), Akın Dil Eğitim (YDS İlk 16 Soru)"
+      ],
+      "order": 21
+    },
+    {
+      "id": "prep_movement_relation",
+      "title": "Yön, Araç ve İlişki Edatları (across, through, via, beyond)",
+      "subtitle": "Hareket yönü, içinden geçme, aracılık ve sınır aşımı edatları",
+      "category": "Prepositions",
+      "summary": "YDS'nin 2 boşluklu edat sorularında yalnızca in/on/at değil; bir alanın bir ucundan diğerine ('across'), bir ortamın içinden ('through'), bir kanal aracılığıyla ('via / through') ve sınır ötesi ('beyond') anlamı veren edatlar çok sık doğru cevap olur.",
+      "key_patterns": [
+        {
+          "pattern": "across + geniş alan/bölge/yüzey",
+          "meaning": "Bir uçtan diğerine / genelinde (across Europe)"
+        },
+        {
+          "pattern": "through + ortam/tünel/süreç",
+          "meaning": "İçinden geçerek veya bir süreç aracılığıyla (through photosynthesis)"
+        },
+        {
+          "pattern": "via / by means of + araç/yol",
+          "meaning": "Aracılığıyla / üzerinden (via satellite links)"
+        },
+        {
+          "pattern": "beyond + sınır/kapasite  |  against + karşıt güç",
+          "meaning": "Ötesinde vs -e karşı (protect against)"
+        }
+      ],
+      "examples": [
+        {
+          "en": "Prolonged groundwater extraction often results in irreversible land subsidence across agricultural plains.",
+          "tr": "Uzun süreli yeraltı suyu çekimi tarım ovalarında çoğu zaman geri döndürülemez zemin çökmesine yol açar.",
+          "focus": "across + geniş coğrafi alan (tarım ovaları genelinde)"
+        },
+        {
+          "en": "Deep-sea sensors transmit real-time temperature profiles via acoustic relays to coastal buoys.",
+          "tr": "Derin deniz sensörleri gerçek zamanlı sıcaklık profillerini akustik aktarıcılar aracılığıyla kıyı şamandıralarına iletir.",
+          "focus": "via (aracılığıyla) + to (yönelme)"
+        }
+      ],
+      "tactics": [
+        "Bir kıta, ülke veya geniş bölge genelinde yayılım anlatılıyorsa (___ the globe, ___ rural regions) 'across' ve 'throughout' ilk bakılacak edatlardır.",
+        "Pasif fiilden sonra 'yapan etken' geliyorsa 'by', 'kullanılan malzeme/araç' geliyorsa 'with' (covered with ash, measured with radar) seç.",
+        "İki boşluklu edat sorusunda kesin bildiğin tek boşluktan (ör. 'from ... to ...' veya 'between ... and ...') başlayarak 3-4 şıkkı hızla ele."
+      ],
+      "common_traps": [
+        "'Across' yüzey/geniş alan üzerindedir; 'through' ise üç boyutlu bir ortamın veya soyut bir sürecin İÇİNDEN geçmeyi ifade eder.",
+        "'Beneath / under' fiziksel veya soyut altlık ('under pressure'), 'below' ise sayısal seviye/sıcaklık ölçümü (below zero) için tercih edilir."
+      ],
+      "sources": [
+        "Drive PDF: Building Skills for Proficiency, Raymond Murphy English Grammar in Use",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca), Akın Dil Eğitim (YDS İlk 16 Soru)"
+      ],
+      "order": 22
+    },
+    {
+      "id": "prep_collocations",
+      "title": "YDS Yüksek Frekanslı Edat Kalıpları (Collocations)",
+      "subtitle": "Türkçeden çevirme: fiil, sıfat ve isimlerin sabit edat eşdizimleri",
+      "category": "Prepositions",
+      "summary": "YDS edat sorularının yarısından fazlası doğrudan kalıp eşdizim (collocation) bilgisini ölçer. Özellikle etkiye açıklık ('vulnerable to'), köken ('stem from'), yol açma ('result in') ve dayanma ('rely on') aileleri neredeyse her sınavda karşımıza çıkar.",
+      "key_patterns": [
+        {
+          "pattern": "result in / lead to / contribute to / give rise to",
+          "meaning": "Bir sonuca yol açmak / katkıda bulunmak"
+        },
+        {
+          "pattern": "result from / stem from / derive from / originate from",
+          "meaning": "Bir nedenden kaynaklanmak / türemek"
+        },
+        {
+          "pattern": "vulnerable / prone / susceptible / immune / resistant + to",
+          "meaning": "Etkiye açıklık veya direnç bildiren sıfatlar → 'to'"
+        },
+        {
+          "pattern": "rely / depend / focus / concentrate / insist + on",
+          "meaning": "Dayanmak / odaklanmak ailesi → 'on'"
+        },
+        {
+          "pattern": "consist of / be composed of / deprive of / aware of",
+          "meaning": "Bileşen, yoksunluk ve farkındalık → 'of'"
+        }
       ],
       "examples": [
         {
@@ -227,55 +1162,107 @@
           "focus": "vulnerable + to kalıp eşdizimi"
         },
         {
-          "en": "Prolonged groundwater extraction often results in irreversible land subsidence across agricultural plains.",
-          "tr": "Uzun süreli yeraltı suyu çekimi tarım ovalarında çoğu zaman geri döndürülemez zemin çökmesine yol açar.",
-          "focus": "result in (sonuca yol açmak) + across (geniş alan boyunca)"
-        },
-        {
-          "en": "Throughout the nineteenth century, steam navigation transformed trade routes between Europe and Asia.",
-          "tr": "On dokuzuncu yüzyıl boyunca buharlı denizcilik Avrupa ile Asya arasındaki ticaret yollarını dönüştürdü.",
-          "focus": "throughout + yüzyıl, between A and B"
-        },
-        {
           "en": "Modern vaccines have enabled public health agencies to protect populations from severe outbreaks.",
           "tr": "Modern aşılar halk sağlığı kurumlarının toplumları ağır salgınlardan korumasını mümkün kılmıştır.",
-          "focus": "protect someone from something"
+          "focus": "protect someone from / against something"
+        },
+        {
+          "en": "Epidemiologists attribute the decline in respiratory illness to stricter urban air standards.",
+          "tr": "Epidemiyologlar solunum yolu hastalıklarındaki düşüşü daha sıkı kentsel hava standartlarına bağlamaktadır.",
+          "focus": "attribute A to B (A'yı B'ye bağlamak)"
         }
       ],
       "tactics": [
-        "İki boşluklu edat sorularında önce KESİN bildiğin kalıp tarafa (ör. 'rely ___' → on, 'lead ___' → to, 'between ___ and') odaklanarak 3-4 şıkkı anında ele.",
-        "'Between' iki belirgin unsur veya karşılıklı sınırlar arasında; 'among' ise üç ve daha fazla belirsiz grup içinde kullanılır.",
-        "Bir fiilin pasif hâlinden sonra 'yapan kişi/etken' geliyorsa 'by', 'araç/malzeme' geliyorsa 'with' (ör. covered with snow, cut with a laser) seçilir.",
-        "Soyut artış/azalış veya değişim oranlarında 'by + oran' (increased by 20%), başlangıç-bitiş aralığında ise 'from ... to ...' kalıbını ara."
+        "'Result in' (= neden → sonuç: yol açmak) ile 'Result from' (= sonuç ← neden: -den kaynaklanmak) yön farkı YDS'nin en sevdiği kalıptır — sebep mi sonuç mu sağda bak!",
+        "'Vulnerable, susceptible, prone, exposed, resistant, immune, sensitive, vital, essential, crucial' sıfatlarının neredeyse tamamı arkasına 'to' alır!",
+        "Çift boşluklu sorularda bir tarafta 'rely ___, lead ___, consist ___, stem ___' gibi kesin bir eşdizim yakalayınca diğer tarafı düşünmeden 3-4 şıkkı ele."
       ],
       "common_traps": [
-        "'Discuss, emphasize, enter, reach, resemble, approach' fiilleri Türkçede edatlı çevrilseler de İngilizcede arkalarına DOĞRUDAN nesne alır (discuss about ❌, reach to ❌).",
-        "'Attribute A to B' (A'yı B'ye bağlamak) ile 'contribute to' (-e katkıda bulunmak) yapıları daima 'to' alır."
+        "'Discuss, emphasize, enter, reach, resemble, approach, affect' fiilleri Türkçede edatlı çevrilseler de İngilizcede DOĞRUDAN nesne alır (discuss about ❌, reach to ❌, affect on ❌).",
+        "Fiil olan 'affect' edat almaz, ancak isim olan 'effect' arkasına 'on' alır (have an effect on)."
       ],
       "sources": [
         "Drive PDF: Building Skills for Proficiency, Raymond Murphy English Grammar in Use",
         "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca), Akın Dil Eğitim (YDS İlk 16 Soru)"
-      ]
+      ],
+      "order": 23
     },
     {
-      "id": "relative_clauses",
-      "order": 6,
-      "title": "Relative Clauses — Sıfat Cümlecikleri",
-      "subtitle": "Boşluktan önceki isme ve boşluktan sonraki eksike bak",
-      "category": "Cümlecikler",
-      "summary": "Sıfat cümlecikleri kendinden hemen önce gelen bir ismi (insan, nesne, yer, zaman veya sahiplik) tanımlar. Çözümde temel kural: boşluğun solundaki ismin türüne (insan mı cansız mı?) ve sağındaki cümlenin tam mı yoksa öznesi/nesnesi eksik mi olduğuna bakmaktır.",
+      "id": "rel_defining_nondefining",
+      "title": "Defining & Non-Defining Relative Clauses",
+      "subtitle": "who, which, that kullanımı ve virgül (,) eleme kuralı",
+      "category": "Relative Clauses",
+      "summary": "Sıfat cümlecikleri hemen önündeki ismi tanımlar. Defining (virgülsüz) cümlecik ismi ayırt etmek için zorunludur ve 'that' alabilir; Non-Defining (virgüllü) cümlecik ise ekstra bilgi verir ve ASLA 'that' alamaz.",
       "key_patterns": [
-        {"pattern": "İsim (insan) + who / whom / that", "meaning": "İnsan niteleme (edat sonrası yalnızca 'whom')"},
-        {"pattern": "İsim (cansız/hayvan) + which / that", "meaning": "Nesne/kavram niteleme (virgülden ve edattan sonra 'that' OLMAZ)"},
-        {"pattern": "İsim + whose + İsim", "meaning": "Sahiplik (-nın/-nin): hem insan hem cansız isimler için kullanılır"},
-        {"pattern": "Yer ismi + where + TAM cümle", "meaning": "Yer niteleme ('in which / at which' yerine; fiil eksikse 'which' gelir!)"},
-        {"pattern": "Quantifier + of whom / of which", "meaning": "most of whom, some of which, half of which (virgülden sonra)"}
+        {
+          "pattern": "İnsan + who / that  (nesne konumunda: who / whom / that)",
+          "meaning": "Virgülsüz tanımlayıcı insan cümleciği"
+        },
+        {
+          "pattern": "Cansız/Hayvan + which / that",
+          "meaning": "Virgülsüz tanımlayıcı nesne/kavram cümleciği"
+        },
+        {
+          "pattern": "Özel İsim / Belirli İsim, + who / which ..., (VİRGÜLLÜ)",
+          "meaning": "Non-defining: 'that' YASAKTIR, atılamaz!"
+        }
+      ],
+      "examples": [
+        {
+          "en": "Antibiotic resistance, which threatens routine surgical procedures, requires coordinated global stewardship.",
+          "tr": "Rutin cerrahi işlemleri tehdit eden antibiyotik direnci eşgüdümlü küresel yönetim gerektirir.",
+          "focus": "Virgülden sonra 'that' olmaz → which"
+        },
+        {
+          "en": "Microbes that thrive near hydrothermal vents derive metabolic energy from sulfur compounds.",
+          "tr": "Hidrotermal bacaların yakınında gelişen mikroplar metabolik enerjiyi kükürt bileşiklerinden elde eder.",
+          "focus": "Virgülsüz tanımlayıcı (defining) cansız → that / which"
+        }
+      ],
+      "tactics": [
+        "Virgül Taktiği: Boşluktan hemen önce virgül (,) görür görmez şıklardaki 'that' ve 'what' seçeneklerini okumadan ele!",
+        "Relative pronoun seçerken boşluğun SOLUNDAKİ isme (insan mı cansız mı?) bak — arada edat öbeği varsa (the author of the studies who...) asıl nitelenen baş ismi kaçırma.",
+        "'What' asla bir ismin arkasından gelip sıfat cümleciği kurmaz; boşluğun solunda bir isim varsa 'what'ı doğrudan ele."
+      ],
+      "common_traps": [
+        "Hem insanı hem cansızı birlikte niteleyen yapılarda (the sailors and ships that...) yalnızca 'that' kullanılır.",
+        "Non-defining (virgüllü) cümlecikte zamir nesne konumunda olsa bile atılamaz."
+      ],
+      "sources": [
+        "Drive PDF: YDS_YOKDIL_Gramer_Kitapcigi.pdf (Relative & Adjective Clauses), Raymond Murphy",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca), Akın Dil Eğitim, Berk Hoca"
+      ],
+      "order": 24
+    },
+    {
+      "id": "rel_whose_where_prep",
+      "title": "Whose, Where, When & Preposition + Which/Whom",
+      "subtitle": "Sahiplik (whose), yer (where vs which) ve edat sonrası tek seçenekler",
+      "category": "Relative Clauses",
+      "summary": "YDS Relative Clause sorularının en çok puan getiren kısmı sahiplik ('whose'), yer ('where' vs 'which') ve edatla başlayan sıfat cümlecikleridir ('in which, by which, with whom').",
+      "key_patterns": [
+        {
+          "pattern": "İsim + whose + YALIN İSİM",
+          "meaning": "Sahiplik (-nın/-nin): hem insan hem cansız isimler için!"
+        },
+        {
+          "pattern": "Yer ismi + where (= in/at/on which) + TAM CÜMLE",
+          "meaning": "İçinde/orada gerçekleşen eylem (özne/nesne eksiksiz)"
+        },
+        {
+          "pattern": "Yer ismi + which / that + EKSİK CÜMLE (fiille başlar)",
+          "meaning": "Yer ismi cümleciğin öznesi veya nesnesiyse 'which' gelir"
+        },
+        {
+          "pattern": "Edat (in, on, by, with, to, of) + whom (insan) / which (cansız)",
+          "meaning": "Edattan sonra ASLA 'that' veya 'who' gelmez!"
+        }
       ],
       "examples": [
         {
           "en": "The biologist whose fieldwork reshaped coral conservation received an international fellowship.",
           "tr": "Saha çalışması mercan koruma anlayışını yeniden şekillendiren biyolog uluslararası bir burs aldı.",
-          "focus": "İsim (biologist) + whose + İsim (fieldwork) → sahiplik"
+          "focus": "İsim (biologist) + whose + İsim (fieldwork)"
         },
         {
           "en": "The coastal valley where ancient salt mines operated is now a protected wetland.",
@@ -283,56 +1270,149 @@
           "focus": "where + tam cümle (mines operated)"
         },
         {
-          "en": "Antibiotic resistance, which threatens routine surgical procedures, requires coordinated global stewardship.",
-          "tr": "Rutin cerrahi işlemleri tehdit eden antibiyotik direnci eşgüdümlü küresel yönetim gerektirir.",
-          "focus": "Virgüllü (non-defining) yapıda 'that' kullanılamaz → which"
-        },
-        {
-          "en": "The archive contains twelve medieval manuscripts, several of which remain untranslated.",
-          "tr": "Arşivde birkaç tanesi hâlâ çevrilmemiş olan on iki orta çağ el yazması bulunmaktadır.",
-          "focus": "Virgül + quantifier + of which (cansızlar için)"
+          "en": "The mechanism by which desert beetles harvest morning fog has inspired atmospheric water collectors.",
+          "tr": "Çöl böceklerinin sabah sisini topladığı mekanizma atmosferik su toplayıcılarına ilham vermiştir.",
+          "focus": "Edat (by) + which (that ❌)"
         }
       ],
       "tactics": [
-        "Virgül Taktiği: Boşluktan hemen önce virgül (,) varsa şıklardaki 'that' ve 'what' seçeneklerini okumadan ele!",
-        "Edat Taktiği: Boşluktan hemen önce edat (in, on, with, by, to, of) varsa insan için yalnızca 'whom', cansız için yalnızca 'which' gelir — 'that' ve 'who' edattan sonra ASLA gelmez.",
-        "Whose Formülü: Boşluğun hem solunda isim hem sağında yalın isim varsa (ör. the country ___ economy) cevap %99 'whose' olur.",
-        "Where vs Which Tuzağı: Solda yer ismi (city, region, lab) görünce hemen 'where' işaretleme! Sağdaki cümle doğrudan fiille başlıyorsa veya nesnesi eksikse (the city ___ attracts tourists) cevap 'which/that' olur."
+        "Whose Formülü: Boşluğun hem solunda isim hem hemen sağında belgisiz/yalın isim varsa (the country ___ economy, the plant ___ roots) cevap %99 'whose' olur!",
+        "Where vs Which Tuzağı: Solda yer ismi (city, region, lab, planet) görünce refleksle 'where' işaretleme! Sağdaki cümle doğrudan fiille başlıyorsa veya nesnesi eksikse (the lab ___ conducts tests) cevap 'which/that' olur.",
+        "Edat Kilidi: Boşluğun hemen önünde edat (in, on, by, with, for, to, through) varsa insan için yalnızca 'whom', cansız için yalnızca 'which' seç — 'that, who, where' elenir!"
       ],
       "common_traps": [
-        "'What' asla bir ismin arkasından gelip sıfat cümleciği kurmaz; 'what' yalnızca Noun Clause (isim cümleciği) yapar.",
-        "Tüm ana cümleyi niteleyen virgüllü yapılarda (..., which surprised everyone) daima 'which' kullanılır, 'that' kullanılmaz."
+        "'Where' kendi içinde edat taşır (= in which); bu yüzden cümlenin sonunda fazladan bir yer edatı varsa (the city ___ he lives in) 'where' değil 'which/that' seçilir!",
+        "'Whose' yalnızca insanlar için değildir; 'the theory whose premises...' gibi cansız ve soyut kavramlarda da çok sık kullanılır."
       ],
       "sources": [
         "Drive PDF: YDS_YOKDIL_Gramer_Kitapcigi.pdf (Relative & Adjective Clauses), Raymond Murphy",
         "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca), Akın Dil Eğitim, Berk Hoca"
-      ]
+      ],
+      "order": 25
     },
     {
-      "id": "noun_clauses",
-      "order": 7,
-      "title": "Noun Clauses — İsim Cümlecikleri",
-      "subtitle": "Cümle içinde koca bir cümlecik tek bir isim gibi davranır",
-      "category": "Cümlecikler",
-      "summary": "İsim cümlecikleri (that, what, whether, if, how, why, whatever) fiilden, sıfattan veya edattan sonra gelerek ya da cümlenin en başında tekil özne olarak görev yapar. YDS'de en çok test edilen nokta 'that' ile 'what' ayrımı ve 'whether' ile 'if' kısıtlarıdır.",
+      "id": "rel_quantifiers_sentential",
+      "title": "Quantifier + of Which/Whom & Sentential Which",
+      "subtitle": "most of which, several of whom ve tüm cümleyi niteleyen virgül + which",
+      "category": "Relative Clauses",
+      "summary": "Akademik YDS cümlelerinde bir grubun bir bölümünü nitelemek için 'virgül + miktar ifadesi + of which/whom' kalıbı, ya da önceki cümlenin tamamını değerlendirmek için 'virgül + which + tekil fiil' (Sentential Relative) kullanılır.",
       "key_patterns": [
-        {"pattern": "that + TAM cümle (özne + fiil + nesne tam)", "meaning": "'-dığı / -mesi' (bilgi veya gerçek aktarır)"},
-        {"pattern": "what + EKSİK cümle (özne veya nesne eksik)", "meaning": "'ne / -dığı şey' (kendi içinde 'the thing which' taşır)"},
-        {"pattern": "whether ... (or not)", "meaning": "'-ıp -madığı' — cümle başında, edattan sonra ve 'or not' bitişiğinde YALNIZCA whether"},
-        {"pattern": "wh- soru kelimesi + Özne + Fiil (düz sıra!)", "meaning": "Dolaylı sorularda yardımcı fiil öznenin önüne geçmez"},
-        {"pattern": "the fact that + TAM cümle", "meaning": "Edattan sonra 'that' gelemediği için köprü görevi görür"}
+        {
+          "pattern": "..., some / most / several / none / half + of whom (insan)",
+          "meaning": "Önceki insan grubunun bir bölümünü niteler"
+        },
+        {
+          "pattern": "..., some / most / several / none / both + of which (cansız)",
+          "meaning": "Önceki nesne/kavram grubunun bir bölümünü niteler"
+        },
+        {
+          "pattern": "Tam Cümle, + which + TEKİL FİİL",
+          "meaning": "Önceki TÜM cümleyi niteler ('ki bu durum ...')"
+        }
+      ],
+      "examples": [
+        {
+          "en": "The archive contains twelve medieval manuscripts, several of which remain untranslated.",
+          "tr": "Arşivde birkaç tanesi hâlâ çevrilmemiş olan on iki orta çağ el yazması bulunmaktadır.",
+          "focus": "Virgül + quantifier + of which (cansızlar)"
+        },
+        {
+          "en": "Global lithium demand surged unexpectedly, which forced automakers to diversify battery chemistry.",
+          "tr": "Küresel lityum talebi beklenmedik biçimde fırladı ki bu durum otomobil üreticilerini batarya kimyasını çeşitlendirmeye zorladı.",
+          "focus": "Tüm cümleyi niteleyen virgül + which (Sentential Relative)"
+        }
+      ],
+      "tactics": [
+        "Virgülden sonra 'most of them' vs 'most of which' ayrımı: İki tam cümle yalnızca VİRGÜL ile ayrılmışsa (and/noktalı virgül yoksa) bağlaç görevi gören 'most of which/whom' seçilir; noktalı virgül veya 'and' varsa 'most of them' kullanılır!",
+        "Önceki cümlenin tamamına gönderme yapan ', which ...' yapısında fiil daima TEKİL çekimlenir (which makes / which has led)."
+      ],
+      "common_traps": [
+        "'Most of that' ❌ veya 'several of who' ❌ diye bir yapı yoktur; 'of' edatından sonra yalnızca 'which / whom / whose' gelebilir.",
+        "'Each of which' ve 'neither of whom' yapılarında fiil tekil kalır."
+      ],
+      "sources": [
+        "Drive PDF: YDS_YOKDIL_Gramer_Kitapcigi.pdf (Relative & Adjective Clauses), Raymond Murphy",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca), Akın Dil Eğitim, Berk Hoca"
+      ],
+      "order": 26
+    },
+    {
+      "id": "nc_that_fact",
+      "title": "Noun Clauses: That, What & The Fact That",
+      "subtitle": "Tam cümle mi (that) eksik cümle mi (what)? Edattan sonra köprü (the fact that)",
+      "category": "Noun Clauses",
+      "summary": "İsim cümleciği cümlede özne veya nesne yerine geçen koca bir cümleciktir. YDS'de en çok test edilen nokta tam cümle alan 'that' ile öznesi/nesnesi eksik cümle alan 'what' arasındaki kesin ayrımdır.",
+      "key_patterns": [
+        {
+          "pattern": "that + TAM CÜMLE (özne + fiil + nesne eksiksiz)",
+          "meaning": "'-dığı / -mesi' (bilgi, olgu veya iddia aktarımı)"
+        },
+        {
+          "pattern": "what + EKSİK CÜMLE (özne veya nesne eksik)",
+          "meaning": "'ne / -dığı şey' (= the thing which)"
+        },
+        {
+          "pattern": "Edat + the fact that + TAM CÜMLE",
+          "meaning": "Edattan hemen sonra çıplak 'that' gelemediği için zorunlu köprü"
+        },
+        {
+          "pattern": "That + Tam Cümle + TEKİL ANA FİİL",
+          "meaning": "Özne konumundaki Noun Clause her zaman tekil fiil alır"
+        }
       ],
       "examples": [
         {
           "en": "That early childhood nutrition shapes lifelong cognitive capacity is now supported by extensive data.",
           "tr": "Erken çocukluk beslenmesinin yaşam boyu bilişsel kapasiteyi şekillendirdiği artık geniş verilerle desteklenmektedir.",
-          "focus": "Cümle başında tekil özne yapan 'That + tam cümle' → tekil fiil (is)"
+          "focus": "Cümle başında 'That + tam cümle' → tekil ana fiil (is)"
         },
         {
           "en": "What distinguishes this alloy from conventional steel is its exceptional resistance to corrosion.",
           "tr": "Bu alaşımı geleneksel çelikten ayıran şey korozyona karşı olağanüstü direncidir.",
           "focus": "What + öznesi eksik cümlecik (distinguishes...)"
         },
+        {
+          "en": "Public anxiety stems partly from the fact that long-term microplastic exposure remains poorly understood.",
+          "tr": "Kamuoyunun kaygısı kısmen uzun vadeli mikroplastik maruziyetinin hâlâ yetersiz anlaşılması gerçeğinden kaynaklanmaktadır.",
+          "focus": "Edat (from) + the fact that + tam cümle"
+        }
+      ],
+      "tactics": [
+        "That vs What Altın Testi: Boşluktan sonraki cümleyi tek başına oku — öznesi ve nesnesi TAMSA 'that'; öznesi veya nesnesi EKSİKSE 'what' seç!",
+        "Edattan hemen sonra (depends on ___, stem from ___, despite ___) çıplak 'that' ASLA gelmez; yerine 'the fact that' (tam cümle) veya 'what / whether / how' gelir.",
+        "Cümle başında 'That + tam cümle' özne olduğunda 'that' asla atılamaz ve ana fiil daima TEKİL olur."
+      ],
+      "common_traps": [
+        "'What'ın içine zaten 'the thing' gömülüdür; önüne bir isim daha koyma (the thing what ❌ → what ✅).",
+        "'In that' (= bakımından / şu açıdan ki) ve 'except that' (= dışında) kalıpları edat + that kuralının iki kalıplaşmış istisnasıdır."
+      ],
+      "sources": [
+        "Drive PDF: YDS_YOKDIL_Gramer_Kitapcigi.pdf (Noun Clauses), Building Skills for Proficiency",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca), Modadil"
+      ],
+      "order": 27
+    },
+    {
+      "id": "nc_whether_if",
+      "title": "Noun Clauses: Whether / If & Wh- Clauses",
+      "subtitle": "Belirsizlik (-ıp -madığı) ve dolaylı sorularda düz cümle sırası",
+      "category": "Noun Clauses",
+      "summary": "Bir belirsizlik, sorgulama veya dolaylı soru ifade ederken 'whether / if' ve 'how, why, where, when, who' ile isim cümlecikleri kurulur. YDS'de özellikle 'if'in yasak olduğu 4 konum ve dolaylı soruda devrik yapı tuzağı ölçülür.",
+      "key_patterns": [
+        {
+          "pattern": "whether ... (or not)  /  if ...",
+          "meaning": "'-ıp -madığı' (belirsizlik / ikilem)"
+        },
+        {
+          "pattern": "Cümle başı / Edat sonrası / 'or not' bitişiği / to V1 öncesi → YALNIZCA whether",
+          "meaning": "Bu 4 yerde 'if' kesinlikle KULLANILAMAZ"
+        },
+        {
+          "pattern": "wh- kelimesi (how, why, where, who) + ÖZNE + FİİL",
+          "meaning": "Düz cümle sırası — yardımcı fiil başa geçmez!"
+        }
+      ],
+      "examples": [
         {
           "en": "Economists debate whether rapid automation will displace more jobs than it creates.",
           "tr": "Ekonomistler hızlı otomasyonun yarattığından daha fazla işi ortadan kaldırıp kaldırmayacağını tartışmaktadır.",
@@ -341,36 +1421,98 @@
         {
           "en": "The panel focused on how regional hospitals manage blood reserves during winter peaks.",
           "tr": "Kurul bölgesel hastanelerin kış yoğunluklarında kan rezervlerini nasıl yönettiğine odaklandı.",
-          "focus": "Edat (on) + düz cümle sırası (hospitals manage, 'do hospitals manage' değil)"
+          "focus": "Edat (on) + düz sıra (hospitals manage, 'do hospitals manage' değil)"
+        },
+        {
+          "en": "Whether the new desalination plant is economically viable depends on local electricity tariffs.",
+          "tr": "Yeni tuzdan arındırma tesisinin ekonomik olarak sürdürülebilir olup olmadığı yerel elektrik tarifelerine bağlıdır.",
+          "focus": "Cümle başında özne → yalnızca Whether (If ❌)"
         }
       ],
       "tactics": [
-        "That vs What Altın Testi: Boşluktan sonraki cümle kendi başına TAM (öznesi ve nesnesi eksiksiz) ise 'that'; öznesi veya nesnesi EKSİK ise 'what' seç!",
-        "Whether vs If Elemesi: Boşluk cümlenin EN BAŞINDAYSA, bir EDATTAN hemen sonraysa veya hemen arkasında 'or not' varsa 'if' ASLA kullanılamaz — doğrudan 'whether' seç.",
-        "Edattan hemen sonra çıplak 'that' gelmez (depends on that ❌); yerine 'the fact that' veya 'what / whether / how' gelir.",
-        "İsim cümleciği cümlenin öznesi olduğunda ana fiil her zaman TEKİL (is / has / proves) çekimlenir."
+        "Whether vs If Elemesi: Boşluk cümlenin EN BAŞINDAYSA, bir EDATTAN (on, about, of) hemen sonraysa, hemen yanında 'or not' varsa veya 'to V1' geliyorsa 'if'i anında ele — cevap 'whether'!",
+        "Dolaylı Soru Taktiği: Cümle içinde soru kelimesi (how, why, where, when) varsa arkasından devrik soru sırası (do/does/did/is + Özne) gelen tüm şıkları ele; mutlaka DÜZ sıra (Özne + Fiil) seç!",
+        "Ana fiil 'doubt, wonder, debate, investigate, determine, uncertain' gibi belirsizlik bildiriyorsa 'that' yerine 'whether / wh-' grubuna yönel."
       ],
       "common_traps": [
-        "Dolaylı soru cümleciklerinde (I wonder where did he go ❌) devrik soru sırası kullanılmaz; mutlaka düz sıra (where he went ✅) kullanılır.",
-        "'Whatever / Whoever / Whichever' + cümlecik yapıları 'her ne / her kim' anlamıyla hem özne hem nesne olabilir."
+        "'How + sıfat/zarf' (how accurately, how rapidly) ve 'how much/many' birlikte tek bir soru birimi oluşturur.",
+        "Soru kelimesinin kendisi cümleciğin öznesiyse (who discovered the comet) ardından doğrudan fiil gelir — bunu devrik sanma."
       ],
       "sources": [
         "Drive PDF: YDS_YOKDIL_Gramer_Kitapcigi.pdf (Noun Clauses), Building Skills for Proficiency",
         "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca), Modadil"
-      ]
+      ],
+      "order": 28
     },
     {
-      "id": "reductions",
-      "order": 8,
-      "title": "Reductions — Sıfat ve Zarf Kısaltmaları",
-      "subtitle": "Aktifse V-ing, Pasifse V3; 'the first / the only' varsa to V1",
-      "category": "Cümlecikler",
-      "summary": "YDS akademik cümlelerinin yoğun ve uzun görünmesinin ana sebebi kısaltmalardır (Participle & Infinitive Reduction). Relative veya Adverbial cümlecikteki bağlaç ve yardımcı fiil atılarak cümle sıkıştırılır. Karar verirken önce aktif-pasif durumuna, sonra iki eylem arasında zaman farkı olup olmadığına bakılır.",
+      "id": "nc_ever_subjunctive",
+      "title": "-ever Yapıları & Subjunctive (suggest/insist + V1)",
+      "subtitle": "whatever, whoever, however ve akademik öneri/gereklilik fiillerinde yalın V1",
+      "category": "Noun Clauses",
+      "summary": "'-ever' ekli yapılar ('her ne, her kim, her nereye') isim cümleciği veya zıtlık kurarken; akademik İngilizcede 'suggest, recommend, insist, essential, vital' sonrası gelen Subjunctive yapısında özne tekil (he/she/it) olsa bile fiil yalın (V1) kalır.",
       "key_patterns": [
-        {"pattern": "Aktif kısaltma: V-ing  (zaman farkı varsa: having V3)", "meaning": "Nitelenen isim/özne işi kendi yapıyorsa"},
-        {"pattern": "Pasif kısaltma: V3 / being V3  (zaman farkı: having been V3)", "meaning": "Nitelenen isim/özne işten etkileniyorsa"},
-        {"pattern": "the first / second / last / only / superlative + to V1 (pasif: to be V3)", "meaning": "Sıra ve en üstünlük ifadeleri daima 'to' ile kısaltılır"},
-        {"pattern": "Bağlaç + V-ing / V3  (When exposed to..., While analyzing...)", "meaning": "Özneler ortaksa zarf cümleciği kısaltması"}
+        {
+          "pattern": "whatever / whoever / whichever + cümlecik",
+          "meaning": "Her ne / her kim / hangisi olursa olsun"
+        },
+        {
+          "pattern": "however + sıfat/zarf + S + V",
+          "meaning": "Ne kadar ... olursa olsun ('no matter how')"
+        },
+        {
+          "pattern": "suggest / recommend / insist / demand + that + S + (should) V1",
+          "meaning": "Subjunctive: özne 'he/she/it' olsa da fiil yalın V1 (veya 'be V3') kalır!"
+        },
+        {
+          "pattern": "It is essential / vital / imperative + that + S + (should) V1",
+          "meaning": "Gereklilik sıfatlarıyla Subjunctive kalıbı"
+        }
+      ],
+      "examples": [
+        {
+          "en": "The safety committee recommended that every laboratory calibrate its fume hoods quarterly.",
+          "tr": "Güvenlik komitesi her laboratuvarın çeker ocaklarını üç ayda bir kalibre etmesini önerdi.",
+          "focus": "recommended that + tekil özne (laboratory) + yalın V1 (calibrate)"
+        },
+        {
+          "en": "Whoever oversees the coastal restoration project must coordinate closely with local fisheries.",
+          "tr": "Kıyı restorasyon projesini kim yönetirse yönetsin yerel balıkçılıkla yakın eşgüdüm içinde olmalıdır.",
+          "focus": "Whoever + öznesi eksik cümlecik → 'her kim ... olursa'"
+        }
+      ],
+      "tactics": [
+        "Subjunctive Alarmı: Cümlede 'suggest, recommend, propose, insist, demand, urge, essential, vital, crucial, imperative + that' görürsen tekil öznenin yanında yalın V1 ('calibrate', 'be tested', 'not delay') gördüğünde yanlış sanıp eleme — o %100 doğru Subjunctive yapısıdır!",
+        "'-ever' seçiminde eksik öğeye bak: insan eksikse 'whoever', nesne/kavram eksikse 'whatever', sınırlı seçenek varsa 'whichever', hemen yanında sıfat/zarf varsa 'however' seç."
+      ],
+      "common_traps": [
+        "Subjunctive olumsuz yapılırken 'doesn't / don't' KULLANILMAZ; doğrudan 'not + V1' yazılır (insisted that the report not be leaked).",
+        "'No matter what/how' yalnızca zarf cümleciği (zıtlık) kurar; özne/nesne yerine geçecek Noun Clause kuramaz (orada 'whatever' kullanılır)."
+      ],
+      "sources": [
+        "Drive PDF: YDS_YOKDIL_Gramer_Kitapcigi.pdf (Noun Clauses), Building Skills for Proficiency",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca), Modadil"
+      ],
+      "order": 29
+    },
+    {
+      "id": "red_relative_active_passive",
+      "title": "Relative Clause Kısaltmaları (Aktif V-ing / Pasif V3)",
+      "subtitle": "who/which + be atılır: aktifse V-ing, pasifse V3 / being V3",
+      "category": "Reduction",
+      "summary": "Akademik YDS cümlelerinin uzun ve yoğun görünmesinin başlıca sebebi sıfat cümleciği kısaltmalarıdır. Nitelenen isim eylemi kendi yapıyorsa V-ing, eylemden etkileniyorsa V3 (sürmekte olan pasifte 'being V3') kullanılır.",
+      "key_patterns": [
+        {
+          "pattern": "İsim + V-ing  (aktif kısaltma)",
+          "meaning": "who/which + aktif fiil yerine (nesne varsa güçlü aday)"
+        },
+        {
+          "pattern": "İsim + V3  (pasif kısaltma)",
+          "meaning": "who/which + be + V3 yerine (nesne yoksa güçlü aday)"
+        },
+        {
+          "pattern": "İsim + being + V3  (şu an süren pasif)",
+          "meaning": "who/which + is/was being V3 (süreç vurgulu pasif)"
+        }
       ],
       "examples": [
         {
@@ -381,47 +1523,300 @@
         {
           "en": "Researchers studying arctic permafrost have detected accelerating methane releases.",
           "tr": "Arktik donmuş toprağını inceleyen araştırmacılar hızlanan metan salınımları tespit etmiştir.",
-          "focus": "Aktif kısaltma: who study + nesne (arctic permafrost) → studying (V-ing)"
+          "focus": "Aktif kısaltma: who study + nesne → studying (V-ing)"
+        }
+      ],
+      "tactics": [
+        "Önce Ana Fiili Bul! Cümlede çekimli ana fiil (tense) YOKSA boşluğa kısaltma (V-ing/V3) değil, gerçek çekimli fiil koymalısın. Ana fiil zaten varsa kısaltmaya geç!",
+        "Kısaltmada Nesne Testi: Boşluktan hemen sonra nesne varsa AKTİF (V-ing), nesne yok ve edat/virgül/fiil geliyorsa PASİF (V3) seç!",
+        "Relative Clause kısaltmalarında 'having V3' KULLANILMAZ — 'having V3' yalnızca zarf cümleciği (Adverbial) kısaltmasıdır!"
+      ],
+      "common_traps": [
+        "Virgüllü (non-defining) sıfat cümlecikleri de V-ing / V3 ile kısaltılabilir (The bridge, built in 1912, still carries freight).",
+        "Sadece sıfat veya edat öbeği kaldığında 'which is' tamamen düşer (samples rich in iron, species native to Anatolia)."
+      ],
+      "sources": [
+        "Drive PDF: Building Skills for Proficiency, YDS_YOKDIL_Gramer_Kitapcigi.pdf",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca), Akın Dil Eğitim, Berk Hoca"
+      ],
+      "order": 30
+    },
+    {
+      "id": "red_to_infinitive",
+      "title": "To-Infinitive Kısaltmaları (the first / only + to V1)",
+      "subtitle": "Sıra sayıları, 'the only', superlative ve modal anlamı → daima to V1 / to be V3",
+      "category": "Reduction",
+      "summary": "Bir ismin önünde sıra sayısı ('the first, the second, the last'), 'the only' veya en üstünlük sıfatı ('the best, the largest') varsa, ya da cümlecik gelecek/amaç/modal ('that can be used') taşıyorsa V-ing/V3 değil, 'to-infinitive' kısaltması kullanılır.",
+      "key_patterns": [
+        {
+          "pattern": "the first / second / last / only / superlative + to V1 (aktif)",
+          "meaning": "İlk / tek / en ... yapan"
         },
+        {
+          "pattern": "the first / last / only / superlative + to be V3 (pasif)",
+          "meaning": "İlk / tek / en ... yapılan"
+        },
+        {
+          "pattern": "the first / only + to have V3 / to have been V3",
+          "meaning": "Geçmişte tamamlanmış öncelikli eylem vurgusu"
+        },
+        {
+          "pattern": "İsim + to V1 / to be V3  (modal kısaltması)",
+          "meaning": "Yapılacak / yapılabilecek iş (problems to be solved)"
+        }
+      ],
+      "examples": [
         {
           "en": "Marie Curie was the first scientist to win Nobel Prizes in two distinct scientific fields.",
           "tr": "Marie Curie iki farklı bilim alanında Nobel Ödülü kazanan ilk bilim insanıydı.",
           "focus": "the first + to V1 (winning ❌ → to win ✅)"
         },
         {
-          "en": "Having secured emergency funding, the municipality immediately began repairing the coastal levee.",
-          "tr": "Acil finansmanı sağladıktan sonra belediye kıyı setini onarmaya derhal başladı.",
-          "focus": "Önce gerçekleşmiş aktif eylem → Having V3"
+          "en": "Several archaic dialects remain to be documented before their last fluent speakers pass away.",
+          "tr": "Son akıcı konuşurları hayatını kaybetmeden önce birkaç arkaik lehçe belgelenmeyi beklemektedir.",
+          "focus": "Pasif infinitive kısaltması → to be documented"
         }
       ],
       "tactics": [
-        "The First / The Last / The Only / Superlative Taktiği: Cümlede 'the first, the second, the last, the only, the best' gibi bir ifade görür görmez V-ing ve V3 şıklarını ele; 'to V1' (aktif) veya 'to be V3' (pasif) seç!",
-        "Virgül Başı Özne Testi: Cümle 'V-ing / V3 / Having V3 ..., Özne + Fiil' şeklinde başlıyorsa, baştaki kısaltmanın gizli öznesi virgülden hemen sonraki ÖZNE ile birebir aynı olmalıdır (Dangling Participle tuzağını böyle elersin).",
-        "Aktif/Pasif için yine Nesne Testini uygula: Kısaltma boşluğunun arkasında nesne varsa V-ing / having V3; nesne yoksa (edat/virgül geliyorsa) V3 / having been V3 seç.",
-        "İki olay arasında belirgin bir 'daha önce gerçekleşmiş olma' farkı varsa 'having V3' (aktif) veya 'having been V3' (pasif) önceliklidir."
+        "The First / The Last / The Only / Superlative Taktiği: Boşluktan önceki isimde 'the first, the second, the next, the last, the only, the best, the most...' görür görmez V-ing ve yalın V3 şıklarını ele — 'to V1' (aktif) veya 'to be V3' (pasif) seç!",
+        "Aktif mi Pasif mi yine Nesne Testiyle bulunur: 'the first scientist ___ Nobel Prizes' (nesne var → to win); 'the first treaty ___ by all nations' (nesne yok, by var → to be signed)."
       ],
       "common_traps": [
-        "Cümlede zaten ana fiil (tense) yoksa boşluğa kısaltma (V-ing/V3) değil, çekimli ana fiil koymalısın! Önce cümlenin ana fiilini bul.",
-        "Kısaltma sorularında 'to have V3' yalnızca ana fiilden DAHA ÖNCE gerçekleşmiş bir eylemi anlatır (is believed to have lived)."
+        "'The first person winning' ❌ Türkçeden kulağa hoş gelse de standart YDS gramerinde yanlıştır; mutlaka 'to win' seçilir.",
+        "Cümlede zaman farkı özellikle vurgulanıyorsa 'to have V3' (aktif) veya 'to have been V3' (pasif) doğru seçenek olur."
       ],
       "sources": [
         "Drive PDF: Building Skills for Proficiency, YDS_YOKDIL_Gramer_Kitapcigi.pdf",
         "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca), Akın Dil Eğitim, Berk Hoca"
-      ]
+      ],
+      "order": 31
     },
     {
-      "id": "conditionals",
-      "order": 9,
-      "title": "Conditionals & Wish Clauses — Koşul ve Keşke",
-      "subtitle": "Tip 1–2–3 eşleşmeleri, Mixed Type ve Devrik If (Had/Were/Should)",
-      "category": "Temel Yapılar",
-      "summary": "Koşul cümleleri (If Clauses) gerçek/olası durumlar (Type 0-1) ile hayali/gerçek dışı durumları (Type 2-3) ayırır. YDS'de düz 'if' cümlelerinin yanı sıra 'Had..., Were..., Should...' ile kurulan devrik (if'siz) koşullar, 'but for / without' gizli koşulları ve 'wish / if only' pişmanlık yapıları sıkça sorulur.",
+      "id": "red_adverbial",
+      "title": "Zarf Cümleciği Kısaltmaları (Participle Clauses)",
+      "subtitle": "Cümle başı V-ing / V3 / Having V3 / Having been V3 ve ortak özne kuralı",
+      "category": "Reduction",
+      "summary": "Zaman (when, while, after), sebep (because, since) veya koşul (if) zarf cümlecikleri, yan cümle ile ana cümlenin ÖZNELERİ AYNI olduğunda cümle başında V-ing, V3, Having V3 veya Having been V3 ile kısaltılır.",
       "key_patterns": [
-        {"pattern": "Type 1 (Olası): If + V1  →  will / can / may + V1", "meaning": "Gerçekleşmesi mümkün gelecek/genel koşul"},
-        {"pattern": "Type 2 (Şu an hayali): If + V2 / were  →  would / could / might + V1", "meaning": "Şu anki gerçeğin tersi"},
-        {"pattern": "Type 3 (Geçmiş hayali): If + had V3  →  would / could / might + have V3", "meaning": "Geçmişte yaşanmamış/pişmanlık koşulu"},
-        {"pattern": "Mixed (3→2): If + had V3  →  would + V1 (now / today)", "meaning": "Geçmişteki koşulun BUGÜNKÜ sonucu"},
-        {"pattern": "Devrik: Should S V1 / Were S to V1 / Had S V3", "meaning": "'If' atılır, yardımcı fiil başa geçer"}
+        {
+          "pattern": "V-ing ..., S + V  |  V3 ..., S + V",
+          "meaning": "Aynı zamanlı aktif (V-ing) veya pasif (V3) kısaltma"
+        },
+        {
+          "pattern": "Having V3 ..., S + V",
+          "meaning": "Önce gerçekleşmiş AKTİF eylem ('-dıktan sonra')"
+        },
+        {
+          "pattern": "Having been V3 ..., S + V",
+          "meaning": "Önce gerçekleşmiş PASİF eylem ('-ıldıktan sonra')"
+        },
+        {
+          "pattern": "When / While / Once / Unless / Although + V-ing / V3",
+          "meaning": "Bağlaç korunarak yapılan zarf kısaltması"
+        }
+      ],
+      "examples": [
+        {
+          "en": "Having secured emergency funding, the municipality immediately began repairing the coastal levee.",
+          "tr": "Acil finansmanı sağladıktan sonra belediye kıyı setini onarmaya derhal başladı.",
+          "focus": "Önce tamamlanan aktif eylem → Having secured"
+        },
+        {
+          "en": "When exposed to ultraviolet radiation for prolonged periods, untreated polymers quickly become brittle.",
+          "tr": "Uzun süre morötesi ışınıma maruz bırakıldığında işlem görmemiş polimerler hızla kırılganlaşır.",
+          "focus": "Bağlaç + pasif kısaltma (When exposed) — ortak özne: polymers"
+        },
+        {
+          "en": "Having been stored at subzero temperatures for decades, the ice cores retained intact ancient air bubbles.",
+          "tr": "Onlarca yıl sıfırın altındaki sıcaklıklarda saklandıktan sonra buz çekirdekleri bozulmamış antik hava kabarcıklarını korudu.",
+          "focus": "Önce gerçekleşen pasif eylem → Having been stored"
+        }
+      ],
+      "tactics": [
+        "Virgül Başı Özne Testi (Dangling Participle): Cümle '___ ..., ÖZNE + FİİL' şeklinde başlıyorsa baştaki kısaltmayı yapan veya ondan etkilenen şey virgülden hemen sonraki ÖZNE olmak zorundadır — aktif/pasif kararını o özneye göre ver!",
+        "Zaman Önceliği Taktiği: Baştaki eylem ana cümleden belirgin biçimde DAHA ÖNCE tamamlanmışsa (for years, already, once) 'Having V3' (aktif) veya 'Having been V3' (pasif) seç!",
+        "Kısaltmayı olumsuz yapmak için 'not' kelimesi en başa gelir (Not knowing..., Having not been informed... değil → Not having been informed...)."
+      ],
+      "common_traps": [
+        "Yan cümle ile ana cümlenin özneleri FARKLIYSA bağlaçlı kısaltma yapılamaz (After the storm passed, the crew... → Passing, the crew ❌).",
+        "'Because' bağlacı kısaltmada DÜŞER (Because knowing ❌ → Knowing ✅); buna karşılık 'when, while, although, if, unless, once' kalabilir."
+      ],
+      "sources": [
+        "Drive PDF: Building Skills for Proficiency, YDS_YOKDIL_Gramer_Kitapcigi.pdf",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca), Akın Dil Eğitim, Berk Hoca"
+      ],
+      "order": 32
+    },
+    {
+      "id": "cond_type01",
+      "title": "Conditionals: Type 0 & Type 1 (Gerçek Koşullar)",
+      "subtitle": "Bilimsel doğruluklar (V1 → V1) ve gerçekleşebilir gelecek koşulları (V1 → will)",
+      "category": "Conditionals",
+      "summary": "Type 0 her zaman geçerli bilimsel ve genel kuralları, Type 1 ise şimdi veya gelecekte gerçekleşmesi mümkün olan gerçekçi koşulları anlatır. YDS'de özellikle 'if' yan cümlesinde 'will' yasağı ve modallı sonuç cümleleri test edilir.",
+      "key_patterns": [
+        {
+          "pattern": "Type 0: If + Simple Present (V1)  →  Simple Present (V1)",
+          "meaning": "Her zaman geçerli bilimsel/evrensel gerçekler"
+        },
+        {
+          "pattern": "Type 1: If + Simple Present (V1)  →  will / can / may / should + V1",
+          "meaning": "Gerçekleşmesi olası gelecek/genel koşul"
+        },
+        {
+          "pattern": "If + Present Continuous / Present Perfect  →  will / modal + V1",
+          "meaning": "Type 1'in süreç veya tamamlanma varyasyonu"
+        }
+      ],
+      "examples": [
+        {
+          "en": "If ocean surface temperatures exceed critical thresholds, symbiotic algae abandon coral hosts.",
+          "tr": "Okyanus yüzey sıcaklıkları kritik eşikleri aşarsa simbiyotik algler mercan konaklarını terk eder.",
+          "focus": "Type 0 bilimsel gerçek: V1 → V1"
+        },
+        {
+          "en": "If municipal grids integrate large-scale battery storage, peak electricity costs will fall substantially.",
+          "tr": "Belediye şebekeleri büyük ölçekli batarya depolamasını entegre ederse pik elektrik maliyetleri önemli ölçüde düşecektir.",
+          "focus": "Type 1 olası gelecek: If + V1 → will V1"
+        }
+      ],
+      "tactics": [
+        "If'in Hemen Yanı Kuralı: 'If' yan cümlesinin içine ASLA 'will' veya 'would' koyma — bu şıkları saniyede ele!",
+        "Type 1 ana cümlesinde sadece 'will' değil, 'can, may, might, must, should' ve emir kipi de %100 doğru eşleşmedir."
+      ],
+      "common_traps": [
+        "'If' cümle ortasında 'whether' anlamında Noun Clause kuruyorsa (I wonder if it will rain) arkasına 'will' alabilir; kural koşul cümleleri içindir.",
+        "'Should' if-clause içinde 'olur da ... olursa' (düşük olasılık: If the pump should fail...) anlamıyla gelebilir — bunu hata sanma."
+      ],
+      "sources": [
+        "Drive PDF: YDS_YOKDIL_Gramer_Kitapcigi.pdf (If Clauses & Wish Clauses), Raymond Murphy",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca), Akın Dil Eğitim, Modadil"
+      ],
+      "order": 33
+    },
+    {
+      "id": "cond_type23",
+      "title": "Conditionals: Type 2 & Type 3 (Hayali Koşullar)",
+      "subtitle": "Şimdiki gerçeğin tersi (V2 → would V1) ve geçmiş pişmanlık (had V3 → would have V3)",
+      "category": "Conditionals",
+      "summary": "Type 2 şu an gerçek olmayan veya olasılığı çok düşük hayali durumları, Type 3 ise geçmişte yaşanmış ve artık değiştirilemeyen olayların tersini ('olsaydı, olurdu') anlatır.",
+      "key_patterns": [
+        {
+          "pattern": "Type 2: If + V2 / were  →  would / could / might + V1",
+          "meaning": "Şimdiki veya genel hayali durum (tüm öznelerde 'were' geçerli)"
+        },
+        {
+          "pattern": "Type 3: If + had V3  →  would / could / might + have V3",
+          "meaning": "Geçmişte yaşanmamış/pişmanlık koşulu"
+        },
+        {
+          "pattern": "If + were to V1  →  would / could + V1",
+          "meaning": "Geleceğe dair çok düşük/resmi olasılık (Type 2)"
+        }
+      ],
+      "examples": [
+        {
+          "en": "If agricultural subsidies favored drought-tolerant grains, arid basins would consume far less groundwater.",
+          "tr": "Tarım sübvansiyonları kuraklığa dayanıklı tahılları destekleseydi kurak havzalar çok daha az yeraltı suyu tüketirdi.",
+          "focus": "Type 2 (şu anki gerçeğin tersi): V2 → would V1"
+        },
+        {
+          "en": "If the observatory had detected the solar flare earlier, satellite operators would have shielded sensitive circuits.",
+          "tr": "Gözlemevi güneş patlamasını daha erken tespit etmiş olsaydı uydu operatörleri hassas devreleri koruma altına alırdı.",
+          "focus": "Type 3 (geçmiş hayali): had V3 → would have V3"
+        }
+      ],
+      "tactics": [
+        "Eşleşme Matrisi: Solda 'V2/were' varsa sağda 'would/could/might + V1'; solda 'had V3' varsa sağda 'would/could/might + have V3' ara — çapraz zaman ipucu yoksa karışık şıkları ele!",
+        "Type 2'de tekil öznelerle (If the policy were..., If he were...) 'was' yerine akademik İngilizcede 'were' tercih edilir."
+      ],
+      "common_traps": [
+        "'Had' gördüğün her cümle Type 3 değildir! 'If we had more data' (sahip olsaydık = V2 → Type 2) ile 'If we had collected more data' (had + V3 → Type 3) ayrımına mutlaka bak!",
+        "'Would' hem Type 2 hem Type 3'te yalnızca ANA cümlede bulunur, 'If'in hemen yanında bulunmaz."
+      ],
+      "sources": [
+        "Drive PDF: YDS_YOKDIL_Gramer_Kitapcigi.pdf (If Clauses & Wish Clauses), Raymond Murphy",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca), Akın Dil Eğitim, Modadil"
+      ],
+      "order": 34
+    },
+    {
+      "id": "cond_mixed_wish",
+      "title": "Mixed Conditionals & Wish / If Only",
+      "subtitle": "Geçmiş koşulun bugünkü sonucu (had V3 → would V1 now) ve keşke yapıları",
+      "category": "Conditionals",
+      "summary": "YDS'nin ayırt edici sorularında geçmişteki bir olayın BUGÜNKÜ sonucu (Mixed Type 3→2) ve 'wish / if only' ile kurulan şimdiki/geçmiş pişmanlık cümleleri sıkça çıkar.",
+      "key_patterns": [
+        {
+          "pattern": "Mixed (3→2): If + had V3  →  would / could + V1 (now / today / still)",
+          "meaning": "Geçmişteki koşulun BUGÜNE yansıyan sonucu"
+        },
+        {
+          "pattern": "Mixed (2→3): If + V2 / were  →  would / could + have V3 (geçmiş zaman)",
+          "meaning": "Genel bir özelliğin GEÇMİŞTEKİ sonucu"
+        },
+        {
+          "pattern": "wish / if only + V2 / were",
+          "meaning": "Şimdiye dair keşke ('keşke şu an ... olsa')"
+        },
+        {
+          "pattern": "wish / if only + had V3",
+          "meaning": "Geçmişe dair keşke ('keşke geçmişte ... olsaydı')"
+        }
+      ],
+      "examples": [
+        {
+          "en": "If the treaty had been ratified in 2010, coastal fisheries would be far healthier today.",
+          "tr": "Antlaşma 2010'da onaylanmış olsaydı kıyı balıkçılığı bugün çok daha sağlıklı olurdu.",
+          "focus": "Mixed (3→2): geçmiş koşul (had been ratified) + today (would be)"
+        },
+        {
+          "en": "Many urban planners now wish the city had preserved its historic tram corridors decades ago.",
+          "tr": "Birçok şehir plancısı artık şehrin tarihi tramvay hatlarını onlarca yıl önce korumuş olmasını diliyor.",
+          "focus": "wish + geçmiş pişmanlık (decades ago) → had preserved"
+        }
+      ],
+      "tactics": [
+        "Mixed Type Alarmı: If kısmında geçmiş yıl/olay (had V3) varken ana cümlede 'now, today, still, at present' görürsen Type 3'e (would have V3) değil, Type 2 sonucuna (would + V1) git!",
+        "'Wish / If only' arkasından ASLA Present Tense (V1, is, has, will) almaz! Şimdiki pişmanlıkta bir derece geri (V2/were), geçmiş pişmanlıkta iki derece geri (had V3) çekilir.",
+        "'Wish'ten sonra başkasının rahatsız edici alışkanlığından şikâyet edilirken 'would + V1' kullanılabilir (I wish they would stop...)."
+      ],
+      "common_traps": [
+        "Aynı öznede 'I wish I would...' ❌ kullanılmaz; yerine 'I wish I could...' ✅ kullanılır.",
+        "'As if / As though' (sanki ... gibi) gerçek dışı benzetmelerde tıpkı 'wish' gibi V2 veya had V3 alır."
+      ],
+      "sources": [
+        "Drive PDF: YDS_YOKDIL_Gramer_Kitapcigi.pdf (If Clauses & Wish Clauses), Raymond Murphy",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca), Akın Dil Eğitim, Modadil"
+      ],
+      "order": 35
+    },
+    {
+      "id": "cond_alternatives",
+      "title": "If Alternatifleri & Devrik Koşul (Had/Were/Should)",
+      "subtitle": "unless, provided that, in case, without/but for ve if'siz devrik yapılar",
+      "category": "Conditionals",
+      "summary": "YDS'de koşul çoğu zaman 'if' yazılmadan kurulur: 'unless, provided that, as long as, on condition that', gizli koşul edatları ('without / but for') ve 'if'in atılıp yardımcı fiilin başa alındığı devrik yapılar ('Had..., Were..., Should...').",
+      "key_patterns": [
+        {
+          "pattern": "Should + S + V1  (Devrik Type 1)",
+          "meaning": "= If + S + should V1 ('olur da ... olursa')"
+        },
+        {
+          "pattern": "Were + S + (to V1 / sıfat)  (Devrik Type 2)",
+          "meaning": "= If + S + were (to V1)"
+        },
+        {
+          "pattern": "Had + S + V3  (Devrik Type 3 / Mixed)",
+          "meaning": "= If + S + had V3"
+        },
+        {
+          "pattern": "Without / But for + İSİM  →  would V1 / would have V3",
+          "meaning": "'-masa / -masaydı' (gizli koşul edatı)"
+        },
+        {
+          "pattern": "Unless (= if not) · Provided that / As long as (= şartıyla) · In case (= tedbiren)",
+          "meaning": "Temel If alternatif bağlaçları"
+        }
       ],
       "examples": [
         {
@@ -430,66 +1825,64 @@
           "focus": "Devrik Type 3: Had + S + V3 → would not have V3"
         },
         {
-          "en": "If the treaty had been ratified in 2010, coastal fisheries would be far healthier today.",
-          "tr": "Antlaşma 2010'da onaylanmış olsaydı kıyı balıkçılığı bugün çok daha sağlıklı olurdu.",
-          "focus": "Mixed Type (3→2): geçmiş koşul (had been ratified) + bugün (today → would be)"
-        },
-        {
           "en": "Without sustained public funding, basic astronomical research could not maintain deep-space observatories.",
           "tr": "Sürekli kamu finansmanı olmasa temel astronomi araştırmaları derin uzay gözlemevlerini sürdüremezdi.",
-          "focus": "Gizli koşul: Without / But for + isim → would / could + V1"
+          "focus": "Gizli koşul: Without / But for + isim → could not + V1"
         },
         {
-          "en": "Many urban planners now wish the city had preserved its historic tram corridors decades ago.",
-          "tr": "Birçok şehir plancısı artık şehrin tarihi tramvay hatlarını onlarca yıl önce korumuş olmasını diliyor.",
-          "focus": "wish + geçmiş pişmanlık → had V3"
+          "en": "Should regional rainfall decline further, authorities will impose seasonal irrigation quotas.",
+          "tr": "Bölgesel yağış daha da düşecek olursa yetkililer mevsimsel sulama kotaları uygulayacaktır.",
+          "focus": "Devrik Type 1: Should + S + V1 → will V1"
         }
       ],
       "tactics": [
-        "If'in Hemen Yanı Kuralı: 'If, unless, provided that, as long as' bağlaçlarının hemen yanındaki cümleye ASLA 'will' veya 'would' gelmez — bu şıkları direkt ele.",
-        "Devrik (Inversion) Alarmı: Cümle 'Had...', 'Were...' veya 'Should...' ile başlayıp soru işareti taşımıyorsa bu %100 bir If Clause devriğidir! Başta 'Had' varsa karşıda 'would have V3' (veya 'today/now' varsa 'would V1') ara.",
-        "'But for' ve 'Without' (olmasa / olmasaydı) arkasından isim alır ve ana cümlede mutlaka Type 2 ('would V1') veya Type 3 ('would have V3') ister.",
-        "Mixed Type İpucu: Ana cümlede 'now, today, still' varsa Type 3 koşulunun (had V3) sonucu 'would V1' ile biter.",
-        "'Wish / If only' arkasından asla Present Tense (V1 / will) almaz: şimdiki pişmanlık için V2, geçmiş pişmanlık için had V3 kullanılır."
+        "Devrik Alarmı: Cümle 'Had...', 'Were...' veya 'Should...' ile başlayıp sonunda SORU İŞARETİ yoksa bu %100 bir If Clause devriğidir! Başta 'Had' varsa karşıda 'would have V3' (veya 'today/now' ile 'would V1') ara.",
+        "'But for' ve 'Without' + isim gördüğünde ana cümlede mutlaka hayali sonuç (would/could V1 veya would/could have V3) ara!",
+        "'Unless' kendi içinde olumsuzluk taşır (= if ... not); yanındaki cümle neredeyse daima olumlu kurulur."
       ],
       "common_traps": [
-        "'Unless' = 'If ... not' demektir; kendi içinde olumsuzluk taşıdığı için yanındaki fiil genellikle olumlu yazılır (Unless emissions fall...).",
-        "'In case' ('-ması durumunda, tedbiren') koşul değil önlem bildirir ve arkasından 'will/would' almaz."
+        "'In case' koşul değil TEDBİR bildirir ('olursa diye önceden önlem al'): arkasından 'will/would' almaz ve 'if' ile aynı anlamda değildir.",
+        "'Otherwise / Or else' (= aksi takdirde) kendisinden sonraki cümlede Type 2/3 ('would V1 / would have V3') ister."
       ],
       "sources": [
         "Drive PDF: YDS_YOKDIL_Gramer_Kitapcigi.pdf (If Clauses & Wish Clauses), Raymond Murphy",
         "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca & Ece Hoca), Akın Dil Eğitim, Modadil"
-      ]
+      ],
+      "order": 36
     },
     {
-      "id": "gerund_infinitive",
-      "order": 10,
-      "title": "Gerunds & Infinitives — Fiilimsiler",
-      "subtitle": "Edattan sonra V-ing, sıfattan ve amaçtan sonra to V1",
-      "category": "Temel Yapılar",
-      "summary": "İngilizcede bir fiil isimleşirken ya Gerund (V-ing) ya da Infinitive (to V1) olur. Yüzlerce fiil ezberlemek yerine YDS'de soru çözdüren 4 net kurala (edat sonrası, sıfat sonrası, amaç bildirme ve aktif/pasif fiilimsi ayrımı) odaklanmak hız kazandırır.",
+      "id": "gi_gerund",
+      "title": "Gerund (V-ing) Kullanımları ve Edat + V-ing Kuralı",
+      "subtitle": "Tüm edatlardan sonra, özne konumunda ve belirli fiillerden sonra V-ing",
+      "category": "Gerund & Infinitive",
+      "summary": "Fiilin '-ing' alarak isimleşmesi (Gerund) YDS'de özellikle edatların arkasında, cümle başında tekil özne konumunda ve pasif/öncelikli biçimleriyle ('being V3', 'having V3') karşımıza çıkar.",
       "key_patterns": [
-        {"pattern": "Tüm edatlar (of, in, for, by, without, look forward to) + V-ing", "meaning": "Edat arkasına daima Gerund gelir (istisnasız)"},
-        {"pattern": "Sıfat (easy, difficult, essential, likely) + to V1", "meaning": "Sıfatların ardından Infinitive gelir"},
-        {"pattern": "Amaç bildirme: (in order / so as) to V1", "meaning": "'-mak için' anlamı her zaman 'to V1' ile kurulur"},
-        {"pattern": "Pasif fiilimsiler: being V3  /  to be V3", "meaning": "Nesne yoksa fiilimsinin pasif hâli seçilir"},
-        {"pattern": "Öncelikli (Perfect) fiilimsi: having V3 / to have V3", "meaning": "Ana fiilden daha önce gerçekleşmiş eylem"}
+        {
+          "pattern": "Tüm Edatlar (in, on, of, for, from, by, without, despite) + V-ing",
+          "meaning": "İstisnasız en güçlü Gerund kuralı"
+        },
+        {
+          "pattern": "look forward to / be used to / object to / contribute to / lead to + V-ing",
+          "meaning": "'to' edat olduğu için arkasına V-ing gelir!"
+        },
+        {
+          "pattern": "Cümle başı özne: V-ing ... + TEKİL FİİL",
+          "meaning": "Preventing erosion requires..."
+        },
+        {
+          "pattern": "avoid / enjoy / suggest / consider / delay / involve / risk / prevent + V-ing",
+          "meaning": "YDS'de sık çıkan Gerund alan fiiller"
+        },
+        {
+          "pattern": "Pasif: being V3  |  Öncelikli: having V3 / having been V3",
+          "meaning": "Gerund'ın pasif ve geçmiş biçimleri"
+        }
       ],
       "examples": [
         {
           "en": "Preventing soil erosion requires rotating crops and avoiding excessive chemical tillage.",
           "tr": "Toprak erozyonunu önlemek, ürünleri nöbetleşe ekmeyi ve aşırı kimyasal toprak işlemeden kaçınmayı gerektirir.",
-          "focus": "Cümle başında özne (Preventing) ve 'avoid / require' sonrası Gerund (V-ing)"
-        },
-        {
-          "en": "Clinicians are expected to evaluate both genetic risk and environmental factors during screening.",
-          "tr": "Klinisyenlerin tarama sırasında hem genetik riski hem çevresel etkenleri değerlendirmesi beklenmektedir.",
-          "focus": "Pasif fiilden sonra (be expected / be known / be believed) → to V1"
-        },
-        {
-          "en": "Ancient coastal settlements are believed to have traded obsidian across the eastern Mediterranean.",
-          "tr": "Antik kıyı yerleşimlerinin Doğu Akdeniz boyunca obsidyen ticareti yaptığına inanılmaktadır.",
-          "focus": "Şu an inanılıyor (are believed), ama ticaret geçmişte oldu → to have V3"
+          "focus": "Özne (Preventing) + require / avoid sonrası Gerund (V-ing)"
         },
         {
           "en": "By investing early in geothermal grids, municipalities succeeded in lowering winter heating bills.",
@@ -498,49 +1891,104 @@
         }
       ],
       "tactics": [
-        "Edat Kilidi: Boşluktan hemen önce bir edat (in, on, of, for, from, by, without, despite, be used to, look forward to, be committed to) varsa %100 V-ing (pasifse being V3) seç!",
-        "Sıfat & Pasif Ana Fiil Kilidi: Boşluktan önce bir sıfat (essential, hard, able, likely) veya pasif bir fiil (is believed, is known, was forced) varsa 'to V1 / to be V3 / to have V3' grubuna git.",
-        "Zaman Farkı (to have V3): Ana fiil Present (is known / is thought / seems) ama cümlede geçmiş bir tarih/süreç (centuries ago, in the 19th century) varsa 'to have V3' (pasifse 'to have been V3') seç!",
-        "'Stop, remember, forget' fiillerinde V-ing geçmişte yapılmış olanı (stopped smoking: sigarayı bıraktı), to V1 ise bir amaçla yapılacak olanı (stopped to smoke: içmek için durdu) anlatır."
+        "Edat Kilidi: Boşluktan hemen önce bir edat (in, on, of, for, from, by, without, despite, in addition to, be committed to, look forward to) görür görmez 'to V1' şıklarını ele — %100 V-ing (pasifse being V3) seç!",
+        "'It is no use / no good / worth / can't help / have difficulty (in)' kalıpları daima V-ing ister.",
+        "Boşluktan önce 'by + ___' (bir yöntemle) varsa aktifse 'V-ing', nesne yoksa 'being V3' seç."
       ],
       "common_traps": [
-        "'To' her zaman Infinitive değildir! 'look forward to, object to, be accustomed to, be devoted to, contribute to, lead to' kalıplarında 'to' edattır ve arkasına V-ing alır.",
-        "'Let / make / help' aktif kullanıldığında arkasından yalın fiil (V1) alır (let them enter)."
+        "Her 'to' Infinitive değildir! 'be accustomed to, be devoted to, object to, confess to, lead to, contribute to' yapılarında 'to' edattır ve arkasından V-ing gelir.",
+        "Gerund cümlenin öznesi olduğunda arkasında çoğul nesne olsa bile (Analyzing ancient fossils requires...) ana fiil TEKİL olur."
       ],
       "sources": [
         "Drive PDF: YDS_YOKDIL_Gramer_Kitapcigi.pdf (Gerund / Infinitive), Building Skills for Proficiency",
         "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca — Gerund & Infinitive Kampı), Berk Hoca"
-      ]
+      ],
+      "order": 37
     },
     {
-      "id": "quantifiers",
-      "order": 11,
-      "title": "Quantifiers & Determiners — Miktar İfadeleri",
-      "subtitle": "Sayılabilir çoğul mu, sayılamaz mı, tekil mi? 2 saniyede ele",
-      "category": "Bağlantı & İleri Yapılar",
-      "summary": "Miktar belirleyicileri (many, much, a number of, the number of, few, little, each, every, both, neither, either) YDS'de cümle içi özne-fiil uyumuyla birlikte sorulur. Boşluktan sonraki ismin sayılabilir çoğul mu, tekil mi yoksa sayılamaz mı olduğuna bakmak doğru cevabı hemen daraltır.",
+      "id": "gi_infinitive_meaning",
+      "title": "Infinitive (to V1), Pasif/Perfect Biçimleri ve Anlam Değiştiren Fiiller",
+      "subtitle": "Sıfat, amaç ve pasif fiil sonrası to V1; stop/remember/forget farkı",
+      "category": "Gerund & Infinitive",
+      "summary": "Infinitive (to V1) amaç bildirirken, sıfatlardan sonra, pasif aktarım fiillerinden sonra ve belirli fiillerin ardından kullanılır. YDS'de ayrıca pasif ('to be V3') ve öncelikli ('to have V3') biçimleri ile anlam değiştiren fiiller test edilir.",
       "key_patterns": [
-        {"pattern": "many / (a) few / several / a number of + Çoğul Sayılabilir İsim", "meaning": "Sayılabilir çoğul isimlerle kullanılır"},
-        {"pattern": "much / (a) little / a great deal of / a large amount of + Sayılamaz İsim", "meaning": "Sayılamaz (evidence, research, water, information) isimlerle"},
-        {"pattern": "a number of + çoğul → ÇOĞUL fiil  |  the number of + çoğul → TEKİL fiil", "meaning": "'birçok' (çoğul) vs '...nın sayısı' (tekil)"},
-        {"pattern": "each / every + TEKİL isim → TEKİL fiil", "meaning": "each of the + çoğul isim olsa bile fiil yine TEKİL kalır"},
-        {"pattern": "few / little (olumsuz: neredeyse yok) vs a few / a little (olumlu: biraz)", "meaning": "'a' harfi anlamı olumsuzdan olumluya çevirir"}
+        {
+          "pattern": "Sıfat (essential, difficult, likely, able, reluctant) + to V1",
+          "meaning": "Sıfatların ardından Infinitive gelir"
+        },
+        {
+          "pattern": "Amaç: (in order / so as) to V1",
+          "meaning": "'-mak için' anlamı her zaman to V1 ile kurulur"
+        },
+        {
+          "pattern": "Pasif fiil (be expected / be forced / be believed) + to V1 / to have V3",
+          "meaning": "Pasif ana fiil arkasına to-infinitive alır"
+        },
+        {
+          "pattern": "Pasif: to be V3  |  Öncelikli: to have V3 / to have been V3",
+          "meaning": "Zaman farkı ve edilgenlik kombinasyonları"
+        },
+        {
+          "pattern": "stop / remember / forget + V-ing (geçmiş) vs to V1 (amaç/görev)",
+          "meaning": "Anlamı tamamen değiştiren fiiller"
+        }
+      ],
+      "examples": [
+        {
+          "en": "Clinicians are expected to evaluate both genetic risk and environmental factors during screening.",
+          "tr": "Klinisyenlerin tarama sırasında hem genetik riski hem çevresel etkenleri değerlendirmesi beklenmektedir.",
+          "focus": "Pasif fiil (are expected) + to V1"
+        },
+        {
+          "en": "It is essential to calibrate acoustic sensors carefully to avoid distorting deep-ocean measurements.",
+          "tr": "Derin okyanus ölçümlerini bozmaktan kaçınmak için akustik sensörleri dikkatle kalibre etmek elzemdir.",
+          "focus": "Sıfat (essential) + to V1 ve amaç (to avoid)"
+        }
+      ],
+      "tactics": [
+        "Sıfat & Pasif Ana Fiil Kilidi: Boşluktan önce sıfat (likely, hard, vital, reluctant) veya pasif ana fiil (is expected, was allowed, is believed) varsa 'V-ing'i ele, 'to V1 / to be V3 / to have V3' grubuna git!",
+        "'too + sıfat + to V1' ve 'sıfat + enough + to V1' kalıpları daima Infinitive ister.",
+        "'Stop smoking' (= sigarayı bıraktı) vs 'stop to smoke' (= sigara içmek için durdu): V-ing yapılmış işi, to V1 ise yapılacak amacı gösterir."
+      ],
+      "common_traps": [
+        "'Allow, advise, permit, encourage' fiilleri arkasında KİŞİ (nesne) varsa 'to V1' (allow researchers to test), kişi yoksa 'V-ing' (allow testing) alır!",
+        "'Try + V-ing' (bir yöntemi denemek) ile 'try + to V1' (çabalamak, uğraşmak) anlamca farklıdır."
+      ],
+      "sources": [
+        "Drive PDF: YDS_YOKDIL_Gramer_Kitapcigi.pdf (Gerund / Infinitive), Building Skills for Proficiency",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca — Gerund & Infinitive Kampı), Berk Hoca"
+      ],
+      "order": 38
+    },
+    {
+      "id": "quant_countable_uncountable",
+      "title": "Sayılabilir & Sayılamayan Miktar Belirleyiciler",
+      "subtitle": "many/few/a number of vs much/little/a great deal of ve 'a' farkı",
+      "category": "Quantifiers",
+      "summary": "Miktar belirleyicileri seçerken ilk iş boşluğun sağındaki isme bakmaktır: sayılabilir çoğul mu, yoksa 'evidence, research, information, progress' gibi sayılamaz (uncountable) mı? Bu tek kontrol şıkların yarısını anında eler.",
+      "key_patterns": [
+        {
+          "pattern": "many / (a) few / several / a number of / a couple of + Çoğul Sayılabilir",
+          "meaning": "Sayılabilir çoğul isimlerle"
+        },
+        {
+          "pattern": "much / (a) little / a great deal of / a large amount of + Sayılamaz",
+          "meaning": "Sayılamaz (evidence, water, research, damage) isimlerle"
+        },
+        {
+          "pattern": "a lot of / plenty of / some / any / most / all",
+          "meaning": "Hem çoğul sayılabilir hem sayılamaz isimlerle"
+        },
+        {
+          "pattern": "few / little (olumsuz: neredeyse yok) vs a few / a little (olumlu: biraz)",
+          "meaning": "'a' harfi cümlenin +/- yönünü değiştirir!"
+        }
       ],
       "examples": [
         {
           "en": "A great deal of empirical evidence suggests that early bilingualism strengthens executive attention.",
           "tr": "Çok miktarda ampirik kanıt erken iki dilliliğin yürütücü dikkati güçlendirdiğini göstermektedir.",
-          "focus": "evidence sayılamaz → a great deal of + tekil fiil (suggests)"
-        },
-        {
-          "en": "The number of electric charging stations along national highways has doubled over the past two years.",
-          "tr": "Ulusal otoyollar boyunca elektrikli şarj istasyonlarının sayısı son iki yılda iki katına çıkmıştır.",
-          "focus": "The number of + çoğul isim → TEKİL fiil (has doubled)"
-        },
-        {
-          "en": "Neither of the proposed tax models addresses the financing gap in rural healthcare.",
-          "tr": "Önerilen vergi modellerinden hiçbiri kırsal sağlık hizmetlerindeki finansman açığını gidermemektedir.",
-          "focus": "Neither of (iki seçenekten hiçbiri) + tekil fiil (addresses)"
+          "focus": "evidence sayılamaz → a great deal of + tekil fiil"
         },
         {
           "en": "Although little progress was achieved initially, several regional laboratories eventually validated the method.",
@@ -549,49 +1997,109 @@
         }
       ],
       "tactics": [
-        "İsim Türü Elemesi: Boşluktan sonraki isim 'information, research, evidence, equipment, progress, knowledge, damage' gibi sayılamaz (uncountable) bir isimse 'many, few, several, a number of, both' şıklarını anında ele!",
-        "'A number of' = 'birçok' (çoğul fiil: are/have), 'The number of' = '...nın sayısı' (tekil fiil: is/has) — ÖSYM bu tek harflik farkı çok sever.",
-        "'Of' Kilidi: 'Every' arkasına doğrudan 'of' almaz (every of ❌ → each of / every one of ✅); 'no' da 'of' almaz (no of ❌ → none of ✅).",
-        "'Both, either, neither' yalnızca İKİ unsur için kullanılır; üç veya daha fazla unsurdan bahsediliyorsa 'all, any, none' grubuna geç."
+        "İsim Türü Elemesi: Sağdaki isim 'information, evidence, research, equipment, knowledge, progress, advice, damage, furniture' gibi sayılamaz bir isimse 'many, few, several, both, a number of' şıklarını saniyede ele!",
+        "'Little' ve 'Few' önünde 'a' yoksa cümleye OLUMSUZ anlam katar — bağlaç sorularında zıtlık (+/-) yönünü belirlerken bunu mutlaka fark et!",
+        "'Much' olumlu düz cümlelerde özne/nesne başında tek başına pek kullanılmaz; yerine 'a great deal of / a large amount of' tercih edilir."
       ],
       "common_traps": [
-        "'Little' ve 'Few' önünde 'a' yoksa cümleyi OLUMSUZ yapar (zıtlık bağlaçlarında +/- yönünü değiştirir!).",
-        "'Whole' tekil sayılabilir isimlerle 'the whole country' şeklinde, 'all' ise 'all the countries' şeklinde kullanılır."
+        "'News, physics, economics, mathematics, species, means' sonu '-s' ile bitse de tekil/sayılamaz olabilir — fiil uyumunu dikkatle kontrol et.",
+        "'Plenty of' ve 'a lot of' arkasından gelen isme göre fiil alır (a lot of water is / a lot of studies are)."
       ],
       "sources": [
         "Drive PDF: Raymond Murphy English Grammar in Use, Building Skills for Proficiency",
         "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca), Akın Dil Eğitim"
-      ]
+      ],
+      "order": 39
     },
     {
-      "id": "inversion",
-      "order": 12,
-      "title": "Inversion & Emphasis — Devrik Yapılar ve Vurgu",
-      "subtitle": "Cümle olumsuz zarfla başlıyorsa soru sırası (Yardımcı Fiil + Özne) gelir",
-      "category": "Bağlantı & İleri Yapılar",
-      "summary": "Akademik İngilizcede güçlü vurgu yapmak için olumsuz veya sınırlayıcı bir zarf cümlenin en başına alındığında cümle soru cümlesi gibi devrilir (Yardımcı Fiil + Özne + Ana Fiil). YDS'de özellikle 'Not only ... but also', 'Hardly ... when', 'Seldom/Rarely' ve 'Only after/when' kalıpları yüksek puanlı sorularda sıkça çıkar.",
+      "id": "quant_pronouns_agreement",
+      "title": "All, Both, Each, Every, Neither, None & Özne-Fiil Uyumu",
+      "subtitle": "2 öğe (both/either/neither) vs 3+ öğe (all/any/none) ve a/the number of farkı",
+      "category": "Quantifiers",
+      "summary": "YDS'de miktar zamirleri özellikle '2 unsur vs 3+ unsur' ayrımı, 'of' alabilen/alamayan yapılar ve 'a number of' (çoğul fiil) ile 'the number of' (tekil fiil) arasındaki ince özne-fiil uyumu üzerinden sorulur.",
       "key_patterns": [
-        {"pattern": "Not only + Yard. Fiil + Özne + Fiil ..., but (also) ...", "meaning": "Sadece ... değil, aynı zamanda ..."},
-        {"pattern": "Hardly / Scarcely + had + S + V3 + when + S + V2", "meaning": "Tam ... yapmıştı ki ... oldu"},
-        {"pattern": "No sooner + had + S + V3 + than + S + V2", "meaning": "... yapar yapmaz ... oldu ('than' eşleşmesi!)"},
-        {"pattern": "Rarely / Seldom / Never / Little + Yard. Fiil + Özne + Fiil", "meaning": "Olumsuz/sınırlayıcı zarf başta → devrik yapı"},
-        {"pattern": "Only after / Only when / Not until + Yan Cümle, + DEVRİK Ana Cümle", "meaning": "Devrik olan kısım yan cümle DEĞİL, ikinci (ana) cümledir!"}
+        {
+          "pattern": "a number of + çoğul isim → ÇOĞUL fiil",
+          "meaning": "'Birçok' anlamında → are / have / show"
+        },
+        {
+          "pattern": "the number of + çoğul isim → TEKİL fiil",
+          "meaning": "'...nın sayısı' anlamında → is / has / shows"
+        },
+        {
+          "pattern": "both / either / neither  (yalnızca 2 unsur)",
+          "meaning": "each of / neither of / either of → akademik İngilizcede TEKİL fiil"
+        },
+        {
+          "pattern": "all / any / none  (3 ve daha fazla unsur)",
+          "meaning": "'every of' ❌ ve 'no of' ❌ olmaz → each of / none of ✅"
+        }
+      ],
+      "examples": [
+        {
+          "en": "The number of electric charging stations along national highways has doubled over the past two years.",
+          "tr": "Ulusal otoyollar boyunca elektrikli şarj istasyonlarının sayısı son iki yılda iki katına çıkmıştır.",
+          "focus": "The number of + çoğul isim → TEKİL fiil (has doubled)"
+        },
+        {
+          "en": "Neither of the proposed tax models addresses the financing gap in rural healthcare.",
+          "tr": "Önerilen vergi modellerinden hiçbiri kırsal sağlık hizmetlerindeki finansman açığını gidermemektedir.",
+          "focus": "Neither of (2 seçenek) + tekil fiil (addresses)"
+        }
+      ],
+      "tactics": [
+        "Tek Harflik ÖSYM Klasiği: 'A number of' = birçok (ÇOĞUL fiil), 'The number of' = ...nın sayısı (TEKİL fiil) — cümlede fiil tekilse 'the number of', çoğulsa 'a number of' seç!",
+        "'Of' Kilidi: Boşluktan hemen sonra 'of' varsa 'every' ve 'no' şıklarını anında ele ('every of' ❌ → 'each of / every one of' ✅; 'no of' ❌ → 'none of' ✅).",
+        "Cümlede iki şeyden söz ediliyorsa (two hypotheses, two hemispheres) 'both / either / neither'; üç veya daha fazlasında 'all / any / none' seç!"
+      ],
+      "common_traps": [
+        "'Each' ve 'Every' doğrudan tekil isim ve tekil fiil alır (Every citizen has...). 'Each' iki şey için de kullanılabilir ama 'every' en az üç şey ister.",
+        "'Whole' tekil sayılabilir isimlerle 'the whole region', 'all' ise 'all the regions' şeklinde kullanılır."
+      ],
+      "sources": [
+        "Drive PDF: Raymond Murphy English Grammar in Use, Building Skills for Proficiency",
+        "YouTube YDS Taktikleri: Sınav Kampı (Hakkı Hoca), Akın Dil Eğitim"
+      ],
+      "order": 40
+    },
+    {
+      "id": "inv_negative_adverbs",
+      "title": "Olumsuz Zarflarla Devrik Yapı (Negative Inversion)",
+      "subtitle": "Never, Rarely, Seldom, Little, Not only, Hardly...when, No sooner...than",
+      "category": "Inversion",
+      "summary": "Akademik İngilizcede güçlü vurgu için olumsuz veya sınırlayıcı bir zarf cümlenin en başına çekildiğinde cümle soru sırasına döner (Yardımcı Fiil + Özne + Ana Fiil). YDS'nin üst düzey dilbilgisi ve cümle tamamlama sorularında sıkça karşımıza çıkar.",
+      "key_patterns": [
+        {
+          "pattern": "Never / Rarely / Seldom / Little / Nowhere + Yard. Fiil + Özne + Fiil",
+          "meaning": "Olumsuz/sınırlayıcı zarf başta → devrik sıra"
+        },
+        {
+          "pattern": "Not only + Yard. Fiil + Özne + Fiil ..., but (also) ...",
+          "meaning": "Sadece ... değil, aynı zamanda ..."
+        },
+        {
+          "pattern": "Hardly / Scarcely + had + S + V3 + when + S + V2",
+          "meaning": "Tam ... yapmıştı ki ... oldu ('when' eşleşmesi!)"
+        },
+        {
+          "pattern": "No sooner + had + S + V3 + than + S + V2",
+          "meaning": "... yapar yapmaz ... oldu ('than' eşleşmesi!)"
+        },
+        {
+          "pattern": "Under no circumstances / In no way / At no time + Yard. Fiil + S + V",
+          "meaning": "Edatlı kesin olumsuzluk ifadeleri → devrik"
+        }
       ],
       "examples": [
         {
           "en": "Not only does urban greenery cool city streets, but it also filters fine airborne particles.",
           "tr": "Kentsel yeşillik yalnızca şehir sokaklarını serinletmekle kalmaz, aynı zamanda havadaki ince parçacıkları da süzer.",
-          "focus": "Not only + does + özne + yalın fiil (devrik) + but ... also"
+          "focus": "Not only + does + özne + yalın fiil (devrik)"
         },
         {
           "en": "Rarely have climatologists observed such rapid warming across both polar hemispheres simultaneously.",
           "tr": "İklimbilimciler her iki kutup yarımküresinde aynı anda bu kadar hızlı ısınmayı nadiren gözlemlemiştir.",
           "focus": "Rarely + have + özne + V3"
-        },
-        {
-          "en": "Only after the archival letters were translated did historians realize the true scale of the treaty.",
-          "tr": "Tarihçiler antlaşmanın gerçek boyutunu ancak arşiv mektupları çevrildikten sonra fark etti.",
-          "focus": "Only after + düz yan cümle + did historians realize (devrik ana cümle!)"
         },
         {
           "en": "No sooner had the central bank raised interest rates than foreign capital flows stabilized.",
@@ -600,19 +2108,69 @@
         }
       ],
       "tactics": [
-        "Cümle Başı Alarmı: Cümle 'Never, Rarely, Seldom, Little, Hardly, Scarcely, No sooner, Not only, Under no circumstances, In no way' ile başlıyorsa düz sıralı şıkları (S + V) anında ele; yardımcı fiilin özne önünde olduğu devrik şıkkı bul!",
-        "Eşleşme Ezberi: 'No sooner' → daima 'than' ile; 'Hardly / Scarcely' → daima 'when' ile eşleşir.",
-        "Only After / Not Until Tuzağı: 'Only after / Only when / Only by / Not until' yapılarında yan cümle DÜZ kalır; devrik olan mutlaka ana cümledir (did historians realize).",
-        "'So + sıfat + Yard. Fiil + Özne ... that' (So severe was the drought that...) yapısı da akademik YDS metinlerinde sık görülen bir vurgu devriğidir."
+        "Cümle Başı Alarmı: Cümle 'Never, Rarely, Seldom, Little, Hardly, Scarcely, No sooner, Not only, Under no circumstances' ile başlıyorsa düz sıralı (S + V) şıkları saniyede ele — yardımcı fiilin özneden önce geldiği devrik şıkkı seç!",
+        "Kesin Eşleşme: 'No sooner' → daima 'than' ile; 'Hardly / Scarcely' → daima 'when' ile eşleşir!",
+        "Yardımcı fiil ('do / does / did') başa geçtikten sonra ana fiilin mutlaka YALIN (V1) kaldığını kontrol et (did it stabilized ❌ → did it stabilize ✅)."
       ],
       "common_traps": [
-        "'Only' tek başına doğrudan bir özneyi niteliyorsa (Only three scientists attended the hearing) cümle DEVRİLMEZ; devrilmesi için zarf/edat öbeği (Only after, Only then, Only by) gerekir.",
-        "Devrik cümlede 'do/does/did' başa geldikten sonra ana fiil mutlaka YALIN (V1) kalır (did historians realized ❌ → did historians realize ✅)."
+        "'Not only' iki ismi/sıfatı bağlıyorsa (Not only solar but also wind energy...) cümle devrilmez; devrilmesi için cümle başında bir fiil/cümleciği vurgulaması gerekir.",
+        "'Little' cümle başında 'neredeyse hiç bilmiyordu' (Little did they know...) anlamında devrik yapılır; miktar sıfatı olarak 'Little water remains' cümlesinde devrilmez!"
       ],
       "sources": [
         "Drive PDF: Building Skills for Proficiency, YDS_YOKDIL_Gramer_Kitapcigi.pdf",
         "YouTube YDS Taktikleri: Akın Dil Eğitim, Modadil, Sınav Kampı (Hakkı Hoca & Ece Hoca)"
-      ]
+      ],
+      "order": 41
+    },
+    {
+      "id": "inv_only_so_such",
+      "title": "Only + Zaman/Edat & So/Such...that Devrik Yapıları",
+      "subtitle": "Only after/when/by, Not until (ana cümle devrik!) ve So/Such başlangıçlı vurgu",
+      "category": "Inversion",
+      "summary": "'Only after, Only when, Only by, Not until' yapılarında yan cümle düz kalır, ancak ANA CÜMLE devrilir! Ayrıca 'So + sıfat' veya 'Such + isim' cümlenin başına alındığında da akademik vurgu devriği oluşur.",
+      "key_patterns": [
+        {
+          "pattern": "Only after / Only when / Not until + DÜZ YAN CÜMLE, + DEVRİK ANA CÜMLE",
+          "meaning": "Devrik olan kısım ikinci (ana) cümledir!"
+        },
+        {
+          "pattern": "Only by + V-ing / Only in this way + Yard. Fiil + Özne + Fiil",
+          "meaning": "Sadece bu yolla ... mümkün olur"
+        },
+        {
+          "pattern": "So + sıfat/zarf + Yard. Fiil + Özne ... + that + S + V",
+          "meaning": "O kadar ... idi ki (So severe was the drought that...)"
+        },
+        {
+          "pattern": "Such + be + Özne ... + that + S + V",
+          "meaning": "Öyle bir ... idi ki (Such was the impact that...)"
+        }
+      ],
+      "examples": [
+        {
+          "en": "Only after the archival letters were translated did historians realize the true scale of the treaty.",
+          "tr": "Tarihçiler antlaşmanın gerçek boyutunu ancak arşiv mektupları çevrildikten sonra fark etti.",
+          "focus": "Only after + düz yan cümle + did historians realize (devrik ana cümle!)"
+        },
+        {
+          "en": "So severe was the winter freeze that regional power grids experienced unprecedented blackouts.",
+          "tr": "Kış donu o kadar şiddetliydi ki bölgesel elektrik şebekeleri görülmemiş kesintiler yaşadı.",
+          "focus": "So + sıfat (severe) + was + özne + that"
+        }
+      ],
+      "tactics": [
+        "Only After / Not Until Altın Kuralı: 'Only after / Only when / Not until' yapısında İLK cümleyi (yan cümleyi) devrik yapan şıkları anında ele — devrik olan her zaman İKİNCİ (ana) cümledir!",
+        "Cümle 'So + sıfat' (So rapid..., So intense...) ile başlıyorsa hemen arkasından 'is/was/has/did + Özne' şeklinde devrik yapı ve devamında 'that' ara!"
+      ],
+      "common_traps": [
+        "'Only' tek başına bir özneyi niteliyorsa (Only three laboratories passed the audit) cümle ASLA devrilmez!",
+        "'So' cümle başında 'bu yüzden' anlamında bağlaçsa devrilmez; devrilmesi için 'So + sıfat/zarf ... that' vurgu kalıbı olmalıdır."
+      ],
+      "sources": [
+        "Drive PDF: Building Skills for Proficiency, YDS_YOKDIL_Gramer_Kitapcigi.pdf",
+        "YouTube YDS Taktikleri: Akın Dil Eğitim, Modadil, Sınav Kampı (Hakkı Hoca & Ece Hoca)"
+      ],
+      "order": 42
     }
   ]
 }

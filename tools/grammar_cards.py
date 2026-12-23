@@ -12,8 +12,8 @@ OUT_REL = os.path.join("app", "src", "main", "assets", "grammar_cards.json")
 
 def validate(data):
     topics = data.get("topics") if isinstance(data, dict) else None
-    if not isinstance(topics, list) or len(topics) < 10:
-        raise ValueError("grammar_cards.json en az 10 gramer konusu içermelidir")
+    if not isinstance(topics, list) or len(topics) < 35:
+        raise ValueError("grammar_cards.json en az 35 alt başlıklı gramer kartı içermelidir")
     seen_ids = set()
     seen_orders = set()
     total_examples = 0
@@ -37,15 +37,15 @@ def validate(data):
             if not str(p.get("pattern", "")).strip() or not str(p.get("meaning", "")).strip():
                 raise ValueError(f"{tid}: key_patterns pattern ve meaning boş olamaz")
         examples = t.get("examples")
-        if not isinstance(examples, list) or len(examples) < 3:
-            raise ValueError(f"{tid}: en az 3 YDS örnek cümlesi gereklidir")
+        if not isinstance(examples, list) or len(examples) < 2:
+            raise ValueError(f"{tid}: en az 2 YDS örnek cümlesi gereklidir")
         for ex in examples:
             if not str(ex.get("en", "")).strip() or not str(ex.get("tr", "")).strip():
                 raise ValueError(f"{tid}: örnek cümle en ve tr alanları boş olamaz")
             total_examples += 1
         tactics = t.get("tactics")
-        if not isinstance(tactics, list) or len(tactics) < 3 or any(not str(x).strip() for x in tactics):
-            raise ValueError(f"{tid}: en az 3 boş olmayan YDS taktiği gereklidir")
+        if not isinstance(tactics, list) or len(tactics) < 2 or any(not str(x).strip() for x in tactics):
+            raise ValueError(f"{tid}: en az 2 boş olmayan YDS taktiği gereklidir")
         total_tactics += len(tactics)
         traps = t.get("common_traps")
         if not isinstance(traps, list) or len(traps) < 2 or any(not str(x).strip() for x in traps):

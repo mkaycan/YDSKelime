@@ -205,9 +205,15 @@ class ContentTest(unittest.TestCase):
         asset = load("app", "src", "main", "assets", "grammar_cards.json")
         self.assertEqual(src, asset)
         gt_n, ge_n, gtc_n = grammar_cards.validate(asset)
-        self.assertGreaterEqual(gt_n, 10)
-        self.assertGreaterEqual(ge_n, 36)
-        self.assertGreaterEqual(gtc_n, 36)
+        self.assertGreaterEqual(gt_n, 40)
+        self.assertGreaterEqual(ge_n, 85)
+        self.assertGreaterEqual(gtc_n, 95)
+        cats = {t["category"] for t in asset["topics"]}
+        self.assertGreaterEqual(len(cats), 12)
+        tense_ids = {t["id"] for t in asset["topics"] if t["category"] == "Tenses"}
+        self.assertGreaterEqual(len(tense_ids), 6)
+        self.assertIn("tenses_simple_present", tense_ids)
+        self.assertIn("tenses_present_perfect", tense_ids)
 
 
 if __name__ == "__main__":
