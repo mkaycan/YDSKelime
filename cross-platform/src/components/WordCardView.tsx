@@ -237,7 +237,7 @@ export function WordCardView({
             </View>
           ) : null}
 
-          {/* Dilbilgisi Kutusu */}
+          {/* Gramer Kutusu */}
           {word.grammarNote ? (
             <View
               style={[
@@ -245,7 +245,7 @@ export function WordCardView({
                 { backgroundColor: palette.surfaceVariant, borderColor: palette.border },
               ]}
             >
-              <Text style={[styles.noteTitle, { color: palette.text }]}>Dilbilgisi</Text>
+              <Text style={[styles.noteTitle, { color: palette.text }]}>Gramer</Text>
               <Text style={[styles.noteBody, { color: palette.textMuted }]}>
                 {word.grammarNote}
               </Text>

@@ -8,7 +8,7 @@
 - **Room veritabanı sürümü:** `7` (`app/schemas/com.ydskelime.app.data.AppDatabase/7.json` — `MIGRATION_1_2` … `MIGRATION_6_7`; v4.8'de şema değişmedi)
 - **İçerik sürümü (`WordImporter.CONTENT_VERSION`):** `10` (`assets/words.json` + bağımsız 145 soruluk `assets/yds_exam.json` + 42 alt başlıklı özgün `assets/grammar_cards.json`)
 - **Kelime havuzu:** 2.886 kelime (Drive YDS PDF'lerinden +126 yeni kelime dahil; 7 sözcük türü; `needs_review: 0`; 72 edat/bağlaç kullanım ve tercih gerekçesi kaydı; 2.704 kelimede eş anlamlı) + 145 soruluk bağımsız 5 şıklı YDS bankası + 12 ana başlık altında 42 alt başlıklı çevrimdışı Gramer kartı (6 bölümlü sıra, 84 orta seviye + 84 YDS özgün örneği, 87 tekil bağlaç/edat tanımı, 86 taktik ve 84 ÖSYM tuzağı)
-- **Git / GitHub durumu:** `https://github.com/mkaycan/YDSKelime` (`main` dalı; yerel commit'ler push onayı bekliyor)
+- **Git / GitHub durumu:** `https://github.com/mkaycan/YDSKelime` (`main` dalı; `v4.8` commit'leri ve `cross-platform/src/data/grammar_cards.json` senkronizasyonu `origin/main`'e gönderildi)
 - **Son debug APK:** `D:\Mustafa Kemal AYCAN\YDSKelime\app\build\outputs\apk\debug\app-debug.apk`
 - **İmza anahtarı:** yerel `~/.android/debug.keystore`
 
@@ -17,7 +17,7 @@
 - **`python tools/test_merge.py`:** Geçti (**2/2**)
 - **`python tools/test_content.py`:** Geçti (**17/17** — 42 özgün gramer kartı, 87 tekil bağlaç/edat tanımı, 168 kademeli örnek ve `words.json` ile sıfır cümle çakışması doğrulamaları dahil)
 - **Görsel doğrulama:** Robolectric UI ekran görüntüleri doğrulandı (`47_gramer_liste.png`, `48_gramer_detay_acik.png`, `49_gramer_detay_koyu.png`, `51_gramer_baglac_tekil.png`, `52_kelime_karti_gramer.png`).
-- **Gerçek cihaz doğrulaması:** v4.1 gerçek telefonda doğrulandı; v4.8 APK'sı gerçek cihazda test edilmeyi bekliyor.
+- **Gerçek cihaz / emülatör doğrulaması:** v4.8 (`versionCode 18`) `Medium_Phone_API_37.0` emülatöründe kullanıcı tarafından doğrulandı; gerçek telefonda pil/bildirim ve çevrimdışı TTS takibi sürüyor.
 
 ## 3. Son Oturumda Yapılan Değişiklikler
 - **v4.8 (`versionCode 18`, Room v7 değişmedi, `CONTENT_VERSION 10`):**
@@ -72,7 +72,7 @@
 
 ## 5. Bir Sonraki Oturumda Yapılacak İlk Adım
 - [ ] `docs/ARCHITECTURE.md` ve `docs/HANDOFF.md` dosyalarını oku, `git status` kontrol et.
-- [ ] `v4.8` (`versionCode 18`, Room v7, `CONTENT_VERSION 10`) APK'sını gerçek telefonda deneyip onay sonrası `git push origin main` yap.
+- [ ] `v4.8` (`versionCode 18`, Room v7, `CONTENT_VERSION 10`) özelliklerini (Gramer 6 bölüm ekranı ve kelime kartından Gramer kartına yönlendirme) gerekirse `cross-platform/` web/Expo arayüzüne ekle.
 - [ ] Gerekirse taranmış görüntü tabanlı 11 PDF için OCR taraması veya web (`cross-platform/`) tarafına v4.6–v4.7 özelliklerinin senkronizasyonunu planla.
 
 ---
