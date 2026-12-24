@@ -2,7 +2,7 @@
   "expo": {
     "name": "YDS Kelime",
     "slug": "yds-kelime",
-    "version": "4.4.0",
+    "version": "4.8.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "ydskelime",
@@ -16,7 +16,7 @@
     },
     "android": {
       "package": "com.ydskelime.app",
-      "versionCode": 14,
+      "versionCode": 18,
       "adaptiveIcon": {
         "backgroundColor": "#2E7D32",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

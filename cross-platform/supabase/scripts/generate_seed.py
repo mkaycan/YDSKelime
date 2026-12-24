@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[3]
 ASSETS_DIR = ROOT / "app" / "src" / "main" / "assets"
 SEED_DIR = ROOT / "cross-platform" / "supabase" / "seed"
 
-CONTENT_VERSION = 9
+CONTENT_VERSION = 10
 BATCH_SIZE = 250
 
 SYSTEM_DECKS = [

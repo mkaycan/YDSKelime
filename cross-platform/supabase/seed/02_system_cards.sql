@@ -1,5 +1,5 @@
 -- ============================================================================
--- Seed 02: Sistem YDS Kelime Kartları (2886 kelime, CONTENT_VERSION 9)
+-- Seed 02: Sistem YDS Kelime Kartları (2886 kelime, CONTENT_VERSION 10)
 -- ============================================================================
 begin;
 
