@@ -1,6 +1,6 @@
 # YDS Kelime: hazır promptlar
 
-Son güncelleme: 23.12.2026, uygulama sürümü 4.7.
+Son güncelleme: 24.12.2026, uygulama sürümü 4.8.
 
 İki prompt var. Hangisini kullanacağın amacına bağlı:
 
@@ -58,7 +58,7 @@ Her kelimenin alanları:
 - Yarıda çıkmak isteyene "ilerleme kaydedilmez" uyarısı göster; çalışma yalnızca quiz bitince tamamlanmış sayılır.
 
 ## 5. Kelime kartı
-- Çevrilen kart. Ön yüz: emoji, kelime, hoparlör, Türkçe okunuş, sözcük türü rozeti, favori yıldızı, "Takıldım" düğmesi. Arka yüz: Türkçe karşılık, varsa `"Eş Anlamlılar"` kutusu, örnek cümle, akıcı çeviri, dilbilgisi notu, (edat/bağlaç ise) kullanım durumu ve tercih edilme gerekçesi kutusu, cümle için ayrı hoparlör.
+- Çevrilen kart. Ön yüz: emoji, kelime, hoparlör, Türkçe okunuş, sözcük türü rozeti, favori yıldızı, "Takıldım" düğmesi. Arka yüz: Türkçe karşılık, varsa `"Eş Anlamlılar"` kutusu, örnek cümle, akıcı çeviri, tıklanabilir **"Gramer"** kutusu (dokununca ilgili gramer konusunun kartını açar; eşleşme yoksa genel Gramer listesine güvenli yönlenir), (edat/bağlaç ise) kullanım durumu ve tercih edilme gerekçesi kutusu, cümle için ayrı hoparlör.
 - Örnek cümle görünümü Ayarlar'dan seçilebilir: **İnterlineer** modda **`Satır Altı Bire Bir Dizilim (İnterlineer)`** başlığı altında yuvarlatılmış iki satırlı kutucuklar (`FlowRow`) + hedef kelime mavi vurgusu + akıcı çeviri; **Normal Cümle Çevirisi** modunda hedef kelimesi vurgulu normal İngilizce örnek cümle ve hemen altında Türkçe çevirisi gösterilir (değişiklik kartlara anında yansır).
 - "Önceki / Sonraki" düğmeleri ve ilerleme çubuğu bulunur. Boş alanlar gösterilmez, çökme yaratmaz.
 
@@ -93,8 +93,8 @@ Sonuç ekranı: doğru/yanlış sayısı, yazma sorularının sonucu ve yanlış
 ## 9. Ekranlar
 - Ana menü (sade düzen): ilerleme kartı, "Yeni Çalışma" (+ kilitliyse neden kartı), 2×2 ızgarada Tekrar, Türüne Göre Çalış, Benim Çalışmam, Sınavlar; altta Gramer ve İstatistik; sağ üstte Ayarlar. Geniş ekranlarda içerik ortalanır (max 600dp).
 - Gramer Bölümü (`GrammarScreen` + `assets/grammar_cards.json`):
-  - 12 ana YDS gramer başlığını (Tenses, Modals, Passive & Causatives, Conjunctions, Prepositions, Relative Clauses, Noun Clauses, Reduction, Conditionals, Gerund & Infinitive, Quantifiers, Inversion) **42 bağımsız alt başlıklı kart** hâlinde (ör. Tenses altında Simple Present, Present Continuous, Simple Past, Past Continuous, Present Perfect, Past Perfect, Future Tenses, Zaman Uyumu) yatay ana başlık filtreleri (`LazyRow`) ve anlık arama ile listeler (`LazyColumn` + `key`).
-  - Her alt başlık kartı: teknik boğuculuktan uzak hafızada kalıcı Türkçe özet, belirgin zemin/kenarlık ve yüksek kontrastlı **"YDS Taktiği / Sınav İpucu"** vurgu kutusu (açık ve koyu temada okunaklı), temel kalıplar, sesli okunabilen YDS akademik örnek cümleleri ve sık düşülen tuzaklar içerir; tamamen çevrimdışı çalışır.
+  - 12 ana YDS gramer başlığını (Tenses, Modals, Passive & Causatives, Conjunctions, Prepositions, Relative Clauses, Noun Clauses, Reduction, Conditionals, Gerund & Infinitive, Quantifiers, Inversion) **42 bağımsız alt başlıklı kart** hâlinde yatay ana başlık filtreleri (`LazyRow`) ve anlık arama ile listeler (`LazyColumn` + `key`).
+  - Her alt başlık kartı şu zorunlu **6 bölüm sırasıyla** açılır: (1) **Hafızada Kalıcı Özet**, (2) **Hızlı Formüller ve Kalıplar** (özetin hemen altında), (3) **Detaylı Konu Anlatımı ve Önemli Vurgular** (Conjunctions ve Prepositions kartlarında ek olarak her bağlaç ve edatın tek tek anlam/işlev, yapı ve özgün örnek cümlesiyle **tekil tanımı**), (4) **Orta Seviye Örnek Cümleler**, (5) **YDS Formatında Örnek Cümleler**, (6) **Taktikler ve ÖSYM Tuzakları** (açık ve koyu temada yüksek kontrastlı vurgulu kutu; tüm cümle ve açıklamalar doğal, özgün ve doğrulanabilir gramer kurallarına dayalıdır, tamamen çevrimdışı çalışır).
 - Sınavlar Merkezi (`ExamsHubScreen`):
   - **YDS Deneme Sınavı (5 Şıklı — Bağımsız Havuz):** En az 5 kelime çalışıldıysa açılır (aksi hâlde pasif olup nedeni yazar). 5 bölümün tamamı (Cümlede Boşluk Doldurma, Edat ve Bağlaç, Çeviri EN→TR & TR→EN, En Yakın Anlamlı Cümle, Paragraf Anlama) çalışma kartları ve quiz cümlelerinden **tamamen bağımsız** 145 özgün YDS sorusundan (`data/yds_exam_bank.json` → `assets/yds_exam.json`) üretilir (Mini 15 / Orta 26 / Tam 41 soru; boş bırakma destekli). Her seferinde daha önce çözülmemiş yeni sorular öncelikli seçilir; yeni sorular tükendiğinde kullanıcı açıkça bilgilendirilir ve en eski/en az çözülenlerden dengeli devam seçeneği sunulur.
   - **Geçmiş Deneme Sınavları:** Tamamlanan her YDS denemesi Room veritabanında (`yds_exams`, `yds_exam_questions`) tarih, soru sayısı, doğru/yanlış/boş, puan/yüzde ve tüm soru+kullanıcı cevaplarıyla saklanır. Kullanıcı eski bir denemeyi açıp filtreleyerek inceleyebilir veya aynı sınavı yeniden çözebilir.
@@ -150,7 +150,7 @@ Sonuç ekranı: doğru/yanlış sayısı, yazma sorularının sonucu ve yanlış
 ## Prompt B: var olan projeye devam etme
 
 ```text
-Rol: Kıdemli Android geliştiricisi. Çalışan bir uygulamaya devam ediyorsun: "YDS Kelime" (Kotlin, Jetpack Compose, Room), sürüm 4.7 (versionCode 16).
+Rol: Kıdemli Android geliştiricisi. Çalışan bir uygulamaya devam ediyorsun: "YDS Kelime" (Kotlin, Jetpack Compose, Room), sürüm 4.8 (versionCode 18).
 
 Proje klasörü: D:\Mustafa Kemal AYCAN\YDSKelime
 
@@ -160,9 +160,9 @@ Başlamadan önce oku:
 - docs/PROMPT.md içindeki Prompt A: uygulamanın tam özellik tanımı
 
 Bugünkü durum:
-- 2.886 kelime (Drive YDS PDF'lerinden +126 yeni kelime dahil; 7 sözcük türü; 72 edat/bağlaç kullanım/gerekçe analizi; 2.704 kelimede eş anlamlılar; `needs_review: 0`) + 145 soruluk bağımsız YDS deneme havuzu + 12 ana başlık altında 42 alt başlıklı çevrimdışı Gramer kartı (98 YDS örnek cümlesi, 117 sınav taktiği).
+- 2.886 kelime (Drive YDS PDF'lerinden +126 yeni kelime dahil; 7 sözcük türü; 72 edat/bağlaç kullanım/gerekçe analizi; 2.704 kelimede eş anlamlılar; `needs_review: 0`) + 145 soruluk bağımsız YDS deneme havuzu + 12 ana başlık altında 42 alt başlıklı çevrimdışı Gramer kartı (6 bölümlü sıra, 84 orta seviye + 84 YDS özgün örneği, 87 tekil bağlaç/edat tanımı, doğal dille yazılmış Taktikler ve ÖSYM Tuzakları; kelime kartındaki tıklanabilir "Gramer" kutusundan doğrudan ilgili gramer kartına yönlendirme).
 - Çalışma sonrası quiz 30 sorudur (10 TR→EN + 10 EN→TR + 10 Yazdırma; 3 ipucu kuralı: 1. ilk harf, 2-3. rastgele harf, 3 hak dolunca otomatik yanlış); Cümle Tamamlama soruları Sınavlar bölümünde ayrı sınav olarak yer alır.
-- Room şema sürümü 7 (`MIGRATION_1_2`..`MIGRATION_6_7`), içerik sürümü (`CONTENT_VERSION`) 9. GitHub deposuna bağlı (`mkaycan/YDSKelime`).
+- Room şema sürümü 7 (`MIGRATION_1_2`..`MIGRATION_6_7`), içerik sürümü (`CONTENT_VERSION`) 10. GitHub deposuna bağlı (`mkaycan/YDSKelime`).
 - Android birim/geçiş/UI testleri, `test_merge.py` (2/2) ve `test_content.py` (17/17) geçiyor.
 - Ayarlar DataStore'da: `theme`, `translation_view`, `study_size`, `reminder_times`, `reminders_on`, `reminder_asked`, `recent_exam_words`, `recent_yds_items`. İlerleme Room'da.
 - İzinler yalnızca hatırlatma için: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`. `INTERNET` izni yok.
