@@ -44,6 +44,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ydskelime.app.data.Repository
+import com.ydskelime.app.domain.GrammarEntry
 import com.ydskelime.app.domain.GrammarExample
 import com.ydskelime.app.domain.GrammarPattern
 import com.ydskelime.app.domain.GrammarTopic
@@ -105,7 +106,9 @@ fun GrammarListScreen(
                     t.subtitle.lowercase(tr).contains(q) ||
                     t.category.lowercase(tr).contains(q) ||
                     t.summary.lowercase(tr).contains(q) ||
-                    t.tactics.any { it.lowercase(tr).contains(q) }
+                    t.explanation.lowercase(tr).contains(q) ||
+                    t.tactics.any { it.lowercase(tr).contains(q) } ||
+                    t.entries.any { it.term.lowercase(tr).contains(q) || it.function.lowercase(tr).contains(q) }
                 catOk && qOk
             }
         }
@@ -140,14 +143,16 @@ fun GrammarListScreen(
                     AppCard(color = MaterialTheme.colorScheme.secondaryContainer) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text(
-                                "Sınav Odaklı Gramer Özet Kartları",
+                                "Sınav Odaklı Gramer Kartları",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                             )
                             val groupCount = (categories.size - 1).coerceAtLeast(0)
+                            val entryCount = remember(topics) { topics.orEmpty().sumOf { it.entries.size } }
                             Text(
-                                "${topics.orEmpty().size} alt başlıklı YDS gramer kartı ($groupCount ana başlık) · Sade Türkçe özet, akademik örnekler ve vurgulu sınav taktikleri.",
+                                "${topics.orEmpty().size} alt başlıklı YDS gramer kartı ($groupCount ana başlık) · " +
+                                    "Orta seviye ve YDS örnekleri, $entryCount tekil bağlaç/edat tanımı ve ÖSYM taktikleri.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                             )
@@ -160,7 +165,7 @@ fun GrammarListScreen(
                         onValueChange = { query = it },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
-                        label = { Text("Konu veya taktik ara (ör. passive, since, whose)") },
+                        label = { Text("Konu, bağlaç veya edat ara (ör. although, despite, passive)") },
                         leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                         trailingIcon = {
                             if (query.isNotEmpty()) {
@@ -257,13 +262,21 @@ private fun GrammarTopicListCard(topic: GrammarTopic, onClick: () -> Unit) {
             }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
-                    "${topic.examples.size} YDS örneği",
+                    "${topic.totalExamples} örnek",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.SemiBold,
                 )
+                if (topic.entries.isNotEmpty()) {
+                    Text(
+                        "${topic.entries.size} tekil tanım",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.secondary,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
                 Text(
-                    "★ ${topic.tactics.size} sınav taktiği",
+                    "★ ${topic.tactics.size} taktik",
                     style = MaterialTheme.typography.labelMedium,
                     color = if (LocalDarkTheme.current) TacticDarkHeader else TacticLightHeader,
                     fontWeight = FontWeight.Bold,
@@ -273,7 +286,15 @@ private fun GrammarTopicListCard(topic: GrammarTopic, onClick: () -> Unit) {
     }
 }
 
-/** Seçilen gramer konusunun hafızada kalıcı özet kartı, YDS örnekleri ve vurgulu sınav taktikleri. */
+/**
+ * Seçilen gramer konusunun 6 bölümlü detay kartı:
+ *  1. Hafızada Kalıcı Özet
+ *  2. Hızlı Formüller ve Kalıplar
+ *  3. Detaylı Konu Anlatımı ve Önemli Vurgular (+ Bağlaç/Edat kartlarında tekil tanımlar)
+ *  4. Orta Seviye Örnek Cümleler
+ *  5. YDS Formatında Örnek Cümleler
+ *  6. Taktikler ve ÖSYM Tuzakları
+ */
 @Composable
 fun GrammarDetailScreen(
     repo: Repository,
@@ -350,7 +371,8 @@ fun GrammarDetailScreen(
                     }
                 }
 
-                item(key = "summary") {
+                // 1. Hafızada Kalıcı Özet
+                item(key = "section_1_summary") {
                     AppCard {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(
@@ -364,11 +386,8 @@ fun GrammarDetailScreen(
                     }
                 }
 
-                item(key = "tactics") {
-                    YdsTacticHighlightBox(t.tactics)
-                }
-
-                item(key = "patterns") {
+                // 2. Hızlı Formüller ve Kalıplar (özetin hemen altında)
+                item(key = "section_2_patterns") {
                     AppCard {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Text(
@@ -385,23 +404,99 @@ fun GrammarDetailScreen(
                     }
                 }
 
-                item(key = "examples_header") {
+                // 3. Detaylı Konu Anlatımı ve Önemli Vurgular
+                item(key = "section_3_explanation") {
+                    AppCard {
+                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text(
+                                "Detaylı Konu Anlatımı ve Önemli Vurgular",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                            if (t.explanation.isNotBlank()) {
+                                Text(t.explanation, style = MaterialTheme.typography.bodyMedium)
+                            }
+                            if (t.keyHighlights.isNotEmpty()) {
+                                Surface(
+                                    color = MaterialTheme.colorScheme.secondaryContainer,
+                                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                                    shape = RoundedCornerShape(12.dp),
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) {
+                                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                        Text(
+                                            "Önemli Vurgular",
+                                            style = MaterialTheme.typography.labelLarge,
+                                            fontWeight = FontWeight.Bold,
+                                        )
+                                        t.keyHighlights.forEach { h ->
+                                            Text("• $h", style = MaterialTheme.typography.bodyMedium)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // 3b. Bağlaç / Edat kartlarında her bir bağlaç ve edatın tekil tanımı
+                if (t.entries.isNotEmpty()) {
+                    val entriesHeading = if (t.category == "Prepositions") {
+                        "Tekil Edat Tanımları (${t.entries.size})"
+                    } else {
+                        "Tekil Bağlaç Tanımları (${t.entries.size})"
+                    }
+                    item(key = "section_3b_entries_header") {
+                        Text(
+                            entriesHeading,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
+                        )
+                    }
+                    items(t.entries.indices.toList(), key = { idx -> "entry_$idx" }) { idx ->
+                        GrammarEntryCard(idx + 1, t.entries[idx])
+                    }
+                }
+
+                // 4. Orta Seviye Örnek Cümleler
+                item(key = "section_4_intermediate_header") {
                     Text(
-                        "YDS Akademik Örnek Cümleler",
+                        "Orta Seviye Örnek Cümleler",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
                     )
                 }
-
-                items(t.examples.indices.toList(), key = { idx -> "ex_$idx" }) { idx ->
-                    GrammarExampleCard(idx + 1, t.examples[idx])
+                items(t.intermediateExamples.indices.toList(), key = { idx -> "inter_$idx" }) { idx ->
+                    GrammarExampleCard(
+                        index = idx + 1,
+                        badge = "Orta Seviye",
+                        ex = t.intermediateExamples[idx],
+                    )
                 }
 
-                if (t.commonTraps.isNotEmpty()) {
-                    item(key = "traps") {
-                        CommonTrapsBox(t.commonTraps)
-                    }
+                // 5. YDS Formatında Örnek Cümleler
+                item(key = "section_5_yds_header") {
+                    Text(
+                        "YDS Formatında Örnek Cümleler",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
+                    )
+                }
+                items(t.ydsExamples.indices.toList(), key = { idx -> "yds_$idx" }) { idx ->
+                    GrammarExampleCard(
+                        index = idx + 1,
+                        badge = "YDS Formatı",
+                        ex = t.ydsExamples[idx],
+                    )
+                }
+
+                // 6. Taktikler ve ÖSYM Tuzakları
+                item(key = "section_6_tactics_traps") {
+                    TacticsAndOsymTrapsSection(t.tactics, t.commonTraps)
                 }
             }
         }
@@ -409,11 +504,10 @@ fun GrammarDetailScreen(
 }
 
 /**
- * Görev 4: YDS'de doğrudan soru çözdüren sınav taktiklerini diğer metinlerden net biçimde ayıran
- * özel zemin, kalın kenarlık ve yüksek kontrastlı tipografiye sahip vurgu kutusu.
+ * 6. Bölüm: Taktikler ve ÖSYM Tuzakları — yüksek kontrastlı, açık ve koyu temaya uyumlu vurgu bloğu.
  */
 @Composable
-internal fun YdsTacticHighlightBox(tactics: List<String>) {
+internal fun TacticsAndOsymTrapsSection(tactics: List<String>, traps: List<String>) {
     val dark = LocalDarkTheme.current
     val bg = if (dark) TacticDarkBg else TacticLightBg
     val border = if (dark) TacticDarkBorder else TacticLightBorder
@@ -421,66 +515,124 @@ internal fun YdsTacticHighlightBox(tactics: List<String>) {
     val textColor = if (dark) TacticDarkText else TacticLightText
     val badgeBg = if (dark) TacticDarkBadgeBg else TacticLightBadgeBg
 
-    Surface(
-        color = bg,
-        contentColor = textColor,
-        shape = RoundedCornerShape(16.dp),
-        border = BorderStroke(2.dp, border),
-        shadowElevation = 3.dp,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Surface(
-                    color = badgeBg,
-                    contentColor = headerColor,
-                    shape = RoundedCornerShape(8.dp),
-                ) {
-                    Icon(
-                        Icons.Filled.Star,
-                        contentDescription = null,
-                        tint = headerColor,
-                        modifier = Modifier.padding(6.dp).size(20.dp),
-                    )
-                }
-                Text(
-                    "YDS Taktiği / Sınav İpucu",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = headerColor,
-                )
-            }
-            HorizontalDivider(color = border.copy(alpha = 0.35f))
-            tactics.forEachIndexed { idx, tip ->
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Surface(
+            color = bg,
+            contentColor = textColor,
+            shape = RoundedCornerShape(16.dp),
+            border = BorderStroke(2.dp, border),
+            shadowElevation = 3.dp,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    verticalAlignment = Alignment.Top,
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Surface(
                         color = badgeBg,
                         contentColor = headerColor,
-                        shape = RoundedCornerShape(6.dp),
+                        shape = RoundedCornerShape(8.dp),
                     ) {
-                        Text(
-                            "${idx + 1}",
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.ExtraBold,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                        Icon(
+                            Icons.Filled.Star,
+                            contentDescription = null,
+                            tint = headerColor,
+                            modifier = Modifier.padding(6.dp).size(20.dp),
                         )
                     }
                     Text(
-                        tip,
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Medium,
-                        color = textColor,
-                        modifier = Modifier.weight(1f),
+                        "Taktikler ve ÖSYM Tuzakları",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = headerColor,
                     )
                 }
+                HorizontalDivider(color = border.copy(alpha = 0.35f))
+                tactics.forEachIndexed { idx, tip ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.Top,
+                    ) {
+                        Surface(
+                            color = badgeBg,
+                            contentColor = headerColor,
+                            shape = RoundedCornerShape(6.dp),
+                        ) {
+                            Text(
+                                "${idx + 1}",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.ExtraBold,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                            )
+                        }
+                        Text(
+                            tip,
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Medium,
+                            color = textColor,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
             }
+        }
+        if (traps.isNotEmpty()) {
+            CommonTrapsBox(traps)
+        }
+    }
+}
+
+@Composable
+private fun GrammarEntryCard(index: Int, entry: GrammarEntry) {
+    AppCard {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Surface(
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    shape = RoundedCornerShape(8.dp),
+                ) {
+                    Text(
+                        "$index. ${entry.term}",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                    )
+                }
+                Spacer(Modifier.weight(1f))
+                SpeakButton(entry.exampleEn, "Örneği dinle")
+            }
+            Text(
+                "Anlam / İşlev: ${entry.function}",
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
+            )
+            Surface(
+                color = MaterialTheme.colorScheme.secondaryContainer,
+                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                shape = RoundedCornerShape(8.dp),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(
+                    "Yapı: ${entry.structure}",
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                )
+            }
+            Text(entry.exampleEn, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+            Text(
+                entry.exampleTr,
+                style = MaterialTheme.typography.bodySmall,
+                fontStyle = FontStyle.Italic,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }
@@ -509,17 +661,23 @@ private fun GrammarPatternRow(p: GrammarPattern) {
 }
 
 @Composable
-private fun GrammarExampleCard(index: Int, ex: GrammarExample) {
+private fun GrammarExampleCard(index: Int, badge: String, ex: GrammarExample) {
     AppCard {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    "Örnek $index",
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.weight(1f),
-                )
+                Surface(
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    shape = RoundedCornerShape(8.dp),
+                ) {
+                    Text(
+                        "$badge · Örnek $index",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                    )
+                }
+                Spacer(Modifier.weight(1f))
                 SpeakButton(ex.en, "Örnek cümleyi dinle")
             }
             Text(ex.en, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)

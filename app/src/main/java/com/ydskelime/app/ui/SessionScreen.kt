@@ -114,6 +114,7 @@ fun SessionScreen(
     onStart: (QuizKind) -> Unit,
     onContinue: () -> Unit,
     onOpenCard: (Int) -> Unit,
+    onOpenGrammar: ((String?) -> Unit)? = null,
 ) {
     val ui by vm.ui.collectAsStateWithLifecycle()
     var confirmExit by remember { mutableStateOf(false) }
@@ -146,7 +147,7 @@ fun SessionScreen(
                     Spacer(Modifier.height(16.dp))
                     Button(onClick = onHome) { Text("Ana Menü") }
                 }
-                is SessionUi.Cards -> CardsView(repo, s, vm::goToCard, vm::startStudyQuiz)
+                is SessionUi.Cards -> CardsView(repo, s, vm::goToCard, vm::startStudyQuiz, onOpenGrammar)
                 is SessionUi.Quiz -> QuizView(s, vm)
                 is SessionUi.Result -> ResultView(s, onHome, onStart, onContinue, onOpenCard)
             }
@@ -156,7 +157,13 @@ fun SessionScreen(
 
 // ------------------------------------------------------------------ Kart ekranı
 @Composable
-private fun CardsView(repo: Repository, s: SessionUi.Cards, goTo: (Int) -> Unit, startQuiz: () -> Unit) {
+private fun CardsView(
+    repo: Repository,
+    s: SessionUi.Cards,
+    goTo: (Int) -> Unit,
+    startQuiz: () -> Unit,
+    onOpenGrammar: ((String?) -> Unit)? = null,
+) {
     val animate = LocalAnimationsOn.current
     Column(Modifier.fillMaxSize()) {
         Text("Kart ${s.index + 1} / ${s.words.size}", style = MaterialTheme.typography.labelLarge)
@@ -164,7 +171,7 @@ private fun CardsView(repo: Repository, s: SessionUi.Cards, goTo: (Int) -> Unit,
         AnimatedContent(
             s.words[s.index], Modifier.fillMaxWidth().weight(1f), label = "kart",
             transitionSpec = { contentChange(animate) }, contentKey = { it.id },
-        ) { w -> FlipWordCard(repo, w, Modifier.fillMaxSize().padding(4.dp)) }
+        ) { w -> FlipWordCard(repo, w, Modifier.fillMaxSize().padding(4.dp), onOpenGrammar = onOpenGrammar) }
         Spacer(Modifier.height(12.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             OutlinedButton(

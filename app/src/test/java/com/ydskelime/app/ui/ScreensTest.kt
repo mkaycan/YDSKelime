@@ -144,7 +144,7 @@ class ScreensTest {
         waitText("Kart 1 / 10")
         rule.onNodeWithContentDescription("Kelimeyi dinle").assertIsDisplayed()
         rule.onNodeWithText("Okunuşu: ", substring = true).assertIsDisplayed()
-        rule.onNodeWithText("Dilbilgisi").assertDoesNotExist()
+        rule.onNodeWithText("Gramer").assertDoesNotExist()
         shot("05_kart_on")
         rule.onNodeWithContentDescription("Favorilere ekle").performClick()
         rule.waitUntil(5_000) { runBlocking { repo.reviewListsFlow().first().favorite.size == 1 } }
@@ -153,7 +153,7 @@ class ScreensTest {
         val fav = runBlocking { repo.reviewListsFlow().first().favorite.single() }
         // Kartı çevir: her İngilizce parçanın karşılığı ekranda, açılır pencere yok
         click("Anlamı görmek için karta dokun")
-        waitText("Dilbilgisi")
+        waitText("Gramer")
         rule.onNodeWithContentDescription("Örnek cümleyi dinle").assertExists()
         val parts = interlinear(fav)
         assertTrue(parts.size >= 3 && parts.any { it.target })
@@ -209,7 +209,7 @@ class ScreensTest {
         shot("07_calisma_sonuc")
         click("Kartı Aç")
         waitText("Kelime Kartı")
-        waitText("Dilbilgisi")
+        waitText("Gramer")
         back()
         waitText("Yazma soruları: 0 / 10 doğru")
         assertEquals(10, runBlocking { repo.reviewListIds().size })
@@ -236,7 +236,7 @@ class ScreensTest {
             waitText(w.word)
             rule.onAllNodes(hasText(w.word)).onFirst().performClick()
             waitText("Kelime Kartı")
-            waitText("Dilbilgisi")
+            waitText("Gramer")
             shot("09_kart_listeden")
             back()
             waitText("Bu listeyi çalış")
@@ -267,7 +267,7 @@ class ScreensTest {
         val mine = runBlocking { repo.userWordsFlow().first().single() }
         rule.onNodeWithText(mine.word).performClick()
         waitText("Kelime Kartı")
-        rule.onAllNodesWithText("Dilbilgisi").fetchSemanticsNodes().let { assertTrue(it.isEmpty()) }
+        rule.onAllNodesWithText("Gramer").fetchSemanticsNodes().let { assertTrue(it.isEmpty()) }
         shot("12_bos_alanli_kart")
         back(); waitText("İngilizce kelime *")
         back(); waitText("Kelime Yönetimi")
@@ -309,7 +309,7 @@ class ScreensTest {
         shot("17_kart_on_koyu")
         click("Anlamı görmek için karta dokun")
         waitText("Satır Altı Bire Bir Dizilim (İnterlineer)")
-        waitText("Dilbilgisi")
+        waitText("Gramer")
         shot("18_kart_arka_koyu")
         repeat(9) { click("Sonraki"); rule.waitForIdle() }
         click("Quize Başla")
@@ -532,7 +532,7 @@ class ScreensTest {
         rule.mainClock.autoAdvance = false
         click("Anlamı görmek için karta dokun")
         repeat(3) { rule.mainClock.advanceTimeByFrame() }
-        rule.onNodeWithText("Dilbilgisi").assertExists()
+        rule.onNodeWithText("Gramer").assertExists()
         rule.mainClock.autoAdvance = true
     }
 
@@ -579,7 +579,7 @@ class ScreensTest {
             YdsTheme(ThemeMode.LIGHT) { WordCardScreen(repo, 301, onBack = {}) }
         }
         waitText("Edat Kullanımı")
-        rule.onNodeWithText("Dilbilgisi").assertExists()
+        rule.onNodeWithText("Gramer").assertExists()
         rule.onNodeWithText("Kullanım durumu").assertExists()
         rule.onNodeWithText("Tercih edilme gerekçesi").assertExists()
         shot("39_edat_karti")
@@ -591,14 +591,14 @@ class ScreensTest {
             YdsTheme(ThemeMode.LIGHT) { WordCardScreen(repo, id, onBack = {}) }
         }
         waitText("Bağlaç Kullanımı")
-        rule.onNodeWithText("Dilbilgisi").assertExists()
+        rule.onNodeWithText("Gramer").assertExists()
         rule.onNodeWithText("Kullanım durumu").assertExists()
         rule.onNodeWithText("Tercih edilme gerekçesi").assertExists()
         shot("40_baglac_karti")
-        // Normal fiil (1: abolish) — mevcut Dilbilgisi kalır, edat/bağlaç kullanım kutusu çıkmaz
+        // Normal fiil (1: abolish) — mevcut Gramer kalır, edat/bağlaç kullanım kutusu çıkmaz
         id = 1
         waitText("abolish")
-        rule.onNodeWithText("Dilbilgisi").assertExists()
+        rule.onNodeWithText("Gramer").assertExists()
         assertEquals(0, count("Edat Kullanımı"))
         assertEquals(0, count("Bağlaç Kullanımı"))
         assertEquals(0, count("Tercih edilme gerekçesi"))
@@ -706,25 +706,98 @@ class ScreensTest {
         shot("44_interlineer_koyu")
     }
 
-    @Test fun `gramer bolumu alt basliklara gore listelenir, filtrelenir ve vurgulu taktik kutusu ile acilir`() {
+    @Test fun `gramer bolumu 6 bolum sirasi, tekil baglac-edat tanimlari ve OSYM taktikleriyle acilir`() {
         launch()
         rule.onNodeWithText("Gramer").performScrollTo().performClick()
-        waitText("Sınav Odaklı Gramer Özet Kartları")
+        waitText("Sınav Odaklı Gramer Kartları")
         waitText("Simple Present Tense (Geniş Zaman)")
         shot("47_gramer_liste")
 
+        // Passive kartı: 6 bölümün zorunlu sırası (Hızlı Formüller hemen Hafızada Kalıcı Özet altında)
         rule.onNode(hasSetTextAction()).performTextInput("passive")
         waitText("Passive Voice Temelleri (be + V3)")
         click("Passive Voice Temelleri (be + V3)", substring = true)
         waitText("Hafızada Kalıcı Özet")
-        waitText("YDS Taktiği / Sınav İpucu")
-        assertEquals(0, count("İçerik Kaynakları"))
+        val summaryTop = rule.onNodeWithText("Hafızada Kalıcı Özet").fetchSemanticsNode().boundsInRoot.top
+        val patternsTop = rule.onNodeWithText("Hızlı Formüller ve Kalıplar").fetchSemanticsNode().boundsInRoot.top
+        assertTrue("Hızlı Formüller ve Kalıplar özetin hemen altında olmalı", patternsTop > summaryTop)
         shot("48_gramer_detay_acik")
+
+        val list = rule.onNode(androidx.compose.ui.test.hasScrollAction())
+        list.performScrollToNode(hasText("Detaylı Konu Anlatımı ve Önemli Vurgular"))
+        rule.onNodeWithText("Önemli Vurgular").assertExists()
+        list.performScrollToNode(hasText("Orta Seviye Örnek Cümleler"))
+        list.performScrollToNode(hasText("YDS Formatında Örnek Cümleler"))
+        list.performScrollToNode(hasText("Taktikler ve ÖSYM Tuzakları"))
+        rule.onNodeWithText("Taktikler ve ÖSYM Tuzakları").assertExists()
+        assertEquals(0, count("YDS Taktiği / Sınav İpucu"))
 
         runBlocking { settings.setTheme(ThemeMode.DARK) }
         waitTheme(ThemeMode.DARK)
-        waitText("YDS Taktiği / Sınav İpucu")
+        rule.onNodeWithText("Taktikler ve ÖSYM Tuzakları").assertExists()
         shot("49_gramer_detay_koyu")
+
+        // Geri dön, Zıtlık Bağlaçları kartında tekil bağlaç tanımlarını doğrula
+        runBlocking { settings.setTheme(ThemeMode.LIGHT) }
+        waitTheme(ThemeMode.LIGHT)
+        back()
+        waitText("Sınav Odaklı Gramer Kartları")
+        rule.onNodeWithContentDescription("Temizle").performClick()
+        rule.onNode(hasSetTextAction()).performTextInput("although")
+        waitText("Zıtlık Bağlaçları (Contrast & Concession)")
+        click("Zıtlık Bağlaçları (Contrast & Concession)", substring = true)
+        waitText("Hafızada Kalıcı Özet")
+        rule.onNode(androidx.compose.ui.test.hasScrollAction())
+            .performScrollToNode(hasText("Tekil Bağlaç Tanımları (12)"))
+        rule.onNode(androidx.compose.ui.test.hasScrollAction())
+            .performScrollToNode(hasText("1. although"))
+        rule.onNodeWithText("1. although").assertExists()
+        shot("51_gramer_baglac_tekil")
+    }
+
+    @Test fun `kelime kartindaki gramer kutusu tiklaninca ilgili gramer kartina gider ve guvenli geri doner`() {
+        launch()
+        // Çalışma kartı (FlipWordCard) üzerinden Gramer tıklaması
+        click("Yeni Çalışma (10 kelime)")
+        waitText("Kart 1 / 10")
+        click("Anlamı görmek için karta dokun")
+        waitText("Gramer")
+        waitText("Konu kartını aç →")
+        shot("52_kelime_karti_gramer")
+        rule.onNodeWithText("Konu kartını aç →").performScrollTo().performClick()
+        waitText("Hafızada Kalıcı Özet")
+        waitText("Hızlı Formüller ve Kalıplar")
+        // Geri basınca çalışma kartı oturumu bozulmadan geri gelir
+        back()
+        waitText("Kart 1 / 10")
+    }
+
+    @Test fun `tam kelime kartinda gramer tiklamasi dogru konu kimligini acar`() {
+        var openedTopic: String? = "UNSET"
+        rule.setContent {
+            YdsTheme(ThemeMode.LIGHT) {
+                WordCardScreen(
+                    repo = repo,
+                    wordId = 1960, // although (conj) -> conj_contrast
+                    onBack = {},
+                    onOpenGrammar = { openedTopic = it },
+                )
+            }
+        }
+        waitText("Gramer")
+        waitText("Konu kartını aç →")
+        rule.onNodeWithText("Konu kartını aç →").performScrollTo().performClick()
+        assertEquals("conj_contrast", openedTopic)
+    }
+
+    @Test fun `gramer baglantisi yoksa kartta pasif nedeni acikca yazar`() {
+        rule.setContent {
+            YdsTheme(ThemeMode.LIGHT) {
+                WordCardScreen(repo = repo, wordId = 1, onBack = {}, onOpenGrammar = null)
+            }
+        }
+        waitText("Gramer")
+        waitText("Gramer bağlantısı bu ekranda kapalı")
     }
 
     @Test fun `ayarlarda cumle ceviri gorunumu interlineer ve normal arasinda aninda degisir`() {

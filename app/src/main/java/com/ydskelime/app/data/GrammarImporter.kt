@@ -1,6 +1,7 @@
 package com.ydskelime.app.data
 
 import android.content.Context
+import com.ydskelime.app.domain.GrammarEntry
 import com.ydskelime.app.domain.GrammarExample
 import com.ydskelime.app.domain.GrammarPattern
 import com.ydskelime.app.domain.GrammarTopic
@@ -25,10 +26,13 @@ object GrammarImporter {
                 category = o.optString("category", "Genel"),
                 summary = o.getString("summary"),
                 keyPatterns = parsePatterns(o.optJSONArray("key_patterns")),
-                examples = parseExamples(o.optJSONArray("examples")),
+                explanation = o.optString("explanation", ""),
+                keyHighlights = parseStrings(o.optJSONArray("key_highlights")),
+                entries = parseEntries(o.optJSONArray("items")),
+                intermediateExamples = parseExamples(o.optJSONArray("intermediate_examples")),
+                ydsExamples = parseExamples(o.optJSONArray("yds_examples")),
                 tactics = parseStrings(o.optJSONArray("tactics")),
                 commonTraps = parseStrings(o.optJSONArray("common_traps")),
-                sources = parseStrings(o.optJSONArray("sources")),
             )
         }.sortedBy { it.order }
     }
@@ -38,6 +42,20 @@ object GrammarImporter {
         return (0 until arr.length()).map { i ->
             val o = arr.getJSONObject(i)
             GrammarPattern(o.getString("pattern"), o.getString("meaning"))
+        }
+    }
+
+    private fun parseEntries(arr: JSONArray?): List<GrammarEntry> {
+        if (arr == null) return emptyList()
+        return (0 until arr.length()).map { i ->
+            val o = arr.getJSONObject(i)
+            GrammarEntry(
+                term = o.getString("term"),
+                function = o.getString("function"),
+                structure = o.getString("structure"),
+                exampleEn = o.getString("example_en"),
+                exampleTr = o.getString("example_tr"),
+            )
         }
     }
 

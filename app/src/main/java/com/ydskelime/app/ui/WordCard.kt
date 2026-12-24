@@ -58,6 +58,7 @@ import com.ydskelime.app.R
 import com.ydskelime.app.data.Repository
 import com.ydskelime.app.data.TranslationViewMode
 import com.ydskelime.app.domain.Glosses
+import com.ydskelime.app.domain.GrammarMatcher
 import com.ydskelime.app.domain.Word
 import com.ydskelime.app.domain.WordKeys
 import com.ydskelime.app.domain.WordType
@@ -73,7 +74,12 @@ val LocalTranslationView = staticCompositionLocalOf { TranslationViewMode.INTERL
 
 /** Listelerden ve sonuç ekranından açılan tam kelime kartı. Geri tuşu gelinen ekrana döner. */
 @Composable
-fun WordCardScreen(repo: Repository, wordId: Int, onBack: () -> Unit) {
+fun WordCardScreen(
+    repo: Repository,
+    wordId: Int,
+    onBack: () -> Unit,
+    onOpenGrammar: ((String?) -> Unit)? = null,
+) {
     val word by rememberWord(repo, wordId, null)
     Scaffold(topBar = { TopBar("Kelime Kartı", onBack) }) { pad ->
         AppCard(Modifier.fillMaxSize().padding(pad).padding(16.dp)) {
@@ -85,7 +91,7 @@ fun WordCardScreen(repo: Repository, wordId: Int, onBack: () -> Unit) {
                         color = MaterialTheme.colorScheme.secondary,
                     )
                     StuckButton(repo, w)
-                    WordDetails(w)
+                    WordDetails(w, onOpenGrammar = onOpenGrammar)
                 }
             }
         }
@@ -94,7 +100,12 @@ fun WordCardScreen(repo: Repository, wordId: Int, onBack: () -> Unit) {
 
 /** Çalışma kartı: önde kelime, arkada anlam ve örnek. Karta dokununca çevrilir. */
 @Composable
-fun FlipWordCard(repo: Repository, initial: Word, modifier: Modifier = Modifier) {
+fun FlipWordCard(
+    repo: Repository,
+    initial: Word,
+    modifier: Modifier = Modifier,
+    onOpenGrammar: ((String?) -> Unit)? = null,
+) {
     val word by rememberWord(repo, initial.id, initial)
     val w = word ?: return
     var flipped by rememberSaveable(initial.id) { mutableStateOf(false) }
@@ -117,7 +128,7 @@ fun FlipWordCard(repo: Repository, initial: Word, modifier: Modifier = Modifier)
                     w.turkish, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.secondary,
                 )
-                WordDetails(w)
+                WordDetails(w, onOpenGrammar = onOpenGrammar)
                 FlipHint("Kelimeye dönmek için karta dokun")
             }
         }
@@ -205,10 +216,10 @@ private fun StuckButton(repo: Repository, w: Word) {
     else OutlinedButton(onClick = onClick) { Icon(icon, null, Modifier.size(18.dp)); Text("  $label") }
 }
 
-/** Eş anlamlılar, satır altı çevirili örnek cümle, akıcı çeviri ve dilbilgisi. Boş alanlar hiç gösterilmez. */
+/** Eş anlamlılar, örnek cümle, akıcı çeviri ve tıklanabilir Gramer notu. Boş alanlar hiç gösterilmez. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun WordDetails(w: Word) {
+private fun WordDetails(w: Word, onOpenGrammar: ((String?) -> Unit)? = null) {
     val synonyms = remember(w.id, w.synonyms) { w.synonymList }
     if (synonyms.isNotEmpty()) {
         Surface(
@@ -292,15 +303,40 @@ private fun WordDetails(w: Word) {
             }
         }
     }
-    if (w.grammarNote.isNotBlank()) Surface(
-        color = MaterialTheme.colorScheme.secondaryContainer,
-        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-        shape = MaterialTheme.shapes.small,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text("Dilbilgisi", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-            Text(w.grammarNote, style = MaterialTheme.typography.bodyMedium)
+    if (w.grammarNote.isNotBlank()) {
+        val matchedTopicId = remember(w.id, w.grammarNote, w.partOfSpeech, w.usageFunction) {
+            GrammarMatcher.matchTopicId(w)
+        }
+        val clickable = onOpenGrammar != null
+        Surface(
+            onClick = { onOpenGrammar?.invoke(matchedTopicId) },
+            enabled = clickable,
+            color = MaterialTheme.colorScheme.secondaryContainer,
+            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+            shape = MaterialTheme.shapes.small,
+            border = if (clickable) BorderStroke(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.45f)) else null,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text("Gramer", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                    Text(
+                        when {
+                            !clickable -> "Gramer bağlantısı bu ekranda kapalı"
+                            matchedTopicId != null -> "Konu kartını aç →"
+                            else -> "Gramer listesine git →"
+                        },
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+                Text(w.grammarNote, style = MaterialTheme.typography.bodyMedium)
+            }
         }
     }
     if (w.usageFunction.isNotBlank() || w.usageReason.isNotBlank()) {

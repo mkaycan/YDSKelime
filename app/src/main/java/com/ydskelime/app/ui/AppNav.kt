@@ -90,6 +90,9 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
     val goHome: () -> Unit = { nav.popBackStack(Routes.HOME, inclusive = false) }
     val goBack: () -> Unit = { if (nav.previousBackStackEntry != null) nav.popBackStack() }
     val openCard: (Int) -> Unit = { id -> nav.navigate(Routes.word(id)) { launchSingleTop = true } }
+    val openGrammar: (String?) -> Unit = { topicId ->
+        nav.navigate(if (topicId != null) Routes.grammarDetail(topicId) else Routes.GRAMMAR) { launchSingleTop = true }
+    }
     fun start(
         kind: QuizKind,
         limit: Int? = null,
@@ -150,6 +153,7 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
                     else start(QuizKind.USER_STUDY, study = study)
                 },
                 onOpenCard = openCard,
+                onOpenGrammar = openGrammar,
             )
         }
         composable(Routes.REVIEW_HUB) {
@@ -229,7 +233,7 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
             )
         }
         composable(Routes.WORD, arguments = listOf(navArgument("id") { type = NavType.IntType })) { entry ->
-            WordCardScreen(repo, entry.arguments?.getInt("id") ?: 0, onBack = goBack)
+            WordCardScreen(repo, entry.arguments?.getInt("id") ?: 0, onBack = goBack, onOpenGrammar = openGrammar)
         }
         composable(Routes.GENERAL) {
             CountPickerScreen(

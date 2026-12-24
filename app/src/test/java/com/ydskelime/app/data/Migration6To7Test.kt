@@ -3,6 +3,7 @@ package com.ydskelime.app.data
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import androidx.test.core.app.ApplicationProvider
+import com.ydskelime.app.domain.GrammarMatcher
 import com.ydskelime.app.domain.QuestionType
 import com.ydskelime.app.domain.QuizGenerator
 import com.ydskelime.app.domain.Word
@@ -123,20 +124,51 @@ class Migration6To7Test {
 
     @Test fun `gramer kartlari cevrimdisi yuklenir ve tum zorunlu alanlari tasir`() = runBlocking {
         val topics = repo.grammarTopics()
-        assertTrue("En az 40 alt başlıklı gramer kartı olmalı: ${topics.size}", topics.size >= 40)
+        assertEquals("42 alt başlıklı gramer kartı olmalı", 42, topics.size)
         assertEquals(topics.map { it.order }.sorted(), topics.map { it.order })
         val categories = topics.map { it.category }.toSet()
         assertTrue("En az 12 ana gramer başlığı olmalı: ${categories.size}", categories.size >= 12)
         assertTrue(topics.count { it.category == "Tenses" } >= 6)
+        var conjEntries = 0
+        var prepEntries = 0
         for (t in topics) {
             assertTrue(t.title.isNotBlank())
             assertTrue(t.summary.isNotBlank())
             assertTrue(t.keyPatterns.size >= 3)
-            assertTrue(t.examples.size >= 2)
+            assertTrue("${t.id} açıklama boş olmamalı", t.explanation.isNotBlank())
+            assertTrue("${t.id} önemli vurgular >= 2 olmalı", t.keyHighlights.size >= 2)
+            assertTrue("${t.id} orta seviye örnekler >= 2 olmalı", t.intermediateExamples.size >= 2)
+            assertTrue("${t.id} YDS örnekleri >= 2 olmalı", t.ydsExamples.size >= 2)
             assertTrue(t.tactics.size >= 2)
             assertTrue(t.commonTraps.size >= 2)
-            assertTrue(t.sources.isNotEmpty())
+            if (t.category == "Conjunctions") {
+                assertTrue("${t.id} tekil bağlaç tanımları >= 5 olmalı", t.entries.size >= 5)
+                conjEntries += t.entries.size
+            }
+            if (t.category == "Prepositions") {
+                assertTrue("${t.id} tekil edat tanımları >= 5 olmalı", t.entries.size >= 5)
+                prepEntries += t.entries.size
+            }
         }
+        assertTrue("Tekil bağlaç tanımı >= 50 olmalı: $conjEntries", conjEntries >= 50)
+        assertTrue("Tekil edat tanımı >= 30 olmalı: $prepEntries", prepEntries >= 30)
+    }
+
+    @Test fun `tum havuz kelimelerinin gramer eslesmeleri gecerli gramer kartina gider`() = runBlocking {
+        repo.ensureInitialized()
+        val topicsById = repo.grammarTopics().associateBy { it.id }
+        val pool = repo.pool()
+        var withNote = 0
+        var matched = 0
+        for (w in pool) {
+            if (w.grammarNote.isNotBlank()) withNote++
+            val topicId = GrammarMatcher.matchTopicId(w)
+            if (topicId != null) {
+                assertTrue("Geçersiz gramer kartı eşleşmesi: word=${w.word}, id=$topicId", topicId in topicsById)
+                matched++
+            }
+        }
+        assertTrue("Havuzdaki gramer notlu kelimelerin >= %95'i eşleşmeli ($matched / $withNote)", matched * 100 >= withNote * 95)
     }
 
     @Test fun `quiz uretici es anlamli kelimeleri celdirici olarak secmez`() {
