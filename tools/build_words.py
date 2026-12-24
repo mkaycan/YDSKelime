@@ -188,8 +188,11 @@ def main():
         f"yds_exam.json yazıldı: {cl_n} boşluk, {pc_n} edat/bağlaç, {tr_n} çeviri, "
         f"{rs_n} yakın anlam, {pg_n} paragraf ({pq_n} soru) -> {yds_out}"
     )
-    gram_out, (gt_n, ge_n, gtc_n) = grammar_cards.build(ROOT)
-    print(f"grammar_cards.json yazıldı: {gt_n} konu, {ge_n} YDS örneği, {gtc_n} taktik -> {gram_out}")
+    gram_out, (gt_n, gi_n, gy_n, git_n, gtc_n) = grammar_cards.build(ROOT, forbidden)
+    print(
+        f"grammar_cards.json yazıldı: {gt_n} konu, {gi_n} orta seviye + {gy_n} YDS örneği, "
+        f"{git_n} tekil bağlaç/edat, {gtc_n} taktik -> {gram_out}"
+    )
 
 
 if __name__ == "__main__":

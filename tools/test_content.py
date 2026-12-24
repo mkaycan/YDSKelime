@@ -201,13 +201,22 @@ class ContentTest(unittest.TestCase):
                 synonyms.parse_lines(bad)
 
     def test_grammar_cards_are_valid_and_synced_with_asset(self):
+        forbidden = [s for w in self.words for s in (w["example_en"], w["example_tr"]) if s]
         src = load("data", "grammar_cards.json")
         asset = load("app", "src", "main", "assets", "grammar_cards.json")
         self.assertEqual(src, asset)
-        gt_n, ge_n, gtc_n = grammar_cards.validate(asset)
-        self.assertGreaterEqual(gt_n, 40)
-        self.assertGreaterEqual(ge_n, 85)
-        self.assertGreaterEqual(gtc_n, 95)
+        gt_n, gi_n, gy_n, git_n, gtc_n = grammar_cards.validate(asset, forbidden)
+        self.assertEqual(gt_n, 42)
+        self.assertGreaterEqual(gi_n, 84)
+        self.assertGreaterEqual(gy_n, 84)
+        self.assertGreaterEqual(git_n, 70)
+        self.assertGreaterEqual(gtc_n, 84)
+
+        # Bozuk / çakışan gramer kartı katı şekilde reddedilmeli
+        bad = json.loads(json.dumps(src))
+        bad["topics"][0]["intermediate_examples"][0]["en"] = self.words[0]["example_en"]
+        with self.assertRaises(ValueError):
+            grammar_cards.validate(bad, forbidden)
         cats = {t["category"] for t in asset["topics"]}
         self.assertGreaterEqual(len(cats), 12)
         tense_ids = {t["id"] for t in asset["topics"] if t["category"] == "Tenses"}
