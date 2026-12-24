@@ -13,7 +13,8 @@ export type ActionColorKey =
   | 'STATS'
   | 'ADD_WORD'
   | 'FIND'
-  | 'BY_TYPE';
+  | 'BY_TYPE'
+  | 'GRAMMAR';
 
 interface ActionPair {
   container: string;
@@ -64,6 +65,10 @@ export const ACTION_COLORS: Record<ActionColorKey, { light: ActionPair; dark: Ac
   BY_TYPE: {
     light: { container: '#00695C', content: '#FFFFFF' },
     dark: { container: '#80CBC4', content: '#00251A' },
+  },
+  GRAMMAR: {
+    light: { container: '#880E4F', content: '#FFFFFF' },
+    dark: { container: '#F48FB1', content: '#3B001F' },
   },
 };
 

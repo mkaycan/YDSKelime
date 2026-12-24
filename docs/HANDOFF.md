@@ -8,7 +8,8 @@
 - **Room veritabanı sürümü:** `7` (`app/schemas/com.ydskelime.app.data.AppDatabase/7.json` — `MIGRATION_1_2` … `MIGRATION_6_7`; v4.8'de şema değişmedi)
 - **İçerik sürümü (`WordImporter.CONTENT_VERSION`):** `10` (`assets/words.json` + bağımsız 145 soruluk `assets/yds_exam.json` + 42 alt başlıklı özgün `assets/grammar_cards.json`)
 - **Kelime havuzu:** 2.886 kelime (Drive YDS PDF'lerinden +126 yeni kelime dahil; 7 sözcük türü; `needs_review: 0`; 72 edat/bağlaç kullanım ve tercih gerekçesi kaydı; 2.704 kelimede eş anlamlı) + 145 soruluk bağımsız 5 şıklı YDS bankası + 12 ana başlık altında 42 alt başlıklı çevrimdışı Gramer kartı (6 bölümlü sıra, 84 orta seviye + 84 YDS özgün örneği, 87 tekil bağlaç/edat tanımı, 86 taktik ve 84 ÖSYM tuzağı)
-- **Git / GitHub durumu:** `https://github.com/mkaycan/YDSKelime` (`main` dalı; `v4.8` commit'leri ve `cross-platform/src/data/grammar_cards.json` senkronizasyonu `origin/main`'e gönderildi)
+- **Web / Cross-Platform (`cross-platform/`):** Android v4.8 özellikleri web/Expo arayüzüne de eklendi (`grammar/index.tsx`, `grammar/[id].tsx`, `domain/grammar.ts`, `WordCardView.tsx`, `settings.tsx`, `index.tsx`); `tsc --noEmit` ve `npx expo export --platform web` temiz geçti.
+- **Git / GitHub durumu:** `https://github.com/mkaycan/YDSKelime` (`main` dalı; Android + Web v4.8 commit'leri `origin/main`'e gönderildi)
 - **Son debug APK:** `D:\Mustafa Kemal AYCAN\YDSKelime\app\build\outputs\apk\debug\app-debug.apk`
 - **İmza anahtarı:** yerel `~/.android/debug.keystore`
 

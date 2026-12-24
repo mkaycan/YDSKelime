@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { useRouter, type Href } from 'expo-router';
 import React from 'react';
 import {
   ActivityIndicator,
@@ -25,6 +25,7 @@ export default function HomeScreen() {
   const byTypeColor = getActionColor('BY_TYPE', palette.isDark);
   const findColor = getActionColor('FIND', palette.isDark);
   const statsColor = getActionColor('STATS', palette.isDark);
+  const grammarColor = getActionColor('GRAMMAR', palette.isDark);
   const migrateColor = getActionColor('ADD_WORD', palette.isDark);
   const wrongColor = getActionColor('WRONG', palette.isDark);
 
@@ -269,6 +270,22 @@ export default function HomeScreen() {
           </View>
         </Pressable>
       </View>
+
+      {/* YDS Gramer Kartları */}
+      <Pressable
+        onPress={() => router.push('/grammar' as Href)}
+        style={({ pressed }) => [
+          styles.migrateBanner,
+          { backgroundColor: grammarColor.container, opacity: pressed ? 0.9 : 1 },
+        ]}
+      >
+        <Text style={[styles.migrateTitle, { color: grammarColor.content }]}>
+          📐 YDS Gramer (42 Alt Başlık · 87 Bağlaç/Edat) →
+        </Text>
+        <Text style={[styles.migrateDesc, { color: grammarColor.content }]}>
+          Hızlı formüller, orta seviye & YDS örnekleri, tekil bağlaç/edat tanımları ve ÖSYM tuzakları.
+        </Text>
+      </Pressable>
 
       {/* Alt Araç Satırı */}
       <View style={styles.secondaryRow}>

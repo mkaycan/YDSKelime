@@ -63,6 +63,8 @@ function AppNavigator() {
             <Stack.Screen name="exams" options={{ title: 'Sınavlar' }} />
             <Stack.Screen name="yds-exam" options={{ title: 'YDS Deneme Sınavı' }} />
             <Stack.Screen name="yds-review" options={{ title: 'Deneme İnceleme' }} />
+            <Stack.Screen name="grammar/index" options={{ title: 'YDS Gramer' }} />
+            <Stack.Screen name="grammar/[id]" options={{ title: 'Gramer Kartı' }} />
             <Stack.Screen name="stats" options={{ title: 'İstatistikler' }} />
             <Stack.Screen name="settings" options={{ title: 'Ayarlar' }} />
             <Stack.Screen name="profile" options={{ title: 'Profil ve Hesap' }} />

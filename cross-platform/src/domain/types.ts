@@ -35,6 +35,7 @@ export interface WordItem {
   grammarNote: string;
   usageFunction: string;
   usageReason: string;
+  synonyms?: string[];
   emoji: string | null;
   isUser: boolean;
 }

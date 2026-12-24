@@ -9,7 +9,7 @@ import {
   View,
 } from 'react-native';
 import { useAppData } from '@/context/AppDataContext';
-import { useAppTheme } from '@/context/ThemeContext';
+import { useAppTheme, type TranslationViewMode } from '@/context/ThemeContext';
 import { STUDY_SIZES } from '@/domain/studyRules';
 import { getActionColor } from '@/theme/colors';
 import type { ThemeMode } from '@/types/database';
@@ -20,9 +20,14 @@ const THEME_OPTIONS: { key: ThemeMode; label: string }[] = [
   { key: 'SYSTEM', label: 'Sistem' },
 ];
 
+const TRANSLATION_VIEW_OPTIONS: { key: TranslationViewMode; label: string }[] = [
+  { key: 'INTERLINEAR', label: 'İnterlineer (Kutucuklu)' },
+  { key: 'NORMAL', label: 'Normal Cümle Çevirisi' },
+];
+
 export default function SettingsScreen() {
   const router = useRouter();
-  const { palette, mode, setThemeMode } = useAppTheme();
+  const { palette, mode, setThemeMode, translationView, setTranslationView } = useAppTheme();
   const { state, setStudySize, addUserWord, resetAllProgress } = useAppData();
 
   const studyColor = getActionColor('NEW_STUDY', palette.isDark);
@@ -109,6 +114,45 @@ export default function SettingsScreen() {
                     style={[
                       styles.sizeText,
                       { color: active ? studyColor.content : palette.text },
+                    ]}
+                  >
+                    {opt.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
+
+        {/* Cümle Çeviri Görünümü */}
+        <View
+          style={[
+            styles.card,
+            { backgroundColor: palette.surface, borderColor: palette.border },
+          ]}
+        >
+          <Text style={[styles.cardTitle, { color: palette.text }]}>
+            Cümle Çeviri Görünümü
+          </Text>
+          <View style={styles.sizeRow}>
+            {TRANSLATION_VIEW_OPTIONS.map((opt) => {
+              const active = translationView === opt.key;
+              return (
+                <Pressable
+                  key={opt.key}
+                  onPress={() => void setTranslationView(opt.key)}
+                  style={[
+                    styles.sizeBtn,
+                    {
+                      backgroundColor: active ? studyColor.container : palette.surfaceVariant,
+                      borderColor: active ? studyColor.container : palette.border,
+                    },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.sizeText,
+                      { fontSize: 13, color: active ? studyColor.content : palette.text },
                     ]}
                   >
                     {opt.label}

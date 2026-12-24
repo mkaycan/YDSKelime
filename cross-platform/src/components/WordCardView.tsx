@@ -1,6 +1,8 @@
-import React from 'react';
+import { useRouter, type Href } from 'expo-router';
+import React, { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useAppTheme } from '@/context/ThemeContext';
+import { matchGrammarTopicId } from '@/domain/grammar';
 import { formatIntervalTr, srsStateLabelTr } from '@/domain/srs';
 import { normalizeWord } from '@/domain/typingRules';
 import { wordTypeLabel, type WordWithProgress } from '@/domain/types';
@@ -28,7 +30,8 @@ export function WordCardView({
   onToggleStuck,
   hideMeaning = false,
 }: WordCardViewProps) {
-  const { palette } = useAppTheme();
+  const router = useRouter();
+  const { palette, translationView } = useAppTheme();
   const { speak } = useSpeaker();
   const favColor = getActionColor('FAVORITE', palette.isDark);
   const stuckColor = getActionColor('STUCK', palette.isDark);
@@ -36,6 +39,11 @@ export function WordCardView({
   const posLabel = wordTypeLabel(word.partOfSpeech);
   const targetNorm = normalizeWord(word.answerForm || word.word);
   const wordNorm = normalizeWord(word.word);
+  const synonyms = word.synonyms ?? [];
+  const matchedGrammarId = useMemo(
+    () => (word.grammarNote ? matchGrammarTopicId(word) : null),
+    [word.id, word.word, word.grammarNote, word.partOfSpeech, word.usageFunction],
+  );
 
   const isTargetChunk = (enChunk: string) => {
     const c = normalizeWord(enChunk).replace(/[.,!?;:"'()]/g, '');
@@ -175,32 +183,45 @@ export function WordCardView({
             <Text style={[styles.meaningText, { color: palette.text }]}>{word.turkish}</Text>
           </View>
 
-          {/* Örnek Cümle */}
-          {word.exampleEn ? (
-            <View style={styles.section}>
-              <View style={styles.sectionHeader}>
-                <Text style={[styles.sectionTitle, { color: palette.textMuted }]}>
-                  Örnek Cümle
-                </Text>
-                <Pressable onPress={() => speak(word.exampleEn)}>
-                  <Text style={[styles.listenLink, { color: palette.primary }]}>🔊 Dinle</Text>
-                </Pressable>
+          {/* Eş Anlamlılar */}
+          {synonyms.length > 0 ? (
+            <View
+              style={[
+                styles.noteBox,
+                { backgroundColor: palette.surfaceVariant, borderColor: palette.border },
+              ]}
+            >
+              <Text style={[styles.noteTitle, { color: palette.highlightBorder }]}>
+                Eş Anlamlılar
+              </Text>
+              <View style={styles.synFlow}>
+                {synonyms.map((syn, idx) => (
+                  <View
+                    key={`${idx}-${syn}`}
+                    style={[styles.synChip, { backgroundColor: palette.highlightBg }]}
+                  >
+                    <Text style={[styles.synText, { color: palette.highlightBorder }]}>
+                      {syn}
+                    </Text>
+                  </View>
+                ))}
               </View>
-              <Text style={[styles.exampleEn, { color: palette.text }]}>{word.exampleEn}</Text>
-              {word.exampleTr ? (
-                <Text style={[styles.exampleTr, { color: palette.textMuted }]}>
-                  {word.exampleTr}
-                </Text>
-              ) : null}
             </View>
           ) : null}
 
-          {/* Satır Altı Bire Bir Dizilim (İnterlineer) */}
-          {word.exampleGlosses.length > 0 ? (
+          {/* Örnek Cümle (Normal Mod) veya Satır Altı Bire Bir Dizilim (İnterlineer Mod) */}
+          {translationView === 'INTERLINEAR' && word.exampleGlosses.length > 0 ? (
             <View style={styles.section}>
-              <Text style={[styles.sectionTitle, { color: palette.textMuted }]}>
-                Satır Altı Bire Bir Dizilim (İnterlineer)
-              </Text>
+              <View style={styles.sectionHeader}>
+                <Text style={[styles.sectionTitle, { color: palette.textMuted }]}>
+                  Satır Altı Bire Bir Dizilim (İnterlineer)
+                </Text>
+                {word.exampleEn ? (
+                  <Pressable onPress={() => speak(word.exampleEn)}>
+                    <Text style={[styles.listenLink, { color: palette.primary }]}>🔊 Dinle</Text>
+                  </Pressable>
+                ) : null}
+              </View>
               <View style={styles.glossFlow}>
                 {word.exampleGlosses.map(([en, tr], idx) => {
                   const highlight = isTargetChunk(en);
@@ -234,22 +255,60 @@ export function WordCardView({
                   );
                 })}
               </View>
+              {word.exampleTr ? (
+                <Text style={[styles.exampleTr, { color: palette.textMuted, fontStyle: 'italic' }]}>
+                  {word.exampleTr}
+                </Text>
+              ) : null}
+            </View>
+          ) : word.exampleEn ? (
+            <View style={styles.section}>
+              <View style={styles.sectionHeader}>
+                <Text style={[styles.sectionTitle, { color: palette.textMuted }]}>
+                  Örnek Cümle
+                </Text>
+                <Pressable onPress={() => speak(word.exampleEn)}>
+                  <Text style={[styles.listenLink, { color: palette.primary }]}>🔊 Dinle</Text>
+                </Pressable>
+              </View>
+              <Text style={[styles.exampleEn, { color: palette.text }]}>{word.exampleEn}</Text>
+              {word.exampleTr ? (
+                <Text style={[styles.exampleTr, { color: palette.textMuted }]}>
+                  {word.exampleTr}
+                </Text>
+              ) : null}
             </View>
           ) : null}
 
-          {/* Gramer Kutusu */}
+          {/* Tıklanabilir Gramer Kutusu */}
           {word.grammarNote ? (
-            <View
-              style={[
+            <Pressable
+              onPress={() => {
+                if (matchedGrammarId) {
+                  router.push(`/grammar/${encodeURIComponent(matchedGrammarId)}` as Href);
+                } else {
+                  router.push('/grammar' as Href);
+                }
+              }}
+              style={({ pressed }) => [
                 styles.noteBox,
-                { backgroundColor: palette.surfaceVariant, borderColor: palette.border },
+                {
+                  backgroundColor: palette.surfaceVariant,
+                  borderColor: palette.highlightBorder,
+                  opacity: pressed ? 0.85 : 1,
+                },
               ]}
             >
-              <Text style={[styles.noteTitle, { color: palette.text }]}>Gramer</Text>
+              <View style={styles.sectionHeader}>
+                <Text style={[styles.noteTitle, { color: palette.text }]}>Gramer</Text>
+                <Text style={[styles.grammarLink, { color: palette.highlightBorder }]}>
+                  {matchedGrammarId ? 'Konu kartını aç →' : 'Gramer listesine git →'}
+                </Text>
+              </View>
               <Text style={[styles.noteBody, { color: palette.textMuted }]}>
                 {word.grammarNote}
               </Text>
-            </View>
+            </Pressable>
           ) : null}
 
           {/* Edat / Bağlaç Kullanım Gerekçesi Kutusu */}
@@ -376,5 +435,9 @@ const styles = StyleSheet.create({
   },
   noteTitle: { fontSize: 13, fontWeight: '700' },
   noteBody: { fontSize: 13, lineHeight: 19 },
+  grammarLink: { fontSize: 12, fontWeight: '700' },
+  synFlow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 },
+  synChip: { borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 },
+  synText: { fontSize: 13, fontWeight: '700' },
   bold: { fontWeight: '700' },
 });

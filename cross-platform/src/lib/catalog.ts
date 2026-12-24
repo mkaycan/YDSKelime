@@ -19,6 +19,7 @@ interface RawWordJson {
   grammar_note?: string;
   usage_function?: string;
   usage_reason?: string;
+  synonyms?: string | string[];
 }
 
 const VALID_POS = new Set<string>(['noun', 'verb', 'adj', 'adv', 'prep', 'conj', 'phrasal']);
@@ -47,6 +48,14 @@ export function getSystemWords(): WordItem[] {
       grammarNote: w.grammar_note ?? '',
       usageFunction: w.usage_function ?? '',
       usageReason: w.usage_reason ?? '',
+      synonyms: Array.isArray(w.synonyms)
+        ? w.synonyms.map((s) => s.trim()).filter(Boolean)
+        : typeof w.synonyms === 'string'
+          ? w.synonyms
+              .split(',')
+              .map((s) => s.trim())
+              .filter(Boolean)
+          : [],
       emoji: w.emoji ?? null,
       isUser: false,
     };
