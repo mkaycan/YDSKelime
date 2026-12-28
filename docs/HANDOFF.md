@@ -3,24 +3,37 @@
 > Her oturum sonunda (veya `git push` öncesinde) bu şablondaki alanlar güncel durumla yenilenir.
 
 ## 1. Güncel Sürüm ve Ortam Özeti
-- **Son güncelleme:** 24.12.2026
-- **Uygulama sürümü:** `4.8` (`versionCode 18`)
-- **Room veritabanı sürümü:** `7` (`app/schemas/com.ydskelime.app.data.AppDatabase/7.json` — `MIGRATION_1_2` … `MIGRATION_6_7`; v4.8'de şema değişmedi)
-- **İçerik sürümü (`WordImporter.CONTENT_VERSION`):** `10` (`assets/words.json` + bağımsız 145 soruluk `assets/yds_exam.json` + 42 alt başlıklı özgün `assets/grammar_cards.json`)
-- **Kelime havuzu:** 2.886 kelime (Drive YDS PDF'lerinden +126 yeni kelime dahil; 7 sözcük türü; `needs_review: 0`; 72 edat/bağlaç kullanım ve tercih gerekçesi kaydı; 2.704 kelimede eş anlamlı) + 145 soruluk bağımsız 5 şıklı YDS bankası + 12 ana başlık altında 42 alt başlıklı çevrimdışı Gramer kartı (6 bölümlü sıra, 84 orta seviye + 84 YDS özgün örneği, 87 tekil bağlaç/edat tanımı, 86 taktik ve 84 ÖSYM tuzağı)
-- **Web / Cross-Platform (`cross-platform/`):** Android v4.8 özellikleri web/Expo arayüzüne de eklendi (`grammar/index.tsx`, `grammar/[id].tsx`, `domain/grammar.ts`, `WordCardView.tsx`, `settings.tsx`, `index.tsx`); `tsc --noEmit` ve `npx expo export --platform web` temiz geçti.
-- **Git / GitHub durumu:** `https://github.com/mkaycan/YDSKelime` (`main` dalı; Android + Web v4.8 commit'leri `origin/main`'e gönderildi)
+- **Son güncelleme:** 28.12.2026
+- **Uygulama sürümü:** `5.0` (`versionCode 19`)
+- **Room veritabanı sürümü:** `8` (`app/schemas/com.ydskelime.app.data.AppDatabase/8.json` — `MIGRATION_1_2` … `MIGRATION_7_8`; geriye dönük kilit oluşturmayan `lastMandatoryExamMilestone`, zengin sınav çözüm sütunları, `grammar_progress` ve `grammar_quiz_results` tabloları)
+- **İçerik sürümü (`WordImporter.CONTENT_VERSION`):** `11` (`assets/words.json` + 175 soruluk `assets/yds_exam.json` + 42 alt başlıklı `assets/grammar_cards.json` + 60 soruluk `assets/grammar_quizzes.json`)
+- **Kelime havuzu:** 2.886 kelime (numaralı çoklu Türkçe anlamların tamamı temiz `xxx, yyy` virgüllü biçimde; `needs_review: 0`; 72 edat/bağlaç kullanım ve tercih gerekçesi; 2.704 kelimede tıklanabilir eş anlamlı) + 175 soruluk 6 bölümlü bağımsız 5 şıklı YDS bankası (6 özgün 5 boşluklu Cloze Test paragrafı dahil) + 42 çift yüzlü Gramer kartı + 60 soruluk 5 şıklı Gramer konu quizi
+- **Web / Cross-Platform (`cross-platform/`):** Android v4.8 düzeyi senkron ve `https://yds-kelime-sepia.vercel.app/` yayında; v5.0 özellikleri Android'de tamamlandı (web senkronu sonraki oturumda planlanabilir).
+- **Git / GitHub durumu:** `https://github.com/mkaycan/YDSKelime` (`main` dalı; v5.0 değişiklikleri yerel commit'lerde, `git push` onay bekliyor)
 - **Son debug APK:** `D:\Mustafa Kemal AYCAN\YDSKelime\app\build\outputs\apk\debug\app-debug.apk`
 - **İmza anahtarı:** yerel `~/.android/debug.keystore`
 
 ## 2. Doğrulama ve Test Durumu
-- **`.\gradlew.bat testDebugUnitTest lintDebug assembleDebug`:** Geçti (**139/139** Android birim/geçiş/UI testi, 28 test sınıfı, `lintDebug` temiz)
+- **`.\gradlew.bat testDebugUnitTest lintDebug assembleDebug`:** Geçti (**146/146** Android birim/geçiş/UI testi, `lintDebug` temiz)
 - **`python tools/test_merge.py`:** Geçti (**2/2**)
-- **`python tools/test_content.py`:** Geçti (**17/17** — 42 özgün gramer kartı, 87 tekil bağlaç/edat tanımı, 168 kademeli örnek ve `words.json` ile sıfır cümle çakışması doğrulamaları dahil)
-- **Görsel doğrulama:** Robolectric UI ekran görüntüleri doğrulandı (`47_gramer_liste.png`, `48_gramer_detay_acik.png`, `49_gramer_detay_koyu.png`, `51_gramer_baglac_tekil.png`, `52_kelime_karti_gramer.png`).
-- **Gerçek cihaz / emülatör doğrulaması:** v4.8 (`versionCode 18`) `Medium_Phone_API_37.0` emülatöründe kullanıcı tarafından doğrulandı; gerçek telefonda pil/bildirim ve çevrimdışı TTS takibi sürüyor.
+- **`python tools/test_content.py`:** Geçti (**19/19** — numaralı Türkçe anlam yokluğu, 6 Cloze Test paragrafı, 175 soruda zengin `sentence_tr`/`tips`/`grammar_topic_ids` ve 60 soruluk 12 kategori gramer quizi dahil)
+- **Görsel doğrulama:** Yeni bilimsel açık/koyu tema, çift yüzlü gramer kartı ön/arka yüz, 5 şıklı gramer quizi, zengin YDS inceleme ekranı ve tıklanabilir eş anlamlı ekran görüntüleri (`04_ana_acik.png`, `14_ana_koyu.png`, `48_gramer_detay_acik.png`, `53_gramer_arka_ornekler.png`, `54_gramer_quiz.png`, `45_yds_inceleme.png`, `55_es_anlamli_tikla.png`) doğrulandı.
+- **Gerçek cihaz / emülatör doğrulaması:** v5.0 (`versionCode 19`) henüz emülatörde / gerçek telefonda elle denenmedi; gerçek telefonda hatırlatma bildirimi ve çevrimdışı TTS takibi sürüyor.
 
 ## 3. Son Oturumda Yapılan Değişiklikler
+- **v5.0 (`versionCode 19`, Room v7 → v8 `MIGRATION_7_8`, `CONTENT_VERSION 11`):**
+  - **Zengin YDS Deneme İncelemesi, Cloze Test, 20/40/80 Boyutlar ve 7/14/28 Zorunlu Döngü (`data/yds_exam_bank.json`, `tools/yds_exam.py`, `YdsExam.kt`, `StudyRules.kt`, `YdsExamScreen.kt`, `YdsExamReviewScreen.kt`, `ExamsHubScreen.kt`, `HomeScreen.kt`, `SessionScreen.kt`):**
+    - 145 mevcut sorunun tamamı `sentence_tr`, bölüme özel `tips` ve `grammar_topic_ids` ile zenginleştirildi; ayrıca **6 özgün 5 boşluklu Cloze Test paragrafı** (+30 soru = toplam 175 bağımsız YDS sorusu) eklendi.
+    - 3 kesin sınav boyutu tanımlandı: **Mini Deneme (20 soru; 1 Cloze × 3 boşluk)**, **Orta Deneme (40 soru; 1 Cloze × 4 boşluk)**, **Tam Deneme (80 soru; 2 Cloze × 5 boşluk)**.
+    - **7/14/28 zorunlu çalışma döngüsü** (`StudyGate.MANDATORY_EXAM`) eklendi: her 7 çalışmada Mini (20), 14'te Orta (40), 28'de Tam (80) zorunlu olur; kalan çalışma sayısı ana ekranda görünür; `MIGRATION_7_8` mevcut kullanıcılara geriye dönük kilit oluşturmaz (`(completedStudies / 7) * 7`).
+    - Çözüm incelemesine **Tam Türkçe Çeviri**, **Püf Noktaları / Paragraf Anahtar İpuçları**, tıklanabilir **`Kelime: ... →`** ve **`Gramer: ... →`** kart bağlantıları eklendi.
+  - **İlerlemeli Çift Yüzlü (Flip) Gramer Kartları ve 5 Şıklı Ana Başlık Quizleri (`data/grammar_quizzes.json`, `tools/grammar_quizzes.py`, `GrammarQuiz.kt`, `GrammarQuizImporter.kt`, `GrammarScreen.kt`, `GrammarQuizScreen.kt`, Room `grammar_progress` & `grammar_quiz_results`):**
+    - 42 gramer kartı ön yüz (özet, formüller, anlatım + 87 tekil bağlaç/edat, Taktikler & ÖSYM Tuzakları) ve arka yüz (orta seviye + YDS örnek cümleleri) olarak çift yüzlü (Flip) yapıya geçirildi; hiçbir kart kilitlenmeden serbest tekrar hakkı korundu.
+    - 12 ana başlık için **60 özgün 5 şıklı YDS gramer quiz sorusu** eklendi; bir ana başlığın tüm kartları tamamlanınca konu quizi açılır (kilitliyken kalan kart sayısı ve nedeni açıkça yazar).
+  - **Virgüllü Çoklu Anlamlar (`tools/build_words.py`, `Models.kt`, `Entities.kt`):** Tüm 2.886 kelimede `1- xxx 2- yyy` / `1) xxx 2) yyy` biçimi temiz `xxx, yyy` formatına dönüştürüldü (`159` kayıt temizlendi + çalışma zamanı koruması).
+  - **Tıklanabilir Eş Anlamlı Yönlendirmesi (`Repository.kt`, `WordCard.kt`, `SessionScreen.kt`, `AppNav.kt`):** IO önbellekli `wordIdIndex()` ile veritabanında kartı bulunan eş anlamlılar altı çizili tıklanabilir etiket (`kelime →`) hâline getirildi; bulunmayanlar sade ve güvenli kaldı.
+  - **Bilimsel Ezberleme Teması (`Theme.kt`, `ActionColors.kt`, `Common.kt`):** Bilişsel yük azaltma, dual coding ve göz yorgunluğu araştırmasına göre sıcak kağıt açık yüzey (`#F7F5EF`), düşük parlaklıklı derin slate koyu yüzey (`#12151B`), odak indigo vurgu, adaçayı ikincil, amber taktik kutuları ve >= 4,5:1 WCAG AA kontrastlı tüm menü renkleri uygulandı.
+  - **Testler:** `Migration7To8Test`, `MandatoryExamCycleTest`, `TurkishMeaningFormatTest`, `GrammarQuizGeneratorTest` eklendi; `YdsExamTest`, `Migration5To6Test` ve `ScreensTest` v5.0 akışlarına göre güncellendi (146/146 Android testi + 21/21 Python testi geçti).
 - **v4.8 (`versionCode 18`, Room v7 değişmedi, `CONTENT_VERSION 10`):**
   - **42 Gramer Kartının Tamamen Özgün İçerik ve 6 Bölümlü Sıra ile Yenilenmesi (`data/grammar_cards.json`, `tools/grammar_cards.py`, `tools/build_words.py`, `tools/test_content.py`, `GrammarTopic.kt`, `GrammarImporter.kt`, `GrammarScreen.kt`):**
     - Tüm 42 gramer kartındaki örnek cümleler sıfırdan özgün olarak yazıldı ve `words.json` ile sıfır çakışma denetimi (`tools/grammar_cards.py`, `tools/test_content.py`) eklendi: **84 Orta Seviye Örnek Cümle** + **84 YDS Formatında Örnek Cümle** (toplam 168 kademeli özgün örnek).
@@ -73,8 +86,8 @@
 
 ## 5. Bir Sonraki Oturumda Yapılacak İlk Adım
 - [ ] `docs/ARCHITECTURE.md` ve `docs/HANDOFF.md` dosyalarını oku, `git status` kontrol et.
-- [ ] `v4.8` (`versionCode 18`, Room v7, `CONTENT_VERSION 10`) özelliklerini (Gramer 6 bölüm ekranı ve kelime kartından Gramer kartına yönlendirme) gerekirse `cross-platform/` web/Expo arayüzüne ekle.
-- [ ] Gerekirse taranmış görüntü tabanlı 11 PDF için OCR taraması veya web (`cross-platform/`) tarafına v4.6–v4.7 özelliklerinin senkronizasyonunu planla.
+- [ ] v5.0 (`versionCode 19`) debug APK'yı emülatörde/gerçek telefonda test et; kullanıcı onayıyla `git push origin main` yap.
+- [ ] Gerekirse v5.0 özelliklerini (Cloze Test, 20/40/80 boyut + 7/14/28 döngü, çift yüzlü gramer + 5 şıklı quiz, tıklanabilir eş anlamlı, bilimsel tema) `cross-platform/` web/Expo tarafına da senkronize et.
 
 ---
 

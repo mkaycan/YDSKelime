@@ -13,8 +13,8 @@ android {
         applicationId = "com.ydskelime.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 18
-        versionName = "4.8"
+        versionCode = 19
+        versionName = "5.0"
     }
 
     buildTypes {

@@ -1,6 +1,6 @@
 # YDS Kelime: hazır promptlar
 
-Son güncelleme: 24.12.2026, uygulama sürümü 4.8.
+Son güncelleme: 28.12.2026, uygulama sürümü 5.0.
 
 İki prompt var. Hangisini kullanacağın amacına bağlı:
 
@@ -36,7 +36,7 @@ Birleştirme: aynı kelime = küçük harfe çevrilmiş ve boşlukları kırpıl
 
 Her kelimenin alanları:
 - `id`: kalıcıdır, sonradan değişmez.
-- `word`, `turkish`: karşılık PDF'den gelir. PDF'deki karşılık açıkça yanlışsa düzelt, eskisini, yenisini ve nedenini raporda göster. Örnek cümledeki anlam karşılıkta yoksa ekle.
+- `word`, `turkish`: karşılık PDF'den gelir; birden çok anlam varsa `1- xxx 2- yyy` yerine temiz `xxx, yyy` (virgülle ayrılmış) biçimde gösterilir. PDF'deki karşılık açıkça yanlışsa düzelt, eskisini, yenisini ve nedenini raporda göster. Örnek cümledeki anlam karşılıkta yoksa ekle.
 - `pronunciation_tr`: Türkçe harflerle okunuş (abandon → ıbendın). Tek bir tutarlı yöntem kullan. PDF'de varsa değiştirme, yalnız boşları doldur.
 - `frequency_rank`: tahmini sıklık sırası, 1 = en sık. Önce kaç PDF'de geçtiğine, sonra YDS ve akademik İngilizcede kullanım değerlendirmene bak. İlk 1000 kelime çalışma sırasının başına gelir, hiçbir kelime silinmez. Yöntemi "tahmini" diye işaretle, kesin istatistik iddia etme.
 - `part_of_speech`: sözcük türü (`noun`, `verb`, `adj`, `adv`, `prep`, `conj`, `phrasal` — İsim, Fiil, Sıfat, Zarf, Edat, Bağlaç, Deyim / Kalıp).
@@ -45,7 +45,7 @@ Her kelimenin alanları:
 - `example_glosses`: cümledeki sırayla [İngilizce parça, kısa Türkçe karşılık] çiftleri. Bütün cümleyi kapsar. Kalıplar ("carry out") tek parçadır. Karşılık, cümledeki anlama göre seçilir.
 - `grammar_note`: cümledeki yapının kısa Türkçe açıklaması. YDS'de sık sorulan yapıları öne çıkar.
 - `usage_function`, `usage_reason`: yalnızca edat, bağlaç ve örnek cümlesinde edat/bağlaç işleviyle kullanılan kelimeler için cümledeki kullanım durumu ve o yapının tercih edilme gerekçesi (mevcut `grammar_note` korunarak kartta altında ayrı kutuda gösterilir).
-- `synonyms`: virgülle ayrılmış İngilizce eş anlamlı listesi. PDF'lerden ve güvenilir sözlük bilgisinden üretilir; çalışma kartının arka yüzünde ve tam kelime kartında `"Eş Anlamlılar"` kutusu olarak gösterilir, çoktan seçmeli sorularda çeldirici olamaz.
+- `synonyms`: virgülle ayrılmış İngilizce eş anlamlı listesi. PDF'lerden ve güvenilir sözlük bilgisinden üretilir; çalışma kartının arka yüzünde ve tam kelime kartında `"Eş Anlamlılar"` kutusu olarak gösterilir. Veritabanında kartı bulunan eş anlamlılar tıklanabilir (altı çizili + `→`) olup doğrudan kendi kelime kartını açar; bulunmayanlar sade metin kalır. Çoktan seçmeli sorularda çeldirici olamaz.
 - `emoji`: hatırlatıcı görsel. İleride resim koyabilmek için `image_file` alanı da olsun.
 - `needs_review`, `review_note`.
 
@@ -87,17 +87,20 @@ Sonuç ekranı: doğru/yanlış sayısı, yazma sorularının sonucu ve yanlış
 - Öğrenilmedi: kelimenin sorularından biri bile yanlışsa kelime "Yanlış Cevap" listesine girer. Tekrar quizinde doğru bilinince çıkar.
 - 3 çalışma kilidi: art arda 3 çalışmadan sonra, o 3 çalışmanın gerçekte kapsadığı kelimeler için (sabit sayı varsayma) zorunlu tekrar bitmeden yeni çalışma başlamaz. Tekrar, her kelime en az bir kez doğru bilinince biter; yanlışlar sonda yeniden sorulur.
 - Günlük kilit: günün ilk açılışında, çalışılmış kelimelerden rastgele 10'unun (azsa hepsinin) çoktan seçmeli tekrarı bitmeden yeni çalışma başlamaz. Çalışılmış kelime yoksa uygulanmaz, aynı gün ikinci kez istenmez.
-- İkisi birden etkinse önce günlük tekrar istenir. Kilitli düğme kilitli görünür ve nedeni yazar. Diğer bölümler açık kalır.
+- Zorunlu YDS deneme döngüsü: her 7 çalışmada bir Mini Deneme (20 soru), her 14 çalışmada bir Orta Deneme (40 soru), her 28 çalışmada bir Tam Deneme (80 soru) zorunlu olur; kalan çalışma sayısı ve kilit nedeni ana ekranda açıkça gösterilir.
+- Öncelik: günlük hızlı tekrar → 3 çalışma zorunlu tekrarı → zorunlu YDS denemesi (7/14/28) → yeni çalışma. Kilitli düğme kilitli görünür ve nedeni yazar. Diğer bölümler açık kalır.
 - Kilitler kullanıcının kendi çalışmalarında da geçerlidir.
 
 ## 9. Ekranlar
 - Ana menü (sade düzen): ilerleme kartı, "Yeni Çalışma" (+ kilitliyse neden kartı), 2×2 ızgarada Tekrar, Türüne Göre Çalış, Benim Çalışmam, Sınavlar; altta Gramer ve İstatistik; sağ üstte Ayarlar. Geniş ekranlarda içerik ortalanır (max 600dp).
-- Gramer Bölümü (`GrammarScreen` + `assets/grammar_cards.json`):
-  - 12 ana YDS gramer başlığını (Tenses, Modals, Passive & Causatives, Conjunctions, Prepositions, Relative Clauses, Noun Clauses, Reduction, Conditionals, Gerund & Infinitive, Quantifiers, Inversion) **42 bağımsız alt başlıklı kart** hâlinde yatay ana başlık filtreleri (`LazyRow`) ve anlık arama ile listeler (`LazyColumn` + `key`).
-  - Her alt başlık kartı şu zorunlu **6 bölüm sırasıyla** açılır: (1) **Hafızada Kalıcı Özet**, (2) **Hızlı Formüller ve Kalıplar** (özetin hemen altında), (3) **Detaylı Konu Anlatımı ve Önemli Vurgular** (Conjunctions ve Prepositions kartlarında ek olarak her bağlaç ve edatın tek tek anlam/işlev, yapı ve özgün örnek cümlesiyle **tekil tanımı**), (4) **Orta Seviye Örnek Cümleler**, (5) **YDS Formatında Örnek Cümleler**, (6) **Taktikler ve ÖSYM Tuzakları** (açık ve koyu temada yüksek kontrastlı vurgulu kutu; tüm cümle ve açıklamalar doğal, özgün ve doğrulanabilir gramer kurallarına dayalıdır, tamamen çevrimdışı çalışır).
+- Gramer Bölümü (`GrammarScreen` + `GrammarQuizScreen` + `assets/grammar_cards.json` + `assets/grammar_quizzes.json`):
+  - 12 ana YDS gramer başlığını **42 bağımsız alt başlıklı çift yüzlü (Flip) kart** hâlinde kategori ilerleme sayaçları, yatay ana başlık filtreleri (`LazyRow`) ve anlık arama ile listeler. **Serbest tekrar hakkı:** hiçbir gramer kartı kilitlenmez, kullanıcı dilediği kartı istediği zaman açabilir.
+  - **Ön Yüz (Konu & Taktikler):** Hafızada Kalıcı Özet, Hızlı Formüller ve Kalıplar, Detaylı Konu Anlatımı ve Önemli Vurgular (+ Conjunctions/Prepositions kartlarında 87 tekil bağlaç/edat tanımı) ve Taktikler ve ÖSYM Tuzakları.
+  - **Arka Yüz (Örnekler):** Orta Seviye Örnek Cümleler ve YDS Formatında Örnek Cümleler (sesli okuma + Türkçe anlam + odak).
+  - İlerleme Room'da (`grammar_progress`) takip edilir; bir ana başlığın tüm kartları tamamlandığında o konu için **YDS formatında 5 şıklı gramer quizi** (60 özgün soru; tam Türkçe çeviri, püf noktası ve ilgili gramer kartı bağlantısıyla) açılır.
 - Sınavlar Merkezi (`ExamsHubScreen`):
-  - **YDS Deneme Sınavı (5 Şıklı — Bağımsız Havuz):** En az 5 kelime çalışıldıysa açılır (aksi hâlde pasif olup nedeni yazar). 5 bölümün tamamı (Cümlede Boşluk Doldurma, Edat ve Bağlaç, Çeviri EN→TR & TR→EN, En Yakın Anlamlı Cümle, Paragraf Anlama) çalışma kartları ve quiz cümlelerinden **tamamen bağımsız** 145 özgün YDS sorusundan (`data/yds_exam_bank.json` → `assets/yds_exam.json`) üretilir (Mini 15 / Orta 26 / Tam 41 soru; boş bırakma destekli). Her seferinde daha önce çözülmemiş yeni sorular öncelikli seçilir; yeni sorular tükendiğinde kullanıcı açıkça bilgilendirilir ve en eski/en az çözülenlerden dengeli devam seçeneği sunulur.
-  - **Geçmiş Deneme Sınavları:** Tamamlanan her YDS denemesi Room veritabanında (`yds_exams`, `yds_exam_questions`) tarih, soru sayısı, doğru/yanlış/boş, puan/yüzde ve tüm soru+kullanıcı cevaplarıyla saklanır. Kullanıcı eski bir denemeyi açıp filtreleyerek inceleyebilir veya aynı sınavı yeniden çözebilir.
+  - **YDS Deneme Sınavı (5 Şıklı — 6 Bölüm, 20 / 40 / 80 Soru):** En az 5 kelime çalışıldıysa açılır (aksi hâlde pasif olup nedeni yazar). 6 bölümün tamamı (Cümlede Boşluk Doldurma, Edat ve Bağlaç, **Cloze Test — Paragraf Boşluk Doldurma**, Çeviri EN→TR & TR→EN, En Yakın Anlamlı Cümle, Paragraf Anlama) çalışma kartları ve quiz cümlelerinden **tamamen bağımsız** 175 özgün YDS sorusundan (`data/yds_exam_bank.json` → `assets/yds_exam.json`) üretilir: **Mini Deneme (20 soru; 1 Cloze × 3 boşluk)**, **Orta Deneme (40 soru; 1 Cloze × 4 boşluk)**, **Tam Deneme (80 soru; 2 Cloze × 5 boşluk)**. Her seferinde daha önce çözülmemiş yeni sorular öncelikli seçilir; tükendiğinde kullanıcı bilgilendirilir ve en eski/en az çözülenlerden dengeli devam seçeneği sunulur.
+  - **Zengin Çözüm İncelemesi ve Geçmiş Deneme Sınavları:** Tamamlanan her YDS denemesi Room'da saklanır. Her sorunun çözümünde **tam Türkçe çeviri**, açıklama, bölüme özel **püf noktaları / paragraf anahtar ipuçları**, ilgili **kelime kartı** bağlantıları ve ilgili **gramer kartı** bağlantıları tıklanabilir olarak yer alır. Kullanıcı eski bir denemeyi filtreleyerek inceleyebilir veya aynı sınavı yeniden çözebilir.
   - **Cümle Tamamlama Sınavı:** Çalışılmış ve örnek cümlesi olan kelimelerden yalnızca boşluk doldurma (`FILL_BLANK`) soruları (20 / 50 / tümü).
   - **Yazma Sınavı:** Çalışılmış kelimelerden yalnız yazma/dinle-yaz soruları; ardışık sınavlarda yakın zamanda sorulmamış kelimeler önceliklidir (20 / 50 / tümü).
   - **Tamamlanan Çalışma Sınavları:** Önceden tamamlanan hazır çalışma grupları ve "Benim Çalışmam" sayfaları listelenip istendiği zaman tekrar çözülebilir (`STUDY_RETAKE`); tekrar çözmek yeni çalışma kilit sayacını değiştirmez.
@@ -132,8 +135,8 @@ Sonuç ekranı: doğru/yanlış sayısı, yazma sorularının sonucu ve yanlış
 - Ayarlar'daki her değişiklik alarmlara anında yansır. Sıfırlama bütün alarmları iptal eder.
 
 ## 11. Tasarım
-- Modern Material 3: yuvarlak köşeli kartlar, yumuşak gölge, tutarlı boşluk ve yazı hiyerarşisi. Açık ve koyu tema. Dokunma hedefleri en az 48dp.
-- Renkler tek bir tema dosyasında: Yeni Çalışma yeşil, Sınav turuncu, Tekrar mavi, Favori sarı, Takılan mor, Yanlış Cevap kırmızı, Genel Tekrar turkuaz, Gramer bordo, İstatistik gri, Kelime Ekle indigo, Kelime Bul kahverengi. Her düğmede renge ek olarak ikon ve metin bulunur. Yazı/zemin karşıtlığı iki temada da en az 4,5:1.
+- Bilimsel ezberleme ilkelerine (bilişsel yük azaltma, dual coding, aktif hatırlama, göz yorgunluğunu azaltan okuma yüzeyi) dayalı modern Material 3: sıcak off-white kağıt açık yüzey (`#F7F5EF`), düşük parlaklıklı koyu slate yüzey (`#12151B`), yüksek odaklı indigo vurgu (`#364FC7`/`#A8B8FF`), dingin adaçayı ikincil, sıcak amber taktik/ipucu kutuları, rahat dokunulabilir yuvarlatılmış düğmeler (14–24dp, >= 48dp hedef) ve okunaklı satır aralığı.
+- Renkler tek bir tema dosyasında (`Theme.kt` & `ActionColors.kt`): tüm düğmelerde renge ek olarak ikon ve metin bulunur; yazı/zemin karşıtlığı iki temada da en az 4,5:1 (WCAG AA) testle garanti edilir.
 - Kısa animasyonlar (yaklaşık 300 ms): kart çevirme, doğru/yanlış geri bildirimi, ilerleme çubuğu, ekran geçişi. Cihazda animasyonlar kapalıysa hiçbiri oynamaz.
 - Pasif görünen her düğmenin nedeni ekranda yazsın; kullanıcı onu bozuk sanmasın.
 
@@ -150,7 +153,7 @@ Sonuç ekranı: doğru/yanlış sayısı, yazma sorularının sonucu ve yanlış
 ## Prompt B: var olan projeye devam etme
 
 ```text
-Rol: Kıdemli Android geliştiricisi. Çalışan bir uygulamaya devam ediyorsun: "YDS Kelime" (Kotlin, Jetpack Compose, Room), sürüm 4.8 (versionCode 18).
+Rol: Kıdemli Android geliştiricisi. Çalışan bir uygulamaya devam ediyorsun: "YDS Kelime" (Kotlin, Jetpack Compose, Room), sürüm 5.0 (versionCode 19).
 
 Proje klasörü: D:\Mustafa Kemal AYCAN\YDSKelime
 

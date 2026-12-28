@@ -1,25 +1,28 @@
-# YDS Kelime — Mimari ve veri modeli (uygulama 4.8, Room v7)
+# YDS Kelime — Mimari ve veri modeli (uygulama 5.0, Room v8)
 
 ## Katmanlar (MVVM)
 
 ```
 Listeler/*.pdf (+ Drive YDS PDF'leri) ─► tools/extract_words.py ─► data/merged_words.json + merge_report.json
-data/gen, data/gloss, data/pos_overrides.txt, data/prep_conj_usage.txt, data/synonyms.txt, data/yds_exam_bank.json, data/grammar_cards.json ─► tools/build_words.py (glosses, interlinear, grammar, pronounce, rank, pos, usage, synonyms, yds_exam, grammar_cards) ─► assets/words.json + assets/yds_exam.json + assets/grammar_cards.json
+data/gen, data/gloss, data/pos_overrides.txt, data/prep_conj_usage.txt, data/synonyms.txt, data/yds_exam_bank.json, data/grammar_cards.json, data/grammar_quizzes.json ─► tools/build_words.py (glosses, interlinear, grammar, pronounce, rank, pos, usage, synonyms, yds_exam, grammar_cards, grammar_quizzes) ─► assets/words.json + assets/yds_exam.json + assets/grammar_cards.json + assets/grammar_quizzes.json
 
-assets/words.json ─► WordImporter ─► ContentSync ─► Room (AppDatabase v7)
+assets/words.json ─► WordImporter ─► ContentSync ─► Room (AppDatabase v8)
 assets/yds_exam.json ─► YdsExamImporter (IO önbellekli) ─► Repository
 assets/grammar_cards.json ─► GrammarImporter (IO önbellekli) ─► Repository
+assets/grammar_quizzes.json ─► GrammarQuizImporter (IO önbellekli) ─► Repository
                                                        │
                       Repository (tek giriş noktası) ◄─┘
                                │
   domain/ (saf Kotlin, birim testli)
     Grouping       : verilen sırayı çalışma boyutunda (10/15/20/25/30) gruplara böler
-    StudyRules     : günlük kilit, 3 çalışma kilidi, öğrenilmedi kuralı, yanlış cevap listesi, ardışık sınav döngüsü
+    StudyRules     : günlük kilit, 3 çalışma kilidi, 7/14/28 zorunlu YDS deneme döngüsü (20/40/80), öğrenilmedi kuralı, yanlış cevap listesi, ardışık sınav döngüsü
     TypingRules    : yazma sınavı; kabul edilen yazımlar, ipucu maskesi, ipucu eşiği
     QuizGenerator  : 3 çoktan seçmeli tür + yazma türleri; tek geçişli Top-K çeldirici seçimi (eş anlamlılar hariç) ve tur bazlı karıştırma
     QuizRun        : quiz akışı; zorunlu tekrarda yanlışları farklı soru türüyle sona ekler
-    YdsExam        : tamamen bağımsız 5 şıklı (A-E) çevrimdışı YDS deneme üretici (tekrarsız seçim, tükenme bildirimi, yeniden çözme)
-    GrammarTopic   : 6 bölümlü çevrimdışı gramer kartı modeli (`GrammarEntry` tekil bağlaç/edat tanımları, kademeli orta/YDS örnekleri) + `GrammarMatcher` kelime-kartı eşleştirici
+    YdsExam        : tamamen bağımsız 5 şıklı (A-E) çevrimdışı YDS deneme üretici (6 bölüm: Cloze Test dahil, 20/40/80 soru, zengin çözüm alanları, tekrarsız seçim, tükenme bildirimi, yeniden çözme)
+    GrammarTopic   : çift yüzlü çevrimdışı gramer kartı modeli (`GrammarEntry` tekil bağlaç/edat tanımları, kademeli orta/YDS örnekleri) + `GrammarMatcher` kelime-kartı eşleştirici
+    GrammarQuiz    : 12 gramer ana başlığı için 5 şıklı YDS tarzı konu quizi üretici (`GrammarQuizGenerator`)
+    Models         : `TurkishMeaning.format` (numaralı çoklu anlamları `xxx, yyy` biçimine temizler)
     WordKeys       : kelime eşleşmesi (küçük harf + kırpma), cümlede kelimeyi bulma
     WordSearch     : Kelime Bul araması ve süzgeçleri
     ReminderRules  : hatırlatma saatleri, bir sonraki tetik zamanı
@@ -27,26 +30,29 @@ assets/grammar_cards.json ─► GrammarImporter (IO önbellekli) ─► Reposit
   reminder/Reminders.kt : AlarmManager, bildirim, ReminderReceiver
                                │
   ui/ (Jetpack Compose + ViewModel)
-    Home · Session(kart/quiz/sonuç) · ReviewHub · Review(3 sekme) · ExamsHub · YdsExam · YdsExamReview · Grammar(liste/detay) · WordTypeStudy · WordCard · GeneralReview
+    Home · Session(kart/quiz/sonuç) · ReviewHub · Review(3 sekme) · ExamsHub · YdsExam · YdsExamReview · Grammar(liste/çift yüzlü detay) · GrammarQuiz(5 şıklı) · WordTypeStudy · WordCard · GeneralReview
     TypingExam · AddWord · MyStudies · Find · ReminderQuestion · Stats · Settings       Speaker (çevrimdışı TextToSpeech)
-    theme/ActionColors.kt : menü renklerinin tek kaynağı
+    theme/Theme.kt        : bilimsel ezberleme ilkelerine göre sıcak kağıt açık (#F7F5EF) / düşük parlaklıklı koyu (#12151B) yüzey, odak indigo, adaçayı ikincil, amber taktik ve rahat okuma tipografisi
+    theme/ActionColors.kt : menü renklerinin tek kaynağı (iki temada tüm düğmelerde >= 4,5:1 WCAG AA kontrastı)
     theme/Motion.kt       : 300 ms geçişler; cihazda animasyonlar kapalıysa hepsi anlıktır
 ```
 
 Bağımlılık enjeksiyonu yok: `YdsApp.repository`, `YdsApp.settings` (DataStore) ve `YdsApp.reminders`. INTERNET izni yoktur. İzinler yalnızca
 hatırlatma içindir: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`. Görsel seçimi izin gerektirmeyen sistem fotoğraf seçicisiyle yapılır.
 
-## Veri modeli (Room v7)
+## Veri modeli (Room v8)
 
 | Tablo | Alanlar (kalın: v2+ yeni) |
 |---|---|
 | `words` | id, word, turkish, pronunciation, exampleEn, exampleTr, answerForm, imageFile, emoji, needsReview, groupIndex, position, studied, inReviewList, timesCorrect, timesWrong, **exampleGlosses, grammarNote, isFavorite, isStuck, isUser**; v3: **frequencyRank**; v4: **partOfSpeech**; v5: **usageFunction, usageReason**; v7: **synonyms** |
-| `app_state` (tek satır) | nextGroup, studiesSinceReview, pendingGroups, completedStudies, totalAnswered, totalCorrect, groupCount, **contentVersion, lastDailyReview, pendingUserWords** |
+| `app_state` (tek satır) | nextGroup, studiesSinceReview, pendingGroups, completedStudies, totalAnswered, totalCorrect, groupCount, **contentVersion, lastDailyReview, pendingUserWords**; v8: **lastMandatoryExamMilestone** |
 | `quiz_results` | id, kind, finishedAt, correct, wrong, wrongWordIds |
 | **`user_studies`** | id, name, createdAt |
 | **`user_study_words`** | studyId + wordId (anahtar), position, done |
 | **`yds_exams`** (v6) | id, createdAt (indeks), sizeName, totalQuestions, correctCount, wrongCount, blankCount, scorePercent, sourceExamId |
-| **`yds_exam_questions`** (v6) | examId + position (anahtar; indeks: examId, bankGroupId), itemId, bankGroupId, section, prompt, optionsJson, correctIndex, selectedIndex (`-1` = boş), explanation, passageTitle, passageText, wordId, askedAt |
+| **`yds_exam_questions`** (v6/v8) | examId + position (anahtar; indeks: examId, bankGroupId), itemId, bankGroupId, section, prompt, optionsJson, correctIndex, selectedIndex (`-1` = boş), explanation, passageTitle, passageText, wordId, askedAt; v8: **sentenceTr, tips, grammarTopicIdsCsv, wordIdsCsv** |
+| **`grammar_progress`** (v8) | topicId (anahtar), category (indeks), completed, completedAt, reviewCount |
+| **`grammar_quiz_results`** (v8) | id, category (indeks), finishedAt, totalQuestions, correctCount, scorePercent |
 
 * `inReviewList` = **Yanlış Cevap Tekrarları** (v1'deki "Tekrar Listesi"nin ta kendisi; ikinci liste yok).
 * Kullanıcı kelimeleri `words` tablosundadır: `isUser = 1`, `id >= 1_000_000`, `groupIndex = -1`.
@@ -69,13 +75,13 @@ hatırlatma içindir: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_
 | `recent_exam_words` | ardışık sınavlarda yakın zamanda sorulan kelime kimlikleri | silinir |
 | `recent_yds_items` | ardışık YDS denemelerinde yakın zamanda sorulan banka öğesi/paragraf kimlikleri | silinir |
 
-### Geçişler (v1 → v2 → v3 → v4 → v5 → v6 → v7)
+### Geçişler (v1 → v2 → v3 → v4 → v5 → v6 → v7 → v8)
 
 `MIGRATION_1_2` yalnızca `ALTER TABLE … ADD COLUMN` ve `CREATE TABLE` çalıştırır; veri silinmez,
 yıkıcı geçiş (destructive) kullanılmaz. Geçişten sonra `contentVersion` eski kaldığı için
-`ContentSync` çalışır: ilerleme korunur, havuz kelimelerinin yazımı, karşılığı, `partOfSpeech`, `synonyms` ve (örnek cümle aynıysa) `usageFunction`/`usageReason` alanları `words.json`'dan güncellenir, öbür alanların yalnızca boşları dolar, yeni kelimeler eklenir ve
+`ContentSync` çalışır: ilerleme korunur, havuz kelimelerinin yazımı, karşılığı (`xxx, yyy` virgüllü biçimde), `partOfSpeech`, `synonyms` ve (örnek cümle aynıysa) `usageFunction`/`usageReason` alanları `words.json`'dan güncellenir, öbür alanların yalnızca boşları dolar, yeni kelimeler eklenir ve
 **yalnızca çalışılmamış** kelimeler `frequencyRank` sırasıyla `nextGroup`'tan itibaren çalışma boyutuna göre gruplanır.
-Tamamlanmış grupların numaraları ve içerikleri değişmez. `MIGRATION_2_3` `frequencyRank`, `MIGRATION_3_4` `partOfSpeech`, `MIGRATION_4_5` `usageFunction`/`usageReason` sütunlarını; `MIGRATION_5_6` geçmiş YDS denemelerini saklayan `yds_exams` ve `yds_exam_questions` tablolarını (indeksleriyle); `MIGRATION_6_7` ise `words.synonyms` sütununu (`TEXT NOT NULL DEFAULT ''`) ekler.
+Tamamlanmış grupların numaraları ve içerikleri değişmez. `MIGRATION_2_3` `frequencyRank`, `MIGRATION_3_4` `partOfSpeech`, `MIGRATION_4_5` `usageFunction`/`usageReason` sütunlarını; `MIGRATION_5_6` geçmiş YDS denemelerini saklayan `yds_exams` ve `yds_exam_questions` tablolarını (indeksleriyle); `MIGRATION_6_7` `words.synonyms` sütununu; `MIGRATION_7_8` ise `app_state.lastMandatoryExamMilestone` (mevcut kullanıcılara geriye dönük kilit oluşturmamak için `(completedStudies / 7) * 7` olarak başlatılır), `yds_exam_questions` zengin çözüm sütunlarını (`sentenceTr`, `tips`, `grammarTopicIdsCsv`, `wordIdsCsv`) ve `grammar_progress` / `grammar_quiz_results` tablolarını (indeksleriyle) ekler.
 
 ## Kurallar
 
@@ -85,19 +91,16 @@ Tamamlanmış grupların numaraları ve içerikleri değişmez. `MIGRATION_2_3` 
   hâlinde çalışılır. Böyle çalışılan havuz kelimesi sıradaki gruplardan çıkar (`groupIndex = -1`), ikinci kez "yeni" gelmez.
 * **Türüne Göre Çalış:** `WordTypeStudyScreen` 7 sözcük türünü (İsim, Fiil, Sıfat, Zarf, Edat, Bağlaç, Deyim / Kalıp) listeler; `TYPE_STUDY` oturumuyla seçilen türdeki çalışılmamış kelimeler `frequencyRank` sırasıyla çalışma boyutunda çalışılır, sıradaki normal gruplardan çıkarılır ve 3 çalışma kilidine sayılır.
 * **Tekrar Merkezi:** Ana ekrandaki tek "Tekrar" düğmesi `ReviewHubScreen` ekranını açar; Genel Tekrar, Yanlış Cevap Tekrarları, Takılanlar, Favoriler ve aktifse günlük/zorunlu tekrar tek ekranda listelenir.
-* **Sınavlar Merkezi, Bağımsız 5 Şıklı YDS Deneme Sınavı ve Geçmiş Arşivi:** Ana ekrandaki "Sınavlar" düğmesi `ExamsHubScreen` ekranını açar. Burada:
-  1. **YDS Deneme Sınavı (`YdsExamScreen`):** En az 5 kelime çalışıldığında açılır; 5 bölümün tamamı (Boşluk Doldurma, Edat/Bağlaç, EN↔TR Çeviri, En Yakın Anlamlı Cümle, Paragraf Anlama) çalışma kartları ve quizlerdeki örnek cümlelerden **tamamen bağımsız** olan `data/yds_exam_bank.json` → `assets/yds_exam.json` (145 soru) havuzundan üretilir. Her yeni sınavda `yds_exam_questions` üzerindeki indeksli `GROUP BY bankGroupId` sorgusuyla daha önce çözülmemiş sorular öncelikli seçilir; yeni sorular tükendiğinde veya seçilen boyuta yetmediğinde kullanıcı açıkça bilgilendirilir ve en eski/en az çözülenlerden dengeli devam seçeneği sunulur. Boş bırakma (`selectedIndex = -1`) desteklenir; biten her sınav tek transaction içinde `yds_exams` ve `yds_exam_questions` tablolarına kaydedilir.
-  2. **Geçmiş Deneme Sınavları (`YdsExamReviewScreen`):** Kayıtlı tüm denemeler tarih, soru sayısı, doğru/yanlış/boş ve puan `%` ile listelenir; kullanıcı eski bir sınavı açıp tüm soru/cevap/açıklamaları filtreleyerek inceleyebilir veya aynı sınavı şıkları karıştırılmış olarak yeniden çözebilir.
-  3. **Cümle Tamamlama Sınavı (`QuizKind.SENTENCE_COMPLETION`):** Çalışılmış ve örnek cümlesi bulunan kelimelerden yalnızca boşluk doldurma (`FILL_BLANK`) soruları üretir (20 / 50 / tümü).
-  4. **Yazma Sınavı** ve **Tamamlanan Çalışma Sınavları (`QuizKind.STUDY_RETAKE`):** Önceki çalışma sınavları yeni çalışma kilit ve grup sayaçlarını bozmadan tekrar çözülebilir.
-* **Kelime Kartı, Eş Anlamlılar, Tıklanabilir "Gramer" Bağlantısı ve Cümle Çeviri Görünümü:** `WordCard.kt` içinde örnek cümle görünümü Ayarlar'dan (`SettingsStore.translationView` → `LocalTranslationView`) anlık seçilebilir: **İnterlineer** modda `"Satır Altı Bire Bir Dizilim (İnterlineer)"` başlığı altında `remember` önbellekli yuvarlatılmış iki satırlı kutucuklar (`FlowRow`, hedef kelime mavi vurgulu) ve akıcı çeviri; **Normal** modda ise hedef kelimesi vurgulu normal İngilizce örnek cümle ve hemen altında normal Türkçe çeviri gösterilir. Kelimenin eş anlamlıları varsa hem çalışma kartı arka yüzünde hem de tam kelime kartında düzenli `"Eş Anlamlılar"` `Surface` kutusu (`FlowRow` etiketleriyle) gösterilir. Cümle dilbilgisi kutusu **"Gramer"** başlığıyla tıklanabilir (`Surface(onClick)`): `GrammarMatcher.matchTopicId(word)` ile eşleşen ilgili gramer konusunun kartını doğrudan açar (`"Konu kartını aç →"`), kesin eşleşme yoksa genel Gramer listesine güvenli biçimde yönlendirir (`"Gramer listesine git →"`), yönlendirme kapalıysa nedenini açıkça yazar. Tüm Room/JSON/soru üretimi işlemleri `Dispatchers.IO` / `Dispatchers.Default` üzerinde yürür (`WordImporter.parseAsset` akış tabanlı `JsonReader` kullanır); çalışma kartları gösterilirken 30 soruluk çalışma quizi arka planda önceden hazırlanır.
-* **Gramer Bölümü (`GrammarScreen.kt`, `assets/grammar_cards.json`):** Ana ekrandaki **"Gramer"** düğmesi (`ActionColor.GRAMMAR`) 12 ana başlık altına bölünmüş **42 bağımsız alt başlıklı YDS gramer kartını** yatay kaydırılabilir `LazyRow` ana başlık filtreleri ve `Dispatchers.Default` üzerinde çalışan anlık arama (konu, açıklama ve tekil bağlaç/edat adı dahil) ile listeler (`LazyColumn` + `key`). Her detay kartı zorunlu **6 bölüm sırasıyla** açılır:
-  1. **Hafızada Kalıcı Özet**
-  2. **Hızlı Formüller ve Kalıplar** (özetin hemen altında)
-  3. **Detaylı Konu Anlatımı ve Önemli Vurgular** (+ Conjunctions ve Prepositions kartlarında **87 tekil bağlaç/edat tanımı** — 52 bağlaç, 35 edat/kalıp — her biri anlam/işlev, yapı ve özgün örnek cümleyle)
-  4. **Orta Seviye Örnek Cümleler** (84 özgün örnek)
-  5. **YDS Formatında Örnek Cümleler** (84 özgün YDS örneği)
-  6. **Taktikler ve ÖSYM Tuzakları** (açık ve koyu temada yüksek kontrastlı amber/altın vurgulu kutu; tüm cümleler ve açıklamalar `words.json` ile sıfır çakışmalı özgün içeriktir).
+* **Sınavlar Merkezi, Bağımsız 5 Şıklı YDS Deneme Sınavı, Cloze Test ve 7/14/28 Zorunlu Döngü:** Ana ekrandaki "Sınavlar" düğmesi `ExamsHubScreen` ekranını açar. Burada:
+  1. **YDS Deneme Sınavı (`YdsExamScreen`):** En az 5 kelime çalışıldığında açılır; **6 bölümün tamamı** (Cümlede Boşluk Doldurma, Edat/Bağlaç, **Cloze Test — Paragraf Boşluk Doldurma**, EN↔TR Çeviri, En Yakın Anlamlı Cümle, Paragraf Anlama) çalışma kartları ve quizlerdeki örnek cümlelerden **tamamen bağımsız** olan `data/yds_exam_bank.json` → `assets/yds_exam.json` (175 soru: 145 tekli/paragraf + 6 Cloze Test paragrafı × 5 boşluk) havuzundan **3 kesin boyutta** üretilir: **Mini Deneme (20 soru; 1 Cloze × 3 boşluk)**, **Orta Deneme (40 soru; 1 Cloze × 4 boşluk)** ve **Tam Deneme — Gerçek Sınav Formatı (80 soru; 2 Cloze × 5 boşluk)**. Cloze Test'te sorulmayan yer tutucular özgün kelimeyle doldurularak akıcı paragraf sunulur (`YdsClozePassage.renderForBlanks`). Her yeni sınavda `yds_exam_questions` üzerindeki indeksli `GROUP BY bankGroupId` sorgusuyla daha önce çözülmemiş sorular öncelikli seçilir; tükendiğinde kullanıcı açıkça bilgilendirilir ve en eski/en az çözülenlerden dengeli devam seçeneği sunulur. Boş bırakma (`selectedIndex = -1`) desteklenir; biten her sınav tek transaction içinde `yds_exams` ve `yds_exam_questions` tablolarına kaydedilir.
+  2. **Zorunlu Çalışma → Deneme Sınavı Döngüsü (`StudyGate.MANDATORY_EXAM`):** Her **7 çalışmada bir Mini Deneme (20 soru)**, her **14 çalışmada bir Orta Deneme (40 soru)** ve her **28 çalışmada bir Tam Deneme (80 soru)** zorunludur. Ana ekrandaki ilerleme kartı sıradaki zorunlu denemeye kalan çalışma sayısını gösterir; eşik geldiğinde yeni çalışma kilitlenir ve nedeni + doğrudan deneme başlatma düğmesi gösterilir. Gerekli veya daha büyük boyutta bir YDS denemesi tamamlandığında kilit açılır.
+  3. **Zengin Açıklayıcı Çözüm ve Geçmiş Arşivi (`YdsExamReviewScreen`):** Hem sınav sırasında cevap sonrası hem de bitiş / geçmiş incelemede her soru için **Tam Türkçe Çeviri**, detaylı açıklama, bölüme özel **Püf Noktaları / Paragraf Anahtar İpuçları**, ilgili kelimelere doğrudan giden tıklanabilir **`Kelime: ... →`** etiketleri ve ilgili gramer kartını açan tıklanabilir **`Gramer: ... →`** etiketleri sunulur. Kullanıcı eski bir sınavı filtreleyerek inceleyebilir veya aynı sınavı şıkları karıştırılmış olarak yeniden çözebilir.
+  4. **Cümle Tamamlama Sınavı (`QuizKind.SENTENCE_COMPLETION`), Yazma Sınavı ve Tamamlanan Çalışma Sınavları (`QuizKind.STUDY_RETAKE`):** Önceki çalışma sınavları yeni çalışma kilit ve grup sayaçlarını bozmadan tekrar çözülebilir.
+* **Kelime Kartı, Virgüllü Anlamlar, Tıklanabilir Eş Anlamlılar ve Tıklanabilir "Gramer":** Birden fazla Türkçe anlamı olan kelimeler tüm uygulama genelinde (`build_words.py` + `TurkishMeaning.format`) `1- xxx 2- yyy` yerine temiz **`xxx, yyy`** virgüllü biçimde gösterilir. `WordCard.kt` içinde örnek cümle görünümü Ayarlar'dan (`SettingsStore.translationView` → `LocalTranslationView`) **İnterlineer** (kutucuklu `FlowRow`, hedef kelime vurgulu) veya **Normal Cümle Çevirisi** olarak anlık değiştirilebilir. `"Eş Anlamlılar"` kutusunda her eş anlamlı IO üzerinde önbelleğe alınmış `Repository.wordIdIndex()` haritasıyla O(1) sürede denetlenir: veritabanında kartı bulunan eş anlamlılar altı çizili tıklanabilir etiket (`kelime →`) olarak doğrudan hedef kelime kartını açar; veritabanında olmayanlar sade ve tıklanamaz etiket olarak kalır. Cümle dilbilgisi kutusu **"Gramer"** başlığıyla tıklanabilir (`GrammarMatcher.matchTopicId(word)` → ilgili gramer kartı veya güvenli genel liste yönlendirmesi). Tüm Room/JSON/soru üretimi işlemleri `Dispatchers.IO` / `Dispatchers.Default` üzerinde yürür.
+* **İlerlemeli Çift Yüzlü Gramer Kartları ve 5 Şıklı Ana Başlık Quizleri (`GrammarScreen.kt`, `GrammarQuizScreen.kt`, `assets/grammar_cards.json`, `assets/grammar_quizzes.json`):** Ana ekrandaki **"Gramer"** düğmesi 12 ana başlık altındaki **42 bağımsız alt başlıklı YDS gramer kartını** kategori ilerleme sayaçları (`done/total`), yatay `LazyRow` filtreleri ve `Dispatchers.Default` aramasıyla listeler. **Hiçbir gramer kartı kilitlenmez** (serbest tekrar hakkı her zaman açıktır). Her gramer kartı **çift yüzlü (Flip)** yapıdadır:
+  - **Ön Yüz (Konu & Taktikler):** (1) Hafızada Kalıcı Özet, (2) Hızlı Formüller ve Kalıplar, (3) Detaylı Konu Anlatımı ve Önemli Vurgular (+ Conjunctions/Prepositions kartlarında 87 tekil bağlaç/edat tanımı), (4) Taktikler ve ÖSYM Tuzakları.
+  - **Arka Yüz (Örnekler):** (5) Orta Seviye Örnek Cümleler (84 özgün örnek) ve (6) YDS Formatında Örnek Cümleler (84 özgün YDS örneği; sesli okuma + Türkçe çeviri + odak).
+  - Kart tamamlama/tekrar durumu Room `grammar_progress` tablosunda saklanır. Bir ana başlığın tüm kartları tamamlandığında, o başlık için **YDS formatında 5 şıklı gramer quizi** (`assets/grammar_quizzes.json`, 12 ana başlık × 5 soru = 60 özgün soru; tam Türkçe çeviri, püf noktası ve ilgili gramer kartı bağlantısıyla) açılır ve sonuçları `grammar_quiz_results` tablosunda kaydedilir. Quiz kilitliyken kalan kart sayısı ve nedeni ekranda açıkça yazar.
 * **Çalışma Sonrası 30 Soruluk Quiz ve Sınav Tekrarı Önleme:** N kart → **toplam 30 soru** (`QuizGenerator.STUDY_QUIZ_SIZE = 30`), yalnızca 3 soru türünden dengeli dağılımla (**10 TR→EN + 10 EN→TR + 10 Yazdırma**; cümle tamamlama soruları Sınavlar bölümüne taşınmıştır). Çalışılan kelime sayısı 30'un altındaysa mevcut kelimelerden farklı soru türleriyle 30 soru tamamlanır; aynı kelime art arda gelmez. Zorunlu tekrarda yanlış kelime farklı soru türüyle sona eklenir. Ardışık Genel Tekrar, Cümle Tamamlama Sınavı, Yazma Sınavı ve Günlük Hızlı Tekrar oturumlarında `recent_exam_words` ile havuz tüketilene kadar aynı kelimeler tekrarlanmaz.
 * **Yazdırma ve 3 İpucu Kuralı:** Yazım tam doğru olmalı (büyük/küçük harf ve baş/son boşluk önemsiz). `TypingRules.MAX_HINTS = 3`: 1. ipucu kelimenin **ilk harfini**, 2. ve 3. ipucu açılmamış harflerden **rastgele** birer harf daha açar; kalan hak ekranda (`İpucu (x/3)`) gösterilir. 3 ipucu hakkı dolduktan sonra yeni ipucu istendiğinde soru otomatik olarak **yanlış** sayılır, doğru cevap ekranda gösterilir ve sonraki soruya geçiş açılır.
 * **Öğrenilmedi:** Kelimenin sorularından biri yanlışsa → Yanlış Cevap Tekrarları.
@@ -107,7 +110,7 @@ Tamamlanmış grupların numaraları ve içerikleri değişmez. `MIGRATION_2_3` 
   çoktan seçmeli tekrar bitmeden yeni çalışma kilitlidir. İlk açılışta çalışılmış kelime yoksa o gün istenmez.
 * **3 çalışma kilidi:** normal ve kullanıcı çalışmaları birlikte sayılır. Art arda 3 çalışmadan sonra
   bu çalışmaların gerçekte kapsadığı kelimeler için (sabit 30 değil) zorunlu tekrar gerekir.
-* **Öncelik:** günlük hızlı tekrar → zorunlu tekrar → yeni çalışma.
+* **Öncelik:** günlük hızlı tekrar → zorunlu tekrar → zorunlu YDS denemesi (7/14/28) → yeni çalışma.
 
 * **Ses:** normal yazma sorusunda cevaptan önce kendiliğinden çalmaz, düğmeyle dinlenebilir. "Dinle ve yaz"da soru açılınca çalar, düğmeyle
   tekrarlanır. İki türde de cevaptan sonra doğru kelime okunur. Motor hata verir ya da susarsa sıradaki
@@ -128,13 +131,14 @@ Tamamlanmış grupların numaraları ve içerikleri değişmez. `MIGRATION_2_3` 
 * `Migration3To4Test`: aynı denetim, `3.json`'dan kurulan v3 veritabanıyla (`partOfSpeech` dolumu).
 * `Migration4To5Test`: aynı denetim, `4.json`'dan kurulan v4 veritabanıyla (`usageFunction`/`usageReason` dolumu ve mevcut `grammarNote` korunması).
 * `Migration5To6Test`: `5.json`'dan kurulan v5 veritabanından `MIGRATION_5_6` geçişini, ilerleme korunmasını, geçmiş YDS denemelerinin kaydını/okumasını/yeniden çözümünü ve `yds_exam.json` ile `words.json` arasında sıfır cümle çakışmasını doğrular.
-* `Migration6To7Test`: `6.json`'dan kurulan v6 veritabanından `MIGRATION_6_7` geçişini, ilerleme korunmasını, `CONTENT_VERSION 10` ile `synonyms` dolumunu ve 126 yeni Drive kelimesinin eklenmesini, 42 alt başlıklı `grammarTopics()` (6 bölüm + 87 tekil bağlaç/edat tanımı), tüm 2.886 havuz kelimesinde `GrammarMatcher` geçerliliğini ve `QuizGenerator`'ın eş anlamlıları çeldirici olarak seçmemesini doğrular.
+* `Migration6To7Test`: `6.json`'dan kurulan v6 veritabanından `MIGRATION_6_7` geçişini, ilerleme korunmasını, `synonyms` dolumunu ve 126 yeni Drive kelimesinin eklenmesini, 42 alt başlıklı `grammarTopics()` (87 tekil bağlaç/edat tanımı), tüm 2.886 havuz kelimesinde `GrammarMatcher` geçerliliğini ve `QuizGenerator`'ın eş anlamlıları çeldirici olarak seçmemesini doğrular.
+* `Migration7To8Test`: `7.json`'dan kurulan v7 veritabanından `MIGRATION_7_8` geçişini, mevcut kullanıcıya geriye dönük zorunlu sınav kilidi oluşmamasını (`completedStudies = 10 → lastMandatoryExamMilestone = 7`), tüm 2.886 kelimede numaralı anlam kalmamasını (`1) ... 2) ... → xxx, yyy`), `grammar_progress` / `grammar_quiz_results` kalıcılığını, 60 soruluk `grammarQuizQuestions()` havuzunu, 6 Cloze Test paragrafını ve O(1) `wordIdIndex()` eş anlamlı indeksini doğrular.
+* `MandatoryExamCycleTest` & `TurkishMeaningFormatTest` & `GrammarQuizGeneratorTest` (`NewRulesTest.kt`): 7/14/28 zorunlu deneme döngüsünü (20/40/80 soru), virgüllü Türkçe anlam biçimlendirmesini ve 5 şıklı gramer quizi şık karıştırmasını doğrular.
 * `GrammarMatcherTest`: 12 ana gramer kategorisinden notların doğru kart kimliğine eşlenmesini, edat/bağlaç sözcük türü yedeğini ve eşleşmeyen/boş notlarda güvenli `null` dönüşünü doğrular.
-* `YdsExamTest`: 5 bağımsız bölümde 5 şıklı üretim, her seferinde tekrarsız yeni soru seçimi, tükenme bildirimi, en eski/en az çözülenlerden dengeli devam, yeniden çözme ve boş bırakma hesaplamaları.
-* `ResetTest`: sıfırlamada neyin silinip neyin kaldığı; tema seçiminin kalıcılığı.
+* `YdsExamTest`: 6 bağımsız bölümde (Cloze Test dahil) 20/40/80 soru üretimini, Cloze Test paragrafının 3/4/5 boşluk biçimlendirmesini, zengin inceleme alanlarını (`sentenceTr`, `tips`, `grammarTopicIds`), her seferinde tekrarsız yeni soru seçimini, tükenme bildirimini, dengeli devamı ve yeniden çözmeyi doğrular.
+* `ResetTest`: sıfırlamada neyin silinip neyin kaldığı; tema ve cümle görünümü seçiminin kalıcılığı.
 * `StudySizeTest`: boyut değişimi, değişken boyda kilit, Kelime Bul seçimiyle çalışma, tamamlanan çalışma sınavı tekrarı (`STUDY_RETAKE`).
-* `YdsExamTest`: 5 şıklı (A-E) YDS deneme sınavı üretimi (5 bölümün tamamı, 5 benzersiz şık, ardışık deneme tekrarsızlığı, 5 kelime eşiği).
 * `RemindersTest`: alarm kurma/iptal, alıcılar, izin yokken davranış (gerçek `YdsApp` ve manifest ile).
-* `ScreensTest`: ana akışları ekranda dolaşır, görüntüleri `app/build/screens` klasörüne yazar.
+* `ScreensTest`: ana akışları, çift yüzlü gramer kartı + 5 şıklı konu quizini, tıklanabilir eş anlamlı kart yönlendirmesini ve zengin YDS inceleme ekranını dolaşır; ekran görüntülerini `app/build/screens` klasörüne yazar.
 * Room akışları ekranlarda `Dispatchers.Main.immediate` ile toplanır; aksi hâlde testte güncelleme kaçabiliyor.
 * Robolectric'te pencere (Dialog) içindeki metin alanı testi kilitliyor; bu yüzden "SIFIRLA" yazma adımı ekranın içindedir.
