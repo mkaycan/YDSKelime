@@ -77,3 +77,4 @@
 
 # Drive YDS PDF yeni edat/bağlaç kayıtları
 2771|Sebep ve gerekçe bildiren edat öbeği (arkasından isim / V-ing alır).|Cümlede bir karara veya gelişmeye yol açan mevcut durumu gerekçe olarak bağlamak için 'because of' yerine daha resmi/akademik tonla 'in view of' tercih edilir.
+3040|Sebep-sonuç bağlacı (+ tam cümle)|Cümle başında bilinen/verili bir nedeni ('-dığı için') ana sonuca bağlamak için 'because' yerine daha akademik tonda 'since' tercih edilir; ardından tam cümle gelir.

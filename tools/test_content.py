@@ -52,6 +52,15 @@ class ContentTest(unittest.TestCase):
     def test_estimate_only_names_words_of_the_pool(self):
         self.assertEqual(rank.load_estimate() - {r["word"].lower() for r in self.raw}, set())
 
+    def test_yds_priority_ranking_puts_academic_core_ahead_of_everyday_nouns(self):
+        by_word = {w["word"].lower(): w["frequency_rank"] for w in self.words}
+        self.assertGreaterEqual(len(self.words), 3100)
+        # Çekirdek akademik YDS kelimeleri ve yeni yüksek değerli eş anlamlılar günlük somut isimlerden önde gelmeli
+        for high_yds in ("decline", "evidence", "change", "cause", "continue", "since"):
+            self.assertIn(high_yds, by_word)
+            self.assertLess(by_word[high_yds], by_word["airport"], f"{high_yds} airport'tan önde olmalı")
+            self.assertLess(by_word[high_yds], by_word["album"], f"{high_yds} album'den önde olmalı")
+
     def test_segments_cover_the_sentence_in_order(self):
         for w in self.words:
             self.assertEqual("".join(a for a, _ in w["example_glosses"]).replace(" ", ""),

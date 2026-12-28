@@ -2704,3 +2704,228 @@
 2884|subtlety, distinction, shade
 2885|impartial, unbiased, neutral
 2886|foreboding, threatening, sinister
+
+# v5.1 eksik eş anlamlı YDS kartları
+2887|alter, shift, transform, modify
+2888|provoke, trigger, induce, lead to
+2889|maintain, persist, proceed, carry on
+2890|dominate, curb, regulate, govern
+2891|exhibit, demonstrate, depict, reveal
+2892|manufacture, generate, yield, breed
+2893|circulate, diffuse, expand, scatter
+2894|disrupt, violate, fracture, shatter
+2895|accompany, adhere to, conform to, pursue
+2896|cease, terminate, expire, conclude
+2897|curb, inspect, verify, examine
+2898|employ, utilize, exert, apply
+2899|appropriate, compatible, decent, convenient
+2900|detach, eliminate, extract, abolish
+2901|supervise, administer, handle, govern
+2902|apparent, distinct, obvious, transparent
+2903|launch, commence, initiate, embark on
+2904|commence, launch, initiate, originate
+2905|appreciate, assess, esteem, evaluate
+2906|ruin, demolish, devastate, eradicate
+2907|analyse, explore, inspect, investigate
+2908|accumulate, compile, gather, amass
+2909|cease, halt, prevent, terminate
+2910|consensus, reconciliation, consent, contract
+2911|accuse, blame, demand, impose
+2912|indication, symptom, trace, clue
+2913|detach, isolate, divide, distinguish
+2914|initiative, agenda, strategy, scheme
+2915|merely, solely, exclusively, purely
+2916|shift, migrate, transfer, relocate
+2917|liberate, release, rid, emancipate
+2918|compel, constrain, oblige, coerce
+2919|submit, deliver, introduce, display
+2920|viable, feasible, conceivable, plausible
+2921|abstain from, avert, evade, shun
+2922|challenge, query, interrogate, doubt
+2923|devise, fabricate, innovate, create
+2924|diminish, mitigate, curtail, reduce
+2925|acute, severe, grave, critical
+2926|moderate, plausible, rational, sensible
+2927|consistently, steadily, relentlessly, continuously
+2928|emphasize, highlight, underline, accent
+2929|soar, increase, emerge, surge
+2930|authority, might, strength, capacity
+2931|theme, topic, matter, issue
+2932|elapse, enact, approve, convey
+2933|consistent, stable, constant, regular
+2934|debate, contend, dispute, claim
+2935|disparity, discrepancy, distinction, diversity
+2936|feature, trait, attribute, quality
+2937|alliance, coalition, federation, merger
+2938|precaution, pace, measure, stage
+2939|speculate, estimate, assume, suppose
+2940|aggravate, deteriorate, impair, exacerbate
+2941|robust, durable, intense, potent
+2942|invade, assault, strike, criticize
+2943|merge, attach, unify, combine
+2944|passive, sedentary, stagnant, dormant
+2945|constant, permanent, perpetual, uninterrupted
+2946|mend, restore, rectify, regulate
+2947|primary, predominant, chief, principal
+2948|primary, chief, main, staple
+2949|assist, promote, support, facilitate
+2950|region, domain, sector, territory
+2951|rectify, remedy, amend, revise
+2952|framework, mechanism, scheme, structure
+2953|vulnerable, delicate, susceptible to, responsive
+2954|attach, link, associate, affiliate with
+2955|combat, cope with, resist, oppose
+2956|deem, consider, view, esteem
+2957|satisfy, encounter, convene, fulfil
+2958|require, demand, call for, necessitate
+2959|conspicuous, prominent, visible, remarkable
+2960|intermittent, sporadic, anomalous, uneven
+2961|vigorous, potent, mighty, compelling
+2962|magnitude, scope, scale, prevalence
+2963|esteem, admiration, regard, aspect
+2964|accustomed, conventional, traditional, habitual
+2965|allocate, assign, distribute, apportion
+2966|fatal, lethal, baneful, mortal
+2967|nuisance, difficulty, problem, hardship
+2968|cargo, freight, burden, weight
+2969|assist, contribute, aid, support
+2970|clue, cue, indication, suggestion
+2971|decline, collapse, descend, drop
+2972|locate, discover, come across, identify
+2973|component, portion, segment, element
+2974|concern, curiosity, benefit, stake
+2975|spectacular, stunning, remarkable, conspicuous
+2976|steep, acute, abrupt, crisp
+2977|stun, astonish, startle, alarm
+2978|complete, conclude, accomplish, finalize
+2979|donate, grant, administer, provide
+2980|penetrate, embark, join, access
+2981|evolution, advance, advancement, development
+2982|limited, finite, exclusive, confined
+2983|expand, flourish, cultivate, thrive
+2984|fertile, efficient, prolific, fruitful
+2985|threshold, stage, aspect, item
+2986|imitate, reproduce, replicate, mimic
+2987|restore, mend, fix, rectify
+2988|durable, robust, resilient, solid
+2989|initial, preliminary, premature, prior
+2990|magnificent, gorgeous, glorious, spectacular
+2991|maintain, retain, sustain, preserve
+2992|manufacture, render, create, produce
+2993|merge, integrate, unify, blend
+2994|motion, migration, shift, trend
+2995|mere, sparse, naked, minimal
+2996|odd, bizarre, peculiar, unusual
+2997|path, course, style, method
+2998|permanent, durable, chronic, enduring
+2999|primarily, largely, predominantly, chiefly
+3000|instinct, whim, urge, stimulus
+3001|recall, recollect, retain, bear in mind
+3002|relate, implicate, link, connect
+3003|reside, dwell, inhabit, survive
+3004|scare, intimidate, startle, terrify
+3005|secure, immune, safe, sheltered
+3006|style, attitude, behaviour, way
+3007|substitution, commerce, trade, transfer
+3008|thoughtful, cautious, alert, heedful
+3009|abandon, depart, quit, desert
+3010|analyse, examine, investigate, explore
+3011|attempt, strive, endeavor, seek
+3012|clarify, interpret, explain, illuminate
+3013|collaborate, cooperate, coordinate, team up
+3014|correspond, coincide with, equal, parallel
+3015|protect, defend, preserve, shield
+3016|attract, extract, depict, derive
+3017|dispose of, eliminate, eradicate, abolish
+3018|emerge, show up, turn up, seem
+3019|encompass, incorporate, include, span
+3020|endanger, menace, intimidate, jeopardize
+3021|engage in, attend, take part in, join
+3022|evade, elude, flee, avoid
+3023|vanish, evaporate, perish, fade
+3024|instruct, handle, guide, supervise
+3025|hierarchy, sequence, command, arrangement
+3026|resign, give up, step down, cease
+3027|dubious, ambiguous, sceptical, uncertain
+3028|authentic, genuine, concrete, actual
+3029|coherent, rational, sensible, plausible
+3030|deficient in, devoid of, insufficient, scarce
+3031|reduce, diminish, bring down, cut down on
+3032|marginal, negligible, trivial, slight
+3033|minimal, marginal, subtle, minor
+3034|negligible, trivial, trifling, minor
+3035|affluence, welfare, wealth, well-being
+3036|perspective, attitude, prospect, forecast
+3037|expenditure, outlay, cost, spending
+3038|issue, setback, nuisance, dilemma
+3039|additional, spare, surplus, supplementary
+3040|given that, in that, now that, because
+3041|acclaim, commend, flatter, applaud
+3042|solace, relief, ease, reassurance
+3043|lure, allure, attract, tempt
+3044|abuse, exploit, mishandle, squander
+3045|access, admission, entry, acceptance
+3046|accessible, attainable, achievable, feasible
+3047|accumulate, amass, mount up, gather
+3048|accustomed, customary, regular, routine
+3049|achievement, success, triumph, feat
+3050|admit, acknowledge, concede, disclose
+3051|adverse, contrary to, conflicting, reverse
+3052|adaptation, modification, allowance, revision
+3053|abundant, ample, copious, rich
+3054|anticipate, expect, look forward to, wait for
+3055|benefit, asset, merit, edge
+3056|property, asset, ownership, belonging
+3057|assurance, faith, trust, certainty
+3058|augment, complement, reinforce, enhance
+3059|inevitable, bound, inescapable, certain
+3060|decay, break down, rot, disintegrate
+3061|commitment, loyalty, devotion, fidelity
+3062|dilemma, crisis, plight, difficulty
+3063|crucial, significant, vital, essential
+3064|debate, negotiate, examine, deliberate
+3065|appropriate, suitable, decent, accurate
+3066|inferior, dependent, secondary, minor
+3067|dismay, frustration, regret, dissatisfaction
+3068|displace, root out, eradicate, remove
+3069|distinction, reputation, prestige, prominence
+3070|immerse, drown, flood, sink
+3071|significance, emphasis, magnitude, priority
+3072|entitle, allow, permit, approve
+3073|aggression, conflict, animosity, opposition
+3074|will, resolution, conclusion, resolve
+3075|conclusion, resolution, verdict, judgment
+3076|substance, cloth, matter, fabric
+3077|barbarous, savage, fierce, harsh
+3078|brilliant, ingenious, smart, shrewd
+3079|careful, thoughtful, cautious, attentive
+3080|disparity, interval, gulf, divide
+3081|concern, anxiety, apprehension, unease
+3082|concept, notion, thought, principle
+3083|retain, maintain, clutch, convene
+3084|constitute, shape, establish, compose
+3085|damage, detriment, injury, impairment
+3086|drain, evacuate, deplete, vacate
+3087|mention, observe, remark, point out
+3088|deliberately, intentionally, consciously, knowingly
+3089|crude, approximate, harsh, uneven
+3090|commemorate, respect, fulfil, esteem
+3091|generate, produce, establish, formulate
+3092|take into account, accommodate, factor in, consider
+3093|rely on, hinge on, count on, rest on
+3094|trust, assume, suppose, deem
+3095|justify, rationalize, dismiss, excuse
+3096|cause, motive, rationale, ground
+3097|degree, extent, standard, tier
+3098|pace, ratio, speed, proportion
+3099|hazard, peril, danger, threat
+3100|function, part, duty, capacity
+3101|condition, status, circumstance, nation
+3102|kind, category, sort, variety
+3103|cluster, category, cohort, assembly
+3104|evidence, figures, statistics, information
+3105|decline, reduction, deprivation, deficit
+3106|magnitude, scale, dimension, extent
+3107|period, duration, era, interval
+3108|existence, lifespan, vitality, survival
+3109|labor, task, endeavor, effort

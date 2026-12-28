@@ -29,12 +29,66 @@ def load_estimate(path=ESTIMATE):
     return {w.replace("_", " ").lower() for w in " ".join(lines).split()}
 
 
-def ranks(records, counts, estimate):
-    """records: [{sn, word, sources}] -> {sn: sıra}; her kayıt tam bir kez yer alır."""
+# YDS sınavında çıkma olasılığı yüksek sözcük türlerine göre öncelik ağırlığı
+POS_WEIGHT = {
+    "conj": 5,
+    "prep": 5,
+    "phrasal": 4,
+    "verb": 4,
+    "adj": 4,
+    "adv": 3,
+    "noun": 1,
+}
+
+
+def synonym_centrality(syns_by_id):
+    """Her kelimenin diğer kelimelerin eş anlamlı listelerinde kaç kez geçtiğini hesaplar."""
+    refs = {}
+    if not syns_by_id:
+        return refs
+    for syn_str in syns_by_id.values():
+        for part in syn_str.split(","):
+            k = part.strip().lower()
+            if k:
+                refs[k] = refs.get(k, 0) + 1
+    return refs
+
+
+def ranks(records, counts, estimate, pos_by_id=None, syns_by_id=None):
+    """records: [{sn, word, sources}] -> {sn: sıra}; her kayıt tam bir kez yer alır.
+
+    4 katmanlı YDS öncelik sıralaması:
+      0) Birden çok PDF listesinde geçen çekirdek kelimeler (ranks 1..N korunur)
+      1) YDS/akademik öncelikli tek liste kelimeleri (data/frequency_estimate.txt + yüksek değerli eş anlamlılar)
+      2) Eş anlamlı ağında sık referans alan veya akademik türdeki (bağlaç/edat/fiil/sıfat/zarf/phrasal) kelimeler
+      3) Tamamlayıcı / günlük somut isimler (en arkada)
+    Her katman içinde: kaynak sayısı, YDS öncelik puanı (PDF sıklığı + eş anlamlı merkeziliği + POS ağırlığı)
+    ve deterministik eşitlik bozucu kullanılır.
+    """
+    refs = synonym_centrality(syns_by_id)
+    pos_map = pos_by_id or {}
+
     def key(r):
+        sn = r["sn"]
+        w_low = r["word"].strip().lower()
         n = len(set(r.get("sources", [])))
-        tier = 0 if n > 1 or r["word"].lower() in estimate else 1
-        return (tier, -n, -counts.get(str(r["sn"]), 0), hashlib.md5(r["word"].encode()).hexdigest())
+        p_code = pos_map.get(sn, "")
+        p_weight = POS_WEIGHT.get(p_code, 1)
+        ref_count = refs.get(w_low, 0)
+        pdf_cnt = counts.get(str(sn), 0)
+
+        if n > 1:
+            tier = 0
+        elif w_low in estimate:
+            tier = 1
+        elif ref_count >= 2 or p_code in ("conj", "prep", "phrasal", "verb", "adj", "adv"):
+            tier = 2
+        else:
+            tier = 3
+
+        yds_score = (pdf_cnt * 3) + (ref_count * 4) + (p_weight * 2)
+        return (tier, -n, -yds_score, -pdf_cnt, hashlib.md5(r["word"].encode()).hexdigest())
+
     return {r["sn"]: i for i, r in enumerate(sorted(records, key=key), 1)}
 
 

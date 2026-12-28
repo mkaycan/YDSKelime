@@ -12,7 +12,7 @@ import java.io.StringReader
 /** assets/words.json içeriğini akış tabanlı (düşük bellekli) ayrıştırır. Kullanıcı ilerlemesi alanları sonradan atanır. */
 object WordImporter {
     /** words.json, yds_exam.json veya grammar_cards.json içeriği değiştiğinde artırılır; kurulu uygulamalar bir sonraki açılışta eşitlenir. */
-    const val CONTENT_VERSION = 11
+    const val CONTENT_VERSION = 12
 
     data class Raw(
         val id: Int, val word: String, val turkish: String, val pronunciation: String = "",
@@ -29,7 +29,7 @@ object WordImporter {
         context.assets.open("words.json").bufferedReader(Charsets.UTF_8).use(::parse)
 
     fun parse(reader: Reader): List<Raw> {
-        val list = ArrayList<Raw>(2900)
+        val list = ArrayList<Raw>(3150)
         JsonReader(reader).use { jr ->
             jr.beginArray()
             while (jr.hasNext()) list.add(readWord(jr))

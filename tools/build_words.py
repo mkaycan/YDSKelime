@@ -123,10 +123,26 @@ def main():
     glosser = Glosser(ROOT, fixed)
     every, own = interlinear.load(ROOT)
     sounds = pronounce.load(ROOT)
-    order = rank.ranks(raw, json.load(open(rank.COUNTS, encoding="utf-8")), rank.load_estimate())
     pos_overrides = pos.load_overrides(ROOT)
     usages = usage.load(ROOT)
     syns = synonyms.load(ROOT)
+    pre_pos_by_id = {
+        r["sn"]: pos.classify(
+            r["sn"],
+            DISPLAY.get(r["word"], norm_apos(r["word"])),
+            format_turkish_meanings(fixes.get(r["sn"], r["turkish"])),
+            r.get("pos"),
+            pos_overrides,
+        )
+        for r in raw
+    }
+    order = rank.ranks(
+        raw,
+        json.load(open(rank.COUNTS, encoding="utf-8")),
+        rank.load_estimate(),
+        pos_by_id=pre_pos_by_id,
+        syns_by_id=syns,
+    )
     pos_by_id = {}
     words_by_id = {}
     notes = grammar.load_overrides(os.path.join(ROOT, "data", "grammar_overrides.txt"))
