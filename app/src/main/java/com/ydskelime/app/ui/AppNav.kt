@@ -1,5 +1,6 @@
 package com.ydskelime.app.ui
 
+import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -52,6 +53,7 @@ object Routes {
     const val REMINDER_QUESTION = "reminderQuestion"
     const val GRAMMAR = "grammar"
     const val GRAMMAR_DETAIL = "grammar/{id}"
+    const val GRAMMAR_QUIZ = "grammarQuiz/{category}"
     const val STATS = "stats"
     const val SETTINGS = "settings"
 
@@ -69,6 +71,7 @@ object Routes {
     fun word(id: Int) = "word/$id"
     fun wordForm(id: Int? = null) = "wordForm?id=${id ?: -1}"
     fun grammarDetail(id: String) = "grammar/$id"
+    fun grammarQuiz(category: String) = "grammarQuiz/${Uri.encode(category)}"
 }
 
 @Composable
@@ -89,9 +92,24 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
     val nav = rememberNavController()
     val goHome: () -> Unit = { nav.popBackStack(Routes.HOME, inclusive = false) }
     val goBack: () -> Unit = { if (nav.previousBackStackEntry != null) nav.popBackStack() }
-    val openCard: (Int) -> Unit = { id -> nav.navigate(Routes.word(id)) { launchSingleTop = true } }
+    val openCard: (Int) -> Unit = { id ->
+        val curId = nav.currentBackStackEntry?.arguments?.getInt("id")
+        if (nav.currentBackStackEntry?.destination?.route != Routes.WORD || curId != id) {
+            nav.navigate(Routes.word(id))
+        }
+    }
     val openGrammar: (String?) -> Unit = { topicId ->
-        nav.navigate(if (topicId != null) Routes.grammarDetail(topicId) else Routes.GRAMMAR) { launchSingleTop = true }
+        if (topicId != null) {
+            val curTopic = nav.currentBackStackEntry?.arguments?.getString("id")
+            if (nav.currentBackStackEntry?.destination?.route != Routes.GRAMMAR_DETAIL || curTopic != topicId) {
+                nav.navigate(Routes.grammarDetail(topicId))
+            }
+        } else {
+            nav.navigate(Routes.GRAMMAR) { launchSingleTop = true }
+        }
+    }
+    val openGrammarQuiz: (String) -> Unit = { category ->
+        nav.navigate(Routes.grammarQuiz(category))
     }
     fun start(
         kind: QuizKind,
@@ -119,6 +137,7 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
             HomeScreen(
                 vm = vm,
                 onStart = { start(it) },
+                onStartMandatoryExam = { size -> nav.navigate(Routes.ydsExam(size, recycle = true)) },
                 onReviewHub = { nav.navigate(Routes.REVIEW_HUB) },
                 onByType = { nav.navigate(Routes.BY_TYPE) },
                 onMyStudies = { nav.navigate(Routes.MY_STUDIES) },
@@ -154,6 +173,7 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
                 },
                 onOpenCard = openCard,
                 onOpenGrammar = openGrammar,
+                onStartMandatoryExam = { size -> nav.navigate(Routes.ydsExam(size, recycle = true)) },
             )
         }
         composable(Routes.REVIEW_HUB) {
@@ -203,6 +223,7 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
                     }
                 },
                 onOpenCard = openCard,
+                onOpenGrammar = openGrammar,
             )
         }
         composable(
@@ -222,6 +243,7 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
                     }
                 },
                 onOpenCard = openCard,
+                onOpenGrammar = openGrammar,
             )
         }
         composable(Routes.BY_TYPE) {
@@ -230,10 +252,17 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
                 onStartType = { start(QuizKind.TYPE_STUDY, type = it) },
                 onStartGate = { start(it) },
                 onOpenCard = openCard,
+                onStartMandatoryExam = { size -> nav.navigate(Routes.ydsExam(size, recycle = true)) },
             )
         }
         composable(Routes.WORD, arguments = listOf(navArgument("id") { type = NavType.IntType })) { entry ->
-            WordCardScreen(repo, entry.arguments?.getInt("id") ?: 0, onBack = goBack, onOpenGrammar = openGrammar)
+            WordCardScreen(
+                repo,
+                entry.arguments?.getInt("id") ?: 0,
+                onBack = goBack,
+                onOpenGrammar = openGrammar,
+                onOpenWord = openCard,
+            )
         }
         composable(Routes.GENERAL) {
             CountPickerScreen(
@@ -278,6 +307,7 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
                 onCreate = { nav.navigate(Routes.CREATE_STUDY) },
                 onStudy = { start(QuizKind.USER_STUDY, study = it) },
                 onStart = { start(it) },
+                onStartMandatoryExam = { size -> nav.navigate(Routes.ydsExam(size, recycle = true)) },
             )
         }
         composable(Routes.CREATE_STUDY) { CreateStudyScreen(repo, onBack = goBack) }
@@ -296,7 +326,8 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
             GrammarListScreen(
                 repo = repo,
                 onBack = goBack,
-                onOpenTopic = { id -> nav.navigate(Routes.grammarDetail(id)) },
+                onOpenTopic = { id -> openGrammar(id) },
+                onStartCategoryQuiz = openGrammarQuiz,
             )
         }
         composable(
@@ -304,7 +335,31 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
             arguments = listOf(navArgument("id") { type = NavType.StringType }),
         ) { entry ->
             val id = entry.arguments?.getString("id") ?: ""
-            GrammarDetailScreen(repo = repo, topicId = id, onBack = goBack)
+            GrammarDetailScreen(
+                repo = repo,
+                topicId = id,
+                onBack = goBack,
+                onOpenTopic = { nextId ->
+                    nav.navigate(Routes.grammarDetail(nextId)) {
+                        popUpTo(Routes.GRAMMAR_DETAIL) { inclusive = true }
+                    }
+                },
+                onStartCategoryQuiz = openGrammarQuiz,
+            )
+        }
+        composable(
+            Routes.GRAMMAR_QUIZ,
+            arguments = listOf(navArgument("category") { type = NavType.StringType }),
+        ) { entry ->
+            val category = Uri.decode(entry.arguments?.getString("category") ?: "")
+            val vm: GrammarQuizViewModel = viewModel(
+                factory = viewModelFactory { initializer { GrammarQuizViewModel(repo, category) } },
+            )
+            GrammarQuizScreen(
+                vm = vm,
+                onDone = goBack,
+                onOpenTopic = { topicId -> openGrammar(topicId) },
+            )
         }
         composable(Routes.STATS) { StatsScreen(repo, onBack = goBack) }
     }

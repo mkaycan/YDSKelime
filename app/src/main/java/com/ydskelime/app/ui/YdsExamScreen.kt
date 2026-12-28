@@ -72,6 +72,8 @@ sealed interface YdsUi {
         val question: YdsQuestion,
         /** null: henüz karar verilmedi; -1: boş bırakıldı; 0..4: seçilen şık. */
         val selected: Int?,
+        val wordLabels: Map<Int, String> = emptyMap(),
+        val grammarTitles: Map<String, String> = emptyMap(),
     ) : YdsUi
 
     data class ResultUi(
@@ -79,6 +81,8 @@ sealed interface YdsUi {
         val answers: List<YdsAnswer>,
         val breakdown: List<SectionBreakdown>,
         val usedRecycledItems: Boolean,
+        val wordLabels: Map<Int, String> = emptyMap(),
+        val grammarTitles: Map<String, String> = emptyMap(),
     ) : YdsUi {
         val correct: Int get() = answers.count { it.correct }
         val wrong: Int get() = answers.count { it.isWrong }
@@ -100,6 +104,8 @@ class YdsExamViewModel(
     private var activeSourceExamId: Long? = replayExamId
     private var usedRecycledItems: Boolean = false
     private var questions: List<YdsQuestion> = emptyList()
+    private var wordLabels: Map<Int, String> = emptyMap()
+    private var grammarTitles: Map<String, String> = emptyMap()
     private val answersByIndex = HashMap<Int, YdsAnswer>()
     private var currentIdx = 0
 
@@ -131,10 +137,17 @@ class YdsExamViewModel(
             activeSourceExamId = examId
             usedRecycledItems = true
             questions = loaded.second
+            preloadMetadata(questions)
             answersByIndex.clear()
             currentIdx = 0
-            _ui.value = YdsUi.QuestionUi(0, questions.size, questions[0], selected = null)
+            _ui.value = YdsUi.QuestionUi(0, questions.size, questions[0], selected = null, wordLabels, grammarTitles)
         }
+    }
+
+    private suspend fun preloadMetadata(qs: List<YdsQuestion>) = withContext(Dispatchers.IO) {
+        val allWordIds = qs.flatMap { it.wordIds }.distinct()
+        wordLabels = if (allWordIds.isEmpty()) emptyMap() else repo.byIds(allWordIds).associate { it.id to it.word }
+        grammarTitles = repo.grammarTopics().associate { it.id to it.title }
     }
 
     fun startNewExam(allowRecycle: Boolean = false) {
@@ -176,9 +189,10 @@ class YdsExamViewModel(
             activeSourceExamId = null
             usedRecycledItems = generated.usedRecycledItems
             questions = generated.questions
+            preloadMetadata(questions)
             answersByIndex.clear()
             currentIdx = 0
-            _ui.value = YdsUi.QuestionUi(0, questions.size, questions[0], selected = null)
+            _ui.value = YdsUi.QuestionUi(0, questions.size, questions[0], selected = null, wordLabels, grammarTitles)
         }
     }
 
@@ -206,6 +220,8 @@ class YdsExamViewModel(
             total = questions.size,
             question = questions[prevIdx],
             selected = answersByIndex[prevIdx]?.selectedIndex,
+            wordLabels = wordLabels,
+            grammarTitles = grammarTitles,
         )
     }
 
@@ -220,6 +236,8 @@ class YdsExamViewModel(
                 total = questions.size,
                 question = questions[nextIdx],
                 selected = answersByIndex[nextIdx]?.selectedIndex,
+                wordLabels = wordLabels,
+                grammarTitles = grammarTitles,
             )
         } else {
             finishExam()
@@ -252,6 +270,8 @@ class YdsExamViewModel(
                 answers = snapshot,
                 breakdown = breakdown,
                 usedRecycledItems = usedRecycledItems,
+                wordLabels = wordLabels,
+                grammarTitles = grammarTitles,
             )
         }
     }
@@ -263,6 +283,7 @@ fun YdsExamScreen(
     onDone: () -> Unit,
     onReviewExam: (Long) -> Unit,
     onOpenCard: (Int) -> Unit,
+    onOpenGrammar: (String?) -> Unit = {},
 ) {
     val ui by vm.ui.collectAsStateWithLifecycle()
     var confirmExit by remember { mutableStateOf(false) }
@@ -341,6 +362,8 @@ fun YdsExamScreen(
                     onSkipBlank = vm::skipBlank,
                     onPrevious = vm::previous,
                     onNext = vm::next,
+                    onOpenCard = onOpenCard,
+                    onOpenGrammar = onOpenGrammar,
                 )
                 is YdsUi.ResultUi -> YdsResultView(
                     result = s,
@@ -348,6 +371,7 @@ fun YdsExamScreen(
                     onRestart = { vm.startNewExam(allowRecycle = false) },
                     onDone = onDone,
                     onOpenCard = onOpenCard,
+                    onOpenGrammar = onOpenGrammar,
                 )
             }
         }
@@ -361,6 +385,8 @@ private fun YdsQuestionView(
     onSkipBlank: () -> Unit,
     onPrevious: () -> Unit,
     onNext: () -> Unit,
+    onOpenCard: (Int) -> Unit,
+    onOpenGrammar: (String?) -> Unit,
 ) {
     val q = state.question
     val answered = state.selected != null
@@ -516,9 +542,15 @@ private fun YdsQuestionView(
                 shape = MaterialTheme.shapes.small,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(heading, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-                    Text(q.explanation, style = MaterialTheme.typography.bodyMedium)
+                    YdsQuestionSolutionBox(
+                        question = q,
+                        wordLabels = state.wordLabels,
+                        grammarTitles = state.grammarTitles,
+                        onOpenCard = onOpenCard,
+                        onOpenGrammar = onOpenGrammar,
+                    )
                 }
             }
             Row(
@@ -553,6 +585,7 @@ private fun YdsResultView(
     onRestart: () -> Unit,
     onDone: () -> Unit,
     onOpenCard: (Int) -> Unit,
+    onOpenGrammar: (String?) -> Unit,
 ) {
     val total = result.answers.size
     val missedAnswers = remember(result) { result.answers.filter { !it.correct } }
@@ -657,16 +690,13 @@ private fun YdsResultView(
                             color = MaterialTheme.colorScheme.secondary,
                             fontWeight = FontWeight.SemiBold,
                         )
-                        Text(
-                            q.explanation,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        YdsQuestionSolutionBox(
+                            question = q,
+                            wordLabels = result.wordLabels,
+                            grammarTitles = result.grammarTitles,
+                            onOpenCard = onOpenCard,
+                            onOpenGrammar = onOpenGrammar,
                         )
-                        q.wordId?.let { wid ->
-                            OutlinedButton(onClick = { onOpenCard(wid) }) {
-                                Text("Kelime Kartını Aç")
-                            }
-                        }
                     }
                 }
             }

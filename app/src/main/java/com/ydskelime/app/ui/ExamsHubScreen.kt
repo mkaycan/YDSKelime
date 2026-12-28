@@ -40,6 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ydskelime.app.data.Repository
 import com.ydskelime.app.data.YdsExamEntity
+import com.ydskelime.app.domain.StudyRules
 import com.ydskelime.app.domain.YdsBank
 import com.ydskelime.app.domain.YdsExamGenerator
 import com.ydskelime.app.domain.YdsExamSize
@@ -70,6 +71,7 @@ fun ExamsHubScreen(
     onRetakeUserStudy: (Long) -> Unit,
 ) {
     val stats by remember { repo.statsFlow() }.collectAsState(null, Dispatchers.Main.immediate)
+    val studyStatus by remember { repo.statusFlow() }.collectAsState(null, Dispatchers.Main.immediate)
     val completedGroups by remember { repo.completedGroupsFlow() }.collectAsState(null, Dispatchers.Main.immediate)
     val userStudies by remember { repo.userStudiesFlow() }.collectAsState(null, Dispatchers.Main.immediate)
     val pastYdsExams by remember { repo.ydsExamsFlow() }.collectAsState(null, Dispatchers.Main.immediate)
@@ -104,12 +106,41 @@ fun ExamsHubScreen(
             val availability = remember(bank, selectedSize, usage) {
                 YdsExamGenerator(bank).availability(selectedSize, usage)
             }
+            val progress = studyStatus?.progress
+            val mandatoryExamSize = progress?.let { StudyRules.pendingMandatoryExamSize(it) }
+            val nextExamInfo = progress?.let { StudyRules.nextMandatoryExamInfo(it) }
 
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                if (mandatoryExamSize != null && ydsReady) {
+                    item(key = "mandatory_exam_banner") {
+                        AppCard(color = MaterialTheme.colorScheme.tertiaryContainer) {
+                            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text(
+                                    "Zorunlu Deneme Sınavı Zamanı!",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onTertiaryContainer,
+                                )
+                                Text(
+                                    "${StudyRules.pendingMandatoryExamMilestone(progress)} çalışma eşiğine ulaştın. " +
+                                        "Yeni çalışmaya geçmek için ${mandatoryExamSize.label} (${mandatoryExamSize.approxTotal} soru) sınavını tamamla.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onTertiaryContainer,
+                                )
+                                ActionButton(
+                                    color = ActionColor.EXAM,
+                                    text = "Zorunlu ${mandatoryExamSize.label} Başlat (${mandatoryExamSize.approxTotal})",
+                                    icon = rememberVectorPainter(Icons.Filled.PlayArrow),
+                                    onClick = { onStartYdsExam(mandatoryExamSize, true) },
+                                )
+                            }
+                        }
+                    }
+                }
                 item(key = "yds_exam_card") {
                     AppCard {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -119,9 +150,8 @@ fun ExamsHubScreen(
                                 fontWeight = FontWeight.Bold,
                             )
                             Text(
-                                "Kart ve quiz cümlelerinden tamamen bağımsız, 5 şıklı (A-E) YDS denemesi: " +
-                                    "boşluk doldurma, edat/bağlaç, çeviri, yakın anlam ve paragraf anlama. " +
-                                    "Her seferinde çözmediğin yeni sorular önceliklidir.",
+                                "Kart ve quiz cümlelerinden tamamen bağımsız, 6 bölümlü ve 5 şıklı (A-E) YDS denemesi: " +
+                                    "boşluk doldurma, edat/bağlaç, Cloze Test (paragraf boşluk), çeviri, yakın anlam ve paragraf anlama.",
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                             Text(
@@ -129,6 +159,13 @@ fun ExamsHubScreen(
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
+                            if (nextExamInfo != null && mandatoryExamSize == null) {
+                                Text(
+                                    "Zorunlu döngü (7/14/28 çalışma): Sıradaki ${nextExamInfo.first.label} (${nextExamInfo.first.approxTotal} soru) için ${nextExamInfo.second} çalışma kaldı.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                            }
                             FlowRow(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 verticalArrangement = Arrangement.spacedBy(6.dp),

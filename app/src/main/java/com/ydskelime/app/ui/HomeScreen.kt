@@ -52,6 +52,7 @@ import com.ydskelime.app.domain.QuizKind
 import com.ydskelime.app.domain.StudyGate
 import com.ydskelime.app.domain.StudyProgress
 import com.ydskelime.app.domain.StudyRules
+import com.ydskelime.app.domain.YdsExamSize
 import com.ydskelime.app.ui.theme.ActionColor
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -87,6 +88,7 @@ class HomeViewModel(private val repo: Repository) : ViewModel() {
 fun HomeScreen(
     vm: HomeViewModel,
     onStart: (QuizKind) -> Unit,
+    onStartMandatoryExam: (YdsExamSize) -> Unit = {},
     onReviewHub: () -> Unit,
     onByType: () -> Unit,
     onMyStudies: () -> Unit,
@@ -127,7 +129,7 @@ fun HomeScreen(
                     rememberVectorPainter(if (locked) Icons.Filled.Lock else Icons.Filled.PlayArrow),
                     { onStart(QuizKind.STUDY) }, Modifier.fillMaxWidth().heightIn(min = 64.dp), enabled = !locked,
                 )
-                GateCard(gate, p, onStart)
+                GateCard(gate, p, onStart, onStartMandatoryExam)
                 SectionTitle("Çalış ve Tekrar Et")
                 TileRow {
                     ActionTile(ActionColor.REVIEW, "Tekrar", rememberVectorPainter(Icons.Filled.Refresh), onReviewHub, it)
@@ -174,12 +176,27 @@ private fun ProgressCard(p: StudyProgress) {
                 "Zorunlu tekrara kadar: ${p.studiesSinceReview} / ${StudyRules.STUDIES_BEFORE_REVIEW} çalışma",
                 style = MaterialTheme.typography.bodyMedium, color = on,
             )
+            val (nextExamSize, remainingForExam) = StudyRules.nextMandatoryExamInfo(p)
+            Text(
+                if (remainingForExam == 0) {
+                    "Zorunlu ${nextExamSize.label} (${nextExamSize.approxTotal} soru) seni bekliyor."
+                } else {
+                    "Sıradaki zorunlu deneme (${nextExamSize.label} • ${nextExamSize.approxTotal} soru): $remainingForExam çalışma kaldı"
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = on.copy(alpha = 0.9f),
+            )
         }
     }
 }
 /** Yeni çalışma kilitliyse nedenini ve kilidi açan düğmeyi gösterir. */
 @Composable
-fun GateCard(gate: StudyGate, p: StudyProgress, onStart: (QuizKind) -> Unit) {
+fun GateCard(
+    gate: StudyGate,
+    p: StudyProgress,
+    onStart: (QuizKind) -> Unit,
+    onStartMandatoryExam: ((YdsExamSize) -> Unit)? = null,
+) {
     val reason = StudyRules.gateReason(gate, p) ?: return
     AppCard {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -204,6 +221,16 @@ fun GateCard(gate: StudyGate, p: StudyProgress, onStart: (QuizKind) -> Unit) {
                     ActionColor.REVIEW, "Zorunlu Tekrarı Başlat", rememberVectorPainter(Icons.Filled.Refresh),
                     { onStart(QuizKind.MANDATORY_REVIEW) },
                 )
+                StudyGate.MANDATORY_EXAM -> {
+                    val reqSize = StudyRules.pendingMandatoryExamSize(p) ?: YdsExamSize.MINI
+                    ActionButton(
+                        ActionColor.EXAM,
+                        "Zorunlu ${reqSize.label} (${reqSize.approxTotal} soru)",
+                        rememberVectorPainter(Icons.Filled.Create),
+                        { onStartMandatoryExam?.invoke(reqSize) },
+                        enabled = onStartMandatoryExam != null,
+                    )
+                }
                 else -> Unit
             }
         }

@@ -12,14 +12,19 @@ data class StudyProgress(
     val groupCount: Int = 0,
     /** Zorunlu tekrarı bekleyen kullanıcı çalışmalarının kelimeleri. */
     val pendingUserWords: List<Int> = emptyList(),
+    /** Son tamamlanan zorunlu deneme eşiği (7, 14, 21, 28...). */
+    val lastMandatoryExamMilestone: Int = 0,
 )
 
-/** Yeni çalışmanın önündeki engel. Sıra önceliktir: önce günlük hızlı tekrar, sonra zorunlu tekrar. */
-enum class StudyGate { DAILY_REVIEW, MANDATORY_REVIEW, ALL_STUDIED, OPEN }
+/** Yeni çalışmanın önündeki engel. Öncelik: günlük tekrar → 3 çalışma zorunlu tekrar → 7/14/28 zorunlu deneme. */
+enum class StudyGate { DAILY_REVIEW, MANDATORY_REVIEW, MANDATORY_EXAM, ALL_STUDIED, OPEN }
 
 object StudyRules {
     const val STUDIES_BEFORE_REVIEW = 3
     const val DAILY_REVIEW_SIZE = 10
+    const val MINI_EXAM_INTERVAL = 7
+    const val MEDIUM_EXAM_INTERVAL = 14
+    const val FULL_EXAM_INTERVAL = 28
 
     /**
      * Günlük hızlı tekrar bugün gerekli mi? Tarihler "yyyy-MM-dd" biçimindedir.
@@ -39,9 +44,40 @@ object StudyRules {
         return (fresh.shuffled(random) + seen.shuffled(random)).take(DAILY_REVIEW_SIZE)
     }
 
+    /** Verilen 7'nin katı çalışma eşiğinde hangi zorunlu YDS deneme boyutunun gerektiğini belirler. */
+    fun mandatoryExamSizeForMilestone(milestone: Int): YdsExamSize = when {
+        milestone > 0 && milestone % FULL_EXAM_INTERVAL == 0 -> YdsExamSize.FULL
+        milestone > 0 && milestone % MEDIUM_EXAM_INTERVAL == 0 -> YdsExamSize.MEDIUM
+        else -> YdsExamSize.MINI
+    }
+
+    /** Bekleyen zorunlu deneme çalışma eşiği (7, 14, 21, 28...); yoksa null. */
+    fun pendingMandatoryExamMilestone(p: StudyProgress): Int? {
+        val reached = (p.completedStudies / MINI_EXAM_INTERVAL) * MINI_EXAM_INTERVAL
+        return if (reached >= MINI_EXAM_INTERVAL && reached > p.lastMandatoryExamMilestone) reached else null
+    }
+
+    /** Bekleyen zorunlu deneme boyutu; yoksa null. */
+    fun pendingMandatoryExamSize(p: StudyProgress): YdsExamSize? =
+        pendingMandatoryExamMilestone(p)?.let(::mandatoryExamSizeForMilestone)
+
+    fun mandatoryExamRequired(p: StudyProgress): Boolean =
+        pendingMandatoryExamMilestone(p) != null
+
+    /** Bir sonraki zorunlu denemenin boyutu ve ona kaç çalışma kaldığı. */
+    fun nextMandatoryExamInfo(p: StudyProgress): Pair<YdsExamSize, Int> {
+        pendingMandatoryExamMilestone(p)?.let { due ->
+            return mandatoryExamSizeForMilestone(due) to 0
+        }
+        val nextMilestone = ((p.completedStudies / MINI_EXAM_INTERVAL) + 1) * MINI_EXAM_INTERVAL
+        val remaining = (nextMilestone - p.completedStudies).coerceAtLeast(1)
+        return mandatoryExamSizeForMilestone(nextMilestone) to remaining
+    }
+
     fun gate(p: StudyProgress, dailyRequired: Boolean, userStudy: Boolean = false): StudyGate = when {
         dailyRequired -> StudyGate.DAILY_REVIEW
         mandatoryReviewRequired(p) -> StudyGate.MANDATORY_REVIEW
+        mandatoryExamRequired(p) -> StudyGate.MANDATORY_EXAM
         !userStudy && allGroupsStudied(p) -> StudyGate.ALL_STUDIED
         else -> StudyGate.OPEN
     }
@@ -51,7 +87,7 @@ object StudyRules {
         StudyGate.DAILY_REVIEW ->
             "Günün ilk çalışmasından önce, daha önce çalıştığın kelimelerden rastgele seçilen en fazla " +
                 "$DAILY_REVIEW_SIZE kelimelik hızlı tekrarı bitirmelisin. Diğer bölümler açık."
-        StudyGate.MANDATORY_REVIEW, StudyGate.ALL_STUDIED -> lockReason(p)
+        StudyGate.MANDATORY_REVIEW, StudyGate.MANDATORY_EXAM, StudyGate.ALL_STUDIED -> lockReason(p)
         StudyGate.OPEN -> null
     }
 
@@ -61,13 +97,19 @@ object StudyRules {
     fun allGroupsStudied(p: StudyProgress): Boolean = p.nextGroup >= p.groupCount
 
     fun canStartNewStudy(p: StudyProgress): Boolean =
-        !mandatoryReviewRequired(p) && !allGroupsStudied(p)
+        !mandatoryReviewRequired(p) && !mandatoryExamRequired(p) && !allGroupsStudied(p)
 
     /** Kilitliyse kullanıcıya gösterilecek açıklama; değilse null. */
     fun lockReason(p: StudyProgress): String? = when {
         mandatoryReviewRequired(p) ->
             "Art arda $STUDIES_BEFORE_REVIEW çalışma tamamladın. Yeni çalışmaya geçmeden önce bu " +
                 "çalışmaların tüm kelimeleri için zorunlu tekrar quizini bitirmelisin."
+        mandatoryExamRequired(p) -> {
+            val milestone = pendingMandatoryExamMilestone(p) ?: MINI_EXAM_INTERVAL
+            val size = mandatoryExamSizeForMilestone(milestone)
+            "$milestone çalışma eşiğine ulaştın. Yeni çalışmaya geçmeden önce zorunlu " +
+                "${size.label} (${size.approxTotal} soru) sınavını tamamlamalısın."
+        }
         allGroupsStudied(p) -> "Tüm kelimeleri çalıştın. Genel Tekrar ile devam edebilirsin."
         else -> null
     }
@@ -83,9 +125,9 @@ object StudyRules {
         )
     }
 
-    /** Kullanıcının kendi çalışması da 3 çalışma kuralına sayılır. */
+    /** Kullanıcının kendi çalışması da 3 çalışma ve 7/14/28 deneme kuralına sayılır. */
     fun onUserStudyCompleted(p: StudyProgress, wordIds: List<Int>): StudyProgress {
-        require(!mandatoryReviewRequired(p)) { "Kilitliyken çalışma tamamlanamaz" }
+        require(!mandatoryReviewRequired(p) && !mandatoryExamRequired(p)) { "Kilitliyken çalışma tamamlanamaz" }
         return p.copy(
             studiesSinceReview = p.studiesSinceReview + 1,
             pendingUserWords = (p.pendingUserWords + wordIds).distinct(),
@@ -102,6 +144,17 @@ object StudyRules {
 
     fun onMandatoryReviewCompleted(p: StudyProgress): StudyProgress =
         p.copy(studiesSinceReview = 0, pendingGroups = emptyList(), pendingUserWords = emptyList())
+
+    /** Çözülen deneme boyutu bekleyen zorunlu eşiği karşılıyorsa (veya daha büyükse) kilidi açar. */
+    fun onMandatoryExamCompleted(p: StudyProgress, solvedSize: YdsExamSize): StudyProgress {
+        val dueMilestone = pendingMandatoryExamMilestone(p) ?: return p
+        val required = mandatoryExamSizeForMilestone(dueMilestone)
+        return if (solvedSize.rank >= required.rank) {
+            p.copy(lastMandatoryExamMilestone = dueMilestone)
+        } else {
+            p
+        }
+    }
 
     /** Öğrenilmedi kuralı: kelimenin sorularından herhangi biri yanlışsa kelime öğrenilmemiştir. */
     fun notLearned(answers: List<Answer>): Set<Int> =

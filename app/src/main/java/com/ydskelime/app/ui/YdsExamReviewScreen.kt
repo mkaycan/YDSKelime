@@ -20,7 +20,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -32,6 +31,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -43,10 +43,13 @@ import com.ydskelime.app.data.YdsExamRecord
 import com.ydskelime.app.domain.YdsAnswer
 import com.ydskelime.app.domain.YdsExamGenerator
 import com.ydskelime.app.domain.YdsExamSize
+import com.ydskelime.app.domain.YdsQuestion
 import com.ydskelime.app.domain.YdsSection
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private enum class ReviewFilter(val label: String) {
     ALL("Tümü"),
@@ -61,6 +64,8 @@ sealed interface YdsReviewUi {
     data class Ready(
         val record: YdsExamRecord,
         val breakdown: List<SectionBreakdown>,
+        val wordLabels: Map<Int, String>,
+        val grammarTitles: Map<String, String>,
     ) : YdsReviewUi
 }
 
@@ -73,11 +78,19 @@ class YdsExamReviewViewModel(
 
     init {
         viewModelScope.launch {
-            val rec = repo.ydsExamRecord(examId)
-            if (rec == null) {
+            val loaded = withContext(Dispatchers.IO) {
+                val rec = repo.ydsExamRecord(examId) ?: return@withContext null
+                val allWordIds = rec.answers.flatMap { it.question.wordIds }.distinct()
+                val wordsMap = if (allWordIds.isEmpty()) emptyMap()
+                else repo.byIds(allWordIds).associate { it.id to it.word }
+                val grammarMap = repo.grammarTopics().associate { it.id to it.title }
+                Triple(rec, wordsMap, grammarMap)
+            }
+            if (loaded == null) {
                 _ui.value = YdsReviewUi.NotFound
                 return@launch
             }
+            val (rec, wordsMap, grammarMap) = loaded
             val breakdown = YdsSection.entries.mapNotNull { sec ->
                 val list = rec.answers.filter { it.question.section == sec }
                 if (list.isEmpty()) null else SectionBreakdown(
@@ -88,12 +101,12 @@ class YdsExamReviewViewModel(
                     total = list.size,
                 )
             }
-            _ui.value = YdsReviewUi.Ready(rec, breakdown)
+            _ui.value = YdsReviewUi.Ready(rec, breakdown, wordsMap, grammarMap)
         }
     }
 }
 
-/** Kayıtlı geçmiş bir YDS deneme sınavının tüm soru, kullanıcı cevabı ve doğru cevap inceleme ekranı. */
+/** Kayıtlı geçmiş bir YDS deneme sınavının tüm soru, kullanıcı cevabı, tam çeviri ve kart bağlantılı inceleme ekranı. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun YdsExamReviewScreen(
@@ -101,6 +114,7 @@ fun YdsExamReviewScreen(
     onBack: () -> Unit,
     onReplay: (Long) -> Unit,
     onOpenCard: (Int) -> Unit,
+    onOpenGrammar: (String?) -> Unit = {},
 ) {
     val ui by vm.ui.collectAsStateWithLifecycle()
     var filter by rememberSaveable { mutableStateOf(ReviewFilter.ALL) }
@@ -171,7 +185,7 @@ fun YdsExamReviewScreen(
                             Button(
                                 onClick = { onReplay(exam.id) },
                                 modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(14.dp),
+                                shape = RoundedCornerShape(16.dp),
                             ) {
                                 Text("Bu Sınavı Yeniden Çöz")
                             }
@@ -236,7 +250,10 @@ fun YdsExamReviewScreen(
                                 ReviewQuestionCard(
                                     number = pos + 1,
                                     answer = ans,
+                                    wordLabels = s.wordLabels,
+                                    grammarTitles = s.grammarTitles,
                                     onOpenCard = onOpenCard,
+                                    onOpenGrammar = onOpenGrammar,
                                 )
                             }
                         }
@@ -251,7 +268,10 @@ fun YdsExamReviewScreen(
 private fun ReviewQuestionCard(
     number: Int,
     answer: YdsAnswer,
+    wordLabels: Map<Int, String>,
+    grammarTitles: Map<String, String>,
     onOpenCard: (Int) -> Unit,
+    onOpenGrammar: (String?) -> Unit,
 ) {
     val q = answer.question
     val statusText = when {
@@ -339,7 +359,7 @@ private fun ReviewQuestionCard(
                     color = bg,
                     contentColor = fg,
                     border = border,
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(
@@ -351,15 +371,129 @@ private fun ReviewQuestionCard(
                 }
             }
 
-            Text(
-                "Açıklama: ${q.explanation}",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            YdsQuestionSolutionBox(
+                question = q,
+                wordLabels = wordLabels,
+                grammarTitles = grammarTitles,
+                onOpenCard = onOpenCard,
+                onOpenGrammar = onOpenGrammar,
             )
+        }
+    }
+}
 
-            q.wordId?.let { wid ->
-                OutlinedButton(onClick = { onOpenCard(wid) }) {
-                    Text("Kelime Kartını Aç")
+/**
+ * Deneme sorusunun zengin açıklamalı çözüm bloğu:
+ * - Tam Türkçe çeviri
+ * - Açıklama + bölüme özgü Püf Noktaları / Paragraf Anahtar İpuçları
+ * - Tıklanabilir Kelime Kartları ve Gramer Kartları çipleri
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun YdsQuestionSolutionBox(
+    question: YdsQuestion,
+    wordLabels: Map<Int, String>,
+    grammarTitles: Map<String, String>,
+    onOpenCard: (Int) -> Unit,
+    onOpenGrammar: (String?) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (question.sentenceTr.isNotBlank()) {
+            val trHeading = if (question.section == YdsSection.PASSAGE || question.section == YdsSection.CLOZE_TEST) {
+                "Paragrafın Türkçe Çevirisi"
+            } else {
+                "Tam Türkçe Çeviri"
+            }
+            Surface(
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                shape = MaterialTheme.shapes.small,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text(
+                        trHeading,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    Text(
+                        question.sentenceTr,
+                        style = MaterialTheme.typography.bodySmall,
+                        fontStyle = FontStyle.Italic,
+                    )
+                }
+            }
+        }
+
+        Text(
+            "Açıklama: ${question.explanation}",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+
+        if (question.tips.isNotBlank()) {
+            val tipHeading = when (question.section) {
+                YdsSection.PASSAGE -> "Paragraf Anahtar İpuçları ve Önemli Vurgular"
+                YdsSection.TRANSLATION, YdsSection.RESTATEMENT -> "Çözüm Püf Noktaları"
+                else -> "Önemli Vurgu / İpucu"
+            }
+            Surface(
+                color = MaterialTheme.colorScheme.tertiaryContainer,
+                contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                shape = MaterialTheme.shapes.small,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.45f)),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text(tipHeading, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                    Text(question.tips, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+
+        val wordIds = question.wordIds.distinct()
+        val grammarIds = question.grammarTopicIds.distinct()
+        if (wordIds.isNotEmpty() || grammarIds.isNotEmpty()) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                wordIds.forEach { wid ->
+                    val label = wordLabels[wid]?.let { "Kelime: $it →" } ?: "Kelime Kartı →"
+                    Surface(
+                        onClick = { onOpenCard(wid) },
+                        color = MaterialTheme.colorScheme.primaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)),
+                        shape = RoundedCornerShape(10.dp),
+                    ) {
+                        Text(
+                            label,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                        )
+                    }
+                }
+                grammarIds.forEach { gid ->
+                    val title = grammarTitles[gid]?.let { "Gramer: $it →" } ?: "Gramer Kartı →"
+                    Surface(
+                        onClick = { onOpenGrammar(gid) },
+                        color = MaterialTheme.colorScheme.secondaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.5f)),
+                        shape = RoundedCornerShape(10.dp),
+                    ) {
+                        Text(
+                            title,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                        )
+                    }
                 }
             }
         }

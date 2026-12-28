@@ -2,6 +2,7 @@ package com.ydskelime.app.ui
 
 import android.graphics.BitmapFactory
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -76,16 +77,19 @@ fun ResponsiveBox(modifier: Modifier = Modifier, content: @Composable () -> Unit
     }
 }
 
-/** Uygulamanın tek kart biçimi: yuvarlak köşe, yumuşak gölge. */
+/** Uygulamanın tek kart biçimi: göz yormayan yumuşak kenarlıklı, düşük gölgeli okuma kartı. */
 @Composable
 fun AppCard(
     modifier: Modifier = Modifier.fillMaxWidth(),
     color: Color = MaterialTheme.colorScheme.surfaceContainerLow,
     content: @Composable ColumnScope.() -> Unit,
 ) = Card(
-    modifier = modifier, shape = MaterialTheme.shapes.medium,
+    modifier = modifier,
+    shape = MaterialTheme.shapes.medium,
     colors = CardDefaults.cardColors(containerColor = color),
-    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp), content = content,
+    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f)),
+    elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+    content = content,
 )
 
 /** Değeri yumuşakça değişen, yuvarlak uçlu ilerleme çubuğu. */
@@ -172,7 +176,7 @@ fun ActionButton(
         onClick = onClick,
         enabled = enabled,
         modifier = modifier.heightIn(min = 52.dp),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(18.dp),
         contentPadding = if (compact) PaddingValues(horizontal = 8.dp, vertical = 8.dp) else ButtonDefaults.ContentPadding,
         colors = ButtonDefaults.buttonColors(containerColor = color.container, contentColor = color.content),
     ) {

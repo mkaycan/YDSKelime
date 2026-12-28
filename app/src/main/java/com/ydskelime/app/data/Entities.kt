@@ -5,6 +5,7 @@ import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 import com.ydskelime.app.domain.StudyProgress
+import com.ydskelime.app.domain.TurkishMeaning
 import com.ydskelime.app.domain.Word
 
 @Entity(tableName = "words", indices = [Index("groupIndex"), Index("inReviewList")])
@@ -50,7 +51,7 @@ data class WordEntity(
     @ColumnInfo(defaultValue = "") val synonyms: String = "",
 ) {
     fun toDomain() = Word(
-        id, word, turkish, pronunciation, exampleEn, exampleTr, answerForm, imageFile, emoji, needsReview,
+        id, word, TurkishMeaning.format(turkish), pronunciation, exampleEn, exampleTr, answerForm, imageFile, emoji, needsReview,
         grammarNote, exampleGlosses, isFavorite, isStuck, isUser, studied, inReviewList, partOfSpeech,
         usageFunction, usageReason, synonyms,
     )
@@ -79,6 +80,9 @@ data class AppStateEntity(
     val lastDailyReview: String? = null,
     /** Zorunlu tekrarı bekleyen kullanıcı kelimeleri, virgülle ayrılmış. */
     @ColumnInfo(defaultValue = "") val pendingUserWords: String = "",
+    // --- v8 ---
+    /** Son tamamlanan zorunlu YDS deneme eşiği (7, 14, 21, 28...). */
+    @ColumnInfo(defaultValue = "0") val lastMandatoryExamMilestone: Int = 0,
 ) {
     fun toProgress() = StudyProgress(
         nextGroup = nextGroup,
@@ -87,6 +91,7 @@ data class AppStateEntity(
         completedStudies = completedStudies,
         groupCount = groupCount,
         pendingUserWords = ints(pendingUserWords),
+        lastMandatoryExamMilestone = lastMandatoryExamMilestone,
     )
 
     private fun ints(csv: String) = csv.split(',').mapNotNull { it.trim().toIntOrNull() }
@@ -98,6 +103,7 @@ data class AppStateEntity(
         completedStudies = p.completedStudies,
         groupCount = p.groupCount,
         pendingUserWords = p.pendingUserWords.joinToString(","),
+        lastMandatoryExamMilestone = p.lastMandatoryExamMilestone,
     )
 }
 
@@ -180,6 +186,11 @@ data class YdsExamQuestionEntity(
     val passageText: String?,
     val wordId: Int?,
     val askedAt: Long,
+    // --- v8 ---
+    @ColumnInfo(defaultValue = "") val sentenceTr: String = "",
+    @ColumnInfo(defaultValue = "") val tips: String = "",
+    @ColumnInfo(defaultValue = "") val grammarTopicIdsCsv: String = "",
+    @ColumnInfo(defaultValue = "") val wordIdsCsv: String = "",
 )
 
 /** Bağımsız banka öğesinin geçmiş denemelerde kaç kez ve en son ne zaman sorulduğu. */
@@ -187,4 +198,25 @@ data class YdsUsageRow(
     val bankGroupId: String,
     val seenCount: Int,
     val lastAskedAt: Long,
+)
+
+/** Gramer kartlarının çalışma ve tekrar ilerleme kaydı (Room v8). */
+@Entity(tableName = "grammar_progress", indices = [Index("category")])
+data class GrammarProgressEntity(
+    @PrimaryKey val topicId: String,
+    val category: String,
+    val completed: Boolean = false,
+    val completedAt: Long = 0L,
+    val reviewCount: Int = 0,
+)
+
+/** Gramer ana başlığı 5 şıklı quiz sonuç kaydı (Room v8). */
+@Entity(tableName = "grammar_quiz_results", indices = [Index("category")])
+data class GrammarQuizResultEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0L,
+    val category: String,
+    val finishedAt: Long,
+    val totalQuestions: Int,
+    val correctCount: Int,
+    val scorePercent: Int,
 )

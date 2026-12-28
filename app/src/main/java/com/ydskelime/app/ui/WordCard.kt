@@ -32,6 +32,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,6 +53,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.ydskelime.app.R
@@ -79,8 +81,11 @@ fun WordCardScreen(
     wordId: Int,
     onBack: () -> Unit,
     onOpenGrammar: ((String?) -> Unit)? = null,
+    onOpenWord: ((Int) -> Unit)? = null,
 ) {
     val word by rememberWord(repo, wordId, null)
+    var wordIdIndex by remember { mutableStateOf<Map<String, Int>>(emptyMap()) }
+    LaunchedEffect(repo) { wordIdIndex = repo.wordIdIndex() }
     Scaffold(topBar = { TopBar("Kelime Kartı", onBack) }) { pad ->
         AppCard(Modifier.fillMaxSize().padding(pad).padding(16.dp)) {
             word?.let { w ->
@@ -91,7 +96,7 @@ fun WordCardScreen(
                         color = MaterialTheme.colorScheme.secondary,
                     )
                     StuckButton(repo, w)
-                    WordDetails(w, onOpenGrammar = onOpenGrammar)
+                    WordDetails(w, wordIdIndex = wordIdIndex, onOpenGrammar = onOpenGrammar, onOpenWord = onOpenWord)
                 }
             }
         }
@@ -105,9 +110,12 @@ fun FlipWordCard(
     initial: Word,
     modifier: Modifier = Modifier,
     onOpenGrammar: ((String?) -> Unit)? = null,
+    onOpenWord: ((Int) -> Unit)? = null,
 ) {
     val word by rememberWord(repo, initial.id, initial)
     val w = word ?: return
+    var wordIdIndex by remember { mutableStateOf<Map<String, Int>>(emptyMap()) }
+    LaunchedEffect(repo) { wordIdIndex = repo.wordIdIndex() }
     var flipped by rememberSaveable(initial.id) { mutableStateOf(false) }
     val angle by animateFloatAsState(if (flipped) 180f else 0f, motion(), label = "kart")
     val back = angle > 90f
@@ -128,7 +136,7 @@ fun FlipWordCard(
                     w.turkish, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.secondary,
                 )
-                WordDetails(w, onOpenGrammar = onOpenGrammar)
+                WordDetails(w, wordIdIndex = wordIdIndex, onOpenGrammar = onOpenGrammar, onOpenWord = onOpenWord)
                 FlipHint("Kelimeye dönmek için karta dokun")
             }
         }
@@ -216,12 +224,23 @@ private fun StuckButton(repo: Repository, w: Word) {
     else OutlinedButton(onClick = onClick) { Icon(icon, null, Modifier.size(18.dp)); Text("  $label") }
 }
 
-/** Eş anlamlılar, örnek cümle, akıcı çeviri ve tıklanabilir Gramer notu. Boş alanlar hiç gösterilmez. */
+/** Eş anlamlılar (havuzda olanlar tıklanabilir), örnek cümle, akıcı çeviri ve tıklanabilir Gramer notu. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun WordDetails(w: Word, onOpenGrammar: ((String?) -> Unit)? = null) {
-    val synonyms = remember(w.id, w.synonyms) { w.synonymList }
-    if (synonyms.isNotEmpty()) {
+private fun WordDetails(
+    w: Word,
+    wordIdIndex: Map<String, Int> = emptyMap(),
+    onOpenGrammar: ((String?) -> Unit)? = null,
+    onOpenWord: ((Int) -> Unit)? = null,
+) {
+    val resolvedSynonyms = remember(w.id, w.synonyms, wordIdIndex) {
+        w.synonymList.map { syn ->
+            val targetId = wordIdIndex[WordKeys.normalize(syn)]?.takeIf { it != w.id }
+            syn to targetId
+        }
+    }
+    if (resolvedSynonyms.isNotEmpty()) {
+        val hasLinks = resolvedSynonyms.any { it.second != null } && onOpenWord != null
         Surface(
             color = MaterialTheme.colorScheme.surfaceContainerLow,
             contentColor = MaterialTheme.colorScheme.onSurface,
@@ -230,29 +249,60 @@ private fun WordDetails(w: Word, onOpenGrammar: ((String?) -> Unit)? = null) {
             modifier = Modifier.fillMaxWidth(),
         ) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    "Eş Anlamlılar",
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
-                )
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        "Eş Anlamlılar",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    if (hasLinks) {
+                        Text(
+                            "Altı çizili olana dokun →",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
                 FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    synonyms.forEach { syn ->
-                        Surface(
-                            color = MaterialTheme.colorScheme.primaryContainer,
-                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                            shape = RoundedCornerShape(8.dp),
-                        ) {
-                            Text(
-                                syn,
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.Medium,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                            )
+                    resolvedSynonyms.forEach { (syn, targetId) ->
+                        if (targetId != null && onOpenWord != null) {
+                            Surface(
+                                onClick = { onOpenWord(targetId) },
+                                color = MaterialTheme.colorScheme.primaryContainer,
+                                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)),
+                                shape = RoundedCornerShape(10.dp),
+                            ) {
+                                Text(
+                                    "$syn →",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.SemiBold,
+                                    textDecoration = TextDecoration.Underline,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                                )
+                            }
+                        } else {
+                            Surface(
+                                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                shape = RoundedCornerShape(10.dp),
+                            ) {
+                                Text(
+                                    syn,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.Normal,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                                )
+                            }
                         }
                     }
                 }

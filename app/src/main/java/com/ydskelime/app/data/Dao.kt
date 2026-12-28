@@ -263,3 +263,33 @@ interface YdsExamDao {
     @Query("DELETE FROM yds_exams")
     suspend fun deleteAllExams()
 }
+
+@Dao
+interface GrammarProgressDao {
+    @Query("SELECT * FROM grammar_progress")
+    fun allFlow(): Flow<List<GrammarProgressEntity>>
+
+    @Query("SELECT * FROM grammar_progress")
+    suspend fun all(): List<GrammarProgressEntity>
+
+    @Query("SELECT * FROM grammar_progress WHERE topicId = :topicId")
+    suspend fun byId(topicId: String): GrammarProgressEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(entry: GrammarProgressEntity)
+
+    @Query("DELETE FROM grammar_progress")
+    suspend fun deleteAll()
+}
+
+@Dao
+interface GrammarQuizResultDao {
+    @Insert
+    suspend fun insert(result: GrammarQuizResultEntity): Long
+
+    @Query("SELECT * FROM grammar_quiz_results ORDER BY finishedAt DESC, id DESC")
+    fun allFlow(): Flow<List<GrammarQuizResultEntity>>
+
+    @Query("DELETE FROM grammar_quiz_results")
+    suspend fun deleteAll()
+}

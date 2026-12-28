@@ -38,6 +38,7 @@ import com.ydskelime.app.domain.Grouping
 import com.ydskelime.app.domain.QuizKind
 import com.ydskelime.app.domain.StudyGate
 import com.ydskelime.app.domain.WordType
+import com.ydskelime.app.domain.YdsExamSize
 import com.ydskelime.app.ui.theme.ActionColor
 import kotlinx.coroutines.Dispatchers
 
@@ -56,6 +57,7 @@ fun WordTypeStudyScreen(
     onStartType: (WordType) -> Unit,
     onStartGate: (QuizKind) -> Unit,
     onOpenCard: (Int) -> Unit,
+    onStartMandatoryExam: (YdsExamSize) -> Unit = {},
 ) {
     val allWords by remember { repo.allWordsFlow() }.collectAsState(null, Dispatchers.Main.immediate)
     val status by remember { repo.statusFlow() }.collectAsState(StudyStatus(), Dispatchers.Main.immediate)
@@ -120,6 +122,8 @@ fun WordTypeStudyScreen(
                         val disabledReason = when {
                             locked && status.userGate == StudyGate.DAILY_REVIEW ->
                                 "Çalışma kilitli: önce günlük hızlı tekrarı bitir."
+                            locked && status.userGate == StudyGate.MANDATORY_EXAM ->
+                                "Çalışma kilitli: önce zorunlu YDS denemesini bitir."
                             locked ->
                                 "Çalışma kilitli: önce zorunlu tekrarı bitir."
                             unstudiedCount == 0 ->
@@ -141,7 +145,7 @@ fun WordTypeStudyScreen(
                         )
                     }
                 }
-                if (locked) GateCard(status.userGate, status.progress, onStartGate)
+                if (locked) GateCard(status.userGate, status.progress, onStartGate, onStartMandatoryExam)
                 Row(
                     Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),

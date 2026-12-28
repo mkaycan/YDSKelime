@@ -78,6 +78,8 @@ import com.ydskelime.app.data.Repository
 import com.ydskelime.app.domain.QuestionType
 import com.ydskelime.app.domain.Question
 import com.ydskelime.app.domain.QuizKind
+import com.ydskelime.app.domain.StudyRules
+import com.ydskelime.app.domain.YdsExamSize
 import com.ydskelime.app.domain.StudyGate
 import com.ydskelime.app.domain.TypingRules
 import com.ydskelime.app.domain.Word
@@ -115,6 +117,7 @@ fun SessionScreen(
     onContinue: () -> Unit,
     onOpenCard: (Int) -> Unit,
     onOpenGrammar: ((String?) -> Unit)? = null,
+    onStartMandatoryExam: (YdsExamSize) -> Unit = {},
 ) {
     val ui by vm.ui.collectAsStateWithLifecycle()
     var confirmExit by remember { mutableStateOf(false) }
@@ -147,9 +150,9 @@ fun SessionScreen(
                     Spacer(Modifier.height(16.dp))
                     Button(onClick = onHome) { Text("Ana Menü") }
                 }
-                is SessionUi.Cards -> CardsView(repo, s, vm::goToCard, vm::startStudyQuiz, onOpenGrammar)
+                is SessionUi.Cards -> CardsView(repo, s, vm::goToCard, vm::startStudyQuiz, onOpenGrammar, onOpenCard)
                 is SessionUi.Quiz -> QuizView(s, vm)
-                is SessionUi.Result -> ResultView(s, onHome, onStart, onContinue, onOpenCard)
+                is SessionUi.Result -> ResultView(s, onHome, onStart, onContinue, onOpenCard, onStartMandatoryExam)
             }
         }
     }
@@ -163,6 +166,7 @@ private fun CardsView(
     goTo: (Int) -> Unit,
     startQuiz: () -> Unit,
     onOpenGrammar: ((String?) -> Unit)? = null,
+    onOpenWord: ((Int) -> Unit)? = null,
 ) {
     val animate = LocalAnimationsOn.current
     Column(Modifier.fillMaxSize()) {
@@ -171,7 +175,12 @@ private fun CardsView(
         AnimatedContent(
             s.words[s.index], Modifier.fillMaxWidth().weight(1f), label = "kart",
             transitionSpec = { contentChange(animate) }, contentKey = { it.id },
-        ) { w -> FlipWordCard(repo, w, Modifier.fillMaxSize().padding(4.dp), onOpenGrammar = onOpenGrammar) }
+        ) { w ->
+            FlipWordCard(
+                repo, w, Modifier.fillMaxSize().padding(4.dp),
+                onOpenGrammar = onOpenGrammar, onOpenWord = onOpenWord,
+            )
+        }
         Spacer(Modifier.height(12.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             OutlinedButton(
@@ -450,6 +459,7 @@ private fun ResultView(
     onStart: (QuizKind) -> Unit,
     onContinue: () -> Unit,
     onOpenCard: (Int) -> Unit,
+    onStartMandatoryExam: (YdsExamSize) -> Unit = {},
 ) {
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Sonuç", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
@@ -510,6 +520,15 @@ private fun ResultView(
                 ActionColor.REVIEW, "Zorunlu Tekrara Geç", rememberVectorPainter(Icons.Filled.Refresh),
                 { onStart(QuizKind.MANDATORY_REVIEW) },
             )
+            StudyGate.MANDATORY_EXAM -> {
+                val reqSize = StudyRules.pendingMandatoryExamSize(s.status.progress) ?: YdsExamSize.MINI
+                ActionButton(
+                    ActionColor.EXAM,
+                    "Zorunlu ${reqSize.label} (${reqSize.approxTotal} Soru)",
+                    rememberVectorPainter(Icons.Filled.Create),
+                    { onStartMandatoryExam(reqSize) },
+                )
+            }
             StudyGate.ALL_STUDIED -> Unit
         }
         OutlinedButton(onClick = onHome, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("Ana Menü") }

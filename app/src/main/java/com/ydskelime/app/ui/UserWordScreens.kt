@@ -53,6 +53,7 @@ import com.ydskelime.app.domain.Grouping
 import com.ydskelime.app.domain.QuizKind
 import com.ydskelime.app.domain.StudyGate
 import com.ydskelime.app.domain.Word
+import com.ydskelime.app.domain.YdsExamSize
 import com.ydskelime.app.ui.theme.ActionColor
 import com.ydskelime.app.ui.theme.correctGreen
 import kotlinx.coroutines.Dispatchers
@@ -240,6 +241,7 @@ fun MyStudiesScreen(
     onCreate: () -> Unit,
     onStudy: (Long) -> Unit,
     onStart: (QuizKind) -> Unit,
+    onStartMandatoryExam: (YdsExamSize) -> Unit = {},
 ) {
     val studies by remember { repo.userStudiesFlow() }.collectAsState(null, Dispatchers.Main.immediate)
     val status by remember { repo.statusFlow() }.collectAsState(StudyStatus(), Dispatchers.Main.immediate)
@@ -267,7 +269,7 @@ fun MyStudiesScreen(
                 )
             }
             val locked = status.userGate != StudyGate.OPEN
-            if (locked) item { GateCard(status.userGate, status.progress, onStart) }
+            if (locked) item { GateCard(status.userGate, status.progress, onStart, onStartMandatoryExam) }
             items(list, key = { it.id }) { s ->
                 AppCard {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -8,12 +8,14 @@ import android.media.ExifInterface
 import android.net.Uri
 import androidx.room.withTransaction
 import com.ydskelime.app.domain.Answer
+import com.ydskelime.app.domain.GrammarQuizQuestion
 import com.ydskelime.app.domain.GrammarTopic
 import com.ydskelime.app.domain.Grouping
 import com.ydskelime.app.domain.QuizKind
 import com.ydskelime.app.domain.StudyGate
 import com.ydskelime.app.domain.StudyProgress
 import com.ydskelime.app.domain.StudyRules
+import com.ydskelime.app.domain.TurkishMeaning
 import com.ydskelime.app.domain.Word
 import com.ydskelime.app.domain.WordKeys
 import com.ydskelime.app.domain.WordType
@@ -91,11 +93,15 @@ class Repository(
     private val state = db.state()
     private val studies = db.userStudies()
     private val ydsExams = db.ydsExams()
+    private val grammarProgress = db.grammarProgress()
+    private val grammarQuizResults = db.grammarQuizResults()
     private val initLock = Mutex()
     @Volatile private var initialized = false
     @Volatile private var poolCache: List<Word>? = null
+    @Volatile private var wordIdIndexCache: Map<String, Int>? = null
     @Volatile private var ydsBankCache: YdsBank? = null
     @Volatile private var grammarTopicsCache: List<GrammarTopic>? = null
+    @Volatile private var grammarQuizCache: List<GrammarQuizQuestion>? = null
     private val day = MutableStateFlow(today())
     private val memoryRecentExam = MutableStateFlow<Set<Int>>(emptySet())
 
@@ -126,6 +132,7 @@ class Repository(
             state.put(current.copy(groupCount = plan.groupCount, contentVersion = WordImporter.CONTENT_VERSION))
         }
         poolCache = null
+        wordIdIndexCache = null
     }
 
     /** Ayarlar'da kelime sayısı değişince çağrılır. */
@@ -280,6 +287,80 @@ class Repository(
         grammarTopicsCache ?: GrammarImporter.parse(GrammarImporter.readAsset(context)).also { grammarTopicsCache = it }
     }
 
+    /** Çevrimdışı 5 şıklı YDS Gramer ana başlık quiz soruları; IO üzerinde önbelleğe alınır. */
+    suspend fun grammarQuizQuestions(): List<GrammarQuizQuestion> = grammarQuizCache ?: withContext(Dispatchers.IO) {
+        grammarQuizCache ?: GrammarQuizImporter.parse(GrammarQuizImporter.readAsset(context)).also { grammarQuizCache = it }
+    }
+
+    /**
+     * Kelime kartlarında eş anlamlıları O(1) sürede veritabanı kimliğine bağlamak için
+     * önceden indekslenmiş ve IO üzerinde önbelleğe alınmış `normalize(kelime) -> wordId` haritası.
+     */
+    suspend fun wordIdIndex(): Map<String, Int> = wordIdIndexCache ?: withContext(Dispatchers.IO) {
+        wordIdIndexCache ?: buildMap {
+            for (e in words.all()) {
+                val key = WordKeys.normalize(e.word)
+                if (key.isNotEmpty() && !containsKey(key)) put(key, e.id)
+                val stripped = WordKeys.normalize(e.word.replace(Regex("\\s*\\([^)]*\\)"), ""))
+                if (stripped.isNotEmpty() && !containsKey(stripped)) put(stripped, e.id)
+            }
+        }.also { wordIdIndexCache = it }
+    }
+
+    /** Gramer kartlarının tamamlanma/tekrar ilerleme akışı (topicId -> kayıt). */
+    fun grammarProgressFlow(): Flow<Map<String, GrammarProgressEntity>> =
+        grammarProgress.allFlow().map { list -> list.associateBy { it.topicId } }.flowOn(Dispatchers.IO)
+
+    /** Gramer kartını tamamlandı olarak işaretler (serbest tekrar hakkını kısıtlamaz). */
+    suspend fun markGrammarTopicCompleted(topicId: String, category: String) = withContext(Dispatchers.IO) {
+        val now = System.currentTimeMillis()
+        val prev = grammarProgress.byId(topicId)
+        grammarProgress.upsert(
+            GrammarProgressEntity(
+                topicId = topicId,
+                category = category,
+                completed = true,
+                completedAt = if (prev?.completed == true && prev.completedAt > 0L) prev.completedAt else now,
+                reviewCount = (prev?.reviewCount ?: 0) + 1,
+            ),
+        )
+    }
+
+    /** Gramer kartının serbest tekrar sayacını artırır. */
+    suspend fun recordGrammarTopicReview(topicId: String, category: String) = withContext(Dispatchers.IO) {
+        val prev = grammarProgress.byId(topicId)
+        grammarProgress.upsert(
+            GrammarProgressEntity(
+                topicId = topicId,
+                category = category,
+                completed = prev?.completed ?: false,
+                completedAt = prev?.completedAt ?: 0L,
+                reviewCount = (prev?.reviewCount ?: 0) + 1,
+            ),
+        )
+    }
+
+    /** Tamamlanan 5 şıklı gramer ana başlık quiz sonuçları. */
+    fun grammarQuizResultsFlow(): Flow<List<GrammarQuizResultEntity>> = grammarQuizResults.allFlow()
+
+    suspend fun saveGrammarQuizResult(
+        category: String,
+        totalQuestions: Int,
+        correctCount: Int,
+        finishedAt: Long = System.currentTimeMillis(),
+    ): Long = withContext(Dispatchers.IO) {
+        val pct = YdsExamGenerator.scorePercent(correctCount, totalQuestions)
+        grammarQuizResults.insert(
+            GrammarQuizResultEntity(
+                category = category,
+                finishedAt = finishedAt,
+                totalQuestions = totalQuestions,
+                correctCount = correctCount,
+                scorePercent = pct,
+            ),
+        )
+    }
+
     /** Geçmiş YDS deneme sınavları (en yeniden eskiye). */
     fun ydsExamsFlow(): Flow<List<YdsExamEntity>> = ydsExams.examsFlow()
 
@@ -299,6 +380,9 @@ class Repository(
         val exam = ydsExams.examById(examId) ?: return@withContext null
         val rows = ydsExams.questionsOf(examId)
         val answers = rows.map { row ->
+            val parsedWordIds = row.wordIdsCsv.split(',').mapNotNull { it.trim().toIntOrNull() }
+                .ifEmpty { listOfNotNull(row.wordId) }
+            val parsedGrammarIds = row.grammarTopicIdsCsv.split(',').mapNotNull { it.trim().takeIf(String::isNotEmpty) }
             val q = YdsQuestion(
                 id = row.itemId,
                 section = YdsSection.fromName(row.section),
@@ -310,6 +394,10 @@ class Repository(
                 passageText = row.passageText,
                 wordId = row.wordId,
                 bankGroupId = row.bankGroupId,
+                sentenceTr = row.sentenceTr,
+                tips = row.tips,
+                grammarTopicIds = parsedGrammarIds,
+                wordIds = parsedWordIds,
             )
             YdsAnswer(q, row.selectedIndex)
         }
@@ -363,13 +451,18 @@ class Repository(
                     passageText = q.passageText,
                     wordId = q.wordId,
                     askedAt = createdAt,
+                    sentenceTr = q.sentenceTr,
+                    tips = q.tips,
+                    grammarTopicIdsCsv = q.grammarTopicIds.joinToString(","),
+                    wordIdsCsv = q.wordIds.joinToString(","),
                 )
             }
             ydsExams.insertQuestions(questionRows)
             val answeredCount = correct + wrong
             val st = state.get() ?: AppStateEntity()
+            val updatedProgress = StudyRules.onMandatoryExamCompleted(st.toProgress(), size)
             state.put(
-                st.copy(
+                st.withProgress(updatedProgress).copy(
                     totalAnswered = st.totalAnswered + answeredCount,
                     totalCorrect = st.totalCorrect + correct,
                 )
@@ -480,6 +573,8 @@ class Repository(
             db.results().deleteAll()
             ydsExams.deleteAllQuestions()
             ydsExams.deleteAllExams()
+            grammarProgress.deleteAll()
+            grammarQuizResults.deleteAll()
             studies.clearDone()
             if (deleteUserWords) {
                 words.deleteAllUserWords()
@@ -494,6 +589,7 @@ class Repository(
         images.forEach { deleteImage(it) }
         memoryRecentExam.value = emptySet()
         poolCache = null
+        wordIdIndexCache = null
     }
 
     // ---------------------------------------------------------------- kullanıcı kelimeleri
@@ -506,7 +602,7 @@ class Repository(
         pronunciation: String = "",
     ): SaveResult {
         val w = word.trim().replace(Regex("\\s+"), " ")
-        val tr = turkish.trim()
+        val tr = TurkishMeaning.format(turkish)
         val ex = example.trim()
         if (w.isEmpty() || tr.isEmpty()) return SaveResult.MissingFields
         var oldImage: String? = null
@@ -533,7 +629,10 @@ class Repository(
             SaveResult.Saved(entity.id)
         }
         oldImage?.let { deleteImage(it) }
-        if (result is SaveResult.Saved) poolCache = null
+        if (result is SaveResult.Saved) {
+            poolCache = null
+            wordIdIndexCache = null
+        }
         return result
     }
 
@@ -546,6 +645,7 @@ class Repository(
         }
         image?.let { deleteImage(it) }
         poolCache = null
+        wordIdIndexCache = null
     }
 
     /** Galeriden seçilen görseli küçültüp uygulamanın kendi klasörüne kopyalar; okunamazsa null. */
@@ -756,6 +856,7 @@ class Repository(
         }
 
         poolCache = null
+        wordIdIndexCache = null
         BackupCodec.ImportSummary(userWordsAdded, progressMerged, studiesAdded)
     }
 

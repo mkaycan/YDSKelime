@@ -12,8 +12,9 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         WordEntity::class, AppStateEntity::class, QuizResultEntity::class,
         UserStudyEntity::class, UserStudyWordEntity::class,
         YdsExamEntity::class, YdsExamQuestionEntity::class,
+        GrammarProgressEntity::class, GrammarQuizResultEntity::class,
     ],
-    version = 7,
+    version = 8,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -22,6 +23,8 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun results(): ResultDao
     abstract fun userStudies(): UserStudyDao
     abstract fun ydsExams(): YdsExamDao
+    abstract fun grammarProgress(): GrammarProgressDao
+    abstract fun grammarQuizResults(): GrammarQuizResultDao
 
     companion object {
         const val NAME = "yds_kelime.db"
@@ -124,10 +127,57 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * v8: Zorunlu 7/14/28 deneme eşiği, zengin deneme inceleme sütunları,
+         * gramer ilerleme takibi ve 5 şıklı gramer quiz sonuç tablolarını ekler.
+         * Mevcut kullanıcı ilerlemesine ve geçmiş sınavlara dokunmaz.
+         */
+        val MIGRATION_7_8 = object : Migration(7, 8) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "ALTER TABLE `app_state` ADD COLUMN `lastMandatoryExamMilestone` INTEGER NOT NULL DEFAULT 0"
+                )
+                // Kurulu kullanıcılar yükseltme anında geçmiş çalışmaları için geriye dönük kilitlenmez;
+                // bir sonraki 7/14/28 çalışma eşiğinde zorunlu denemeye girer.
+                db.execSQL(
+                    "UPDATE `app_state` SET `lastMandatoryExamMilestone` = (`completedStudies` / 7) * 7"
+                )
+                db.execSQL("ALTER TABLE `yds_exam_questions` ADD COLUMN `sentenceTr` TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE `yds_exam_questions` ADD COLUMN `tips` TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE `yds_exam_questions` ADD COLUMN `grammarTopicIdsCsv` TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE `yds_exam_questions` ADD COLUMN `wordIdsCsv` TEXT NOT NULL DEFAULT ''")
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `grammar_progress` (" +
+                        "`topicId` TEXT NOT NULL, " +
+                        "`category` TEXT NOT NULL, " +
+                        "`completed` INTEGER NOT NULL, " +
+                        "`completedAt` INTEGER NOT NULL, " +
+                        "`reviewCount` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`topicId`))"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_grammar_progress_category` ON `grammar_progress` (`category`)"
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `grammar_quiz_results` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`category` TEXT NOT NULL, " +
+                        "`finishedAt` INTEGER NOT NULL, " +
+                        "`totalQuestions` INTEGER NOT NULL, " +
+                        "`correctCount` INTEGER NOT NULL, " +
+                        "`scorePercent` INTEGER NOT NULL)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_grammar_quiz_results_category` ON `grammar_quiz_results` (`category`)"
+                )
+            }
+        }
+
         fun create(context: Context): AppDatabase =
             Room.databaseBuilder(context, AppDatabase::class.java, NAME)
                 .addMigrations(
-                    MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7,
+                    MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5,
+                    MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8,
                 )
                 .build()
     }

@@ -1,5 +1,22 @@
 package com.ydskelime.app.domain
 
+/**
+ * Çoklu Türkçe anlam gösterimi: '1) Erişim, Giriş 2) Yol' veya '1- xxx 2- yyy'
+ * biçimindeki numaralandırmaları temiz virgüllü ('Erişim, Giriş, Yol') biçime dönüştürür.
+ */
+object TurkishMeaning {
+    private val numberPrefix = Regex("""(?:^|\s+)\d+\s*[-.)]\s*""")
+
+    fun format(raw: String): String {
+        val trimmed = raw.trim()
+        if (trimmed.isEmpty() || !numberPrefix.containsMatchIn(trimmed)) return trimmed
+        return numberPrefix.split(trimmed)
+            .map { it.trim(' ', ',', ';') }
+            .filter { it.isNotEmpty() }
+            .joinToString(", ")
+    }
+}
+
 /** Sözcük türü; veri hattındaki part_of_speech kodlarına karşılık gelir. */
 enum class WordType(val code: String, val label: String) {
     NOUN("noun", "İsim"),

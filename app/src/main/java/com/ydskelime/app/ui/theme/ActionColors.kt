@@ -4,38 +4,38 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 /**
- * Menü renklerinin tek kaynağı. Her işlevin açık ve koyu temada bir zemin + yazı rengi vardır;
- * yazı/zemin karşıtlığı en az 4,5:1 olmalıdır (ActionColorsTest bunu denetler).
- * Renk tek başına anlam taşımaz: düğmelerde her zaman ikon ve metin de bulunur.
+ * Dual Coding ve bilişsel yük ilkelerine göre tasarlanmış menü renk sistemi.
+ * Her işlevin açık ve koyu temada yüksek kontrastlı (>= 4,5:1) zemin + yazı çifti vardır;
+ * renk tek başına anlam taşımaz, düğmelerde her zaman ikon ve metin de bulunur.
  */
 enum class ActionColor(
     private val light: Color, private val onLight: Color,
     private val dark: Color, private val onDark: Color,
 ) {
-    /** Yeni Çalışma — yeşil */
-    NEW_STUDY(Color(0xFF2E7D32), Color.White, Color(0xFF81C784), Color(0xFF00210A)),
-    /** Quiz / Sınav — turuncu */
-    EXAM(Color(0xFFBF4400), Color.White, Color(0xFFFFB074), Color(0xFF331200)),
-    /** Tekrar bölümleri — mavi */
-    REVIEW(Color(0xFF1565C0), Color.White, Color(0xFF90CAF9), Color(0xFF00213D)),
-    /** Favori — sarı/altın */
-    FAVORITE(Color(0xFFFFC107), Color(0xFF2B2000), Color(0xFFFFD54F), Color(0xFF2B2000)),
-    /** Takılan Kelimeler — mor */
-    STUCK(Color(0xFF7B1FA2), Color.White, Color(0xFFCE93D8), Color(0xFF2A0038)),
-    /** Yanlış Cevap Tekrarları — kırmızı */
-    WRONG(Color(0xFFC62828), Color.White, Color(0xFFEF9A9A), Color(0xFF3B0006)),
-    /** Genel Tekrar — turkuaz */
-    GENERAL_REVIEW(Color(0xFF007A87), Color.White, Color(0xFF4DD0E1), Color(0xFF00252A)),
-    /** İstatistik — gri */
-    STATS(Color(0xFF5F6368), Color.White, Color(0xFFBDC1C6), Color(0xFF1F2124)),
-    /** Kelime Ekle — indigo */
-    ADD_WORD(Color(0xFF3949AB), Color.White, Color(0xFF9FA8DA), Color(0xFF0B1240)),
-    /** Kelime Bul — kahverengi */
-    FIND(Color(0xFF6D4C41), Color.White, Color(0xFFD7B99E), Color(0xFF2B1700)),
+    /** Yeni Çalışma — sakin orman yeşili (ilerleme/öğrenme) */
+    NEW_STUDY(Color(0xFF1F6E43), Color.White, Color(0xFF7CD49E), Color(0xFF002110)),
+    /** Quiz / Sınav — sıcak yanık kehribar (odaklı sınav aksiyonu) */
+    EXAM(Color(0xFFB54708), Color.White, Color(0xFFFFB370), Color(0xFF331300)),
+    /** Tekrar bölümleri — sakin akademik mavi (bellek pekiştirme) */
+    REVIEW(Color(0xFF1D5AA6), Color.White, Color(0xFF93C2FF), Color(0xFF001F3F)),
+    /** Favori — sıcak altın sarısı */
+    FAVORITE(Color(0xFFF4B924), Color(0xFF291D00), Color(0xFFFFD666), Color(0xFF291D00)),
+    /** Takılan Kelimeler — sakin erik moru */
+    STUCK(Color(0xFF6E2B8F), Color.White, Color(0xFFD6A4EC), Color(0xFF280036)),
+    /** Yanlış Cevap Tekrarları — düşük kaygılı terakota kırmızı */
+    WRONG(Color(0xFFB83227), Color.White, Color(0xFFF2A49C), Color(0xFF3B0604)),
+    /** Genel Tekrar — derin adaçayı turkuazı */
+    GENERAL_REVIEW(Color(0xFF0F6B66), Color.White, Color(0xFF72D6CE), Color(0xFF002624)),
+    /** İstatistik — dengeli arduvaz gri */
+    STATS(Color(0xFF4F5864), Color.White, Color(0xFFBCC4CE), Color(0xFF1B2027)),
+    /** Kelime Ekle — odak indigosu */
+    ADD_WORD(Color(0xFF364FC7), Color.White, Color(0xFFA6B5FF), Color(0xFF0C1547)),
+    /** Kelime Bul — sıcak ceviz kahvesi */
+    FIND(Color(0xFF6B4C3B), Color.White, Color(0xFFD9BCAA), Color(0xFF29170C)),
     /** Türüne Göre Çalış — koyu çam yeşili */
-    BY_TYPE(Color(0xFF00695C), Color.White, Color(0xFF80CBC4), Color(0xFF00251A)),
-    /** Gramer — koyu bordo / gül */
-    GRAMMAR(Color(0xFF880E4F), Color.White, Color(0xFFF48FB1), Color(0xFF3E001D));
+    BY_TYPE(Color(0xFF146152), Color.White, Color(0xFF7CCFC0), Color(0xFF00251E)),
+    /** Gramer — akademik bordo */
+    GRAMMAR(Color(0xFF871E50), Color.White, Color(0xFFF396BE), Color(0xFF3B001D));
 
     fun container(darkTheme: Boolean): Color = if (darkTheme) dark else light
     fun content(darkTheme: Boolean): Color = if (darkTheme) onDark else onLight
@@ -44,5 +44,5 @@ enum class ActionColor(
     val content: Color @Composable get() = content(LocalDarkTheme.current)
 }
 
-/** Doğru cevap yeşili; koyu temada okunur kalması için açılır. */
-val correctGreen: Color @Composable get() = if (LocalDarkTheme.current) Color(0xFF81C784) else Color(0xFF2E7D32)
+/** Doğru cevap yeşili; açık ve koyu temada sakin, yüksek kontrastlı doğa yeşili. */
+val correctGreen: Color @Composable get() = if (LocalDarkTheme.current) Color(0xFF7CD49E) else Color(0xFF1F6E43)
