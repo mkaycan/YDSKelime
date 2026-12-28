@@ -620,12 +620,13 @@ class ScreensTest {
 
         // YDS 5 şıklı denemeye gir, 5 şıkkı doğrula ve bir soruyu yanıtla
         click("YDS Denemesini Başlat")
-        waitText("Soru 1 / 15")
+        waitText("Soru 1 / 20")
         for (letter in listOf("A)", "B)", "C)", "D)", "E)")) {
             rule.onNodeWithText(letter, substring = true).assertExists()
         }
         shot("42_yds_deneme")
         click("A)", substring = true)
+        waitText("Tam Türkçe Çeviri")
         waitText("Sonraki Soru")
         back(); waitText("Sınavdan çıkılsın mı?"); click("Çık")
         waitText("YDS Deneme Sınavı (5 Şıklı)")
@@ -654,21 +655,21 @@ class ScreensTest {
         waitText("Soru 1 / 30")
     }
 
-    @Test fun `yds denemesi bitince gecmise kaydedilir, incelenir ve yeniden cozulur`() {
+    @Test fun `yds denemesi bitince gecmise kaydedilir, zengin inceleme ve yeniden cozme calisir`() {
         study(wrong = 0)
         launch()
         click("Sınavlar")
         waitText("Geçmiş Deneme Sınavları (0)")
         click("YDS Denemesini Başlat")
-        waitText("Soru 1 / 15")
-        repeat(15) { i ->
-            waitText("Soru ${i + 1} / 15")
-            if (i == 14) {
+        waitText("Soru 1 / 20")
+        repeat(20) { i ->
+            waitText("Soru ${i + 1} / 20")
+            if (i == 19) {
                 rule.onNodeWithText("Boş Bırak").performScrollTo().performClick()
             } else {
                 click("A)", substring = true)
             }
-            val nextLabel = if (i < 14) "Sonraki Soru" else "Sınavı Bitir ve Kaydet"
+            val nextLabel = if (i < 19) "Sonraki Soru" else "Sınavı Bitir ve Kaydet"
             waitText(nextLabel)
             rule.onNodeWithText(nextLabel).performScrollTo().performClick()
         }
@@ -679,6 +680,10 @@ class ScreensTest {
         click("Tüm Soruları İncele")
         waitText("Deneme İncelemesi")
         waitText("Bu Sınavı Yeniden Çöz")
+        // Zengin çözüm alanları: Tam Türkçe Çeviri + Püf noktaları + tıklanabilir Gramer bağlantısı
+        rule.onNode(androidx.compose.ui.test.hasScrollAction())
+            .performScrollToNode(hasText("Tam Türkçe Çeviri"))
+        rule.onNodeWithText("Tam Türkçe Çeviri").assertExists()
         shot("45_yds_inceleme")
         back()
         waitText("Geçmiş Deneme Sınavları (1)")
@@ -686,7 +691,7 @@ class ScreensTest {
         rule.onNode(androidx.compose.ui.test.hasScrollAction())
             .performScrollToNode(hasText("Yeniden Çöz"))
         click("Yeniden Çöz")
-        waitText("Soru 1 / 15")
+        waitText("Soru 1 / 20")
     }
 
     @Test fun `kutucuklu interlineer gorunumu aydinlik ve karanlik temada baslikla gorunur`() {
@@ -706,14 +711,14 @@ class ScreensTest {
         shot("44_interlineer_koyu")
     }
 
-    @Test fun `gramer bolumu 6 bolum sirasi, tekil baglac-edat tanimlari ve OSYM taktikleriyle acilir`() {
+    @Test fun `gramer bolumu cift yuzlu kart, tekil baglac tanimlari, serbest tekrar ve 5 sikli konu quiziyle calisir`() {
         launch()
         rule.onNodeWithText("Gramer").performScrollTo().performClick()
         waitText("Sınav Odaklı Gramer Kartları")
         waitText("Simple Present Tense (Geniş Zaman)")
         shot("47_gramer_liste")
 
-        // Passive kartı: 6 bölümün zorunlu sırası (Hızlı Formüller hemen Hafızada Kalıcı Özet altında)
+        // Passive kartı: Ön Yüz (Hafızada Kalıcı Özet -> Hızlı Formüller -> Anlatım -> Taktikler & ÖSYM Tuzakları)
         rule.onNode(hasSetTextAction()).performTextInput("passive")
         waitText("Passive Voice Temelleri (be + V3)")
         click("Passive Voice Temelleri (be + V3)", substring = true)
@@ -726,15 +731,22 @@ class ScreensTest {
         val list = rule.onNode(androidx.compose.ui.test.hasScrollAction())
         list.performScrollToNode(hasText("Detaylı Konu Anlatımı ve Önemli Vurgular"))
         rule.onNodeWithText("Önemli Vurgular").assertExists()
-        list.performScrollToNode(hasText("Orta Seviye Örnek Cümleler"))
-        list.performScrollToNode(hasText("YDS Formatında Örnek Cümleler"))
         list.performScrollToNode(hasText("Taktikler ve ÖSYM Tuzakları"))
         rule.onNodeWithText("Taktikler ve ÖSYM Tuzakları").assertExists()
         assertEquals(0, count("YDS Taktiği / Sınav İpucu"))
 
+        // Kartı çevir -> Arka Yüz: kademeli örnek cümleler (Orta Seviye -> YDS Formatı)
+        rule.onNodeWithText("Arka Yüz: Örnekler", substring = true).performClick()
+        waitText("Orta Seviye Örnek Cümleler")
+        rule.onNode(androidx.compose.ui.test.hasScrollAction())
+            .performScrollToNode(hasText("YDS Formatında Örnek Cümleler"))
+        rule.onNodeWithText("YDS Formatında Örnek Cümleler").assertExists()
+        shot("53_gramer_arka_ornekler")
+
         runBlocking { settings.setTheme(ThemeMode.DARK) }
         waitTheme(ThemeMode.DARK)
-        rule.onNodeWithText("Taktikler ve ÖSYM Tuzakları").assertExists()
+        rule.onNodeWithText("Ön Yüz: Konu & Taktikler", substring = true).performClick()
+        waitText("Hafızada Kalıcı Özet")
         shot("49_gramer_detay_koyu")
 
         // Geri dön, Zıtlık Bağlaçları kartında tekil bağlaç tanımlarını doğrula
@@ -753,6 +765,45 @@ class ScreensTest {
             .performScrollToNode(hasText("1. although"))
         rule.onNodeWithText("1. although").assertExists()
         shot("51_gramer_baglac_tekil")
+
+        // İlerlemeli tamamlama + 5 şıklı ana başlık quizi (Inversion: 2 kart)
+        back()
+        waitText("Sınav Odaklı Gramer Kartları")
+        rule.onNodeWithContentDescription("Temizle").performClick()
+        rule.onAllNodes(androidx.compose.ui.test.hasScrollAction())[1]
+            .performScrollToNode(hasText("Inversion", substring = true))
+        rule.onNodeWithText("Inversion", substring = true).performClick()
+        waitText("Konu Quizini Başlat (5 Şıklı)")
+        // Tamamlanmadan quiz butonu pasif ve nedeni açıkça yazar
+        rule.onNodeWithText("Konu Quizini Başlat (5 Şıklı)").assertIsNotEnabled()
+        rule.onNodeWithText("kalan 2 kartı tamamla", substring = true).assertExists()
+
+        // 2 kartı tamamla
+        rule.onNodeWithText("Olumsuz Zarf", substring = true).performClick()
+        waitText("Hafızada Kalıcı Özet")
+        rule.onNodeWithText("Tamamladım ✓").performClick()
+        waitText("Tekrar Ettim ✓")
+        rule.onNodeWithText("Sonraki").performClick()
+        rule.waitUntil(5_000) {
+            shadowOf(android.os.Looper.getMainLooper()).idle()
+            rule.onAllNodesWithText("Only İfadeleri", substring = true).fetchSemanticsNodes().isNotEmpty()
+        }
+        rule.onNodeWithText("Tamamladım ✓").performClick()
+        waitText("Inversion Quizini Başlat (5 Şıklı)")
+        rule.onNodeWithText("Inversion Quizini Başlat (5 Şıklı)").performClick()
+        waitText("Soru 1 / 5")
+        for (letter in listOf("A)", "B)", "C)", "D)", "E)")) {
+            rule.onNodeWithText(letter, substring = true).assertExists()
+        }
+        shot("54_gramer_quiz")
+        click("A)", substring = true)
+        waitText("Tam Türkçe Çeviri")
+        waitText("Sonraki Soru")
+        back()
+        waitText("Gramer quizinden çıkılsın mı?")
+        rule.onNodeWithText("Çık").performClick()
+        // Tamamlanan karta serbestçe geri girilebilir (kilit yok)
+        waitText("Tekrar Ettim ✓")
     }
 
     @Test fun `kelime kartindaki gramer kutusu tiklaninca ilgili gramer kartina gider ve guvenli geri doner`() {
@@ -817,5 +868,26 @@ class ScreensTest {
         waitText("Örnek Cümle")
         assertEquals(0, count("Satır Altı Bire Bir Dizilim (İnterlineer)"))
         shot("50_normal_ceviri_karti")
+    }
+
+    @Test fun `kelime kartinda veritabaninda olan es anlamli tiklaninca o kelimenin kartini acar`() {
+        var openedWordId: Int? = null
+        val eliminateId = runBlocking { repo.wordIdIndex()["eliminate"] }
+        assertTrue("eliminate veritabanında bulunmalı", eliminateId != null)
+        rule.setContent {
+            YdsTheme(ThemeMode.LIGHT) {
+                WordCardScreen(
+                    repo = repo,
+                    wordId = 1, // abolish: synonyms = "eliminate, do away with, Put an end, eradicate"
+                    onBack = {},
+                    onOpenWord = { openedWordId = it },
+                )
+            }
+        }
+        waitText("Eş Anlamlılar")
+        waitText("eliminate →")
+        shot("55_es_anlamli_tikla")
+        rule.onNodeWithText("eliminate →").performScrollTo().performClick()
+        assertEquals(eliminateId, openedWordId)
     }
 }

@@ -111,13 +111,13 @@ class Migration5To6Test {
         val gen = YdsExamGenerator(bank, Random(11))
         val studied = repo.studiedWordIds().toSet()
         val firstExam = gen.generate(studied, YdsExamSize.MINI, repo.ydsUsageMap())
-        assertEquals(15, firstExam.questions.size)
+        assertEquals(20, firstExam.questions.size)
         assertFalse(firstExam.usedRecycledItems)
 
         val answers = firstExam.questions.mapIndexed { idx, q ->
             val sel = when {
-                idx < 10 -> q.correctIndex
-                idx < 13 -> (q.correctIndex + 1) % 5
+                idx < 14 -> q.correctIndex
+                idx < 17 -> (q.correctIndex + 1) % 5
                 else -> YdsAnswer.BLANK_OPTION
             }
             YdsAnswer(q, sel)
@@ -128,23 +128,23 @@ class Migration5To6Test {
         val history = repo.ydsExamsFlow().first()
         assertEquals(1, history.size)
         assertEquals(examId, history.single().id)
-        assertEquals(10, history.single().correctCount)
+        assertEquals(14, history.single().correctCount)
         assertEquals(3, history.single().wrongCount)
-        assertEquals(2, history.single().blankCount)
-        assertEquals(66, history.single().scorePercent)
+        assertEquals(3, history.single().blankCount)
+        assertEquals(70, history.single().scorePercent)
 
         val detail = repo.ydsExamRecord(examId)
         assertNotNull(detail)
-        assertEquals(15, detail!!.answers.size)
+        assertEquals(20, detail!!.answers.size)
         assertEquals(firstExam.questions.map { it.id }, detail.answers.map { it.question.id })
-        assertEquals(10, detail.answers.count { it.correct })
+        assertEquals(14, detail.answers.count { it.correct })
         assertEquals(3, detail.answers.count { it.isWrong })
-        assertEquals(2, detail.answers.count { it.isBlank })
+        assertEquals(3, detail.answers.count { it.isBlank })
 
         // Sonraki yeni sınavda önceki denemede sorulan HİÇBİR soru tekrar gelmez
         val usageAfterFirst = repo.ydsUsageMap()
         val secondExam = gen.generate(studied, YdsExamSize.MINI, usageAfterFirst)
-        assertEquals(15, secondExam.questions.size)
+        assertEquals(20, secondExam.questions.size)
         val firstIds = firstExam.questions.map { it.id }.toSet()
         val secondIds = secondExam.questions.map { it.id }.toSet()
         assertTrue("İkinci deneme tamamen yeni sorulardan oluşmalı", (firstIds intersect secondIds).isEmpty())
@@ -179,7 +179,8 @@ class Migration5To6Test {
 
         val allItems = bank.cloze + bank.prepConj + bank.translation + bank.restatement + bank.passages.flatMap { it.questions }
         assertTrue("Bankada en az 140 bağımsız soru olmalı", allItems.size >= 140)
-        assertEquals(5, YdsSection.entries.size)
+        assertTrue("Bankada en az 6 Cloze Test paragrafı olmalı", bank.clozePassages.size >= 6)
+        assertEquals(6, YdsSection.entries.size)
         for (it in allItems) {
             assertFalse("Prompt çakışması: ${it.id}", norm(it.prompt) in quizSentences)
             if ("_____" in it.prompt) {
@@ -193,6 +194,11 @@ class Migration5To6Test {
         for (pg in bank.passages) {
             for (sent in pg.text.split(Regex("(?<=[.!?])\\s+"))) {
                 assertFalse("Paragraf cümlesi çakışması: ${pg.id}", norm(sent) in quizSentences)
+            }
+        }
+        for (cp in bank.clozePassages) {
+            for (sent in cp.renderForBlanks(0).split(Regex("(?<=[.!?])\\s+"))) {
+                assertFalse("Cloze paragraf cümlesi çakışması: ${cp.id}", norm(sent) in quizSentences)
             }
         }
     }

@@ -191,3 +191,88 @@ class WordKeysTest {
         assertTrue(Glosses.decode("").isEmpty())
     }
 }
+
+class MandatoryExamCycleTest {
+    @Test fun `her 7 calismada mini 20, 14 te orta 40, 28 de tam 80 zorunlu deneme kilidi calisir`() {
+        assertEquals(YdsExamSize.MINI, StudyRules.mandatoryExamSizeForMilestone(7))
+        assertEquals(YdsExamSize.MEDIUM, StudyRules.mandatoryExamSizeForMilestone(14))
+        assertEquals(YdsExamSize.MINI, StudyRules.mandatoryExamSizeForMilestone(21))
+        assertEquals(YdsExamSize.FULL, StudyRules.mandatoryExamSizeForMilestone(28))
+        assertEquals(YdsExamSize.MINI, StudyRules.mandatoryExamSizeForMilestone(35))
+        assertEquals(YdsExamSize.MEDIUM, StudyRules.mandatoryExamSizeForMilestone(42))
+        assertEquals(YdsExamSize.FULL, StudyRules.mandatoryExamSizeForMilestone(56))
+
+        // 6 çalışmada kilit yok, kalan çalışma = 1 (Mini Deneme)
+        val p6 = StudyProgress(completedStudies = 6, groupCount = 100)
+        assertFalse(StudyRules.mandatoryExamRequired(p6))
+        assertEquals(StudyGate.OPEN, StudyRules.gate(p6, dailyRequired = false))
+        assertEquals(YdsExamSize.MINI to 1, StudyRules.nextMandatoryExamInfo(p6))
+
+        // 7. çalışmada Mini Deneme (20 soru) zorunlu olur
+        val p7 = StudyProgress(completedStudies = 7, groupCount = 100)
+        assertTrue(StudyRules.mandatoryExamRequired(p7))
+        assertEquals(YdsExamSize.MINI, StudyRules.pendingMandatoryExamSize(p7))
+        assertEquals(StudyGate.MANDATORY_EXAM, StudyRules.gate(p7, dailyRequired = false))
+        assertEquals(StudyGate.MANDATORY_EXAM, StudyRules.gate(p7, dailyRequired = false, userStudy = true))
+        assertNotNull(StudyRules.gateReason(StudyGate.MANDATORY_EXAM, p7))
+
+        // Mini Deneme tamamlanınca kilit açılır ve sonraki zorunlu deneme 14'te Orta Deneme olur
+        val p7Done = StudyRules.onMandatoryExamCompleted(p7, YdsExamSize.MINI)
+        assertFalse(StudyRules.mandatoryExamRequired(p7Done))
+        assertEquals(7, p7Done.lastMandatoryExamMilestone)
+        assertEquals(YdsExamSize.MEDIUM to 7, StudyRules.nextMandatoryExamInfo(p7Done))
+
+        // 14. çalışmada Orta Deneme (40 soru) zorunlu — Mini çözmek kilidi açmaz!
+        val p14 = p7Done.copy(completedStudies = 14)
+        assertEquals(YdsExamSize.MEDIUM, StudyRules.pendingMandatoryExamSize(p14))
+        val p14AfterMini = StudyRules.onMandatoryExamCompleted(p14, YdsExamSize.MINI)
+        assertTrue("Orta Deneme zorunluyken Mini çözmek kilidi açmamalı", StudyRules.mandatoryExamRequired(p14AfterMini))
+        val p14AfterMedium = StudyRules.onMandatoryExamCompleted(p14, YdsExamSize.MEDIUM)
+        assertFalse(StudyRules.mandatoryExamRequired(p14AfterMedium))
+        assertEquals(14, p14AfterMedium.lastMandatoryExamMilestone)
+
+        // 28. çalışmada Tam Deneme (80 soru) zorunlu — Orta çözmek kilidi açmaz, Tam çözmek açar!
+        val p28 = p14AfterMedium.copy(completedStudies = 28, lastMandatoryExamMilestone = 21)
+        assertEquals(YdsExamSize.FULL, StudyRules.pendingMandatoryExamSize(p28))
+        assertTrue(StudyRules.mandatoryExamRequired(StudyRules.onMandatoryExamCompleted(p28, YdsExamSize.MEDIUM)))
+        val p28Done = StudyRules.onMandatoryExamCompleted(p28, YdsExamSize.FULL)
+        assertFalse(StudyRules.mandatoryExamRequired(p28Done))
+        assertEquals(28, p28Done.lastMandatoryExamMilestone)
+    }
+}
+
+class TurkishMeaningFormatTest {
+    @Test fun `numarali coklu anlamlar temiz virgullu metne donusturulur`() {
+        assertEquals("Erişim, Giriş, Yol", TurkishMeaning.format("1) Erişim, Giriş 2) Yol"))
+        assertEquals("terk etmek, bırakmak", TurkishMeaning.format("1- terk etmek 2- bırakmak"))
+        assertEquals("kabul etmek, üstlenmek, benimsemek", TurkishMeaning.format("1. kabul etmek 2. üstlenmek 3. benimsemek"))
+        assertEquals("düz, sade", TurkishMeaning.format("düz, sade"))
+        assertEquals("", TurkishMeaning.format("   "))
+    }
+}
+
+class GrammarQuizGeneratorTest {
+    @Test fun `gramer quizi 5 sikli sorulari dogru sikki bozmadan karistirir`() {
+        val bank = (1..5).map { i ->
+            GrammarQuizQuestion(
+                id = "gq_test_$i",
+                category = "Tenses",
+                grammarTopicId = "tense_simple_present",
+                prompt = "Test sentence $i _____.",
+                options = listOf("A_$i", "B_$i", "C_$i", "D_$i", "E_$i"),
+                correctIndex = i % 5,
+                sentenceTr = "Çeviri $i",
+                explanation = "Açıklama $i",
+                tips = "İpucu $i",
+            )
+        }
+        val qs = GrammarQuizGenerator.generateForCategory(bank, "Tenses", Random(123))
+        assertEquals(5, qs.size)
+        for (q in qs) {
+            val orig = bank.first { it.id == q.id }
+            assertEquals(5, q.options.size)
+            assertEquals(orig.options[orig.correctIndex], q.options[q.correctIndex])
+            assertEquals(orig.options.toSet(), q.options.toSet())
+        }
+    }
+}
