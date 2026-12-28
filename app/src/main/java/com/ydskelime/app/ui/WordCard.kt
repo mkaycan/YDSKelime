@@ -65,7 +65,7 @@ import com.ydskelime.app.domain.Word
 import com.ydskelime.app.domain.WordKeys
 import com.ydskelime.app.domain.WordType
 import com.ydskelime.app.ui.theme.ActionColor
-import com.ydskelime.app.ui.theme.LocalDarkTheme
+import com.ydskelime.app.ui.theme.LocalExtendedColors
 import com.ydskelime.app.ui.theme.motion
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -419,16 +419,10 @@ private fun WordDetails(
 }
 
 private val InterlinearChipShape = RoundedCornerShape(10.dp)
-private val TargetLightBg = Color(0xFFE3F2FD)
-private val TargetLightBorder = Color(0xFF1E88E5)
-private val TargetLightText = Color(0xFF0D47A1)
-private val TargetDarkBg = Color(0xFF1A3A5C)
-private val TargetDarkBorder = Color(0xFF64B5F6)
-private val TargetDarkText = Color(0xFFBBDEFB)
 
 /**
  * Her İngilizce parçanın altında Türkçe karşılığı olan yuvarlatılmış kutucuklar. Satıra sığmayan
- * kutucuk bütün hâlinde alt satıra iner; hedef kelime mavi vurgulu kutucukla öne çıkarılır.
+ * kutucuk bütün hâlinde alt satıra iner; hedef kelime tema odak vurgusuyla öne çıkarılır.
  * Karşılığı kayıtlı olmayan (kullanıcı) cümleler düz yazı olarak gösterilir.
  */
 @OptIn(ExperimentalLayoutApi::class)
@@ -439,14 +433,14 @@ private fun InterlinearSentence(w: Word, modifier: Modifier) {
         Text(w.exampleEn, modifier, style = MaterialTheme.typography.bodyLarge)
         return
     }
-    val dark = LocalDarkTheme.current
+    val ext = LocalExtendedColors.current
     val normalBg = MaterialTheme.colorScheme.surfaceContainerHigh
     val normalBorder = MaterialTheme.colorScheme.outlineVariant
     val normalEn = MaterialTheme.colorScheme.onSurface
     val normalTr = MaterialTheme.colorScheme.onSurfaceVariant
-    val targetBg = if (dark) TargetDarkBg else TargetLightBg
-    val targetBorder = if (dark) TargetDarkBorder else TargetLightBorder
-    val targetText = if (dark) TargetDarkText else TargetLightText
+    val targetBg = ext.targetWordBg
+    val targetBorder = ext.targetWordBorder
+    val targetText = ext.targetWordText
 
     FlowRow(
         modifier,

@@ -34,6 +34,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -59,13 +60,20 @@ import kotlin.math.abs
 @Composable
 fun TopBar(title: String, onBack: (() -> Unit)? = null, actions: @Composable RowScope.() -> Unit = {}) {
     CenterAlignedTopAppBar(
-        title = { Text(title) },
+        title = { Text(title, fontWeight = FontWeight.SemiBold) },
         navigationIcon = {
             if (onBack != null) IconButton(onClick = onBack) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Geri")
             }
         },
         actions = actions,
+        colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            titleContentColor = MaterialTheme.colorScheme.onSurface,
+            navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
+            actionIconContentColor = MaterialTheme.colorScheme.onSurface,
+        ),
     )
 }
 
@@ -102,12 +110,12 @@ fun AppProgress(progress: Float, modifier: Modifier = Modifier.fillMaxWidth()) {
     )
 }
 
-private val placeholderColors = listOf(
-    Color(0xFF1E88E5), Color(0xFF43A047), Color(0xFFF4511E), Color(0xFF8E24AA),
-    Color(0xFF00897B), Color(0xFFFFB300), Color(0xFF6D4C41), Color(0xFF3949AB),
+private val placeholderActions = listOf(
+    ActionColor.REVIEW, ActionColor.NEW_STUDY, ActionColor.EXAM, ActionColor.STUCK,
+    ActionColor.GENERAL_REVIEW, ActionColor.GRAMMAR, ActionColor.FIND, ActionColor.ADD_WORD,
 )
 
-/** Hatırlatıcı görsel: assets/images dosyası > emoji > renkli harf yer tutucu. */
+/** Hatırlatıcı görsel: assets/images dosyası > emoji > tema renkli harf yer tutucu. */
 @Composable
 fun WordVisual(word: Word, size: Dp = 120.dp) {
     val context = LocalContext.current
@@ -131,17 +139,19 @@ fun WordVisual(word: Word, size: Dp = 120.dp) {
             Modifier.size(size).clip(shape).background(MaterialTheme.colorScheme.primaryContainer),
             contentAlignment = Alignment.Center,
         ) { Text(word.emoji, fontSize = (size.value * 0.5f).sp) }
-        else -> Box(
-            Modifier.size(size).clip(shape)
-                .background(placeholderColors[abs(word.word.hashCode()) % placeholderColors.size]),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                word.word.take(1).uppercase(),
-                fontSize = (size.value * 0.5f).sp,
-                color = Color.White,
-                fontWeight = FontWeight.Bold,
-            )
+        else -> {
+            val action = placeholderActions[abs(word.word.hashCode()) % placeholderActions.size]
+            Box(
+                Modifier.size(size).clip(shape).background(action.container),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    word.word.take(1).uppercase(),
+                    fontSize = (size.value * 0.5f).sp,
+                    color = action.content,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
         }
     }
 }

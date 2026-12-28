@@ -63,30 +63,13 @@ import com.ydskelime.app.domain.GrammarExample
 import com.ydskelime.app.domain.GrammarPattern
 import com.ydskelime.app.domain.GrammarTopic
 import com.ydskelime.app.ui.theme.ActionColor
-import com.ydskelime.app.ui.theme.LocalDarkTheme
+import com.ydskelime.app.ui.theme.LocalExtendedColors
 import com.ydskelime.app.ui.theme.correctGreen
 import com.ydskelime.app.ui.theme.motion
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Locale
-
-private val TacticLightBg = Color(0xFFFFF8E1)
-private val TacticLightBorder = Color(0xFFE69F00)
-private val TacticLightHeader = Color(0xFF7D4300)
-private val TacticLightText = Color(0xFF3E2700)
-private val TacticLightBadgeBg = Color(0xFFFFE082)
-
-private val TacticDarkBg = Color(0xFF2B2200)
-private val TacticDarkBorder = Color(0xFFFBC02D)
-private val TacticDarkHeader = Color(0xFFFFD54F)
-private val TacticDarkText = Color(0xFFFFF8E1)
-private val TacticDarkBadgeBg = Color(0xFF4E3B00)
-
-private val TrapLightBg = Color(0xFFFFF1F2)
-private val TrapLightBorder = Color(0xFFE57373)
-private val TrapDarkBg = Color(0xFF321417)
-private val TrapDarkBorder = Color(0xFFEF9A9A)
 
 /**
  * Çevrimdışı YDS Gramer konu listesi ekranı:
@@ -421,7 +404,7 @@ private fun GrammarTopicListCard(
                 Text(
                     "★ ${topic.tactics.size} taktik",
                     style = MaterialTheme.typography.labelMedium,
-                    color = if (LocalDarkTheme.current) TacticDarkHeader else TacticLightHeader,
+                    color = LocalExtendedColors.current.tacticHeader,
                     fontWeight = FontWeight.Bold,
                 )
             }
@@ -880,12 +863,12 @@ private fun GrammarBackSide(
 /** Taktikler ve ÖSYM Tuzakları — açık ve koyu temada yüksek kontrastlı vurgu bloğu. */
 @Composable
 internal fun TacticsAndOsymTrapsSection(tactics: List<String>, traps: List<String>) {
-    val dark = LocalDarkTheme.current
-    val bg = if (dark) TacticDarkBg else TacticLightBg
-    val border = if (dark) TacticDarkBorder else TacticLightBorder
-    val headerColor = if (dark) TacticDarkHeader else TacticLightHeader
-    val textColor = if (dark) TacticDarkText else TacticLightText
-    val badgeBg = if (dark) TacticDarkBadgeBg else TacticLightBadgeBg
+    val ext = LocalExtendedColors.current
+    val bg = ext.tacticBg
+    val border = ext.tacticBorder
+    val headerColor = ext.tacticHeader
+    val textColor = ext.tacticText
+    val badgeBg = ext.tacticBadgeBg
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Surface(
@@ -953,10 +936,10 @@ internal fun TacticsAndOsymTrapsSection(tactics: List<String>, traps: List<Strin
 
         if (traps.isNotEmpty()) {
             Surface(
-                color = if (dark) TrapDarkBg else TrapLightBg,
+                color = ext.trapBg,
                 contentColor = MaterialTheme.colorScheme.onSurface,
                 shape = RoundedCornerShape(16.dp),
-                border = BorderStroke(1.5.dp, if (dark) TrapDarkBorder else TrapLightBorder),
+                border = BorderStroke(1.5.dp, ext.trapBorder),
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1071,7 +1054,7 @@ private fun GrammarEntryCard(index: Int, entry: GrammarEntry) {
 
 @Composable
 private fun GrammarExampleCard(index: Int, badge: String, ex: GrammarExample) {
-    val dark = LocalDarkTheme.current
+    val ext = LocalExtendedColors.current
     AppCard {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(
@@ -1102,8 +1085,8 @@ private fun GrammarExampleCard(index: Int, badge: String, ex: GrammarExample) {
             )
             if (ex.focus.isNotBlank()) {
                 Surface(
-                    color = if (dark) TacticDarkBadgeBg else TacticLightBadgeBg,
-                    contentColor = if (dark) TacticDarkText else TacticLightText,
+                    color = ext.tacticBadgeBg,
+                    contentColor = ext.tacticText,
                     shape = RoundedCornerShape(8.dp),
                     modifier = Modifier.fillMaxWidth(),
                 ) {

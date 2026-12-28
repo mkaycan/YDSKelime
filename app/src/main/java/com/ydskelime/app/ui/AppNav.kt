@@ -138,6 +138,7 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
                 vm = vm,
                 onStart = { start(it) },
                 onStartMandatoryExam = { size -> nav.navigate(Routes.ydsExam(size, recycle = true)) },
+                onStartGrammarStudy = { topicId -> openGrammar(topicId) },
                 onReviewHub = { nav.navigate(Routes.REVIEW_HUB) },
                 onByType = { nav.navigate(Routes.BY_TYPE) },
                 onMyStudies = { nav.navigate(Routes.MY_STUDIES) },

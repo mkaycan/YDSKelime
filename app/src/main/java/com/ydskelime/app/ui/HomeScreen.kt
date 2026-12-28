@@ -64,6 +64,10 @@ data class HomeUi(
     val status: StudyStatus = StudyStatus(),
     val lists: ReviewLists = ReviewLists(),
     val studySize: Int = Grouping.DEFAULT_SIZE,
+    val nextGrammarTopicId: String? = null,
+    val nextGrammarTitle: String? = null,
+    val grammarDone: Int = 0,
+    val grammarTotal: Int = 0,
 )
 
 class HomeViewModel(private val repo: Repository) : ViewModel() {
@@ -73,8 +77,26 @@ class HomeViewModel(private val repo: Repository) : ViewModel() {
     init {
         viewModelScope.launch {
             repo.ensureInitialized()
-            combine(repo.statusFlow(), repo.reviewListsFlow(), repo.studySize) { s, l, n -> HomeUi(true, s, l, n) }
-                .collect { _ui.value = it }
+            val topics = repo.grammarTopics()
+            combine(
+                repo.statusFlow(),
+                repo.reviewListsFlow(),
+                repo.studySize,
+                repo.grammarProgressFlow(),
+            ) { s, l, n, gProg ->
+                val done = topics.count { gProg[it.id]?.completed == true }
+                val nextTopic = topics.firstOrNull { gProg[it.id]?.completed != true } ?: topics.firstOrNull()
+                HomeUi(
+                    ready = true,
+                    status = s,
+                    lists = l,
+                    studySize = n,
+                    nextGrammarTopicId = nextTopic?.id,
+                    nextGrammarTitle = nextTopic?.title,
+                    grammarDone = done,
+                    grammarTotal = topics.size,
+                )
+            }.collect { _ui.value = it }
         }
     }
 
@@ -89,6 +111,7 @@ fun HomeScreen(
     vm: HomeViewModel,
     onStart: (QuizKind) -> Unit,
     onStartMandatoryExam: (YdsExamSize) -> Unit = {},
+    onStartGrammarStudy: (String?) -> Unit = {},
     onReviewHub: () -> Unit,
     onByType: () -> Unit,
     onMyStudies: () -> Unit,
@@ -125,10 +148,28 @@ fun HomeScreen(
                 ProgressCard(p)
                 val locked = gate != StudyGate.OPEN
                 ActionButton(
-                    ActionColor.NEW_STUDY, "Yeni Çalışma (${ui.studySize} kelime)",
+                    ActionColor.NEW_STUDY,
+                    "Yeni Kelime Çalışması (${ui.studySize} kelime)",
                     rememberVectorPainter(if (locked) Icons.Filled.Lock else Icons.Filled.PlayArrow),
-                    { onStart(QuizKind.STUDY) }, Modifier.fillMaxWidth().heightIn(min = 64.dp), enabled = !locked,
+                    { onStart(QuizKind.STUDY) },
+                    Modifier.fillMaxWidth().heightIn(min = 60.dp),
+                    enabled = !locked,
                 )
+                ActionButton(
+                    ActionColor.GRAMMAR,
+                    "Yeni Gramer Çalışması",
+                    rememberVectorPainter(Icons.Filled.PlayArrow),
+                    { onStartGrammarStudy(ui.nextGrammarTopicId) },
+                    Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                )
+                if (ui.grammarTotal > 0 && ui.nextGrammarTitle != null) {
+                    Text(
+                        "Sıradaki gramer kartı (${ui.grammarDone}/${ui.grammarTotal}): ${ui.nextGrammarTitle}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 4.dp),
+                    )
+                }
                 GateCard(gate, p, onStart, onStartMandatoryExam)
                 SectionTitle("Çalış ve Tekrar Et")
                 TileRow {
@@ -189,6 +230,7 @@ private fun ProgressCard(p: StudyProgress) {
         }
     }
 }
+
 /** Yeni çalışma kilitliyse nedenini ve kilidi açan düğmeyi gösterir. */
 @Composable
 fun GateCard(
