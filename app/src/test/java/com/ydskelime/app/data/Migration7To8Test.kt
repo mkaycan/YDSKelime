@@ -126,14 +126,23 @@ class Migration7To8Test {
         assertEquals(1, oldExam!!.answers.size)
         assertEquals("", oldExam.answers.single().question.sentenceTr)
 
-        // Tüm 2.886 kelimede 1- / 2) biçiminde numaralı Türkçe anlam kalmamış olmalı
+        // Tüm 3.109 kelimede 1- / 2) biçiminde numaralı Türkçe anlam kalmamış olmalı
         val pool = repo.pool()
-        assertTrue(pool.size >= 2886)
+        assertEquals(3109, pool.size)
         val numberedRe = Regex("(?:^|\\s)[1-9]\\s*[-.)]\\s*")
         val remaining = pool.filter { numberedRe.containsMatchIn(it.turkish) }
         assertTrue("Numaralı Türkçe anlam kalmamalı: ${remaining.take(5).map { it.word to it.turkish }}", remaining.isEmpty())
         val access = pool.first { it.id == 8 }
         assertEquals("Erişim, Giriş, Yol", access.turkish)
+
+        // v5.1 eksik eş anlamlı kartları ve YDS öncelikli sıralama doğrulanır
+        val index = repo.wordIdIndex()
+        for (addedWord in listOf("change", "cause", "continue", "suitable", "since")) {
+            assertNotNull("Yeni eş anlamlı kartı veritabanında olmalı: $addedWord", index[addedWord])
+        }
+        val entitiesByWord = db.words().all().associateBy { it.word.lowercase() }
+        assertTrue(entitiesByWord.getValue("change").frequencyRank < entitiesByWord.getValue("airport").frequencyRank)
+        assertTrue(entitiesByWord.getValue("since").partOfSpeech == "conj" && entitiesByWord.getValue("since").usageReason.isNotBlank())
     }
 
     @Test fun `gramer ilerleme, 5 sikli gramer quiz, cloze bankasi ve es anlamli indeksi calisir`() = runBlocking {

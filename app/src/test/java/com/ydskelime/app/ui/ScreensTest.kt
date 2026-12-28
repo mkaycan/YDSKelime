@@ -81,7 +81,7 @@ class ScreensTest {
             theme = mode
             YdsTheme(mode) { AppNav(repo, settings) }
         }
-        if (size != null) waitText("Yeni Çalışma ($size kelime)")
+        if (size != null) waitText("Yeni Kelime Çalışması ($size kelime)")
     }
 
     private fun waitText(text: String) =
@@ -116,7 +116,7 @@ class ScreensTest {
         day = "2026-12-15"
         launch()
         waitText("Günlük Hızlı Tekrarı Başlat")
-        rule.onNodeWithText("Yeni Çalışma (10 kelime)").assertIsNotEnabled()
+        rule.onNodeWithText("Yeni Kelime Çalışması (10 kelime)").assertIsNotEnabled()
         shot("01_ana_kilitli")
         click("Günlük Hızlı Tekrarı Başlat")
         waitText("Soru 1 / 10")
@@ -130,8 +130,8 @@ class ScreensTest {
         waitText("Bugünkü hızlı tekrar tamamlandı.")
         shot("03_sonuc")
         back()
-        waitText("Yeni Çalışma (10 kelime)")
-        rule.onNodeWithText("Yeni Çalışma (10 kelime)").assertIsEnabled()
+        waitText("Yeni Kelime Çalışması (10 kelime)")
+        rule.onNodeWithText("Yeni Kelime Çalışması (10 kelime)").assertIsEnabled()
         shot("04_ana_acik")
     }
 
@@ -140,7 +140,7 @@ class ScreensTest {
 
     @Test fun `calisma karti, kelime karsiligi, yazma sorusu ve sonuctan kart acma`() {
         launch()
-        click("Yeni Çalışma (10 kelime)")
+        click("Yeni Kelime Çalışması (10 kelime)")
         waitText("Kart 1 / 10")
         rule.onNodeWithContentDescription("Kelimeyi dinle").assertIsDisplayed()
         rule.onNodeWithText("Okunuşu: ", substring = true).assertIsDisplayed()
@@ -271,7 +271,7 @@ class ScreensTest {
         shot("12_bos_alanli_kart")
         back(); waitText("İngilizce kelime *")
         back(); waitText("Kelime Yönetimi")
-        back(); waitText("Yeni Çalışma (10 kelime)")
+        back(); waitText("Yeni Kelime Çalışması (10 kelime)")
         click("Benim Çalışmam")
         waitText("Yeni çalışma sayfası aç")
         click("Yeni çalışma sayfası aç")
@@ -303,8 +303,8 @@ class ScreensTest {
         waitText("harf")
         shot("16_yazma_koyu")
         back(); waitText("Çıkmak istiyor musun?"); click("Çık")
-        waitText("Yeni Çalışma (10 kelime)")
-        click("Yeni Çalışma (10 kelime)")
+        waitText("Yeni Kelime Çalışması (10 kelime)")
+        click("Yeni Kelime Çalışması (10 kelime)")
         waitText("Kart 1 / 10")
         shot("17_kart_on_koyu")
         click("Anlamı görmek için karta dokun")
@@ -355,11 +355,11 @@ class ScreensTest {
         // Sıfırlamadan sonra saat sorusu yeniden gelir
         waitText("Günün hangi saatinde çalışmak istersin?")
         click("Daha sonra")
-        waitText("Çalışma 0 / 289")
-        rule.onNodeWithText("Yeni Çalışma (10 kelime)").assertIsEnabled()
+        waitText("Çalışma 0 / 311")
+        rule.onNodeWithText("Yeni Kelime Çalışması (10 kelime)").assertIsEnabled()
         assertEquals(0, runBlocking { repo.reviewListsFlow().first().favorite.size })
         assertEquals(1, runBlocking { repo.userWordsFlow().first().size })
-        click("Yeni Çalışma (10 kelime)")
+        click("Yeni Kelime Çalışması (10 kelime)")
         waitText("Kart 1 / 10")
     }
 
@@ -373,7 +373,7 @@ class ScreensTest {
         waitText("Kelime Yönetimi")
         shot("27_ayarlar_kelime_yonetimi")
         rule.onNodeWithText("Kelime Bul").performScrollTo().performClick()
-        waitText("2886 kelime bulundu")
+        waitText("3109 kelime bulundu")
         rule.onNodeWithText("Seçilenlerle çalışma başlat").assertIsNotEnabled()
         rule.onNode(hasSetTextAction()).performTextInput("  ABOLISH ")
         waitText("1 kelime bulundu")
@@ -401,7 +401,7 @@ class ScreensTest {
         shot("29_bul_secim")
         // 5 kelime tek çalışma; 16 kelime iki çalışma
         click("Çalışılmadı")
-        waitText("2876 kelime bulundu")
+        waitText("3099 kelime bulundu")
         rule.onNode(hasSetTextAction()).performTextInput("ab")
         rule.waitForIdle()
         val more = runBlocking { com.ydskelime.app.domain.WordSearch(repo.allWordsFlow().first()) }
@@ -482,7 +482,7 @@ class ScreensTest {
         rule.onNodeWithText("Kesin alarm izni kapalı", substring = true).assertExists()
         shot("33_izin_yok")
         click("Tamam")
-        waitText("Yeni Çalışma (10 kelime)")
+        waitText("Yeni Kelime Çalışması (10 kelime)")
         assertEquals("20:00", runBlocking { settings.reminders.first().encodeTimes() })
     }
 
@@ -493,7 +493,7 @@ class ScreensTest {
         rule.onNodeWithText("20 kelime").performScrollTo().performClick()
         rule.waitUntil(5_000) {
             shadowOf(android.os.Looper.getMainLooper()).idle()
-            runBlocking { repo.status().progress.groupCount == 145 }
+            runBlocking { repo.status().progress.groupCount == 156 }
         }
         shot("34_ayar_kelime_sayisi_koyu")
         runBlocking { settings.updateReminders { it.add(com.ydskelime.app.domain.ReminderTime(8, 30)) } }
@@ -503,8 +503,8 @@ class ScreensTest {
         rule.onNodeWithContentDescription("08:30 saatini sil").performScrollTo().performClick()
         waitText("Saat seçilmedi")
         back()
-        waitText("Yeni Çalışma (20 kelime)")
-        click("Yeni Çalışma (20 kelime)")
+        waitText("Yeni Kelime Çalışması (20 kelime)")
+        click("Yeni Kelime Çalışması (20 kelime)")
         waitText("Kart 1 / 20")
     }
 
@@ -527,7 +527,7 @@ class ScreensTest {
             rule.activity.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 0f,
         )
         launch()
-        click("Yeni Çalışma (10 kelime)")
+        click("Yeni Kelime Çalışması (10 kelime)")
         waitText("Kart 1 / 10")
         rule.mainClock.autoAdvance = false
         click("Anlamı görmek için karta dokun")
@@ -558,16 +558,21 @@ class ScreensTest {
     @Test @Config(qualifiers = "w375dp-h812dp-xhdpi") fun `ana ekran 375dp dar ekranda tasmasiz gorunur`() {
         launch()
         rule.onAllNodesWithText("Yazma Sınavı").fetchSemanticsNodes().let { assertTrue(it.isEmpty()) }
-        for (label in listOf("Yeni Çalışma (10 kelime)", "Tekrar", "Türüne Göre Çalış", "Benim Çalışmam", "Sınavlar", "İstatistik")) {
+        for (label in listOf("Yeni Kelime Çalışması (10 kelime)", "Yeni Gramer Çalışması", "Tekrar", "Türüne Göre Çalış", "Benim Çalışmam", "Sınavlar", "Gramer", "İstatistik")) {
             rule.onNodeWithText(label).performScrollTo().assertIsDisplayed()
         }
         shot("37_ana_375dp")
+        // Yeni Gramer Çalışması butonu doğrudan sıradaki gramer kartını açar
+        click("Yeni Gramer Çalışması")
+        waitText("Hafızada Kalıcı Özet")
+        back()
+        waitText("Yeni Kelime Çalışması (10 kelime)")
     }
 
     @Test @Config(qualifiers = "w720dp-h1280dp-xhdpi") fun `ana ekran 1440px genis ekranda tasmasiz gorunur`() {
         launch()
         rule.onAllNodesWithText("Yazma Sınavı").fetchSemanticsNodes().let { assertTrue(it.isEmpty()) }
-        for (label in listOf("Yeni Çalışma (10 kelime)", "Tekrar", "Türüne Göre Çalış", "Benim Çalışmam", "Sınavlar", "İstatistik")) {
+        for (label in listOf("Yeni Kelime Çalışması (10 kelime)", "Yeni Gramer Çalışması", "Tekrar", "Türüne Göre Çalış", "Benim Çalışmam", "Sınavlar", "Gramer", "İstatistik")) {
             rule.onNodeWithText(label).assertIsDisplayed()
         }
         shot("38_ana_1440px")
@@ -618,15 +623,25 @@ class ScreensTest {
         rule.onNodeWithText("YDS Denemesini Başlat").assertIsEnabled()
         shot("41_sinavlar")
 
-        // YDS 5 şıklı denemeye gir, 5 şıkkı doğrula ve bir soruyu yanıtla
+        // YDS 5 şıklı denemeye gir: önce Konu ve Soru Dağılımı önizleme ekranı açılır
         click("YDS Denemesini Başlat")
+        waitText("Sınav Önizleme")
+        waitText("Konu ve Soru Dağılımı")
+        waitText("Cümlede Boşluk Doldurma")
+        waitText("Cloze Test (Paragraf Boşluk)")
+        shot("56_yds_onizleme")
+        click("Sınavı Başlat")
         waitText("Soru 1 / 20")
         for (letter in listOf("A)", "B)", "C)", "D)", "E)")) {
             rule.onNodeWithText(letter, substring = true).assertExists()
         }
         shot("42_yds_deneme")
+        // Gerçek sınav deneyimi: şık seçildiğinde doğru/yanlış veya çözüm AÇILMAZ
         click("A)", substring = true)
-        waitText("Tam Türkçe Çeviri")
+        rule.waitForIdle()
+        assertEquals(0, count("Tam Türkçe Çeviri"))
+        assertEquals(0, count("Doğru cevap!"))
+        assertEquals(0, count("Yanlış cevap"))
         waitText("Sonraki Soru")
         back(); waitText("Sınavdan çıkılsın mı?"); click("Çık")
         waitText("YDS Deneme Sınavı (5 Şıklı)")
@@ -641,7 +656,7 @@ class ScreensTest {
         waitText("Boşluğa uygun kelimeyi seçin.")
         waitText("Soru 1 / 10")
         back(); waitText("Çıkmak istiyor musun?"); click("Çık")
-        waitText("Yeni Çalışma (10 kelime)")
+        waitText("Yeni Kelime Çalışması (10 kelime)")
         click("Sınavlar")
         waitText("YDS Deneme Sınavı (5 Şıklı)")
 
@@ -661,6 +676,8 @@ class ScreensTest {
         click("Sınavlar")
         waitText("Geçmiş Deneme Sınavları (0)")
         click("YDS Denemesini Başlat")
+        waitText("Sınav Önizleme")
+        click("Sınavı Başlat")
         waitText("Soru 1 / 20")
         repeat(20) { i ->
             waitText("Soru ${i + 1} / 20")
@@ -669,12 +686,15 @@ class ScreensTest {
             } else {
                 click("A)", substring = true)
             }
-            val nextLabel = if (i < 19) "Sonraki Soru" else "Sınavı Bitir ve Kaydet"
+            val nextLabel = if (i < 19) "Sonraki Soru" else "Sınavı Bitir"
             waitText(nextLabel)
             rule.onNodeWithText(nextLabel).performScrollTo().performClick()
         }
         waitText("Sınav geçmişe kaydedildi.")
         waitText("1 boş")
+        // Sınav bitince toplu çözüm incelemesi doğrudan açılır
+        rule.onNode(androidx.compose.ui.test.hasScrollAction())
+            .performScrollToNode(hasText("Toplu Çözüm İncelemesi (20 soru)"))
         rule.onNode(androidx.compose.ui.test.hasScrollAction())
             .performScrollToNode(hasText("Tüm Soruları İncele"))
         click("Tüm Soruları İncele")
@@ -691,6 +711,8 @@ class ScreensTest {
         rule.onNode(androidx.compose.ui.test.hasScrollAction())
             .performScrollToNode(hasText("Yeniden Çöz"))
         click("Yeniden Çöz")
+        waitText("Sınav Önizleme")
+        click("Sınavı Başlat")
         waitText("Soru 1 / 20")
     }
 
@@ -809,7 +831,7 @@ class ScreensTest {
     @Test fun `kelime kartindaki gramer kutusu tiklaninca ilgili gramer kartina gider ve guvenli geri doner`() {
         launch()
         // Çalışma kartı (FlipWordCard) üzerinden Gramer tıklaması
-        click("Yeni Çalışma (10 kelime)")
+        click("Yeni Kelime Çalışması (10 kelime)")
         waitText("Kart 1 / 10")
         click("Anlamı görmek için karta dokun")
         waitText("Gramer")
@@ -861,8 +883,8 @@ class ScreensTest {
             runBlocking { settings.translationView.first() == com.ydskelime.app.data.TranslationViewMode.NORMAL }
         }
         back()
-        waitText("Yeni Çalışma (10 kelime)")
-        click("Yeni Çalışma (10 kelime)")
+        waitText("Yeni Kelime Çalışması (10 kelime)")
+        click("Yeni Kelime Çalışması (10 kelime)")
         waitText("Kart 1 / 10")
         click("Anlamı görmek için karta dokun")
         waitText("Örnek Cümle")

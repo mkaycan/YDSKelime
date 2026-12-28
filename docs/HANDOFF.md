@@ -4,23 +4,34 @@
 
 ## 1. Güncel Sürüm ve Ortam Özeti
 - **Son güncelleme:** 28.12.2026
-- **Uygulama sürümü:** `5.0` (`versionCode 19`)
-- **Room veritabanı sürümü:** `8` (`app/schemas/com.ydskelime.app.data.AppDatabase/8.json` — `MIGRATION_1_2` … `MIGRATION_7_8`; geriye dönük kilit oluşturmayan `lastMandatoryExamMilestone`, zengin sınav çözüm sütunları, `grammar_progress` ve `grammar_quiz_results` tabloları)
-- **İçerik sürümü (`WordImporter.CONTENT_VERSION`):** `11` (`assets/words.json` + 175 soruluk `assets/yds_exam.json` + 42 alt başlıklı `assets/grammar_cards.json` + 60 soruluk `assets/grammar_quizzes.json`)
-- **Kelime havuzu:** 2.886 kelime (numaralı çoklu Türkçe anlamların tamamı temiz `xxx, yyy` virgüllü biçimde; `needs_review: 0`; 72 edat/bağlaç kullanım ve tercih gerekçesi; 2.704 kelimede tıklanabilir eş anlamlı) + 175 soruluk 6 bölümlü bağımsız 5 şıklı YDS bankası (6 özgün 5 boşluklu Cloze Test paragrafı dahil) + 42 çift yüzlü Gramer kartı + 60 soruluk 5 şıklı Gramer konu quizi
-- **Web / Cross-Platform (`cross-platform/`):** Android v4.8 düzeyi senkron ve `https://yds-kelime-sepia.vercel.app/` yayında; v5.0 özellikleri Android'de tamamlandı (web senkronu sonraki oturumda planlanabilir).
-- **Git / GitHub durumu:** `https://github.com/mkaycan/YDSKelime` (`main` dalı; v5.0 değişiklikleri yerel commit'lerde, `git push` onay bekliyor)
+- **Uygulama sürümü:** `5.1` (`versionCode 20`)
+- **Room veritabanı sürümü:** `8` (`app/schemas/com.ydskelime.app.data.AppDatabase/8.json` — `MIGRATION_1_2` … `MIGRATION_7_8`; v5.1'de şema değişmedi)
+- **İçerik sürümü (`WordImporter.CONTENT_VERSION`):** `12` (`assets/words.json` [3.109 kelime] + 175 soruluk `assets/yds_exam.json` + 42 alt başlıklı `assets/grammar_cards.json` + 60 soruluk `assets/grammar_quizzes.json`)
+- **Kelime havuzu:** **3.109 kelime** (v5.1'de eş anlamlılarda geçip kartı eksik olan **+223 yüksek değerli YDS kelimesi** eklendi; 4 katmanlı YDS öncelik sıralaması; `needs_review: 0`; 73 edat/bağlaç kullanım ve tercih gerekçesi; 2.927 kelimede tıklanabilir eş anlamlı) + 175 soruluk 6 bölümlü bağımsız YDS bankası + 42 çift yüzlü Gramer kartı + 60 soruluk 5 şıklı Gramer konu quizi
+- **Web / Cross-Platform (`cross-platform/`):** Android v4.8 düzeyi senkron ve `https://yds-kelime-sepia.vercel.app/` yayında; v5.0–v5.1 özellikleri Android'de tamamlandı.
+- **Git / GitHub durumu:** `https://github.com/mkaycan/YDSKelime` (`main` dalı; v5.0 + v5.1 değişiklikleri yerel commit'lerde, `git push` onay bekliyor)
 - **Son debug APK:** `D:\Mustafa Kemal AYCAN\YDSKelime\app\build\outputs\apk\debug\app-debug.apk`
 - **İmza anahtarı:** yerel `~/.android/debug.keystore`
 
 ## 2. Doğrulama ve Test Durumu
 - **`.\gradlew.bat testDebugUnitTest lintDebug assembleDebug`:** Geçti (**146/146** Android birim/geçiş/UI testi, `lintDebug` temiz)
 - **`python tools/test_merge.py`:** Geçti (**2/2**)
-- **`python tools/test_content.py`:** Geçti (**19/19** — numaralı Türkçe anlam yokluğu, 6 Cloze Test paragrafı, 175 soruda zengin `sentence_tr`/`tips`/`grammar_topic_ids` ve 60 soruluk 12 kategori gramer quizi dahil)
-- **Görsel doğrulama:** Yeni bilimsel açık/koyu tema, çift yüzlü gramer kartı ön/arka yüz, 5 şıklı gramer quizi, zengin YDS inceleme ekranı ve tıklanabilir eş anlamlı ekran görüntüleri (`04_ana_acik.png`, `14_ana_koyu.png`, `48_gramer_detay_acik.png`, `53_gramer_arka_ornekler.png`, `54_gramer_quiz.png`, `45_yds_inceleme.png`, `55_es_anlamli_tikla.png`) doğrulandı.
-- **Gerçek cihaz / emülatör doğrulaması:** v5.0 (`versionCode 19`) henüz emülatörde / gerçek telefonda elle denenmedi; gerçek telefonda hatırlatma bildirimi ve çevrimdışı TTS takibi sürüyor.
+- **`python tools/test_content.py`:** Geçti (**20/20** — 3.109 kelime, `needs_review: 0`, YDS öncelik sıralaması doğrulaması dahil)
+- **Görsel doğrulama:** Yeni parşömen/gece-arduvazı bilimsel tema + tonlu TopBar, **"Yeni Kelime Çalışması" / "Yeni Gramer Çalışması"** ana ekranı, **"Sınav Önizleme / Konu ve Soru Dağılımı"** ekranı ve gerçek sınav modu (`04_ana_acik.png`, `14_ana_koyu.png`, `56_yds_onizleme.png`, `42_yds_deneme.png`, `48_gramer_detay_acik.png`, `55_es_anlamli_tikla.png`) doğrulandı.
+- **Gerçek cihaz / emülatör doğrulaması:** v5.0 emülatörde doğrulandı; v5.1 (`versionCode 20`) APK hazır ve test edilmeyi bekliyor.
 
 ## 3. Son Oturumda Yapılan Değişiklikler
+- **v5.1 (`versionCode 20`, Room v8 değişmedi, `CONTENT_VERSION 12`):**
+  - **Ana Ekran Çalışma Butonları (`HomeScreen.kt`, `AppNav.kt`):** Mevcut **Gramer** karesi yerinde korunarak üst buton **"Yeni Kelime Çalışması"** olarak yenilendi ve hemen altına sıradaki tamamlanmamış gramer kartını doğrudan açan **"Yeni Gramer Çalışması"** butonu + ilerleme göstergesi eklendi.
+  - **Deneme Sınavı Önizleme ve Gerçek Sınav Çözüm Zamanlaması (`YdsExamScreen.kt`):**
+    - Sınav başlamadan önce **`YdsUi.PreviewUi` ("Sınav Önizleme")** ekranı ile 6 bölümün kesin soru dağılımı (Cloze Test paragraf × boşluk ve okuma paragrafı sayılarıyla) listelenir ve **"Sınavı Başlat"** ile sınava geçilir.
+    - Sınav esnasında şık seçildiğinde doğru/yanlış renklendirmesi veya çözüm açıklaması **gizli** tutulur (nötr odak vurgusu, serbest şık değiştirme, `Boş Bırak`, `← Önceki / Sonraki Soru`). **"Sınavı Bitir"** dendiğinde tüm soruların toplu çözüm incelemesi (filtre çipleri, tam Türkçe çeviri, püf noktaları, tıklanabilir kelime ve gramer kartları) açılır.
+  - **+223 Eksik Eş Anlamlı YDS Kelime Kartı ve 4 Katmanlı YDS Öncelik Sıralaması (`data/merged_words.json`, `data/gen/missing_synonyms.txt`, `data/pronunciation_fix.txt`, `data/gloss/interlinear.txt`, `data/synonyms.txt`, `data/pos_overrides.txt`, `data/prep_conj_usage.txt`, `data/frequency_estimate.txt`, `tools/rank.py`, `tools/build_words.py`, `WordImporter.kt`):**
+    - Eş anlamlı listelerinde geçip veritabanında kartı bulunmayan **223 yüksek değerli YDS kelimesi** (`id 2887..3109`, toplam **3.109 kelime**, `needs_review: 0`) tam içerikle eklendi (`since` bağlacı için kullanım ve tercih gerekçesi dahil).
+    - `tools/rank.py` 4 katmanlı YDS öncelik puanına yükseltildi (PDF kaynağı + akademik tür ağırlığı + eş anlamlı merkeziliği); `CONTENT_VERSION 12` ile mevcut kullanıcıların yalnızca çalışılmamış kelimeleri en yüksek YDS olasılığından başlayacak biçimde yeniden gruplanır.
+  - **29 Hardcoded Renk Kodunun Temizlenmesi ve Bilimsel Temanın Tüm Ekranlara Uygulanması (`Theme.kt`, `Common.kt`, `GrammarScreen.kt`, `WordCard.kt`):**
+    - `ui/theme/` dışında tespit edilen **29 sabit renk kodu** (`GrammarScreen.kt`: 14, `WordCard.kt`: 6, `Common.kt`: 9) tamamen temizlenip `YdsExtendedColors` (`LocalExtendedColors`) ve tema renklerine taşındı (`ui/theme/` dışında 0 hardcoded renk).
+    - Gözle açıkça hissedilen sıcak parşömen açık zemin (`#EFECE2` / `#FCFBF7` kart / `#E6E1D3` TopBar) ve derin gece arduvazı koyu zemin (`#0F141D` / `#1A2230` kart / `#151C28` TopBar) tüm ekranlarda tutarlı biçimde uygulandı.
 - **v5.0 (`versionCode 19`, Room v7 → v8 `MIGRATION_7_8`, `CONTENT_VERSION 11`):**
   - **Zengin YDS Deneme İncelemesi, Cloze Test, 20/40/80 Boyutlar ve 7/14/28 Zorunlu Döngü (`data/yds_exam_bank.json`, `tools/yds_exam.py`, `YdsExam.kt`, `StudyRules.kt`, `YdsExamScreen.kt`, `YdsExamReviewScreen.kt`, `ExamsHubScreen.kt`, `HomeScreen.kt`, `SessionScreen.kt`):**
     - 145 mevcut sorunun tamamı `sentence_tr`, bölüme özel `tips` ve `grammar_topic_ids` ile zenginleştirildi; ayrıca **6 özgün 5 boşluklu Cloze Test paragrafı** (+30 soru = toplam 175 bağımsız YDS sorusu) eklendi.
@@ -86,8 +97,8 @@
 
 ## 5. Bir Sonraki Oturumda Yapılacak İlk Adım
 - [ ] `docs/ARCHITECTURE.md` ve `docs/HANDOFF.md` dosyalarını oku, `git status` kontrol et.
-- [ ] v5.0 (`versionCode 19`) debug APK'yı emülatörde/gerçek telefonda test et; kullanıcı onayıyla `git push origin main` yap.
-- [ ] Gerekirse v5.0 özelliklerini (Cloze Test, 20/40/80 boyut + 7/14/28 döngü, çift yüzlü gramer + 5 şıklı quiz, tıklanabilir eş anlamlı, bilimsel tema) `cross-platform/` web/Expo tarafına da senkronize et.
+- [ ] v5.1 (`versionCode 20`) debug APK'yı emülatörde/gerçek telefonda test et; kullanıcı onayıyla `git push origin main` yap.
+- [ ] Gerekirse v5.0–v5.1 özelliklerini `cross-platform/` web/Expo tarafına da senkronize et.
 
 ---
 
