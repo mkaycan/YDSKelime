@@ -111,8 +111,10 @@
 3. **Sözlük çapraz kontrolü:** `docs/RAPOR.md` içindeki 70 düzeltilmiş Türkçe karşılık henüz basılı bir sözlükle karşılaştırılmadı.
 
 ## 5. Bir Sonraki Oturumda Yapılacak İlk Adım
-- [ ] `docs/ARCHITECTURE.md` ve `docs/HANDOFF.md` dosyalarını oku, `git status` ve `git pull origin main` kontrol et.
-- [ ] Supabase SQL Editor'de `0003_v51_cloze_and_rich_exam.sql` ve yenilenmiş seed dosyalarının (`01`, `02`, `03`) ortağın tarafında çalıştırıldığını ve Vercel canlı yayınının (`https://yds-kelime-sepia.vercel.app/`) v5.1 olarak güncellendiğini doğrula.
+- [ ] `docs/ARCHITECTURE.md`, `docs/HANDOFF.md` ve `docs/SYNC_SETUP.md` dosyalarını oku; `git status` kontrol et (Android `03473a1` + Web `912ba31` yerel commit'leri henüz `git push` yapılmadı).
+- [ ] Supabase SQL Editor'de `cross-platform/supabase/migrations/0004_unified_sync_schema.sql` betiğini çalıştır ve 6 `sync_*` tablosu ile RLS politikalarını doğrula.
+- [ ] Yerel `.env` anahtarları (`YDSKelime/.env` ve `YDSKelime-Web/.env` hazır, Git dışında) ile Android debug APK'yı yeniden derleyip emülatör + Web (`http://localhost:5173`) arasında canlı giriş, ilk-giriş birleştirme (merge) ve çift yönlü senkronizasyonu test et.
+- [ ] Test sonrası kullanıcı onayıyla değişiklikleri GitHub'a (`git push`) gönder.
 - [ ] Gerçek Android telefonda günlük hatırlatma bildirimlerini ve çevrimdışı TTS seslendirmesini test et.
 
 ---
