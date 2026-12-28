@@ -52,7 +52,16 @@ def _check_no_overlap(texts, forbidden, label):
                 raise ValueError(f"{label}: quiz/kart örnek cümlesiyle çakışan deneme cümlesi -> {cand!r}")
 
 
-def _check_item(item, valid_word_ids, seen_ids, label, require_words=True, forbidden=None):
+def _check_item(
+    item,
+    valid_word_ids,
+    seen_ids,
+    label,
+    require_words=True,
+    forbidden=None,
+    valid_grammar_ids=None,
+    require_sentence_tr=True,
+):
     item_id = item.get("id", "").strip()
     if not item_id or item_id in seen_ids:
         raise ValueError(f"{label}: geçersiz veya yinelenen soru kimliği: {item_id!r}")
@@ -77,6 +86,19 @@ def _check_item(item, valid_word_ids, seen_ids, label, require_words=True, forbi
     if not exp:
         raise ValueError(f"{label} ({item_id}): Türkçe açıklama boş olamaz")
 
+    if require_sentence_tr and not str(item.get("sentence_tr", "")).strip():
+        raise ValueError(f"{label} ({item_id}): sentence_tr (tam Türkçe çeviri) boş olamaz")
+    if not str(item.get("tips", "")).strip():
+        raise ValueError(f"{label} ({item_id}): tips (püf noktası / anahtar ipucu) boş olamaz")
+
+    gids = item.get("grammar_topic_ids")
+    if not isinstance(gids, list) or not gids:
+        raise ValueError(f"{label} ({item_id}): en az bir grammar_topic_id gereklidir")
+    if valid_grammar_ids is not None:
+        bad_g = [g for g in gids if g not in valid_grammar_ids]
+        if bad_g:
+            raise ValueError(f"{label} ({item_id}): geçersiz grammar_topic_ids: {bad_g}")
+
     if require_words:
         wids = item.get("word_ids")
         if not isinstance(wids, list) or not wids:
@@ -85,18 +107,18 @@ def _check_item(item, valid_word_ids, seen_ids, label, require_words=True, forbi
         if bad:
             raise ValueError(f"{label} ({item_id}): havuzda olmayan word_ids: {bad}")
 
-    # Boşluk doldurmada doğru şıkkı yerine koyarak da kart cümlesiyle çakışma kontrolü yap
     check_texts = [prompt, *cleaned]
     if "_____" in prompt:
         check_texts.append(prompt.replace("_____", cleaned[ci]))
     _check_no_overlap(check_texts, forbidden, f"{label} ({item_id})")
 
 
-def validate(data, valid_word_ids, forbidden_sentences=None):
+def validate(data, valid_word_ids, forbidden_sentences=None, valid_grammar_ids=None):
     forbidden = {normalize_sentence(s) for s in (forbidden_sentences or ()) if normalize_sentence(s)}
     seen_ids = set()
     cloze = data.get("cloze")
     prep_conj = data.get("prep_conj")
+    cloze_passages = data.get("cloze_passages")
     translation = data.get("translation")
     restatement = data.get("restatement")
     passages = data.get("passages")
@@ -105,6 +127,8 @@ def validate(data, valid_word_ids, forbidden_sentences=None):
         raise ValueError("cloze en az 20 bağımsız soru içermelidir")
     if not isinstance(prep_conj, list) or len(prep_conj) < 15:
         raise ValueError("prep_conj en az 15 bağımsız soru içermelidir")
+    if not isinstance(cloze_passages, list) or len(cloze_passages) < 5:
+        raise ValueError("cloze_passages en az 5 bağımsız 5 boşluklu Cloze Test paragrafı içermelidir")
     if not isinstance(translation, list) or len(translation) < 20:
         raise ValueError("translation en az 20 bağımsız soru içermelidir")
     if not isinstance(restatement, list) or len(restatement) < 15:
@@ -113,13 +137,54 @@ def validate(data, valid_word_ids, forbidden_sentences=None):
         raise ValueError("passages en az 5 bağımsız paragraf içermelidir")
 
     for it in cloze:
-        _check_item(it, valid_word_ids, seen_ids, "cloze", forbidden=forbidden)
+        _check_item(it, valid_word_ids, seen_ids, "cloze", forbidden=forbidden, valid_grammar_ids=valid_grammar_ids)
     for it in prep_conj:
-        _check_item(it, valid_word_ids, seen_ids, "prep_conj", forbidden=forbidden)
+        _check_item(it, valid_word_ids, seen_ids, "prep_conj", forbidden=forbidden, valid_grammar_ids=valid_grammar_ids)
     for it in translation:
-        _check_item(it, valid_word_ids, seen_ids, "translation", forbidden=forbidden)
+        _check_item(it, valid_word_ids, seen_ids, "translation", forbidden=forbidden, valid_grammar_ids=valid_grammar_ids)
     for it in restatement:
-        _check_item(it, valid_word_ids, seen_ids, "restatement", forbidden=forbidden)
+        _check_item(it, valid_word_ids, seen_ids, "restatement", forbidden=forbidden, valid_grammar_ids=valid_grammar_ids)
+
+    seen_cloze_p = set()
+    total_cpq = 0
+    for cp in cloze_passages:
+        cpid = str(cp.get("id", "")).strip()
+        if not cpid or cpid in seen_cloze_p:
+            raise ValueError(f"cloze_passages: geçersiz veya yinelenen kimlik: {cpid!r}")
+        seen_cloze_p.add(cpid)
+        text = str(cp.get("text", "")).strip()
+        text_tr = str(cp.get("text_tr", "")).strip()
+        if not str(cp.get("title", "")).strip() or not text or not text_tr:
+            raise ValueError(f"cloze_passages ({cpid}): title, text ve text_tr boş olamaz")
+        wids = cp.get("word_ids")
+        if not isinstance(wids, list) or not wids or any(w not in valid_word_ids for w in wids):
+            raise ValueError(f"cloze_passages ({cpid}): geçersiz word_ids: {wids!r}")
+        qs = cp.get("questions")
+        if not isinstance(qs, list) or len(qs) != 5:
+            raise ValueError(f"cloze_passages ({cpid}): tam 5 boşluk sorusu gereklidir")
+        filled_text = text
+        for idx, q in enumerate(qs, 1):
+            if q.get("blank_number") != idx:
+                raise ValueError(f"cloze_passages ({cpid}): blank_number sırayla 1..5 olmalı")
+            marker = f"{{{{{idx}}}}}"
+            if marker not in text:
+                raise ValueError(f"cloze_passages ({cpid}): metinde {marker} yer tutucusu eksik")
+            _check_item(
+                q,
+                valid_word_ids,
+                seen_ids,
+                f"cloze_passage:{cpid}",
+                require_words=True,
+                forbidden=forbidden,
+                valid_grammar_ids=valid_grammar_ids,
+                require_sentence_tr=False,
+            )
+            ans = str(q.get("answer", "")).strip()
+            if ans != str(q["options"][q["correct_index"]]).strip():
+                raise ValueError(f"cloze_passages ({cpid}/{q['id']}): answer doğru şıkla eşleşmiyor")
+            filled_text = filled_text.replace(marker, ans)
+            total_cpq += 1
+        _check_no_overlap([text, filled_text, text_tr], forbidden, f"cloze_passage:{cpid}")
 
     seen_passages = set()
     total_pq = 0
@@ -128,8 +193,8 @@ def validate(data, valid_word_ids, forbidden_sentences=None):
         if not pid or pid in seen_passages:
             raise ValueError(f"passages: geçersiz veya yinelenen paragraf kimliği: {pid!r}")
         seen_passages.add(pid)
-        if not pg.get("title", "").strip() or not pg.get("text", "").strip():
-            raise ValueError(f"passages ({pid}): başlık ve metin boş olamaz")
+        if not pg.get("title", "").strip() or not pg.get("text", "").strip() or not str(pg.get("text_tr", "")).strip():
+            raise ValueError(f"passages ({pid}): başlık, metin ve text_tr boş olamaz")
         _check_no_overlap([pg["text"]], forbidden, f"passage:{pid}")
         wids = pg.get("word_ids")
         if not isinstance(wids, list) or not wids or any(w not in valid_word_ids for w in wids):
@@ -138,17 +203,25 @@ def validate(data, valid_word_ids, forbidden_sentences=None):
         if not isinstance(qs, list) or len(qs) < 3:
             raise ValueError(f"passages ({pid}): en az 3 anlama sorusu gereklidir")
         for q in qs:
-            _check_item(q, valid_word_ids, seen_ids, f"passage:{pid}", require_words=False, forbidden=forbidden)
+            _check_item(
+                q,
+                valid_word_ids,
+                seen_ids,
+                f"passage:{pid}",
+                require_words=False,
+                forbidden=forbidden,
+                valid_grammar_ids=valid_grammar_ids,
+            )
             total_pq += 1
-    return len(cloze), len(prep_conj), len(translation), len(restatement), len(passages), total_pq
+    return len(cloze), len(prep_conj), len(cloze_passages), total_cpq, len(translation), len(restatement), len(passages), total_pq
 
 
-def build(root, valid_word_ids, forbidden_sentences=None):
+def build(root, valid_word_ids, forbidden_sentences=None, valid_grammar_ids=None):
     src = os.path.join(root, SRC_REL)
     out = os.path.join(root, OUT_REL)
     with open(src, encoding="utf-8") as f:
         data = json.load(f)
-    counts = validate(data, valid_word_ids, forbidden_sentences=forbidden_sentences)
+    counts = validate(data, valid_word_ids, forbidden_sentences=forbidden_sentences, valid_grammar_ids=valid_grammar_ids)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))

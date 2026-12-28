@@ -1,0 +1,1025 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "gq_ten_1",
+      "category": "Tenses",
+      "grammar_topic_id": "tenses_present_perfect",
+      "prompt": "Since the maritime observatory opened its coastal station in 2012, oceanographers _____ more than forty thousand salinity profiles across the strait.",
+      "sentence_tr": "Deniz gözlemevi 2012'de kıyı istasyonunu açtığından beri okyanus bilimciler boğaz boyunca kırk binden fazla tuzluluk profili kaydetmiştir.",
+      "options": [
+        "have recorded",
+        "recorded",
+        "had recorded",
+        "were recording",
+        "would record"
+      ],
+      "correct_index": 0,
+      "explanation": "'Since + Simple Past (opened in 2012)' yan cümlesi, ana cümlede geçmişten bugüne uzanan Present Perfect ('have recorded') gerektirir.",
+      "tips": "Püf noktası: 'Since + geçmiş zaman' kuralında ana cümle daima Present Perfect / Present Perfect Continuous olur."
+    },
+    {
+      "id": "gq_ten_2",
+      "category": "Tenses",
+      "grammar_topic_id": "tenses_past_perfect",
+      "prompt": "By the time the rescue helicopter reached the alpine ridge, the mountaineers _____ an emergency snow shelter to block the freezing wind.",
+      "sentence_tr": "Kurtarma helikopteri alp sırtına ulaştığında dağcılar dondurucu rüzgârı kesmek için çoktan acil bir kar sığınağı inşa etmişti.",
+      "options": [
+        "built",
+        "had built",
+        "have built",
+        "were building",
+        "will have built"
+      ],
+      "correct_index": 1,
+      "explanation": "'By the time + V2 (reached)' yapısı, o geçmiş andan daha önce tamamlanan eylem için ana cümlede Past Perfect ('had built') ister.",
+      "tips": "Püf noktası: 'By the time + V2' → ana cümle 'had + V3'; 'By the time + V1' olsaydı 'will have + V3' gelirdi."
+    },
+    {
+      "id": "gq_ten_3",
+      "category": "Tenses",
+      "grammar_topic_id": "tenses_future",
+      "prompt": "Once the new desalination plant _____ full capacity next autumn, coastal towns will no longer face summer water rationing.",
+      "sentence_tr": "Yeni deniz suyu arıtma tesisi gelecek sonbaharda tam kapasiteye ulaştığında kıyı kasabaları artık yaz su kısıntısıyla karşılaşmayacak.",
+      "options": [
+        "will reach",
+        "reached",
+        "reaches",
+        "had reached",
+        "would reach"
+      ],
+      "correct_index": 2,
+      "explanation": "Zaman bağlaçları ('once, when, as soon as') geleceğe gönderme yapsa bile kendi yan cümlesinde 'will' almaz, Simple Present ('reaches') kullanır.",
+      "tips": "ÖSYM tuzağı: 'next autumn' ifadesine kanıp 'Once' yan cümlesinde 'will reach' seçmeyin."
+    },
+    {
+      "id": "gq_ten_4",
+      "category": "Tenses",
+      "grammar_topic_id": "tenses_simple_past",
+      "prompt": "In 1928, Scottish bacteriologist Alexander Fleming unexpectedly _____ that a stray mould colony dissolved bacteria on his culture plate.",
+      "sentence_tr": "1928 yılında İskoç bakteriyolog Alexander Fleming, rastgele bir küf kolonisinin kültür tabağındaki bakterileri çözdüğünü beklenmedik biçimde fark etti.",
+      "options": [
+        "has noticed",
+        "notices",
+        "was noticing",
+        "noticed",
+        "had been noticing"
+      ],
+      "correct_index": 3,
+      "explanation": "'In 1928' gibi bitmiş ve kesin bir geçmiş tarih ifadesi yalnızca Simple Past ('noticed') ile kullanılır.",
+      "tips": "Püf noktası: Kesin geçmiş yıl ('in 1928', 'ago', 'yesterday') varsa Present Perfect ('has noticed') elenir."
+    },
+    {
+      "id": "gq_ten_5",
+      "category": "Tenses",
+      "grammar_topic_id": "tenses_agreement",
+      "prompt": "Archaeological sediment cores show that glacial meltwater _____ sea levels steadily long before industrial factories emerged.",
+      "sentence_tr": "Arkeolojik tortu karotları, sanayi fabrikaları ortaya çıkmadan çok önce buzul erime suyunun deniz seviyelerini düzenli olarak yükselttiğini göstermektedir.",
+      "options": [
+        "has raised",
+        "raises",
+        "is raising",
+        "will raise",
+        "had raised"
+      ],
+      "correct_index": 4,
+      "explanation": "'long before ... emerged' (ortaya çıkmadan çok önce) ifadesi geçmişteki bir eylemden daha önceki süreci anlattığı için Past Perfect ('had raised') doğrudur.",
+      "tips": "Püf noktası: Ana fiil 'show' şimdiki zaman olsa da 'that' içindeki 'before + V2' kendi zaman ilişkisi içinde Past Perfect ister."
+    },
+    {
+      "id": "gq_mod_1",
+      "category": "Modals",
+      "grammar_topic_id": "modals_past_deduction",
+      "prompt": "The ancient bronze seal was found in an unopened royal tomb; therefore, it _____ to a high-ranking palace treasurer.",
+      "sentence_tr": "Antik bronz mühür açılmamış bir kraliyet mezarında bulundu; bu nedenle üst düzey bir saray hazinedarına ait olmuş olmalıdır.",
+      "options": [
+        "must have belonged",
+        "should belong",
+        "can belong",
+        "need not have belonged",
+        "would rather belong"
+      ],
+      "correct_index": 0,
+      "explanation": "Açılmamış kraliyet mezarı güçlü bir geçmiş kanıtıdır; geçmişe yönelik güçlü çıkarım 'must have + V3' ('must have belonged') ile yapılır.",
+      "tips": "Püf noktası: Geçmişte gerçekleşmiş güçlü çıkarım = 'must have V3'; bugüne dönük 'should/can + V1' elenir."
+    },
+    {
+      "id": "gq_mod_2",
+      "category": "Modals",
+      "grammar_topic_id": "modals_past_regret_habits",
+      "prompt": "The construction firm _____ the soil stability tests before laying the bridge piers; skipping them led to costly cracks.",
+      "sentence_tr": "İnşaat firması köprü ayaklarını yerleştirmeden önce zemin dayanım testlerini yaptırmalıydı; bunları atlamak maliyetli çatlaklara yol açtı.",
+      "options": [
+        "must conduct",
+        "should have conducted",
+        "may conduct",
+        "could not have conducted",
+        "need not conduct"
+      ],
+      "correct_index": 1,
+      "explanation": "Geçmişte yapılması gerektiği hâlde yapılmayan eylem için eleştiri/pişmanlık yapısı 'should have + V3' kullanılır.",
+      "tips": "Püf noktası: 'skipping them led to costly cracks' (atlamak çatlaklara yol açtı) ifadesi geçmişteki ihmali ('should have V3') işaret eder."
+    },
+    {
+      "id": "gq_mod_3",
+      "category": "Modals",
+      "grammar_topic_id": "modals_obligation",
+      "prompt": "Laboratory technicians _____ handle volatile solvents without wearing sealed safety goggles under hospital biosecurity rules.",
+      "sentence_tr": "Hastane biyogüvenlik kuralları uyarınca laboratuvar teknisyenleri kapalı koruyucu gözlük takmadan uçucu çözücüleri kesinlikle elleçlememelidir.",
+      "options": [
+        "need not",
+        "do not have to",
+        "must not",
+        "might not",
+        "did not need to"
+      ],
+      "correct_index": 2,
+      "explanation": "Güvenlik kuralları çerçevesinde kesin yasak bildiren kip 'must not'tır; 'don't have to' yalnızca 'gerek yok' anlamına gelir.",
+      "tips": "ÖSYM tuzağı: 'mustn't' (yasak) ile 'don't have to / needn't' (zorunluluk yok) anlam farkı sıkça sorulur."
+    },
+    {
+      "id": "gq_mod_4",
+      "category": "Modals",
+      "grammar_topic_id": "modals_past_deduction",
+      "prompt": "Because the ferry stayed moored inside the harbour all night, it _____ the lighthouse reef three miles offshore.",
+      "sentence_tr": "Feribot bütün gece liman içinde bağlı kaldığı için üç mil açıktaki fener resifine çarpmış olamaz.",
+      "options": [
+        "must have struck",
+        "should have struck",
+        "might strike",
+        "cannot have struck",
+        "would strike"
+      ],
+      "correct_index": 3,
+      "explanation": "Geçmişe dair kesin imkânsızlık çıkarımı ('çarpmış olamaz') 'cannot have + V3' / 'couldn't have + V3' ile kurulur.",
+      "tips": "Püf noktası: 'must have V3' yapısının olumsuz çıkarım karşılığı 'mustn't have V3' değil, 'can't / couldn't have V3'tür."
+    },
+    {
+      "id": "gq_mod_5",
+      "category": "Modals",
+      "grammar_topic_id": "modals_past_regret_habits",
+      "prompt": "Before digital GPS receivers became affordable, coastal sailors _____ astronomical tables and brass sextants on every voyage.",
+      "sentence_tr": "Dijital GPS alıcıları erişilebilir olmadan önce kıyı denizcileri her seferde astronomi tabloları ve pirinç sekstantlar kullanırdı.",
+      "options": [
+        "are used to using",
+        "must use",
+        "should use",
+        "may have used",
+        "used to carry"
+      ],
+      "correct_index": 4,
+      "explanation": "Geçmişte düzenli yapılıp bugün artık yapılmayan alışkanlıklar 'used to + V1' ('used to carry') ile anlatılır.",
+      "tips": "ÖSYM tuzağı: 'used to + V1' (geçmiş alışkanlık) ile 'be used to + V-ing' (alışkın olmak) yapılarını karıştırmayın."
+    },
+    {
+      "id": "gq_pas_1",
+      "category": "Passive & Causatives",
+      "grammar_topic_id": "passive_basics",
+      "prompt": "Every batch of pediatric vaccines _____ for thermal stability in certified laboratories before distribution to rural clinics.",
+      "sentence_tr": "Her çocuk aşısı partisi, kırsal kliniklere dağıtılmadan önce sertifikalı laboratuvarlarda ısıl kararlılık açısından test edilir.",
+      "options": [
+        "is tested",
+        "tests",
+        "is testing",
+        "has tested",
+        "will test"
+      ],
+      "correct_index": 0,
+      "explanation": "Özne ('Every batch of vaccines') test etme işini yapan değil etkilenendir ve boşluktan sonra nesne yoktur → edilgen 'is tested'.",
+      "tips": "Püf noktası: Boşluğun sağında doğrudan nesne yoksa ve 'for/in/by' edatı geliyorsa edilgen (be + V3) önceliklidir."
+    },
+    {
+      "id": "gq_pas_2",
+      "category": "Passive & Causatives",
+      "grammar_topic_id": "passive_reporting",
+      "prompt": "Early Bronze Age metallurgists are believed _____ tin ore from distant central Asian valleys along mountain trails.",
+      "sentence_tr": "Erken Tunç Çağı metalurjistlerinin kalay cevherini dağ yolları boyunca uzak Orta Asya vadilerinden ithal etmiş olduğuna inanılmaktadır.",
+      "options": [
+        "to import",
+        "to have imported",
+        "importing",
+        "having imported",
+        "to be importing"
+      ],
+      "correct_index": 1,
+      "explanation": "Şimdi inanılan ('are believed') ancak eylemi çok eski geçmişte gerçekleşmiş durumlar için Perfect Infinitive ('to have + V3') kullanılır.",
+      "tips": "Püf noktası: 'be believed / thought / known + to have V3' zaman farkı (şimdiki inanış + geçmiş eylem) olduğunda seçilir."
+    },
+    {
+      "id": "gq_pas_3",
+      "category": "Passive & Causatives",
+      "grammar_topic_id": "passive_causatives",
+      "prompt": "After the hailstorm cracked the conservatory skylight, the botanical garden had the damaged glass panels _____ within forty-eight hours.",
+      "sentence_tr": "Dolu fırtınası kış bahçesi tavan penceresini çatlattıktan sonra botanik bahçesi hasarlı cam panelleri kırk sekiz saat içinde değiştirtti.",
+      "options": [
+        "replace",
+        "replacing",
+        "replaced",
+        "to replace",
+        "be replacing"
+      ],
+      "correct_index": 2,
+      "explanation": "Ettirgen yapıda nesne ('the damaged glass panels') işi yapan değil etkilenen olduğu için 'have + nesne + V3' ('replaced') kullanılır.",
+      "tips": "Püf noktası: 'have/get + cansız nesne + V3' edilgen ettirgen kalıbıdır ('panelleri değiştirtti')."
+    },
+    {
+      "id": "gq_pas_4",
+      "category": "Passive & Causatives",
+      "grammar_topic_id": "passive_causatives",
+      "prompt": "The museum director got an independent art restorer _____ the darkened varnish on the seventeenth-century oil portrait.",
+      "sentence_tr": "Müze müdürü, on yedinci yüzyıl yağlı boya portresindeki kararmış verniği bağımsız bir sanat restoratörüne temizletti.",
+      "options": [
+        "clean",
+        "cleaned",
+        "cleaning",
+        "to clean",
+        "having cleaned"
+      ],
+      "correct_index": 3,
+      "explanation": "'get + kişi (işi yapan) + to V1' etken ettirgen yapısında fiil 'to' ile mastar ('to clean') olarak gelir.",
+      "tips": "ÖSYM tuzağı: 'have + kişi + V1 (yalın)' ile 'get + kişi + to V1' farkı YDS'de doğrudan test edilir."
+    },
+    {
+      "id": "gq_pas_5",
+      "category": "Passive & Causatives",
+      "grammar_topic_id": "passive_basics",
+      "prompt": "No final verdict can _____ until all forensic toxicology samples have been independently verified by two laboratories.",
+      "sentence_tr": "Tüm adli toksikoloji örnekleri iki laboratuvar tarafından bağımsız biçimde doğrulanana kadar nihai bir karar açıklanamaz.",
+      "options": [
+        "announce",
+        "be announcing",
+        "have announced",
+        "announcing",
+        "be announced"
+      ],
+      "correct_index": 4,
+      "explanation": "'No final verdict' öznesi açıklayan değil açıklanandır; modal sonrası edilgen yapı 'can + be + V3' ('be announced') olur.",
+      "tips": "Püf noktası: 'modal + be + V3' kalıbında 'until' zaman bağlacı uyumu ve özne-fiil edilgenliği birlikte kontrol edilir."
+    },
+    {
+      "id": "gq_con_1",
+      "category": "Conjunctions",
+      "grammar_topic_id": "conj_contrast",
+      "prompt": "_____ the geothermal turbine operates cleanly without smoke, residents initially worried about low-frequency drilling vibrations.",
+      "sentence_tr": "Jeotermal türbin dumansız ve temiz çalışmasına rağmen, bölge sakinleri başlangıçta düşük frekanslı sondaj titreşimlerinden endişelendi.",
+      "options": [
+        "Even though",
+        "Despite",
+        "In spite of",
+        "Due to",
+        "Because of"
+      ],
+      "correct_index": 0,
+      "explanation": "Boşluktan sonra özne ve çekimli fiil ('the geothermal turbine operates') geldiği için zıtlık bağlacı 'Even though' gerekir.",
+      "tips": "Püf noktası: Şıklarda 'Despite / In spite of' ile 'Even though / Although' yan yanaysa boşluğun sağında fiil var mı bakın."
+    },
+    {
+      "id": "gq_con_2",
+      "category": "Conjunctions",
+      "grammar_topic_id": "conj_cause_effect",
+      "prompt": "Commercial cargo flights were rerouted south _____ thick volcanic ash drifting across the northern aviation corridor.",
+      "sentence_tr": "Kuzey havacılık koridoru boyunca sürüklenen yoğun volkanik kül nedeniyle ticari kargo uçuşları güneye yönlendirildi.",
+      "options": [
+        "because",
+        "owing to",
+        "although",
+        "whereas",
+        "so that"
+      ],
+      "correct_index": 1,
+      "explanation": "'thick volcanic ash drifting...' çekimli fiil taşımayan bir isim öbeğidir (drifting ortaçtır); neden ilişkisinde 'owing to' seçilir.",
+      "tips": "ÖSYM tuzağı: İsim öbeği içindeki '-ing' ortacını çekimli fiil sanıp 'because' işaretlemeyin."
+    },
+    {
+      "id": "gq_con_3",
+      "category": "Conjunctions",
+      "grammar_topic_id": "conj_paired",
+      "prompt": "The redesigned harbour seawall protects coastal homes from winter swells _____ creates a sheltered walkway for local cyclists.",
+      "sentence_tr": "Yeniden tasarlanan liman dalgakıranı yalnızca kıyı evlerini kış dalgalarından korumakla kalmıyor, aynı zamanda yerel bisikletçiler için korunaklı bir yürüyüş yolu oluşturuyor.",
+      "options": [
+        "neither ... nor",
+        "either ... or",
+        "and also",
+        "whether ... or",
+        "rather than"
+      ],
+      "correct_index": 2,
+      "explanation": "Tek boşlukta iki paralel olumlu yüklemi ('protects' ve 'creates') birbirine ekleyen yapı 'and also'dur; ikili bağlaçlar iki ayrı boşluk ister.",
+      "tips": "Püf noktası: Tek boşlukta paralel fiilleri birleştirirken hem anlam uyumuna hem yapısal bütünlüğe bakın."
+    },
+    {
+      "id": "gq_con_4",
+      "category": "Conjunctions",
+      "grammar_topic_id": "conj_time",
+      "prompt": "Keep the backup thermal battery plugged into the main panel _____ the overnight frost triggers an unexpected grid outage.",
+      "sentence_tr": "Gece donu beklenmedik bir şebeke kesintisini tetiklerse diye yedek termal bataryayı ana panele takılı tutun.",
+      "options": [
+        "unless",
+        "despite",
+        "whereas",
+        "in case",
+        "therefore"
+      ],
+      "correct_index": 3,
+      "explanation": "Olası bir soruna karşı önceden alınan önlem ('keep plugged in') 'in case' (-rse diye) bağlacıyla ifade edilir.",
+      "tips": "Püf noktası: İlk cümlede 'hazır tut, yedek al, önceden kontrol et' gibi önlem anlamı varsa 'in case' öne çıkar."
+    },
+    {
+      "id": "gq_con_5",
+      "category": "Conjunctions",
+      "grammar_topic_id": "conj_paired",
+      "prompt": "The archival manuscript was _____ fragile to be photographed under flash lamps _____ too faded to read without ultraviolet light.",
+      "sentence_tr": "Arşiv el yazması hem flaş lambaları altında fotoğraflanamayacak kadar kırılgandı hem de morötesi ışık olmadan okunamayacak kadar soluktu.",
+      "options": [
+        "either / or",
+        "neither / nor",
+        "whether / or",
+        "hardly / when",
+        "both / and"
+      ],
+      "correct_index": 4,
+      "explanation": "İki olumsuz özelliği paralel biçimde ('hem kırılgan hem de soluk') birleştiren ikili bağlaç 'both ... and'dir.",
+      "tips": "Püf noktası: İki özellik de el yazması için geçerli olduğundan 'neither/nor' (ikisi de değil) anlamı bozar; 'both ... and' doğrudur."
+    },
+    {
+      "id": "gq_pre_1",
+      "category": "Prepositions",
+      "grammar_topic_id": "prep_collocations",
+      "prompt": "Botanists attribute the sudden recovery of alpine orchids _____ the ban on spring grazing across protected meadows.",
+      "sentence_tr": "Botanikçiler alp orkidelerinin ani toparlanmasını korunan çayırlardaki bahar otlatma yasağına bağlamaktadır.",
+      "options": [
+        "to",
+        "from",
+        "with",
+        "over",
+        "into"
+      ],
+      "correct_index": 0,
+      "explanation": "'Bir sonucu bir nedene bağlamak' anlamındaki sabit YDS fiil+edat kalıbı 'attribute A to B'dir.",
+      "tips": "Püf noktası: 'attribute ... to', 'owe ... to', 'contribute to' fiilleri her zaman 'to' edatıyla eşleşir."
+    },
+    {
+      "id": "gq_pre_2",
+      "category": "Prepositions",
+      "grammar_topic_id": "prep_movement_relation",
+      "prompt": "Migratory salmon swim hundreds of kilometres _____ swift mountain currents to reach their ancestral spawning streams.",
+      "sentence_tr": "Göçmen somonlar atalarının yumurtlama derelerine ulaşmak için hızlı dağ akıntılarına karşı yüzlerce kilometre yüzer.",
+      "options": [
+        "between",
+        "against",
+        "during",
+        "among",
+        "beside"
+      ],
+      "correct_index": 1,
+      "explanation": "Bir akıntıya veya dirence 'karşı' hareketi ifade eden yön/ilişki edatı 'against'tir.",
+      "tips": "Püf noktası: Akıntı/rüzgâr/yasa karşısında hareket veya tutum için 'against' kullanılır."
+    },
+    {
+      "id": "gq_pre_3",
+      "category": "Prepositions",
+      "grammar_topic_id": "prep_time_place",
+      "prompt": "All visiting fellows must register their laboratory access badges _____ Friday afternoon at the latest.",
+      "sentence_tr": "Tüm konuk araştırmacılar laboratuvar giriş kartlarını en geç Cuma öğleden sonraya kadar kaydettirmelidir.",
+      "options": [
+        "since",
+        "during",
+        "by",
+        "from",
+        "between"
+      ],
+      "correct_index": 2,
+      "explanation": "'at the latest' (en geç) ifadesiyle eşleşen son teslim tarihi edatı 'by' (-e kadar) olmalıdır.",
+      "tips": "Püf noktası: Son tarih/sınır belirten 'deadline / at the latest' bağlamında 'by' seçilir."
+    },
+    {
+      "id": "gq_pre_4",
+      "category": "Prepositions",
+      "grammar_topic_id": "prep_collocations",
+      "prompt": "Urban hydrogeologists remain deeply concerned _____ the infiltration of road salt into shallow drinking-water wells.",
+      "sentence_tr": "Kent hidrojeologları, yol tuzunun sığ içme suyu kuyularına sızması konusunda derin endişe duymayı sürdürüyor.",
+      "options": [
+        "with",
+        "into",
+        "behind",
+        "about",
+        "under"
+      ],
+      "correct_index": 3,
+      "explanation": "Bir konuda endişeli olmak anlamındaki sıfat+edat kalıbı 'concerned about'tur.",
+      "tips": "ÖSYM tuzağı: 'concerned with' (ilgili olmak) ile 'concerned about' (endişelenmek) ayrımına dikkat edin."
+    },
+    {
+      "id": "gq_pre_5",
+      "category": "Prepositions",
+      "grammar_topic_id": "prep_movement_relation",
+      "prompt": "The new fibre-optic trunk cable runs _____ the seabed, linking island clinics directly to mainland diagnostic servers.",
+      "sentence_tr": "Yeni fiber optik ana kablo deniz tabanının altından geçerek ada kliniklerini doğrudan anakara tanı sunucularına bağlamaktadır.",
+      "options": [
+        "among",
+        "until",
+        "despite",
+        "during",
+        "beneath"
+      ],
+      "correct_index": 4,
+      "explanation": "Bir yüzeyin doğrudan 'altında / altından' konumunu anlatan akademik yer edatı 'beneath'tir.",
+      "tips": "Püf noktası: 'beneath the seabed / surface / crust' akademik bilim metinlerinin sık kullandığı kalıplardandır."
+    },
+    {
+      "id": "gq_rel_1",
+      "category": "Relative Clauses",
+      "grammar_topic_id": "rel_whose_where_prep",
+      "prompt": "The acoustic engineer _____ microphone array won the international design prize has joined our university faculty.",
+      "sentence_tr": "Mikrofon dizisi uluslararası tasarım ödülünü kazanan akustik mühendisi üniversitemiz fakültesine katıldı.",
+      "options": [
+        "whose",
+        "who",
+        "which",
+        "whom",
+        "where"
+      ],
+      "correct_index": 0,
+      "explanation": "Boşluktan sonra yalın isim ('microphone array') gelip iyelik ('mühendisin mikrofon dizisi') kurduğu için 'whose' seçilir.",
+      "tips": "Püf noktası: İsim + _____ + yalın isim (a/the olmadan) yapısında iyelik varsa cevap her zaman 'whose'dur."
+    },
+    {
+      "id": "gq_rel_2",
+      "category": "Relative Clauses",
+      "grammar_topic_id": "rel_quantifiers_sentential",
+      "prompt": "The expedition collected thirty-six pottery fragments, most _____ bore faint geometric stamps from the Iron Age.",
+      "sentence_tr": "Keşif ekibi, çoğu Demir Çağı'ndan kalma soluk geometrik damgalar taşıyan otuz altı çömlek parçası topladı.",
+      "options": [
+        "of whom",
+        "of which",
+        "of that",
+        "in which",
+        "by which"
+      ],
+      "correct_index": 1,
+      "explanation": "Cansız 'pottery fragments' ismine miktar ifadesiyle gönderme yapan yapı 'most of which'tir ('of that' yanlıştır).",
+      "tips": "ÖSYM tuzağı: 'some/most/none/all of + which (cansız) / whom (insan)'; 'of that' hiçbir zaman doğru şık olmaz."
+    },
+    {
+      "id": "gq_rel_3",
+      "category": "Relative Clauses",
+      "grammar_topic_id": "rel_whose_where_prep",
+      "prompt": "The alpine valley _____ the glacier once terminated is now covered with young birch trees and gravel terraces.",
+      "sentence_tr": "Buzulun bir zamanlar sonlandığı alp vadisi artık genç huş ağaçları ve çakıl taraçalarıyla kaplıdır.",
+      "options": [
+        "which",
+        "that",
+        "where",
+        "whom",
+        "whose"
+      ],
+      "correct_index": 2,
+      "explanation": "'the glacier once terminated' tam bir cümledir (eksik özne/nesne yok) ve 'vadide' yer anlamı taşıdığı için 'where' (= in which) gerekir.",
+      "tips": "Püf noktası: Yer isminden sonra tam cümle varsa 'where / in which', özne veya nesne eksikse 'which / that' seçilir."
+    },
+    {
+      "id": "gq_rel_4",
+      "category": "Relative Clauses",
+      "grammar_topic_id": "rel_defining_nondefining",
+      "prompt": "Professor Lindqvist, _____ has published six monographs on Nordic forestry, will deliver the opening lecture on Friday.",
+      "sentence_tr": "İskandinav ormancılığı üzerine altı monografi yayımlamış olan Profesör Lindqvist, Cuma günü açılış dersini verecek.",
+      "options": [
+        "that",
+        "whom",
+        "which",
+        "who",
+        "whose"
+      ],
+      "correct_index": 3,
+      "explanation": "İki virgül arasındaki non-defining (ek bilgi) sıfat cümleciğinde insan öznesi için yalnız 'who' kullanılır ('that' virgülden sonra gelmez).",
+      "tips": "ÖSYM tuzağı: Virgülden sonra 'that' kural olarak yasaktır; insan öznesi için 'who' seçin."
+    },
+    {
+      "id": "gq_rel_5",
+      "category": "Relative Clauses",
+      "grammar_topic_id": "rel_whose_where_prep",
+      "prompt": "The exact mechanism _____ migratory robins sense Earth's magnetic field remained puzzling for decades.",
+      "sentence_tr": "Göçmen kızılgerdanların Dünya'nın manyetik alanını tam olarak hangi mekanizmayla algıladığı onlarca yıl boyunca şaşırtıcı kaldı.",
+      "options": [
+        "of whom",
+        "whose",
+        "where",
+        "that",
+        "by which"
+      ],
+      "correct_index": 4,
+      "explanation": "'bir mekanizma aracılığıyla' ('by the mechanism') anlamını kuran edatlı sıfat cümleciği 'by which'tir.",
+      "tips": "Püf noktası: 'mechanism / process / method + by which' akademik YDS metinlerinin klasik eşleşmesidir."
+    },
+    {
+      "id": "gq_nc_1",
+      "category": "Noun Clauses",
+      "grammar_topic_id": "nc_whether_if",
+      "prompt": "_____ the newly discovered subterranean lake contains microbial life remains a central question for polar biologists.",
+      "sentence_tr": "Yeni keşfedilen yeraltı gölünün mikrobiyal yaşam barındırıp barındırmadığı kutup biyologları için temel bir soru olmayı sürdürüyor.",
+      "options": [
+        "Whether",
+        "If",
+        "That",
+        "What",
+        "Which"
+      ],
+      "correct_index": 0,
+      "explanation": "Cümle başında özne konumunda '-ıp -madığı' belirsizliği yalnızca 'Whether' ile kurulur ('If' cümle başında özne olamaz).",
+      "tips": "ÖSYM tuzağı: Cümle başında özne olan ve belirsizlik ('remains a question') taşıyan isim cümleciğinde 'If' değil 'Whether' seçilir."
+    },
+    {
+      "id": "gq_nc_2",
+      "category": "Noun Clauses",
+      "grammar_topic_id": "nc_that_fact",
+      "prompt": "_____ impressed the architectural jury most was how effortlessly the timber pavilion blended into the pine forest.",
+      "sentence_tr": "Mimari jüriyi en çok etkileyen şey, ahşap pavyonun çam ormanına ne kadar zahmetsizce uyum sağladığıydı.",
+      "options": [
+        "That",
+        "What",
+        "Whether",
+        "Which",
+        "Where"
+      ],
+      "correct_index": 1,
+      "explanation": "Boşluktan hemen sonra fiil ('impressed') geldiği ve özne eksik olduğu için 'the thing that' anlamındaki 'What' gerekir.",
+      "tips": "Püf noktası: 'That' arkasından tam cümle ister; özne veya nesne eksikse 'What' (-en şey) kullanılır."
+    },
+    {
+      "id": "gq_nc_3",
+      "category": "Noun Clauses",
+      "grammar_topic_id": "nc_ever_subjunctive",
+      "prompt": "The ethics committee insisted that every trial participant _____ a plain-language summary of potential side effects before signing.",
+      "sentence_tr": "Etik kurulu, her deneme katılımcısının imzalamadan önce olası yan etkilerin sade dilli bir özetini almasında ısrar etti.",
+      "options": [
+        "receives",
+        "received",
+        "receive",
+        "has received",
+        "had received"
+      ],
+      "correct_index": 2,
+      "explanation": "'insist / demand / recommend / suggest + that + özne + V1 (yalın fiil)' Subjunctive yapısında 3. tekil şahıs bile '-s' almaz: 'receive'.",
+      "tips": "ÖSYM tuzağı: 'insisted' geçmiş zaman olsa bile Subjunctive kuralında fiil daima yalın ('receive') kalır."
+    },
+    {
+      "id": "gq_nc_4",
+      "category": "Noun Clauses",
+      "grammar_topic_id": "nc_that_fact",
+      "prompt": "Coastal engineers paid close attention to _____ the rising tide was eroding the limestone cliff from below.",
+      "sentence_tr": "Kıyı mühendisleri, yükselen gelgitin kireçtaşı uçurumunu alttan aşındırmakta olduğu gerçeğine yakından dikkat etti.",
+      "options": [
+        "that",
+        "what",
+        "whether",
+        "the fact that",
+        "if"
+      ],
+      "correct_index": 3,
+      "explanation": "Bir edattan ('to') sonra doğrudan 'that + tam cümle' gelmez; araya 'the fact that' konur.",
+      "tips": "Püf noktası: Edat + _____ + tam cümle gördüğünüzde 'the fact that' (gerçeği) yapısını arayın."
+    },
+    {
+      "id": "gq_nc_5",
+      "category": "Noun Clauses",
+      "grammar_topic_id": "nc_whether_if",
+      "prompt": "Historians are still investigating _____ early Polynesian navigators mapped ocean swells across thousands of miles.",
+      "sentence_tr": "Tarihçiler, erken dönem Polinezyalı denizcilerin binlerce mil boyunca okyanus dalgalarını nasıl haritaladığını hâlâ araştırıyor.",
+      "options": [
+        "how did",
+        "that",
+        "what did",
+        "whether did",
+        "how"
+      ],
+      "correct_index": 4,
+      "explanation": "İsim cümlecikleri soru değil düz cümle düzeni (S + V) kullanır; yardımcı fiil ('did') öznenin önüne gelmez: 'how ... mapped'.",
+      "tips": "ÖSYM tuzağı: 'investigate / ask / wonder' sonrası soru devrikliği ('how did') her zaman elenir."
+    },
+    {
+      "id": "gq_red_1",
+      "category": "Reduction",
+      "grammar_topic_id": "red_relative_active_passive",
+      "prompt": "Manuscripts _____ in dry desert caves often survive for millennia with their ink pigments remarkably intact.",
+      "sentence_tr": "Kuru çöl mağaralarında saklanan el yazmaları, mürekkep pigmentleri olağanüstü biçimde bozulmadan binlerce yıl boyunca ayakta kalır.",
+      "options": [
+        "preserved",
+        "preserving",
+        "having preserved",
+        "to preserve",
+        "were preserved"
+      ],
+      "correct_index": 0,
+      "explanation": "'Manuscripts which are preserved' edilgen sıfat cümleciği kısaltıldığında doğrudan V3 ('preserved') kalır.",
+      "tips": "Püf noktası: El yazmaları saklayan değil saklanandır + sağda 'in' edatı var → edilgen kısaltma (V3)."
+    },
+    {
+      "id": "gq_red_2",
+      "category": "Reduction",
+      "grammar_topic_id": "red_adverbial",
+      "prompt": "_____ over two decades of ice-core records, the glaciologists concluded that regional winters had warmed rapidly.",
+      "sentence_tr": "Yirmi yılı aşkın buz çekirdeği kayıtlarını incelemiş olan buzul bilimciler, bölgesel kışların hızla ısındığı sonucuna vardı.",
+      "options": [
+        "Analysed",
+        "Having analysed",
+        "Being analysed",
+        "To be analysed",
+        "Analyse"
+      ],
+      "correct_index": 1,
+      "explanation": "Ana özne ('the glaciologists') etken ve inceleme eylemi sonuç çıkarma ('concluded') anından önce tamamlandığı için 'Having + V3' seçilir.",
+      "tips": "Püf noktası: Etken + daha önce tamamlanan eylem kısaltması = 'Having + V3'."
+    },
+    {
+      "id": "gq_red_3",
+      "category": "Reduction",
+      "grammar_topic_id": "red_to_infinitive",
+      "prompt": "Marie Curie became the first scientist _____ Nobel Prizes in two distinct scientific disciplines.",
+      "sentence_tr": "Marie Curie, iki farklı bilim dalında Nobel Ödülü kazanan ilk bilim insanı oldu.",
+      "options": [
+        "winning",
+        "won",
+        "to win",
+        "having won",
+        "to be won"
+      ],
+      "correct_index": 2,
+      "explanation": "'the first / the second / the last / the only + isim' ifadelerinden sonra sıfat cümleciği kısaltması 'to + V1' ('to win') ile yapılır.",
+      "tips": "Püf noktası: 'the first / last / only' + sıra sayıları gördüğünüzde 'to V1 / to be V3' kısaltmasını seçin."
+    },
+    {
+      "id": "gq_red_4",
+      "category": "Reduction",
+      "grammar_topic_id": "red_adverbial",
+      "prompt": "_____ from volcanic basalt, the ancient aqueduct arches have resisted earthquakes for nearly nineteen centuries.",
+      "sentence_tr": "Volkanik bazalttan inşa edilen antik su kemeri ayakları neredeyse on dokuz yüzyıldır depremlere direnmiştir.",
+      "options": [
+        "Constructing",
+        "Having constructed",
+        "To construct",
+        "Constructed",
+        "Construct"
+      ],
+      "correct_index": 3,
+      "explanation": "Ana özne ('the ancient aqueduct arches') inşa eden değil inşa edilendir; cümle başı edilgen kısaltma V3 ('Constructed') olur.",
+      "tips": "Püf noktası: Cümle başı kısaltmalarda virgülden sonraki gerçek özneyi kontrol edin ('arches' → edilgen)."
+    },
+    {
+      "id": "gq_red_5",
+      "category": "Reduction",
+      "grammar_topic_id": "red_relative_active_passive",
+      "prompt": "Sensors _____ real-time river levels alert municipal flood gates automatically whenever snowmelt accelerates.",
+      "sentence_tr": "Gerçek zamanlı nehir seviyelerini ölçen sensörler, kar erimesi hızlandığında belediye sel kapılarını otomatik olarak uyarır.",
+      "options": [
+        "measured",
+        "to be measured",
+        "being measured",
+        "were measuring",
+        "measuring"
+      ],
+      "correct_index": 4,
+      "explanation": "'Sensors which measure real-time river levels' etken sıfat cümleciği kısaltılınca 'V-ing' ('measuring') olur; sağında nesne ('river levels') vardır.",
+      "tips": "Püf noktası: Boşluğun sağında doğrudan nesne ('real-time river levels') bulunması etken kısaltma ('V-ing') göstergesidir."
+    },
+    {
+      "id": "gq_cnd_1",
+      "category": "Conditionals",
+      "grammar_topic_id": "cond_type23",
+      "prompt": "If the signal operators had noticed the pressure drop five minutes earlier, they _____ the pipeline valve before the leak spread.",
+      "sentence_tr": "Sinyal operatörleri basınç düşüşünü beş dakika daha erken fark etmiş olsaydı, sızıntı yayılmadan boru hattı vanasını kapatabilirlerdi.",
+      "options": [
+        "could have shut",
+        "would shut",
+        "will shut",
+        "shut",
+        "had shut"
+      ],
+      "correct_index": 0,
+      "explanation": "If yan cümlesi Past Perfect ('had noticed') olduğundan geçmişe yönelik gerçekleşmemiş sonuç (Type 3) 'would/could have + V3' gerektirir.",
+      "tips": "Püf noktası: 'If + had V3' → ana cümle 'would/could/might have V3' (bugüne uzanan bir zaman zarfı yoksa)."
+    },
+    {
+      "id": "gq_cnd_2",
+      "category": "Conditionals",
+      "grammar_topic_id": "cond_mixed_wish",
+      "prompt": "If the city had preserved its historic tram lines in the 1960s, commuters _____ far less severe traffic congestion today.",
+      "sentence_tr": "Şehir 1960'larda tarihî tramvay hatlarını korumuş olsaydı, işe gidip gelenler bugün çok daha az ciddi trafik sıkışıklığıyla karşılaşıyor olurdu.",
+      "options": [
+        "would have faced",
+        "would face",
+        "will face",
+        "had faced",
+        "faced"
+      ],
+      "correct_index": 1,
+      "explanation": "Geçmiş koşul ('had preserved in the 1960s') + bugünkü sonuç ('today') = Mixed Conditional → ana cümle 'would + V1' ('would face').",
+      "tips": "Püf noktası: 'If + had V3' ile cümle sonunda 'today / now' bir aradaysa Type 3 değil Mixed Conditional ('would + V1') seçin."
+    },
+    {
+      "id": "gq_cnd_3",
+      "category": "Conditionals",
+      "grammar_topic_id": "cond_alternatives",
+      "prompt": "_____ the coastal ferry authority upgrades its radar transponders this winter, fog delays will continue disrupting island deliveries.",
+      "sentence_tr": "Kıyı feribot idaresi bu kış radar aktarıcılarını yenilemedikçe sis gecikmeleri ada teslimatlarını aksatmaya devam edecektir.",
+      "options": [
+        "Provided that",
+        "As long as",
+        "Unless",
+        "In case",
+        "If only"
+      ],
+      "correct_index": 2,
+      "explanation": "Beklenen iyileştirme yapılmazsa olumsuz durumun süreceğini ('yenilemedikçe') anlatan bağlaç 'Unless'tir (not: burada 'does not' yok, resmi 'Should' değil 'Unless' için çekimli fiil kontrol edilir).",
+      "tips": "Püf noktası: Ana cümlede olumsuz devamlılık ('delays will continue') varsa olumsuz koşul ('Unless') anlam bütünlüğünü sağlar."
+    },
+    {
+      "id": "gq_cnd_4",
+      "category": "Conditionals",
+      "grammar_topic_id": "cond_mixed_wish",
+      "prompt": "Many urban planners now wish previous generations _____ more green corridors before concrete highways encircled the downtown area.",
+      "sentence_tr": "Birçok kent planlamacısı artık beton otoyollar şehir merkezini kuşatmadan önce önceki kuşakların daha fazla yeşil koridor bırakmış olmasını diliyor.",
+      "options": [
+        "leave",
+        "will leave",
+        "have left",
+        "had left",
+        "are leaving"
+      ],
+      "correct_index": 3,
+      "explanation": "Geçmişe yönelik pişmanlık/keşke ('wish' + 'previous generations ... before encircled') Past Perfect ('had left') ile ifade edilir.",
+      "tips": "Püf noktası: 'wish' cümlelerinde şimdiki dilek = V2, geçmiş pişmanlık = 'had + V3'tür."
+    },
+    {
+      "id": "gq_cnd_5",
+      "category": "Conditionals",
+      "grammar_topic_id": "cond_type23",
+      "prompt": "_____ sufficient funding available today, the marine institute would deploy autonomous gliders across the entire eastern basin.",
+      "sentence_tr": "Bugün yeterli finansman mevcut olsaydı deniz enstitüsü tüm doğu havzası boyunca otonom su altı planörleri konuşlandırırdı.",
+      "options": [
+        "Had",
+        "Should",
+        "Was",
+        "If were",
+        "Were"
+      ],
+      "correct_index": 4,
+      "explanation": "Type 2 koşul cümlesinde 'If sufficient funding were available' yapısı 'If' atılarak 'Were' ile devrikleştirilir.",
+      "tips": "Püf noktası: Devrik koşul yapıları: Type 1 = 'Should', Type 2 = 'Were', Type 3 = 'Had'."
+    },
+    {
+      "id": "gq_gi_1",
+      "category": "Gerund & Infinitive",
+      "grammar_topic_id": "gi_gerund",
+      "prompt": "The regional water board is strongly committed to _____ leaky cast-iron pipes across older neighbourhoods.",
+      "sentence_tr": "Bölgesel su kurulu, eski mahallelerdeki sızıntılı dökme demir boruları yenilemeye kesin olarak kararlıdır.",
+      "options": [
+        "replacing",
+        "replace",
+        "replaced",
+        "have replaced",
+        "be replaced"
+      ],
+      "correct_index": 0,
+      "explanation": "'be committed to' ifadesindeki 'to' mastar eki değil edattır; edatlardan sonra fiil daima V-ing ('replacing') gelir.",
+      "tips": "ÖSYM tuzağı: 'look forward to, be used to, object to, be committed to, contribute to' sonrası daima V-ing gelir!"
+    },
+    {
+      "id": "gq_gi_2",
+      "category": "Gerund & Infinitive",
+      "grammar_topic_id": "gi_infinitive_meaning",
+      "prompt": "After lecturing for two hours on cellular respiration, the professor paused _____ a diagram of the citric acid cycle on the board.",
+      "sentence_tr": "Hücresel solunum üzerine iki saat ders anlattıktan sonra profesör tahtaya sitrik asit döngüsünün bir şemasını çizmek için durakladı.",
+      "options": [
+        "drawing",
+        "to draw",
+        "drawn",
+        "having drawn",
+        "draw"
+      ],
+      "correct_index": 1,
+      "explanation": "Bir eylemi başka bir eylemi yapmak amacıyla durdurmak ('çizmek için durakladı') 'to + V1' ('to draw') mastarıyla verilir.",
+      "tips": "Püf noktası: 'stop / pause + to V1' = amaç ('-mek için durmak'); 'stop + V-ing' = alışkanlığı/eylemi bırakmak."
+    },
+    {
+      "id": "gq_gi_3",
+      "category": "Gerund & Infinitive",
+      "grammar_topic_id": "gi_gerund",
+      "prompt": "No matter how tightly the schedule was compressed, the flight crew avoided _____ mandatory pre-departure checklist items.",
+      "sentence_tr": "Program ne kadar sıkıştırılırsa sıkıştırılsın, uçuş ekibi zorunlu kalkış öncesi kontrol listesi maddelerini atlamaktan kaçındı.",
+      "options": [
+        "to skip",
+        "skip",
+        "skipping",
+        "skipped",
+        "to be skipped"
+      ],
+      "correct_index": 2,
+      "explanation": "'avoid' fiili İngilizcede daima Gerund (V-ing) alır: 'avoided skipping'.",
+      "tips": "Püf noktası: 'avoid, deny, admit, consider, postpone, suggest, risk' fiilleri her zaman V-ing alır."
+    },
+    {
+      "id": "gq_gi_4",
+      "category": "Gerund & Infinitive",
+      "grammar_topic_id": "gi_infinitive_meaning",
+      "prompt": "The salvaged ceramic amphora was too brittle _____ without first reinforcing its hairline fractures with archival resin.",
+      "sentence_tr": "Kurtarılan seramik amfora, kılcal çatlakları önce arşiv reçinesiyle güçlendirilmeden taşınamayacak kadar kırılgandı.",
+      "options": [
+        "transporting",
+        "to transport",
+        "being transported",
+        "to be transported",
+        "transported"
+      ],
+      "correct_index": 3,
+      "explanation": "'too + sıfat + to be V3' edilgen mastar yapısı amforanın taşınan nesne olduğunu netleştirir ('too brittle to be transported').",
+      "tips": "Püf noktası: 'too + adj + to' kalıbında özne cansız/etkilenen ise edilgen mastar ('to be V3') arayın."
+    },
+    {
+      "id": "gq_gi_5",
+      "category": "Gerund & Infinitive",
+      "grammar_topic_id": "gi_gerund",
+      "prompt": "It is no use _____ over outdated traffic projections now that updated commuter telemetry is freely available.",
+      "sentence_tr": "Güncellenmiş yolcu telemetrisi ücretsiz olarak mevcutken artık eski trafik tahminleri üzerine tartışmanın bir faydası yok.",
+      "options": [
+        "to argue",
+        "argue",
+        "argued",
+        "having argued",
+        "arguing"
+      ],
+      "correct_index": 4,
+      "explanation": "'It is no use / It is no good / It is worth' kalıpları daima Gerund (V-ing) ile devam eder: 'arguing'.",
+      "tips": "Püf noktası: 'It is no use + V-ing' (-menin faydası yok) YDS'nin klasik kalıp sorularındandır."
+    },
+    {
+      "id": "gq_qnt_1",
+      "category": "Quantifiers",
+      "grammar_topic_id": "quant_countable_uncountable",
+      "prompt": "Because the remote weather beacon lost solar power in December, _____ reliable snowfall data was recorded during midwinter.",
+      "sentence_tr": "Uzak hava istasyonu Aralık ayında güneş enerjisini kaybettiği için kış ortasında neredeyse hiç güvenilir kar yağışı verisi kaydedilmedi.",
+      "options": [
+        "little",
+        "few",
+        "many",
+        "several",
+        "a number of"
+      ],
+      "correct_index": 0,
+      "explanation": "'snowfall data' bu cümlede tekil/sayılamayan ('was recorded') kullanılmış ve güç kaybı olumsuz azlık bildirdiği için 'little' doğrudur.",
+      "tips": "Püf noktası: Fiil tekil ('was') ise çoğul isteyen 'few, many, several, a number of' anında elenir."
+    },
+    {
+      "id": "gq_qnt_2",
+      "category": "Quantifiers",
+      "grammar_topic_id": "quant_pronouns_agreement",
+      "prompt": "The number of coastal municipalities adopting rainwater harvesting systems _____ doubled over the last five years.",
+      "sentence_tr": "Yağmur suyu toplama sistemlerini benimseyen kıyı belediyelerinin sayısı son beş yılda iki katına çıktı.",
+      "options": [
+        "have",
+        "has",
+        "were",
+        "are",
+        "having"
+      ],
+      "correct_index": 1,
+      "explanation": "'The number of + çoğul isim' (… sayısı) daima TEKİL fiil alır ('has doubled'); 'A number of' (birçok) çoğul fiil alır.",
+      "tips": "ÖSYM klasiği: 'The number of' = tekil fiil; 'A number of' = çoğul fiil!"
+    },
+    {
+      "id": "gq_qnt_3",
+      "category": "Quantifiers",
+      "grammar_topic_id": "quant_pronouns_agreement",
+      "prompt": "Each of the six botanical specimens archived in the herbarium _____ carefully labelled with elevation and soil acidity.",
+      "sentence_tr": "Herbaryumda arşivlenen altı botanik örneğinin her biri yükseklik ve toprak asitliği bilgisiyle dikkatlice etiketlenmiştir.",
+      "options": [
+        "are",
+        "were",
+        "is",
+        "have been",
+        "being"
+      ],
+      "correct_index": 2,
+      "explanation": "'Each of + çoğul isim' yapısında asıl özne 'Each' (her biri) olduğundan yüklem TEKİL ('is') olmalıdır.",
+      "tips": "Püf noktası: 'Each of / Every one of / One of the + çoğul isim' daima tekil fiil ile eşleşir."
+    },
+    {
+      "id": "gq_qnt_4",
+      "category": "Quantifiers",
+      "grammar_topic_id": "quant_countable_uncountable",
+      "prompt": "Only _____ historic wind-powered grain mills remain operational along the estuary, though dozens stood there a century ago.",
+      "sentence_tr": "Bir yüzyıl önce orada onlarcası bulunmasına karşın, haliç boyunca yalnızca birkaç tarihî rüzgâr değirmeni hâlâ çalışır durumdadır.",
+      "options": [
+        "a little",
+        "much",
+        "every",
+        "a few",
+        "neither"
+      ],
+      "correct_index": 3,
+      "explanation": "'mills' sayılabilir çoğul isimdir ve 'Only _____' kalıbı 'yalnızca birkaç' anlamında 'a few' ister.",
+      "tips": "Püf noktası: 'Only a few + çoğul isim' / 'Only a little + sayılamayan isim' yapısında 'a' mutlaka bulunur."
+    },
+    {
+      "id": "gq_qnt_5",
+      "category": "Quantifiers",
+      "grammar_topic_id": "quant_pronouns_agreement",
+      "prompt": "Neither the senior seismologist nor the field assistants _____ expecting such a strong aftershock three weeks later.",
+      "sentence_tr": "Ne kıdemli sismolog ne de saha asistanları üç hafta sonra bu kadar güçlü bir artçı sarsıntı bekliyordu.",
+      "options": [
+        "was",
+        "is",
+        "has been",
+        "had",
+        "were"
+      ],
+      "correct_index": 4,
+      "explanation": "'Neither A nor B' yapısında fiil kendisine en yakın özneye ('the field assistants' — çoğul) uyar: 'were'.",
+      "tips": "Püf noktası: 'Neither...nor' ve 'Either...or' kalıplarında fiil uyumunu her zaman ikinci (yakın) özneye göre yapın."
+    },
+    {
+      "id": "gq_inv_1",
+      "category": "Inversion",
+      "grammar_topic_id": "inv_negative_adverbs",
+      "prompt": "Rarely _____ such clear auroral arcs so far south of the Arctic Circle during a moderate solar cycle.",
+      "sentence_tr": "Orta düzey bir güneş döngüsü sırasında Kuzey Kutup Dairesi'nin bu kadar güneyinde bu denli net kutup ışıkları nadiren gözlemlenmiştir.",
+      "options": [
+        "have astronomers observed",
+        "astronomers have observed",
+        "observed astronomers",
+        "astronomers observed",
+        "did astronomers observed"
+      ],
+      "correct_index": 0,
+      "explanation": "Cümle olumsuz/kısıtlayıcı sıklık zarfı 'Rarely' ile başladığında ana cümle soru sırası gibi devrik olur: 'have astronomers observed'.",
+      "tips": "Püf noktası: 'Rarely, Seldom, Never, Little, Hardly' cümle başındaysa 'yardımcı fiil + özne + ana fiil' sırasını seçin."
+    },
+    {
+      "id": "gq_inv_2",
+      "category": "Inversion",
+      "grammar_topic_id": "inv_only_so_neither",
+      "prompt": "Not until the final archival ledger was translated _____ the true scale of the medieval spice trade.",
+      "sentence_tr": "Son arşiv defteri çevrilene kadar tarihçiler Orta Çağ baharat ticaretinin gerçek ölçeğini fark etmedi.",
+      "options": [
+        "historians realized",
+        "did historians realize",
+        "realized historians",
+        "have realized historians",
+        "were historians realize"
+      ],
+      "correct_index": 1,
+      "explanation": "'Not until + yan cümle' cümle başında olduğunda devriklik yan cümlede değil, ANA CÜMLEDE yapılır: 'did historians realize'.",
+      "tips": "ÖSYM klasiği: 'Only after / Only when / Not until' yapılarında devrikliği ikinci (ana) cümlede arayın!"
+    },
+    {
+      "id": "gq_inv_3",
+      "category": "Inversion",
+      "grammar_topic_id": "inv_only_so_neither",
+      "prompt": "Only by enforcing strict acoustic speed limits _____ reduce ship strikes on endangered right whales.",
+      "sentence_tr": "Denizcilik kurumları ancak sıkı akustik hız sınırları uygulayarak nesli tehlikedeki balinalara gemi çarpmalarını azaltabilir.",
+      "options": [
+        "maritime agencies can",
+        "maritime agencies will",
+        "can maritime agencies",
+        "do maritime agencies can",
+        "maritime agencies could"
+      ],
+      "correct_index": 2,
+      "explanation": "'Only by + V-ing' cümle başına geldiğinde ana cümlede 'modal + özne + V1' devrikliği zorunludur: 'can maritime agencies'.",
+      "tips": "Püf noktası: 'Only by / Only through / Only in this way' cümle başındaysa hemen ardından devrik ana cümle gelir."
+    },
+    {
+      "id": "gq_inv_4",
+      "category": "Inversion",
+      "grammar_topic_id": "inv_negative_adverbs",
+      "prompt": "Under no circumstances _____ unencrypted patient files be transferred onto personal flash drives.",
+      "sentence_tr": "Hiçbir koşulda şifrelenmemiş hasta dosyaları kişisel bellek sürücülerine aktarılmamalıdır.",
+      "options": [
+        "should be",
+        "must not",
+        "they should",
+        "should",
+        "can be"
+      ],
+      "correct_index": 3,
+      "explanation": "'Under no circumstances' olumsuz başlangıcı devriklik gerektirir; özne 'unencrypted patient files' ve devamında 'be transferred' olduğundan boşluğa tek başına 'should' gelir.",
+      "tips": "Püf noktası: 'Under no circumstances / On no account / At no time' zaten olumsuz olduğu için cümlede ikinci 'not' kullanılmaz."
+    },
+    {
+      "id": "gq_inv_5",
+      "category": "Inversion",
+      "grammar_topic_id": "inv_only_so_neither",
+      "prompt": "So rapidly _____ across the dry pine canopy that firefighters had to establish containment lines three valleys ahead.",
+      "sentence_tr": "Orman yangını kuru çam örtüsü boyunca o kadar hızlı yayıldı ki itfaiyeciler üç vadi ileride kontrol hatları kurmak zorunda kaldı.",
+      "options": [
+        "the wildfire spread",
+        "the wildfire did spread",
+        "spread did the wildfire",
+        "was the wildfire spread",
+        "did the wildfire spread"
+      ],
+      "correct_index": 4,
+      "explanation": "'So + zarf/sıfat' vurgusu cümle başına taşındığında devrik yapı zorunludur: 'So rapidly did the wildfire spread that...'.",
+      "tips": "Püf noktası: 'So + adj/adv + yardımcı fiil + özne + fiil + that...' YDS'nin favori ileri düzey devrik kalıbıdır."
+    }
+  ]
+}

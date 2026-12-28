@@ -7,6 +7,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_words  # noqa: E402
 import grammar_cards  # noqa: E402
+import grammar_quizzes  # noqa: E402
 import interlinear  # noqa: E402
 import pos  # noqa: E402
 import pronounce  # noqa: E402
@@ -60,9 +61,17 @@ class ContentTest(unittest.TestCase):
     def test_corrections_are_applied_and_nothing_waits_for_review(self):
         by_id = {w["id"]: w for w in self.words}
         for sn, (turkish, why) in build_words.load_fixes().items():
-            self.assertEqual(by_id[sn]["turkish"], turkish)
+            self.assertEqual(by_id[sn]["turkish"], build_words.format_turkish_meanings(turkish))
             self.assertTrue(why)
         self.assertEqual([w["id"] for w in self.words if w["needs_review"]], [])
+
+    def test_turkish_meanings_have_no_numbered_prefixes(self):
+        import re
+        pat = re.compile(r"(?:^|\s)\d+\s*[-.)]\s*")
+        bad = [(w["id"], w["turkish"]) for w in self.words if pat.search(w["turkish"])]
+        self.assertEqual(bad, [])
+        self.assertEqual(build_words.format_turkish_meanings("1- hızlanmak 2- ivme kazanmak"), "hızlanmak, ivme kazanmak")
+        self.assertEqual(build_words.format_turkish_meanings("1) Erişim, Giriş 2) Yol"), "Erişim, Giriş, Yol")
 
     def test_there_is_becomes_one_column(self):
         for text, gloss in (("There is", "var"), ("There is no", "yok"), ("There were", "vardı"), ("There was no", "yoktu")):
@@ -119,16 +128,37 @@ class ContentTest(unittest.TestCase):
     def test_yds_exam_bank_is_valid_independent_and_synced_with_asset(self):
         valid_ids = {w["id"] for w in self.words}
         forbidden = [s for w in self.words for s in (w["example_en"], w["example_tr"]) if s]
+        gram = load("app", "src", "main", "assets", "grammar_cards.json")
+        valid_gids = {t["id"] for t in gram["topics"]}
         src = load("data", "yds_exam_bank.json")
         asset = load("app", "src", "main", "assets", "yds_exam.json")
         self.assertEqual(src, asset)
-        cl_n, pc_n, tr_n, rs_n, pg_n, pq_n = yds_exam.validate(asset, valid_ids, forbidden)
+        cl_n, pc_n, cp_n, cpq_n, tr_n, rs_n, pg_n, pq_n = yds_exam.validate(asset, valid_ids, forbidden, valid_gids)
         self.assertGreaterEqual(cl_n, 30)
         self.assertGreaterEqual(pc_n, 20)
+        self.assertGreaterEqual(cp_n, 6)
+        self.assertGreaterEqual(cpq_n, 30)
         self.assertGreaterEqual(tr_n, 25)
         self.assertGreaterEqual(rs_n, 20)
         self.assertGreaterEqual(pg_n, 10)
         self.assertGreaterEqual(pq_n, 30)
+
+    def test_grammar_quizzes_are_valid_and_synced_with_asset(self):
+        gram = load("app", "src", "main", "assets", "grammar_cards.json")
+        valid_gids = {t["id"] for t in gram["topics"]}
+        cats = {t["category"] for t in gram["topics"]}
+        forbidden = [s for w in self.words for s in (w["example_en"], w["example_tr"]) if s]
+        src = load("data", "grammar_quizzes.json")
+        asset = load("app", "src", "main", "assets", "grammar_quizzes.json")
+        self.assertEqual(src, asset)
+        gq_n, gqc_n = grammar_quizzes.validate(asset, valid_gids, cats, forbidden)
+        self.assertGreaterEqual(gq_n, 60)
+        self.assertEqual(gqc_n, len(cats))
+
+        bad = json.loads(json.dumps(src))
+        bad["questions"][0]["prompt"] = self.words[0]["example_en"]
+        with self.assertRaises(ValueError):
+            grammar_quizzes.validate(bad, valid_gids, cats, forbidden)
 
     def test_yds_exam_validator_rejects_malformed_and_overlapping_items(self):
         valid_ids = {w["id"] for w in self.words}

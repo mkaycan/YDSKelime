@@ -21,6 +21,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import grammar  # noqa: E402
 import grammar_cards  # noqa: E402
+import grammar_quizzes  # noqa: E402
 import interlinear  # noqa: E402
 import pos  # noqa: E402
 import pronounce  # noqa: E402
@@ -56,6 +57,19 @@ def load_fixes():
 
 def norm_apos(s):
     return s.replace("ʼ", "'").replace("’", "'")
+
+
+_NUM_MARKER = re.compile(r"(?:^|\s+)\d+\s*[-.)]\s*")
+
+
+def format_turkish_meanings(text):
+    """'1) Erişim, Giriş 2) Yol' veya '1- xxx 2- yyy' biçimindeki numaralı anlamları
+    temiz virgüllü ('Erişim, Giriş, Yol') biçime dönüştürür."""
+    s = str(text or "").strip()
+    if not _NUM_MARKER.search(s):
+        return s
+    parts = [p.strip(" ,;") for p in _NUM_MARKER.split(s) if p.strip(" ,;")]
+    return ", ".join(parts)
 
 
 def candidates(word):
@@ -129,7 +143,8 @@ def main():
         img = f"images/{sn:04d}.png"
         has_img = os.path.exists(os.path.join(IMG_DIR, f"{sn:04d}.png"))
         word_display = DISPLAY.get(r["word"], norm_apos(r["word"]))
-        sentence, turkish = norm_apos(g["en"]), fixes.get(sn, r["turkish"])
+        sentence = norm_apos(g["en"])
+        turkish = format_turkish_meanings(fixes.get(sn, r["turkish"]))
         glosses, _ = glosser.glosses(sn, sentence, form, turkish)
         segments, missing = interlinear.segments(sn, sentence, glosses, g["tr"], every, own)
         review = REVIEW_NOTES.get(sn)
@@ -183,16 +198,32 @@ def main():
     print(f"görsel dosyası olmayan: {sum(1 for w in words if not w['image_file'])}, "
           f"emojisi de olmayan: {sum(1 for w in words if not w['image_file'] and not w['emoji'])}")
     forbidden = [s for w in words for s in (w["example_en"], w["example_tr"]) if s]
-    yds_out, (cl_n, pc_n, tr_n, rs_n, pg_n, pq_n) = yds_exam.build(ROOT, set(pos_by_id), forbidden)
-    print(
-        f"yds_exam.json yazıldı: {cl_n} boşluk, {pc_n} edat/bağlaç, {tr_n} çeviri, "
-        f"{rs_n} yakın anlam, {pg_n} paragraf ({pq_n} soru) -> {yds_out}"
-    )
     gram_out, (gt_n, gi_n, gy_n, git_n, gtc_n) = grammar_cards.build(ROOT, forbidden)
+    with open(gram_out, encoding="utf-8") as gf:
+        gram_data = json.load(gf)
+    valid_grammar_ids = {t["id"] for t in gram_data["topics"]}
+    grammar_categories = {t["category"] for t in gram_data["topics"]}
     print(
         f"grammar_cards.json yazıldı: {gt_n} konu, {gi_n} orta seviye + {gy_n} YDS örneği, "
         f"{git_n} tekil bağlaç/edat, {gtc_n} taktik -> {gram_out}"
     )
+    yds_out, (cl_n, pc_n, cp_n, cpq_n, tr_n, rs_n, pg_n, pq_n) = yds_exam.build(
+        ROOT, set(pos_by_id), forbidden, valid_grammar_ids=valid_grammar_ids
+    )
+    print(
+        f"yds_exam.json yazıldı: {cl_n} boşluk, {pc_n} edat/bağlaç, {cp_n} Cloze Test ({cpq_n} soru), "
+        f"{tr_n} çeviri, {rs_n} yakın anlam, {pg_n} paragraf ({pq_n} soru) -> {yds_out}"
+    )
+    with open(yds_out, encoding="utf-8") as yf:
+        yds_built = json.load(yf)
+    quiz_forbidden = list(forbidden)
+    for sec in ("cloze", "prep_conj", "translation", "restatement"):
+        for it in yds_built[sec]:
+            quiz_forbidden.append(it["prompt"])
+    gq_out, (gq_n, gqc_n) = grammar_quizzes.build(
+        ROOT, valid_grammar_ids, grammar_categories, forbidden_sentences=quiz_forbidden
+    )
+    print(f"grammar_quizzes.json yazıldı: {gq_n} soru ({gqc_n} ana başlık) -> {gq_out}")
 
 
 if __name__ == "__main__":

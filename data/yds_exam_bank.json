@@ -14,7 +14,13 @@
         "donate"
       ],
       "correct_index": 0,
-      "explanation": "Kırsal nüfusun önümüzdeki otuz yılda 'azalmaya / gerilemeye' devam edeceği anlatıldığı için 'decline' seçilmelidir."
+      "explanation": "Kırsal nüfusun önümüzdeki otuz yılda 'azalmaya / gerilemeye' devam edeceği anlatıldığı için 'decline' seçilmelidir.",
+      "sentence_tr": "Nüfus bilimciler, yerel sanayiler canlandırılmadıkça Doğu Avrupa'daki kırsal nüfusun önümüzdeki otuz yıl içinde azalmaya devam edeceği konusunda uyarıyor.",
+      "tips": "Bağlamdaki 'unless local industries are revived' koşulu olumsuz bir gidişat işaret eder; nüfusun düşmesi 'decline' ile verilir.",
+      "grammar_topic_ids": [
+        "cond_alternatives",
+        "tenses_future"
+      ]
     },
     {
       "id": "cl02",
@@ -30,7 +36,13 @@
         "bias"
       ],
       "correct_index": 1,
-      "explanation": "'İkna edici kanıtlar ortaya çıkardı' anlamı için 'evidence' (kanıt, delil) doğrudur."
+      "explanation": "'İkna edici kanıtlar ortaya çıkardı' anlamı için 'evidence' (kanıt, delil) doğrudur.",
+      "sentence_tr": "Anadolu platosu boyunca yapılan kazılar, erken tarım topluluklarının geniş mesafeler boyunca obsidiyen ticareti yaptığına dair ikna edici kanıtlar ortaya çıkardı.",
+      "tips": "'uncovered compelling _____ that...' kalıbı arkasından isim cümleciği ('that ...') alan 'evidence' ismini ister.",
+      "grammar_topic_ids": [
+        "tenses_present_perfect",
+        "nc_that_fact"
+      ]
     },
     {
       "id": "cl03",
@@ -46,7 +58,13 @@
         "exhaust"
       ],
       "correct_index": 2,
-      "explanation": "Kemik yoğunluğunu ve kas gücünü 'korumak / sürdürmek' anlamında 'maintain' kullanılır."
+      "explanation": "Kemik yoğunluğunu ve kas gücünü 'korumak / sürdürmek' anlamında 'maintain' kullanılır.",
+      "sentence_tr": "Yörünge istasyonlarındaki astronotlar, mikro yerçekiminde kemik yoğunluğunu ve kas gücünü korumak için günde iki saat egzersiz yapmalıdır.",
+      "tips": "Amaç bildiren 'to _____ bone density' yapısında mevcut durumu korumak/sürdürmek için 'maintain' seçilir.",
+      "grammar_topic_ids": [
+        "modals_obligation",
+        "gi_infinitive_meaning"
+      ]
     },
     {
       "id": "cl04",
@@ -62,7 +80,13 @@
         "adopt"
       ],
       "correct_index": 3,
-      "explanation": "Sel enkazının ağırlığı altında eski köprünün 'çökmesi' ihtimali 'collapse' fiiliyle ifade edilir."
+      "explanation": "Sel enkazının ağırlığı altında eski köprünün 'çökmesi' ihtimali 'collapse' fiiliyle ifade edilir.",
+      "sentence_tr": "Yapı mühendisleri, yüzyıllık ahşap köprünün ağır sel enkazının ağırlığı altında çökebileceğinden korkuyordu.",
+      "tips": "'under the weight of heavy flood debris' ipucu köprünün fiziksel olarak yıkılmasını ('collapse') gösterir.",
+      "grammar_topic_ids": [
+        "modals_ability_permission",
+        "nc_that_fact"
+      ]
     },
     {
       "id": "cl05",
@@ -78,7 +102,13 @@
         "absorb"
       ],
       "correct_index": 4,
-      "explanation": "Toprağın atmosferik karbonu 'emmesi / tutması' anlamı için 'absorb' doğrudur."
+      "explanation": "Toprağın atmosferik karbonu 'emmesi / tutması' anlamı için 'absorb' doğrudur.",
+      "sentence_tr": "Kıyı turbalıkları iklim düzenlemesinde hayati bir rol oynar çünkü kalın organik toprakları muazzam miktarda atmosferik karbonu emebilir.",
+      "tips": "Sebep bağlacı 'because' sonrası toprağın karbon tutma işlevi 'absorb' fiiliyle ifade edilir.",
+      "grammar_topic_ids": [
+        "conj_cause_effect",
+        "modals_ability_permission"
+      ]
     },
     {
       "id": "cl06",
@@ -94,7 +124,13 @@
         "crude"
       ],
       "correct_index": 0,
-      "explanation": "Sonbaharda talebin yeniden artacak olması nedeniyle fiyat düşüşünün 'geçici' olduğu vurgulanır: 'temporary'."
+      "explanation": "Sonbaharda talebin yeniden artacak olması nedeniyle fiyat düşüşünün 'geçici' olduğu vurgulanır: 'temporary'.",
+      "sentence_tr": "Analistler, mevsimsel talep genellikle sonbaharda yeniden yükseldiği için yarı iletken fiyatlarındaki düşüşün geçici olma olasılığının yüksek olduğunu vurguladı.",
+      "tips": "'as seasonal demand usually rebounds' gerekçesi düşüşün kalıcı değil 'temporary' (geçici) olduğunu kanıtlar.",
+      "grammar_topic_ids": [
+        "conj_cause_effect",
+        "nc_that_fact"
+      ]
     },
     {
       "id": "cl07",
@@ -110,7 +146,13 @@
         "viable"
       ],
       "correct_index": 1,
-      "explanation": "Kimyasal atıklara karşı 'savunmasız / hassas' olmak anlamında 'vulnerable to' kalıbı kullanılır."
+      "explanation": "Kimyasal atıklara karşı 'savunmasız / hassas' olmak anlamında 'vulnerable to' kalıbı kullanılır.",
+      "sentence_tr": "Geçirgen derili amfibi türleri, yoğun tarım yapılan arazilerden gelen kimyasal akıntılara karşı olağanüstü derecede savunmasızdır.",
+      "tips": "Boşluktan hemen sonra gelen 'to' edatı ve geçirgen deri ipucu 'vulnerable to' kalıbını zorunlu kılar.",
+      "grammar_topic_ids": [
+        "prep_collocations",
+        "tenses_simple_present"
+      ]
     },
     {
       "id": "cl08",
@@ -126,7 +168,13 @@
         "crude"
       ],
       "correct_index": 2,
-      "explanation": "Kış hava kirliliğinde 'kayda değer / önemli' bir azalma anlamı için 'significant' uygundur."
+      "explanation": "Kış hava kirliliğinde 'kayda değer / önemli' bir azalma anlamı için 'significant' uygundur.",
+      "sentence_tr": "Kömürlü kazanlardan jeotermal bölgesel ısıtmaya geçmek, vadi boyunca kış hava kirliliğinde kayda değer bir azalma sağladı.",
+      "tips": "Cümle öznesi Gerund ('Switching...'); 'reduction' ismiyle en doğal akademik eşdizim 'significant reduction'dır.",
+      "grammar_topic_ids": [
+        "gi_gerund",
+        "tenses_simple_past"
+      ]
     },
     {
       "id": "cl09",
@@ -142,7 +190,13 @@
         "notorious"
       ],
       "correct_index": 3,
-      "explanation": "Sonraki ('subsequent') iyileştirmelerle karşılaştırılan 'ilk / başlangıç' denemeleri için 'initial' seçilir."
+      "explanation": "Sonraki ('subsequent') iyileştirmelerle karşılaştırılan 'ilk / başlangıç' denemeleri için 'initial' seçilir.",
+      "sentence_tr": "Sıtma aşısının ilk denemeleri mütevazı bir koruma göstermesine rağmen, sonraki iyileştirmeler etkinliğini önemli ölçüde artırdı.",
+      "tips": "'Although' zıtlığı ve ikinci cümledeki 'subsequent' (sonraki) sözcüğü ilk bölümde zıt anlamlısı olan 'initial' (ilk) sıfatını gerektirir.",
+      "grammar_topic_ids": [
+        "conj_contrast",
+        "tenses_simple_past"
+      ]
     },
     {
       "id": "cl10",
@@ -158,7 +212,13 @@
         "endorse"
       ],
       "correct_index": 4,
-      "explanation": "Güncellenen beslenme kılavuzlarını 'onaylamak / desteklemek' anlamında 'endorse' doğrudur."
+      "explanation": "Güncellenen beslenme kılavuzlarını 'onaylamak / desteklemek' anlamında 'endorse' doğrudur.",
+      "sentence_tr": "Birkaç Avrupa tıp derneği, on yıllık klinik veriyi inceledikten sonra güncellenen beslenme kılavuzlarını onaylamaya karar verdi.",
+      "tips": "'decided to + V1' mastar yapısında olumlu veri incelemesi sonrası destek/onay anlamı 'endorse' ile verilir.",
+      "grammar_topic_ids": [
+        "gi_infinitive_meaning",
+        "red_adverbial"
+      ]
     },
     {
       "id": "cl11",
@@ -174,7 +234,13 @@
         "adverse"
       ],
       "correct_index": 0,
-      "explanation": "Sinirsel gelişim için 'hayati / çok önemli' anlamında 'crucial' kullanılır."
+      "explanation": "Sinirsel gelişim için 'hayati / çok önemli' anlamında 'crucial' kullanılır.",
+      "sentence_tr": "Erken çocukluk beslenmesi sinirsel gelişim için hayati önem taşır; çünkü bebeklikteki mikro besin eksiklikleri kalıcı bilişsel sonuçlar doğurabilir.",
+      "tips": "'as ... can have lasting cognitive consequences' gerekçesi beslenmenin 'crucial for' (hayati) olduğunu gösterir.",
+      "grammar_topic_ids": [
+        "conj_cause_effect",
+        "prep_collocations"
+      ]
     },
     {
       "id": "cl12",
@@ -190,7 +256,13 @@
         "invade"
       ],
       "correct_index": 1,
-      "explanation": "Yeni bir sistemi 'uygulamaya / yürürlüğe koymak' anlamı için 'implement' seçilmelidir."
+      "explanation": "Yeni bir sistemi 'uygulamaya / yürürlüğe koymak' anlamı için 'implement' seçilmelidir.",
+      "sentence_tr": "Ulaştırma Bakanlığı, gelecek bahara kadar feribotları, metroları ve banliyö trenlerini kapsayan birleşik bir akıllı bilet sistemini uygulamaya koymayı planlıyor.",
+      "tips": "'plans to + V1' yapısında bir sistem/çerçeveyi yürürlüğe koymak için 'implement' fiili kullanılır.",
+      "grammar_topic_ids": [
+        "gi_infinitive_meaning",
+        "red_relative_active_passive"
+      ]
     },
     {
       "id": "cl13",
@@ -206,7 +278,13 @@
         "mutual"
       ],
       "correct_index": 2,
-      "explanation": "Kargo maliyetlerinden çekinip çevrimiçi satışa 'isteksiz / gönülsüz' olmak anlamında 'reluctant to' kullanılır."
+      "explanation": "Kargo maliyetlerinden çekinip çevrimiçi satışa 'isteksiz / gönülsüz' olmak anlamında 'reluctant to' kullanılır.",
+      "sentence_tr": "Küçük aile kitapçıları, kargo maliyetlerinin ince kâr marjlarını eriteceğinden korktukları için başlangıçta çevrimiçi satış yapmaya isteksizdi.",
+      "tips": "'fearing that...' (korkarak) ortaç öbeği kitapçıların gönülsüzlüğünü ('reluctant to') doğrudan açıklar.",
+      "grammar_topic_ids": [
+        "red_adverbial",
+        "prep_collocations"
+      ]
     },
     {
       "id": "cl14",
@@ -222,7 +300,13 @@
         "endorse"
       ],
       "correct_index": 3,
-      "explanation": "Köleliği yasal olarak 'yürürlükten kaldırmak / lağvetmek' anlamında 'abolish' doğrudur."
+      "explanation": "Köleliği yasal olarak 'yürürlükten kaldırmak / lağvetmek' anlamında 'abolish' doğrudur.",
+      "sentence_tr": "1833 yılında parlamento reformcuları, Britanya sömürge topraklarının çoğunda köleliği yürürlükten kaldıran yasayı geçirmeyi nihayet başardı.",
+      "tips": "'In 1833' kesin geçmiş zaman + 'legislation to _____ slavery' bağlamı yasal kaldırma fiili 'abolish'i gerektirir.",
+      "grammar_topic_ids": [
+        "tenses_simple_past",
+        "gi_gerund"
+      ]
     },
     {
       "id": "cl15",
@@ -238,7 +322,13 @@
         "alter"
       ],
       "correct_index": 4,
-      "explanation": "Okyanus asitliğinin kabuk oluşum kimyasını 'değiştirmesi' anlamı için 'alter' uygundur."
+      "explanation": "Okyanus asitliğinin kabuk oluşum kimyasını 'değiştirmesi' anlamı için 'alter' uygundur.",
+      "sentence_tr": "Artan okyanus asitliği mercan larvalarının kabuk oluşturma kimyasını değiştirebilir ve sıcak hava dalgalarından sonra resif toparlanmasını çok daha yavaş hâle getirebilir.",
+      "tips": "'making reef recovery far slower' sonuç ortacı kimyanın değiştiğini ('alter') gösterir.",
+      "grammar_topic_ids": [
+        "modals_ability_permission",
+        "red_adverbial"
+      ]
     },
     {
       "id": "cl16",
@@ -254,7 +344,13 @@
         "illustrate"
       ],
       "correct_index": 0,
-      "explanation": "'prohibit ... from doing sth' (bir şeyi yapmayı yasaklamak) kalıbı nedeniyle 'prohibit' doğrudur."
+      "explanation": "'prohibit ... from doing sth' (bir şeyi yapmayı yasaklamak) kalıbı nedeniyle 'prohibit' doğrudur.",
+      "sentence_tr": "Belediye yönetmelikleri, açık hava konserleri sırasında ticari dronların tarihî amfitiyatroların üzerinde uçmasını kesinlikle yasaklar.",
+      "tips": "'_____ ... from V-ing' yapısı doğrudan 'prohibit sb/sth from doing sth' kalıbının işaretidir.",
+      "grammar_topic_ids": [
+        "gi_gerund",
+        "prep_collocations"
+      ]
     },
     {
       "id": "cl17",
@@ -270,7 +366,13 @@
         "adopt"
       ],
       "correct_index": 1,
-      "explanation": "Küçük sarsıntıların üç hafta geçene kadar tamamen 'durmadığı / sona ermediği' anlamı için 'cease' gerekir."
+      "explanation": "Küçük sarsıntıların üç hafta geçene kadar tamamen 'durmadığı / sona ermediği' anlamı için 'cease' gerekir.",
+      "sentence_tr": "Volkanologlar, ana patlama dindikten üç hafta sonrasına kadar küçük sarsıntıların tamamen durmadığını doğruladı.",
+      "tips": "'did not completely _____ until...' zaman yapısında bir olayın tamamen sona ermesi 'cease' ile anlatılır.",
+      "grammar_topic_ids": [
+        "conj_time",
+        "tenses_past_perfect"
+      ]
     },
     {
       "id": "cl18",
@@ -286,7 +388,13 @@
         "incentive"
       ],
       "correct_index": 2,
-      "explanation": "Makaleleri değerlendirirken bilinçdışı 'önyargıyı' azaltmak anlamında 'bias' seçilmelidir."
+      "explanation": "Makaleleri değerlendirirken bilinçdışı 'önyargıyı' azaltmak anlamında 'bias' seçilmelidir.",
+      "sentence_tr": "Çift kör hakem değerlendirmesi, makaleleri değerlendirirken bilinçdışı önyargıyı en aza indirmek için akademik dergilerde yaygın olarak kullanılır.",
+      "tips": "Çift kör değerlendirme ('double-blind') nesnellik sağlar; azaltılan olumsuz etken 'unconscious bias'tır.",
+      "grammar_topic_ids": [
+        "passive_basics",
+        "red_adverbial"
+      ]
     },
     {
       "id": "cl19",
@@ -302,7 +410,13 @@
         "evidence"
       ],
       "correct_index": 3,
-      "explanation": "Uzun süreli kuraklığın yol açtığı küresel tahıl 'kıtlığı / eksikliği' anlamında 'shortage' kullanılır."
+      "explanation": "Uzun süreli kuraklığın yol açtığı küresel tahıl 'kıtlığı / eksikliği' anlamında 'shortage' kullanılır.",
+      "sentence_tr": "Büyük buğday ihracatçısı havzalardaki uzun süreli kuraklıklar, uygun fiyatlı temel tahıllarda ciddi bir küresel kıtlığı tetikledi.",
+      "tips": "Kuraklık ('prolonged droughts') sonucu ürün azlığı/kıtlığı 'acute shortage of' kalıbıyla ifade edilir.",
+      "grammar_topic_ids": [
+        "tenses_simple_past",
+        "prep_collocations"
+      ]
     },
     {
       "id": "cl20",
@@ -318,7 +432,13 @@
         "fragile"
       ],
       "correct_index": 4,
-      "explanation": "Tek bir sezondan sonra onlarca yılda toparlanan 'kırılgan / hassas' ekosistemler için 'fragile' doğrudur."
+      "explanation": "Tek bir sezondan sonra onlarca yılda toparlanan 'kırılgan / hassas' ekosistemler için 'fragile' doğrudur.",
+      "sentence_tr": "Yüksek irtifa alp çayırları, tek bir arazi sürüşü sezonundan sonra toparlanması onlarca yıl sürebilen olağanüstü kırılgan ekosistemlerdir.",
+      "tips": "'can take decades to recover' sıfat cümleciği ekosistemin son derece hassas/kırılgan ('fragile') olduğunu anlatır.",
+      "grammar_topic_ids": [
+        "rel_defining_nondefining",
+        "modals_ability_permission"
+      ]
     },
     {
       "id": "cl21",
@@ -334,7 +454,13 @@
         "mutually"
       ],
       "correct_index": 0,
-      "explanation": "Sahte belge düzenlemenin 'kasten / bilerek' yapıldığını kanıtlamak anlamında 'deliberately' seçilir."
+      "explanation": "Sahte belge düzenlemenin 'kasten / bilerek' yapıldığını kanıtlamak anlamında 'deliberately' seçilir.",
+      "sentence_tr": "Savcı, müteahhidin beton dayanım sertifikalarını kasten sahtelediğini kanıtlayan şirket içi e-postaları sundu.",
+      "tips": "E-postaların kanıtladığı bilinçli suç kastı 'deliberately' (kasten) zarfıyla verilir.",
+      "grammar_topic_ids": [
+        "tenses_past_perfect",
+        "red_relative_active_passive"
+      ]
     },
     {
       "id": "cl22",
@@ -350,7 +476,13 @@
         "suspend"
       ],
       "correct_index": 1,
-      "explanation": "Üretimin ilk tahminleri yaklaşık %18 'aşması / geçmesi' anlamı için 'exceed' doğrudur."
+      "explanation": "Üretimin ilk tahminleri yaklaşık %18 'aşması / geçmesi' anlamı için 'exceed' doğrudur.",
+      "sentence_tr": "Yeni rüzgâr santralinin batarya çıktısının, yoğun kış rüzgârları sırasında ilk tahminleri yaklaşık yüzde on sekiz aşması öngörülüyor.",
+      "tips": "'is projected to + V1' edilgen yapısında tahminlerin üzerine çıkmak için 'exceed' seçilir.",
+      "grammar_topic_ids": [
+        "passive_reporting",
+        "gi_infinitive_meaning"
+      ]
     },
     {
       "id": "cl23",
@@ -366,7 +498,13 @@
         "vulnerable"
       ],
       "correct_index": 2,
-      "explanation": "Üç duruşma boyunca 'tutarlı' kalan tanık ifadeleri anlamında 'consistent' kullanılır."
+      "explanation": "Üç duruşma boyunca 'tutarlı' kalan tanık ifadeleri anlamında 'consistent' kullanılır.",
+      "sentence_tr": "Tanık ifadeleri üç duruşmanın tamamında olağanüstü biçimde tutarlı kaldı ve komisyonun nihai raporuna güçlü bir güvenilirlik kazandırdı.",
+      "tips": "'lending strong credibility' (güvenilirlik kazandırarak) ipucu ifadelerin 'consistent' (tutarlı) olduğunu gösterir.",
+      "grammar_topic_ids": [
+        "tenses_simple_past",
+        "red_adverbial"
+      ]
     },
     {
       "id": "cl24",
@@ -382,7 +520,13 @@
         "assure"
       ],
       "correct_index": 3,
-      "explanation": "Yeraltı su kaynaklarını 'tüketmek / bitirmek' anlamında 'exhaust' seçilmelidir."
+      "explanation": "Yeraltı su kaynaklarını 'tüketmek / bitirmek' anlamında 'exhaust' seçilmelidir.",
+      "sentence_tr": "Kurak ovalardaki denetimsiz yeraltı suyu pompalaması, yeniden dolması binlerce yıl süren derin akiferleri tüketme tehdidi oluşturuyor.",
+      "tips": "'threatens to + V1' yapısında bir doğal kaynağı tamamen bitirmek 'exhaust' fiiliyle anlatılır.",
+      "grammar_topic_ids": [
+        "rel_defining_nondefining",
+        "gi_infinitive_meaning"
+      ]
     },
     {
       "id": "cl25",
@@ -398,7 +542,13 @@
         "accumulate"
       ],
       "correct_index": 4,
-      "explanation": "Ağır metallerin dokularda yavaşça 'birikmesi' anlamı için 'accumulate' uygundur."
+      "explanation": "Ağır metallerin dokularda yavaşça 'birikmesi' anlamı için 'accumulate' uygundur.",
+      "sentence_tr": "Eski izabe tesislerinin saldığı ağır metaller kabuklu deniz canlılarının dokularında yavaşça birikebilir ve kıyı tüketicileri için sağlık riskleri oluşturabilir.",
+      "tips": "Kısaltılmış edilgen sıfat cümleciği ('released by...'); dokularda zamanla toplanma 'accumulate' ile ifade edilir.",
+      "grammar_topic_ids": [
+        "red_relative_active_passive",
+        "modals_ability_permission"
+      ]
     },
     {
       "id": "cl26",
@@ -414,7 +564,13 @@
         "adverse"
       ],
       "correct_index": 0,
-      "explanation": "Uluslararası ziyaretçiler için daha 'erişilebilir' hâle getirmek anlamında 'accessible' doğrudur."
+      "explanation": "Uluslararası ziyaretçiler için daha 'erişilebilir' hâle getirmek anlamında 'accessible' doğrudur.",
+      "sentence_tr": "Küratörler müze sesli rehberlerini on iki dile çevirerek arkeoloji koleksiyonunu uluslararası ziyaretçiler için çok daha erişilebilir hâle getirdi.",
+      "tips": "'By + V-ing' yöntemiyle sağlanan kolaylık ve ardından gelen 'to' edatı 'accessible to' sıfatını gerektirir.",
+      "grammar_topic_ids": [
+        "gi_gerund",
+        "prep_collocations"
+      ]
     },
     {
       "id": "cl27",
@@ -430,7 +586,13 @@
         "consume"
       ],
       "correct_index": 1,
-      "explanation": "Keşif gezisini Temmuz'a kadar 'ertelemek' anlamı için 'defer' seçilmelidir."
+      "explanation": "Keşif gezisini Temmuz'a kadar 'ertelemek' anlamı için 'defer' seçilmelidir.",
+      "sentence_tr": "Önemli meteoroloji uyduları hâlâ kalibrasyon sürecinde olduğu için ajans Arktik keşif gezisini Temmuz ayına kadar ertelemeye karar verdi.",
+      "tips": "'Because' gerekçesi ve 'until July' zaman sınırı eylemin ertelendiğini ('defer') kesinleştirir.",
+      "grammar_topic_ids": [
+        "conj_cause_effect",
+        "tenses_past_continuous"
+      ]
     },
     {
       "id": "cl28",
@@ -446,7 +608,13 @@
         "shrink"
       ],
       "correct_index": 2,
-      "explanation": "Kıt su kotalarını adil biçimde 'tahsis etmek / paylaştırmak' anlamında 'allocate' kullanılır."
+      "explanation": "Kıt su kotalarını adil biçimde 'tahsis etmek / paylaştırmak' anlamında 'allocate' kullanılır.",
+      "sentence_tr": "Bölge planlamacıları, kıt su kotalarını kentsel haneler, hidroelektrik santralleri ve meyve bahçeleri arasında adil biçimde nasıl tahsis edeceklerine karar vermelidir.",
+      "tips": "'how to + V1' isim cümleciği kısaltması ve 'among' edatı kaynak paylaştırma fiili 'allocate'i ister.",
+      "grammar_topic_ids": [
+        "nc_whether_if",
+        "modals_obligation"
+      ]
     },
     {
       "id": "cl29",
@@ -462,7 +630,13 @@
         "adversely"
       ],
       "correct_index": 3,
-      "explanation": "Her kaynak noktasını 'eksiksiz / ayrıntılı biçimde' incelemek anlamı için 'thoroughly' doğrudur."
+      "explanation": "Her kaynak noktasını 'eksiksiz / ayrıntılı biçimde' incelemek anlamı için 'thoroughly' doğrudur.",
+      "sentence_tr": "Bir köprüyü demiryolu trafiğine onaylamadan önce bağımsız müfettişler her kaynak bağlantısını mikroskobik yorulma çatlakları açısından kapsamlı biçimde incelemelidir.",
+      "tips": "'microscopic fatigue cracks' detayı incelemenin yüzeysel değil 'thoroughly' (ayrıntılı) olmasını zorunlu kılar.",
+      "grammar_topic_ids": [
+        "red_adverbial",
+        "modals_obligation"
+      ]
     },
     {
       "id": "cl30",
@@ -478,7 +652,13 @@
         "anticipate"
       ],
       "correct_index": 4,
-      "explanation": "Fırtına yaklaşmadan yoğunluğu önceden 'öngörmek / tahmin etmek' anlamında 'anticipate' kullanılır."
+      "explanation": "Fırtına yaklaşmadan yoğunluğu önceden 'öngörmek / tahmin etmek' anlamında 'anticipate' kullanılır.",
+      "sentence_tr": "Deneyimli hava trafik kontrolörleri, fırtınalar havalimanı sınırına ulaşmadan çok önce ani pist yoğunluğunu öngörmek üzere eğitilir.",
+      "tips": "'well before storms reach' zaman ipucu olay gerçekleşmeden tahmin etme anlamındaki 'anticipate' fiilini gösterir.",
+      "grammar_topic_ids": [
+        "passive_basics",
+        "conj_time"
+      ]
     },
     {
       "id": "cl31",
@@ -494,7 +674,13 @@
         "illustrate"
       ],
       "correct_index": 0,
-      "explanation": "Kronik uykusuzluğun hafızayı 'bozması / zayıflatması' anlamı için 'impair' seçilmelidir."
+      "explanation": "Kronik uykusuzluğun hafızayı 'bozması / zayıflatması' anlamı için 'impair' seçilmelidir.",
+      "sentence_tr": "Kronik uyku yoksunluğunun kısa süreli bellek pekiştirmesini bozduğu ve hassas görevlerde tepki sürelerini yavaşlattığı bilinmektedir.",
+      "tips": "'is known to + V1' edilgen aktarım yapısında 'slow reaction times' ile paralel olumsuz fiil 'impair'dir.",
+      "grammar_topic_ids": [
+        "passive_reporting",
+        "gi_infinitive_meaning"
+      ]
     },
     {
       "id": "cl32",
@@ -510,7 +696,13 @@
         "viable"
       ],
       "correct_index": 1,
-      "explanation": "'Olumsuz / yan etki' anlamındaki 'adverse reactions' kalıbı nedeniyle 'adverse' doğrudur."
+      "explanation": "'Olumsuz / yan etki' anlamındaki 'adverse reactions' kalıbı nedeniyle 'adverse' doğrudur.",
+      "sentence_tr": "Farmakologlar, deneysel tabletin herhangi bir olumsuz kardiyovasküler tepkiyi tetiklemediğinden emin olmak için deneme katılımcılarını yakından izledi.",
+      "tips": "Tıp bağlamında '_____ reactions' kalıbının yerleşik akademik sıfatı 'adverse'dir (olumsuz/yan etki).",
+      "grammar_topic_ids": [
+        "gi_infinitive_meaning",
+        "nc_that_fact"
+      ]
     },
     {
       "id": "cl33",
@@ -526,7 +718,13 @@
         "reluctant"
       ],
       "correct_index": 2,
-      "explanation": "Ticari olarak 'uygulanabilir / sürdürülebilir' olmak anlamında 'commercially viable' kullanılır."
+      "explanation": "Ticari olarak 'uygulanabilir / sürdürülebilir' olmak anlamında 'commercially viable' kullanılır.",
+      "sentence_tr": "Hidrojenli havacılık kısa bölgesel uçuşlar için umut vadetse de mühendisler 2045'ten önce okyanus ötesi uçuşlar için ticari açıdan uygulanabilir olacağından şüphe ediyor.",
+      "tips": "'While' zıtlığı ve 'commercially _____' eşdizimi ekonomik olarak sürdürülebilir anlamındaki 'viable'ı ister.",
+      "grammar_topic_ids": [
+        "conj_contrast",
+        "tenses_future"
+      ]
     },
     {
       "id": "cl34",
@@ -542,7 +740,13 @@
         "adopt"
       ],
       "correct_index": 3,
-      "explanation": "Güvenlik denetimi bitene kadar seferleri geçici olarak 'askıya almak' anlamında 'suspend' uygundur."
+      "explanation": "Güvenlik denetimi bitene kadar seferleri geçici olarak 'askıya almak' anlamında 'suspend' uygundur.",
+      "sentence_tr": "Dağ hattında üst üste yaşanan iki raydan çıkmanın ardından düzenleyici kurumlar, tam güvenlik denetimi tamamlanana kadar işletmecinin yük seferlerini askıya almasını emretti.",
+      "tips": "'pending a full safety audit' (denetim bitene kadar) geçici durdurma anlamındaki 'suspend' fiilini gerektirir.",
+      "grammar_topic_ids": [
+        "gi_infinitive_meaning",
+        "tenses_simple_past"
+      ]
     },
     {
       "id": "cl35",
@@ -558,7 +762,13 @@
         "disparity"
       ],
       "correct_index": 4,
-      "explanation": "Büyükşehirler ile uzak kasabalar arasında giderek açılan 'eşitsizlik / uçurum' anlamı için 'disparity' doğrudur."
+      "explanation": "Büyükşehirler ile uzak kasabalar arasında giderek açılan 'eşitsizlik / uçurum' anlamı için 'disparity' doğrudur.",
+      "sentence_tr": "Son nüfus sayımı istatistikleri, büyükşehir teknoloji koridorları ile uzak ada kasabaları arasında geniş bant hızlarında giderek açılan bir eşitsizlik olduğunu ortaya koyuyor.",
+      "tips": "'widening _____ between A and B' kalıbı iki grup arasındaki fark/uçurum anlamındaki 'disparity' ismini ister.",
+      "grammar_topic_ids": [
+        "tenses_simple_present",
+        "prep_time_place"
+      ]
     }
   ],
   "prep_conj": [
@@ -578,7 +788,13 @@
         "Because"
       ],
       "correct_index": 0,
-      "explanation": "Boşluktan sonra özne+fiil değil isim öbeği ('the sharp decline...') geldiği için zıtlık edatı 'Despite' gerekir."
+      "explanation": "Boşluktan sonra özne+fiil değil isim öbeği ('the sharp decline...') geldiği için zıtlık edatı 'Despite' gerekir.",
+      "sentence_tr": "Ekonomik durgunluk sırasında küresel talepteki keskin düşüşe rağmen, birçok teknoloji şirketi araştırma bütçelerini genişletti.",
+      "tips": "Boşluk + isim öbeği ('the sharp decline') = edat gerekir; zıtlık anlamında 'Despite' seçilir, tam cümle alan 'Although' elenir.",
+      "grammar_topic_ids": [
+        "conj_contrast",
+        "prep_movement_relation"
+      ]
     },
     {
       "id": "pc02",
@@ -596,7 +812,12 @@
         "In spite of"
       ],
       "correct_index": 2,
-      "explanation": "Ardında tam bir yan cümle ('some managers were initially reluctant...') bulunduğu için zıtlık bağlacı 'Although' kullanılır."
+      "explanation": "Ardında tam bir yan cümle ('some managers were initially reluctant...') bulunduğu için zıtlık bağlacı 'Although' kullanılır.",
+      "sentence_tr": "Bazı yöneticiler yeni politikayı uygulamaya başlangıçta isteksiz olsalar da verimlilik artışları kısa sürede herkesi ikna etti.",
+      "tips": "Boşluk + tam cümle (S+V: 'some managers were...') = cümle bağlacı gerekir; isim alan 'Despite / In spite of / Due to' anında elenir.",
+      "grammar_topic_ids": [
+        "conj_contrast"
+      ]
     },
     {
       "id": "pc03",
@@ -614,7 +835,13 @@
         "so that"
       ],
       "correct_index": 1,
-      "explanation": "Ardında isim öbeği ('a severe shortage...') yer aldığı için neden bildiren edat öbeği 'due to' seçilmelidir."
+      "explanation": "Ardında isim öbeği ('a severe shortage...') yer aldığı için neden bildiren edat öbeği 'due to' seçilmelidir.",
+      "sentence_tr": "Birçok kırsal klinik, eğitimli sağlık personelindeki ciddi eksiklik nedeniyle faaliyetlerini askıya almak zorunda kaldı.",
+      "tips": "Klinikler neden kapandı? 'a severe shortage...' bir isim öbeği olduğu için neden edatı 'due to' kullanılır.",
+      "grammar_topic_ids": [
+        "conj_cause_effect",
+        "modals_obligation"
+      ]
     },
     {
       "id": "pc04",
@@ -632,7 +859,12 @@
         "despite"
       ],
       "correct_index": 3,
-      "explanation": "Noktalı virgül ve virgül arasında iki bağımsız cümleyi zıtlık ilişkisiyle bağlayan geçiş bağlacı 'however' olmalıdır."
+      "explanation": "Noktalı virgül ve virgül arasında iki bağımsız cümleyi zıtlık ilişkisiyle bağlayan geçiş bağlacı 'however' olmalıdır.",
+      "sentence_tr": "Kıyı bariyeri yerel denizcilik rotalarının korunmasına yardımcı oldu; ancak yakındaki sulak alanlar üzerinde olumsuz etkiler yarattı.",
+      "tips": "Noktalı virgül (;) ve virgül (,) arası her zaman geçiş zarfı ister; olumlu-olumsuz geçişte 'however' doğrudur.",
+      "grammar_topic_ids": [
+        "conj_contrast"
+      ]
     },
     {
       "id": "pc05",
@@ -650,7 +882,13 @@
         "Therefore"
       ],
       "correct_index": 0,
-      "explanation": "'Hemen değiştirmezlerse' (-medikçe) anlamında olumlu fiilli olumsuz koşul cümlesi kuran bağlaç 'Unless'tir."
+      "explanation": "'Hemen değiştirmezlerse' (-medikçe) anlamında olumlu fiilli olumsuz koşul cümlesi kuran bağlaç 'Unless'tir.",
+      "sentence_tr": "Kıyı kentleri drenaj sistemlerini yakında değiştirmezse, savunmasız mahalleler tekrarlanan sellerle karşılaşacaktır.",
+      "tips": "'Unless = If ... not'; yan cümlede olumlu fiil ('alter') olmasına rağmen olumsuz koşul anlamı verir.",
+      "grammar_topic_ids": [
+        "cond_alternatives",
+        "cond_type01"
+      ]
     },
     {
       "id": "pc06",
@@ -668,7 +906,13 @@
         "whereas"
       ],
       "correct_index": 1,
-      "explanation": "Ana cümle ('the university') ile amaç cümleciğinin ('researchers') özneleri farklı olduğundan tam cümle alan amaç bağlacı 'so that' gerekir."
+      "explanation": "Ana cümle ('the university') ile amaç cümleciğinin ('researchers') özneleri farklı olduğundan tam cümle alan amaç bağlacı 'so that' gerekir.",
+      "sentence_tr": "Üniversite, dünya genelindeki araştırmacıların seyahat etmeden tarihî kanıtlara erişebilmesi için tüm arşivini dijitalleştirdi.",
+      "tips": "Ana özne ('university') ve yan özne ('researchers') farklı + 'could' kipi var → 'so that + S + could' amaç bağlacı gerekir.",
+      "grammar_topic_ids": [
+        "conj_addition_purpose",
+        "modals_ability_permission"
+      ]
     },
     {
       "id": "pc07",
@@ -686,7 +930,13 @@
         "prior to"
       ],
       "correct_index": 2,
-      "explanation": "Kuzey ve güney bölgeleri arasındaki doğrudan karşıtlığı iki tam cümleyle karşılaştıran bağlaç 'whereas'tir."
+      "explanation": "Kuzey ve güney bölgeleri arasındaki doğrudan karşıtlığı iki tam cümleyle karşılaştıran bağlaç 'whereas'tir.",
+      "sentence_tr": "Kuzey bölgeleri kışın önemli miktarda ısınma yakıtı tüketirken, güney bölgeleri yazın en yüksek elektrik talebiyle karşılaşır.",
+      "tips": "İki farklı bölgeyi (Northern vs. southern) zıt yönleriyle kıyaslayan tam cümle bağlacı 'whereas'tir.",
+      "grammar_topic_ids": [
+        "conj_contrast",
+        "tenses_simple_present"
+      ]
     },
     {
       "id": "pc08",
@@ -704,7 +954,13 @@
         "instead of"
       ],
       "correct_index": 0,
-      "explanation": "Olası bir duruma karşı önceden alınan önlemi ('tahliye zorunlu olursa diye') bildiren bağlaç 'in case'tir."
+      "explanation": "Olası bir duruma karşı önceden alınan önlemi ('tahliye zorunlu olursa diye') bildiren bağlaç 'in case'tir.",
+      "sentence_tr": "Acil durum ekipleri, fırtına sakinleri vadiyi tahliye etmeye zorlarsa diye önceden barınaklar hazırladı.",
+      "tips": "'prepared ... in advance' (önceden hazırladı) önlem ipucudur; önlem cümlelerinde 'in case' (-rse diye) seçilir.",
+      "grammar_topic_ids": [
+        "conj_addition_purpose",
+        "cond_alternatives"
+      ]
     },
     {
       "id": "pc09",
@@ -722,7 +978,12 @@
         "although"
       ],
       "correct_index": 1,
-      "explanation": "İlk cümledeki birikimin mantıksal sonucunu noktalı virgül ve virgül arasında bağlayan sonuç geçiş ifadesi 'therefore'dur."
+      "explanation": "İlk cümledeki birikimin mantıksal sonucunu noktalı virgül ve virgül arasında bağlayan sonuç geçiş ifadesi 'therefore'dur.",
+      "sentence_tr": "Kirleticiler onlarca yıl boyunca nehir tortularında birikme eğilimindedir; bu nedenle sucul ekosistemler uzun vadeli zarar görür.",
+      "tips": "Noktalı virgül + virgül arasında sebep → sonuç akışını veren geçiş zarfı 'therefore'dur.",
+      "grammar_topic_ids": [
+        "conj_cause_effect"
+      ]
     },
     {
       "id": "pc10",
@@ -740,7 +1001,12 @@
         "by contrast"
       ],
       "correct_index": 2,
-      "explanation": "'Aylık düzenli rapor sunmaları şartıyla' anlamında açık koşul bildiren bağlaç 'provided that'tir."
+      "explanation": "'Aylık düzenli rapor sunmaları şartıyla' anlamında açık koşul bildiren bağlaç 'provided that'tir.",
+      "sentence_tr": "Konsey, ekibin düzenli aylık raporlar sunması şartıyla projeye ek fon tahsis etmeyi kabul etti.",
+      "tips": "'provided that' = 'on condition that' (+ tam cümle); koşulun gerçekleşmesine bağlı anlaşmaları ifade eder.",
+      "grammar_topic_ids": [
+        "cond_alternatives"
+      ]
     },
     {
       "id": "pc11",
@@ -758,7 +1024,13 @@
         "Moreover"
       ],
       "correct_index": 3,
-      "explanation": "Ardında isim-fiil ('relying') bulunduğu ve bir seçeneğin yerine diğerinin tercih edildiğini anlattığı için 'Instead of' kullanılır."
+      "explanation": "Ardında isim-fiil ('relying') bulunduğu ve bir seçeneğin yerine diğerinin tercih edildiğini anlattığı için 'Instead of' kullanılır.",
+      "sentence_tr": "Belediye yalnızca ithal kömüre güvenmek yerine kamu binaları için güneş mikro şebekelerini benimsedi.",
+      "tips": "Boşluktan sonra 'relying' (V-ing) var; iki alternatiften birinin yerine diğerini seçme anlamı 'Instead of + V-ing' ile verilir.",
+      "grammar_topic_ids": [
+        "prep_movement_relation",
+        "gi_gerund"
+      ]
     },
     {
       "id": "pc12",
@@ -776,7 +1048,13 @@
         "nevertheless"
       ],
       "correct_index": 0,
-      "explanation": "Ardında isim ('age or income') alarak 'yaş veya gelire bakılmaksızın' anlamı veren edat öbeği 'regardless of'tur."
+      "explanation": "Ardında isim ('age or income') alarak 'yaş veya gelire bakılmaksızın' anlamı veren edat öbeği 'regardless of'tur.",
+      "sentence_tr": "Halk kütüphaneleri, yaş veya gelire bakılmaksızın eğitim kaynaklarını her yurttaş için erişilebilir tutmayı amaçlar.",
+      "tips": "Ardından isim ('age or income') alarak koşulsuz kapsayıcılık bildiren edat öbeği 'regardless of'tur.",
+      "grammar_topic_ids": [
+        "conj_contrast",
+        "prep_collocations"
+      ]
     },
     {
       "id": "pc13",
@@ -794,7 +1072,12 @@
         "despite"
       ],
       "correct_index": 1,
-      "explanation": "İlk cümledeki olumlu desteğe paralel ikinci bir ek avantaj sunduğu için ekleme geçiş bağlacı 'moreover' seçilmelidir."
+      "explanation": "İlk cümledeki olumlu desteğe paralel ikinci bir ek avantaj sunduğu için ekleme geçiş bağlacı 'moreover' seçilmelidir.",
+      "sentence_tr": "Yeni hibe programı temiz ulaşımı teşvik ediyor; dahası küçük üreticilere vergi teşvikleri de sunuyor.",
+      "tips": "İki paralel olumlu cümleyi noktalı virgül + virgül ile birbirine ekleyen geçiş zarfı 'moreover'dır.",
+      "grammar_topic_ids": [
+        "conj_addition_purpose"
+      ]
     },
     {
       "id": "pc14",
@@ -812,7 +1095,13 @@
         "therefore"
       ],
       "correct_index": 0,
-      "explanation": "Ardında isim öbeği ('the launch...') alarak '-den önce' zaman ilişkisi kuran edat öbeği 'prior to'dur."
+      "explanation": "Ardında isim öbeği ('the launch...') alarak '-den önce' zaman ilişkisi kuran edat öbeği 'prior to'dur.",
+      "sentence_tr": "Yörünge uzay aracının fırlatılışından önce tüm güvenlik sensörleri kapsamlı biçimde kalibre edilmelidir.",
+      "tips": "'the launch' isim öbeğidir; zaman önceliği bildiren resmi akademik edat 'prior to' (-den önce) seçilir.",
+      "grammar_topic_ids": [
+        "prep_time_place",
+        "passive_basics"
+      ]
     },
     {
       "id": "pc15",
@@ -830,7 +1119,13 @@
         "although"
       ],
       "correct_index": 1,
-      "explanation": "'Aksi hâlde (ekim nöbeti yapılmazsa)' anlamında olumsuz koşul geçişi kuran bağlaç 'otherwise'dır."
+      "explanation": "'Aksi hâlde (ekim nöbeti yapılmazsa)' anlamında olumsuz koşul geçişi kuran bağlaç 'otherwise'dır.",
+      "sentence_tr": "Çiftçiler ürünlerini düzenli olarak nöbetleşe ekmelidir; aksi hâlde yoğun tarım verimli üst toprağı hızla tüketecektir.",
+      "tips": "İlk cümlede 'must' gerekliliği, ikinci cümlede yapılmazsa doğacak olumsuz sonuç ('will exhaust') → 'otherwise' kalıbı.",
+      "grammar_topic_ids": [
+        "cond_alternatives",
+        "modals_obligation"
+      ]
     },
     {
       "id": "pc16",
@@ -847,7 +1142,13 @@
         "despite"
       ],
       "correct_index": 0,
-      "explanation": "Çığ yüzünden yolun kapanmasının doğrudan sonucunu noktalı virgül ve virgül arasında bağlayan zarf 'consequently' (sonuç olarak) olmalıdır."
+      "explanation": "Çığ yüzünden yolun kapanmasının doğrudan sonucunu noktalı virgül ve virgül arasında bağlayan zarf 'consequently' (sonuç olarak) olmalıdır.",
+      "sentence_tr": "Dağ geçidi gece meydana gelen bir çığla kapandı; sonuç olarak bölgesel tedarik kamyonları altı saatlik kıyı dolambacına girmek zorunda kaldı.",
+      "tips": "Noktalı virgül + virgül arasında neden-sonuç bağı kuran akademik zarf 'consequently'dir.",
+      "grammar_topic_ids": [
+        "conj_cause_effect",
+        "passive_basics"
+      ]
     },
     {
       "id": "pc17",
@@ -864,7 +1165,12 @@
         "despite"
       ],
       "correct_index": 1,
-      "explanation": "İlk olumlu özelliğe ek olarak ikinci bir destekleyici bilgi sunduğu için 'furthermore' (ayrıca, üstelik) kullanılır."
+      "explanation": "İlk olumlu özelliğe ek olarak ikinci bir destekleyici bilgi sunduğu için 'furthermore' (ayrıca, üstelik) kullanılır.",
+      "sentence_tr": "Yeni kent tramvayı işe gidiş sürelerini yarıya indiriyor; ayrıca tamamen yerel hidroelektrik istasyonlarının ürettiği elektrikle çalışıyor.",
+      "tips": "Aynı yöndeki ikinci olumlu bilgiyi noktalı virgül + virgül arasında ekleyen ifade 'furthermore'dur.",
+      "grammar_topic_ids": [
+        "conj_addition_purpose"
+      ]
     },
     {
       "id": "pc18",
@@ -881,7 +1187,13 @@
         "even if"
       ],
       "correct_index": 2,
-      "explanation": "Ardında cümle değil isim öbeği ('unexpectedly thick cloud cover') yer aldığı için neden edatı 'because of' gerekir."
+      "explanation": "Ardında cümle değil isim öbeği ('unexpectedly thick cloud cover') yer aldığı için neden edatı 'because of' gerekir.",
+      "sentence_tr": "Gözlemevi sırtı üzerindeki beklenmedik kalın bulut örtüsü nedeniyle açık hava gökbilim gözlemleri iptal edilmek zorunda kaldı.",
+      "tips": "'unexpectedly thick cloud cover' bir isim öbeğidir; neden ilişkisinde tam cümle bağlaçları değil 'because of' seçilir.",
+      "grammar_topic_ids": [
+        "conj_cause_effect",
+        "passive_basics"
+      ]
     },
     {
       "id": "pc19",
@@ -898,7 +1210,13 @@
         "Therefore"
       ],
       "correct_index": 3,
-      "explanation": "Orta Çağ ve Rönesans uygulamaları arasında iki tam cümleyle karşıtlık kurduğu için 'While' (-iken / oysa) seçilmelidir."
+      "explanation": "Orta Çağ ve Rönesans uygulamaları arasında iki tam cümleyle karşıtlık kurduğu için 'While' (-iken / oysa) seçilmelidir.",
+      "sentence_tr": "Orta Çağ el yazması tezhipçileri büyük ölçüde manastır atölyelerinde çalışırken, Rönesans matbaacıları büyük ticaret kentlerinde ticari basımevleri kurdu.",
+      "tips": "İki farklı tarihsel dönemi karşılaştıran (medieval vs. Renaissance) tam cümle zıtlık bağlacı 'While'dır.",
+      "grammar_topic_ids": [
+        "conj_contrast",
+        "tenses_simple_past"
+      ]
     },
     {
       "id": "pc20",
@@ -915,7 +1233,12 @@
         "such as"
       ],
       "correct_index": 4,
-      "explanation": "Bitkisel gıdalara somut örnekler sıraladığı için örnekleme edatı 'such as' (gibi) kullanılır."
+      "explanation": "Bitkisel gıdalara somut örnekler sıraladığı için örnekleme edatı 'such as' (gibi) kullanılır.",
+      "sentence_tr": "Akdeniz diyeti araştırmaları nohut, zeytinyağı, ceviz ve yapraklı yeşillikler gibi besin değeri yüksek bitkisel gıdaları öne çıkarır.",
+      "tips": "Genel kategori ('plant foods') → somut örnek listesi geçişinde 'such as' kullanılır.",
+      "grammar_topic_ids": [
+        "conj_addition_purpose"
+      ]
     },
     {
       "id": "pc21",
@@ -932,7 +1255,13 @@
         "Moreover"
       ],
       "correct_index": 0,
-      "explanation": "Ardında isim öbeği ('intense scepticism...') geldiği için zıtlık bildiren edat öbeği 'In spite of' (-e rağmen) doğrudur."
+      "explanation": "Ardında isim öbeği ('intense scepticism...') geldiği için zıtlık bildiren edat öbeği 'In spite of' (-e rağmen) doğrudur.",
+      "sentence_tr": "Yerleşik gemi yapımcılarının yoğun şüpheciliğine rağmen, hafif katamaran tasarımı dalgalı denizlerde geleneksel gövdelerden daha iyi performans gösterdi.",
+      "tips": "Ardında fiilsiz isim öbeği ('intense scepticism...') olduğundan zıtlık için 'In spite of' seçilir; 'Even though' tam cümle ister.",
+      "grammar_topic_ids": [
+        "conj_contrast",
+        "tenses_simple_past"
+      ]
     },
     {
       "id": "pc22",
@@ -949,7 +1278,12 @@
         "hence"
       ],
       "correct_index": 1,
-      "explanation": "Yüksek başlangıç maliyetine karşın olumlu uzun vadeli beklentiyi bağlayan zıtlık geçişi 'nevertheless' (yine de) olmalıdır."
+      "explanation": "Yüksek başlangıç maliyetine karşın olumlu uzun vadeli beklentiyi bağlayan zıtlık geçişi 'nevertheless' (yine de) olmalıdır.",
+      "sentence_tr": "Jeotermal sondajın başlangıç kazı maliyetleri belediye bütçesini aştı; yine de mühendisler tesisin altı yıl içinde kendini amorti etmesini bekliyor.",
+      "tips": "Olumsuz maliyet bilgisi → olumlu beklenti zıtlığında noktalı virgül + virgül arasına 'nevertheless' gelir.",
+      "grammar_topic_ids": [
+        "conj_contrast"
+      ]
     },
     {
       "id": "pc23",
@@ -966,7 +1300,13 @@
         "Unless"
       ],
       "correct_index": 2,
-      "explanation": "Ardında isim-fiil ('offering...') alarak ekleme ilişkisi kuran edat öbeği 'In addition to' (-e ek olarak) seçilir."
+      "explanation": "Ardında isim-fiil ('offering...') alarak ekleme ilişkisi kuran edat öbeği 'In addition to' (-e ek olarak) seçilir.",
+      "sentence_tr": "Kültür mirası konseyi, düşük faizli yenileme kredileri sunmaya ek olarak tarihî taş evler için ücretsiz mimari çizimler de sağlıyor.",
+      "tips": "Boşluk + V-ing ('offering...') yapısında ekleme bildiren edat öbeği 'In addition to'dur.",
+      "grammar_topic_ids": [
+        "conj_addition_purpose",
+        "gi_gerund"
+      ]
     },
     {
       "id": "pc24",
@@ -983,7 +1323,13 @@
         "So that"
       ],
       "correct_index": 3,
-      "explanation": "İsim öbeğiyle başlayan açık karşılaştırma/zıtlık yapısı için 'In contrast to' (-in aksine) kullanılır."
+      "explanation": "İsim öbeğiyle başlayan açık karşılaştırma/zıtlık yapısı için 'In contrast to' (-in aksine) kullanılır.",
+      "sentence_tr": "Bütün odaları dolduran hantal yirminci yüzyıl ana bilgisayarlarının aksine, modern tıbbi sensörler minicik bir silikon çip üzerinde çalışabilir.",
+      "tips": "İsim öbeğiyle başlayan zıt kıyaslamada 'In contrast to' (-in aksine) kullanılır.",
+      "grammar_topic_ids": [
+        "conj_contrast",
+        "rel_defining_nondefining"
+      ]
     },
     {
       "id": "pc25",
@@ -1000,7 +1346,13 @@
         "Given that"
       ],
       "correct_index": 4,
-      "explanation": "Ardında tam cümle alarak mevcut veriyi gerekçe olarak sunan bağlaç 'Given that' (-dığı göz önüne alındığında) doğrudur."
+      "explanation": "Ardında tam cümle alarak mevcut veriyi gerekçe olarak sunan bağlaç 'Given that' (-dığı göz önüne alındığında) doğrudur.",
+      "sentence_tr": "Havzadaki tatlı su rezervlerinin 2005'ten bu yana üçte bir oranında düştüğü göz önüne alındığında, tarımsal sulama destekleri damla sistemleri etrafında yeniden tasarlanıyor.",
+      "tips": "Ardında tam cümle ('reserves ... have fallen') + 'since 2005' verisiyle gerekçe sunan bağlaç 'Given that'tir.",
+      "grammar_topic_ids": [
+        "conj_cause_effect",
+        "tenses_present_perfect"
+      ]
     }
   ],
   "translation": [
@@ -1019,7 +1371,13 @@
         "Ekonomik durgunluk sona ermedikçe tüketici harcamalarının ve yenilenebilir enerji yatırımlarının büyümesi mümkün görünmüyor."
       ],
       "correct_index": 0,
-      "explanation": "'Although' (-e rağmen), 'declined sharply' (keskin biçimde azalmasına) ve 'continued to grow' (büyümeye devam etti) öğelerinin tam karşılığı A şıkkındadır."
+      "explanation": "'Although' (-e rağmen), 'declined sharply' (keskin biçimde azalmasına) ve 'continued to grow' (büyümeye devam etti) öğelerinin tam karşılığı A şıkkındadır.",
+      "sentence_tr": "Ekonomik durgunluk sırasında tüketici harcamaları keskin biçimde azalmasına rağmen, yenilenebilir enerji yatırımları büyümeye devam etti.",
+      "tips": "Püf noktası: 'Although' zıtlık bağlacını (-e rağmen) koru; 'nedeniyle / -dıkça / -medikçe' anlam kayması yapan şıkları hemen ele.",
+      "grammar_topic_ids": [
+        "conj_contrast",
+        "tenses_simple_past"
+      ]
     },
     {
       "id": "tr02",
@@ -1036,7 +1394,13 @@
         "Körfezdeki antik liman duvarlarının ne zaman yapıldığı, son su altı araştırmalarının sağladığı kanıtlarla hâlâ belirlenememiştir."
       ],
       "correct_index": 1,
-      "explanation": "'provide convincing evidence that...' (ikna edici kanıtlar sunmaktadır) ve 'once extended much further' (bir zamanlar çok daha içlerine kadar uzandığı) B şıkkında doğru aktarılmıştır."
+      "explanation": "'provide convincing evidence that...' (ikna edici kanıtlar sunmaktadır) ve 'once extended much further' (bir zamanlar çok daha içlerine kadar uzandığı) B şıkkında doğru aktarılmıştır.",
+      "sentence_tr": "Son su altı araştırmaları, antik liman duvarlarının bir zamanlar körfezin çok daha içlerine kadar uzandığına dair ikna edici kanıtlar sunmaktadır.",
+      "tips": "Püf noktası: Ana özne 'Recent underwater surveys' ve ana yüklem 'provide' (sunmaktadır) uyumunu yakala; 'that' isim cümleciğini doğru bağla.",
+      "grammar_topic_ids": [
+        "nc_that_fact",
+        "tenses_simple_present"
+      ]
     },
     {
       "id": "tr03",
@@ -1053,7 +1417,13 @@
         "Uzun uçuşlar yapan göçmen kuşların mevsimlik göletleri bulabilmesi için sulak alan koridorlarının haritalanması gereklidir."
       ],
       "correct_index": 2,
-      "explanation": "'Maintaining ... is crucial for ...' (korumak ... için hayati önem taşır) ve 'rely on seasonal ponds to rest' (dinlenmek için mevsimlik göletlere bel bağlayan) C şıkkında bire bir karşılanır."
+      "explanation": "'Maintaining ... is crucial for ...' (korumak ... için hayati önem taşır) ve 'rely on seasonal ponds to rest' (dinlenmek için mevsimlik göletlere bel bağlayan) C şıkkında bire bir karşılanır.",
+      "sentence_tr": "Sulak alan koridorlarını korumak, uzun uçuşlar sırasında dinlenmek için mevsimlik göletlere bel bağlayan göçmen kuşlar için hayati önem taşır.",
+      "tips": "Püf noktası: Gerund özne ('Maintaining...') Türkçede '-mak/-mek' olarak başa gelir; 'that rely on' sıfat cümleciği 'göçmen kuşlar'ı niteler.",
+      "grammar_topic_ids": [
+        "gi_gerund",
+        "rel_defining_nondefining"
+      ]
     },
     {
       "id": "tr04",
@@ -1070,7 +1440,13 @@
         "Kıyı kasabalarındaki ani meteorolojik afetlerin artması, modern erken uyarı ağlarının yetersizliğinden kaynaklanmaktadır."
       ],
       "correct_index": 3,
-      "explanation": "'lacking' (yoksun), 'remain particularly vulnerable to' (özellikle savunmasız kalmaktadır) ve 'sudden meteorological disasters' D şıkkında tam olarak çevrilmiştir."
+      "explanation": "'lacking' (yoksun), 'remain particularly vulnerable to' (özellikle savunmasız kalmaktadır) ve 'sudden meteorological disasters' D şıkkında tam olarak çevrilmiştir.",
+      "sentence_tr": "Modern erken uyarı ağlarından yoksun kıyı kasabaları, ani meteorolojik afetlere karşı özellikle savunmasız kalmaktadır.",
+      "tips": "Püf noktası: 'lacking' kısaltılmış sıfat cümleciğini ('-dan yoksun') ve 'remain' yüklemini ('kalmaktadır') kontrol et.",
+      "grammar_topic_ids": [
+        "red_relative_active_passive",
+        "prep_collocations"
+      ]
     },
     {
       "id": "tr05",
@@ -1087,7 +1463,13 @@
         "Personel çok az teknik eğitim aldığı için birçok kırsal klinik başlangıçta dijital hasta kayıtlarını uygulamaya koymakta isteksizdi."
       ],
       "correct_index": 4,
-      "explanation": "'initially reluctant to implement' (başlangıçta uygulamaya koymakta isteksizdi) ve 'because staff had received little technical training' E şıkkında eksiksiz yer alır."
+      "explanation": "'initially reluctant to implement' (başlangıçta uygulamaya koymakta isteksizdi) ve 'because staff had received little technical training' E şıkkında eksiksiz yer alır.",
+      "sentence_tr": "Personel çok az teknik eğitim aldığı için birçok kırsal klinik başlangıçta dijital hasta kayıtlarını uygulamaya koymakta isteksizdi.",
+      "tips": "Püf noktası: 'because' neden bağlacı ('-dığı için') ve 'had received little' (çok az almıştı — 'a little' değil!) olumsuz nüansına dikkat et.",
+      "grammar_topic_ids": [
+        "conj_cause_effect",
+        "quant_countable_uncountable"
+      ]
     },
     {
       "id": "tr06",
@@ -1104,7 +1486,13 @@
         "Deniz çayırları yok olduğunda hem karbon emilimi durur hem de kıyı yırtıcılarının sayısı hızla azalır."
       ],
       "correct_index": 0,
-      "explanation": "'Not only ... but also ...' (yalnızca ... kalmaz, aynı zamanda ...) devrik yapısı A şıkkında doğru aktarılmıştır."
+      "explanation": "'Not only ... but also ...' (yalnızca ... kalmaz, aynı zamanda ...) devrik yapısı A şıkkında doğru aktarılmıştır.",
+      "sentence_tr": "Deniz çayırları yalnızca karbonu hızla emmekle kalmaz, aynı zamanda hassas yavru balıkları kıyı yırtıcılarından korur.",
+      "tips": "Püf noktası: 'Not only do ... but they also ...' devrik ikili bağlacının Türkçesi 'yalnızca ... -makla kalmaz, aynı zamanda ...' kalıbıdır.",
+      "grammar_topic_ids": [
+        "inv_only_so_neither",
+        "conj_paired"
+      ]
     },
     {
       "id": "tr07",
@@ -1121,7 +1509,13 @@
         "Meslek liselerine ayrılan fonlar azaltıldığından beri nitelikli teknisyen bulmak yıllardır giderek zorlaşmaktadır."
       ],
       "correct_index": 1,
-      "explanation": "'Unless ... allocate' (tahsis etmedikçe) ve 'will persist for years' (yıllarca sürecektir) B şıkkında tam karşılık bulur."
+      "explanation": "'Unless ... allocate' (tahsis etmedikçe) ve 'will persist for years' (yıllarca sürecektir) B şıkkında tam karşılık bulur.",
+      "sentence_tr": "Hükümetler meslek liselerine daha fazla fon tahsis etmedikçe, nitelikli teknisyen sıkıntısı yıllarca sürecektir.",
+      "tips": "Püf noktası: 'Unless' = '-medikçe' olumsuz koşulunu ve 'will persist' (sürecektir) gelecek zaman yüklemini bozma.",
+      "grammar_topic_ids": [
+        "cond_alternatives",
+        "tenses_future"
+      ]
     },
     {
       "id": "tr08",
@@ -1138,7 +1532,13 @@
         "Uyku kalitesi düşük olan çocuklar kentsel trafik gürültüsünden daha fazla etkilenir ve okumakta zorlanır."
       ],
       "correct_index": 2,
-      "explanation": "'Prolonged exposure' (uzun süre maruz kalmak), 'can impair' (zayıflatabilir) ve 'produce adverse effects' (olumsuz etkiler yaratabilir) C şıkkında doğrudur."
+      "explanation": "'Prolonged exposure' (uzun süre maruz kalmak), 'can impair' (zayıflatabilir) ve 'produce adverse effects' (olumsuz etkiler yaratabilir) C şıkkında doğrudur.",
+      "sentence_tr": "Kentsel trafik gürültüsüne uzun süre maruz kalmak, çocukların okuduğunu anlama becerisini zayıflatabilir ve uyku kalitesi üzerinde olumsuz etkiler yaratabilir.",
+      "tips": "Püf noktası: 'can impair ... and produce ...' olasılık kipini ('-abilir') kesin yargıya ('yok eder') dönüştüren çeldiricileri ele.",
+      "grammar_topic_ids": [
+        "modals_ability_permission",
+        "prep_collocations"
+      ]
     },
     {
       "id": "tr09",
@@ -1155,7 +1555,13 @@
         "Klinik çalışmanın başında belirlenen seçim ölçütleri tutarlı olmazsa tıbbi araştırmacılar örneklemi yenilemek zorunda kalır."
       ],
       "correct_index": 3,
-      "explanation": "'To prevent sampling bias' (örnekleme önyargısını önlemek için) ve 'must follow consistent selection criteria throughout' D şıkkında tam eşleşir."
+      "explanation": "'To prevent sampling bias' (örnekleme önyargısını önlemek için) ve 'must follow consistent selection criteria throughout' D şıkkında tam eşleşir.",
+      "sentence_tr": "Örnekleme önyargısını önlemek için tıbbi araştırmacılar klinik çalışmanın tamamı boyunca tutarlı seçim ölçütlerini izlemelidir.",
+      "tips": "Püf noktası: Cümle başındaki 'To prevent...' amaç mastarını ('önlemek için') ve 'must follow' zorunluluk kipini ('izlemelidir') eşleştir.",
+      "grammar_topic_ids": [
+        "gi_infinitive_meaning",
+        "modals_obligation"
+      ]
     },
     {
       "id": "tr10",
@@ -1172,7 +1578,13 @@
         "Planlanan uçuş ne kadar kısa olursa olsun, her yolcu uçağı kalkıştan önce kapsamlı biçimde incelenmelidir."
       ],
       "correct_index": 4,
-      "explanation": "'thoroughly inspected' (kapsamlı biçimde incelenmelidir), 'prior to takeoff' (kalkıştan önce) ve 'regardless of how short' (ne kadar kısa olursa olsun) E şıkkında doğrudur."
+      "explanation": "'thoroughly inspected' (kapsamlı biçimde incelenmelidir), 'prior to takeoff' (kalkıştan önce) ve 'regardless of how short' (ne kadar kısa olursa olsun) E şıkkında doğrudur.",
+      "sentence_tr": "Planlanan uçuş ne kadar kısa olursa olsun, her yolcu uçağı kalkıştan önce kapsamlı biçimde incelenmelidir.",
+      "tips": "Püf noktası: 'must be thoroughly inspected' edilgen zorunluluk yapısını ('incelenmelidir') ve 'regardless of how short' (-ne kadar kısa olursa olsun) ifadesini koru.",
+      "grammar_topic_ids": [
+        "passive_basics",
+        "conj_contrast"
+      ]
     },
     {
       "id": "tr11",
@@ -1189,7 +1601,13 @@
         "Sentetik atıklar kaynağında azaltıldığı hâlde plastik mikro lifler onlarca yıldır deniz besin ağlarında birikmektedir."
       ],
       "correct_index": 0,
-      "explanation": "'Because ... accumulate ... over decades' (onlarca yıl boyunca ... biriktiği için) ve 'is essential' (şarttır) A şıkkında tam karşılanır."
+      "explanation": "'Because ... accumulate ... over decades' (onlarca yıl boyunca ... biriktiği için) ve 'is essential' (şarttır) A şıkkında tam karşılanır.",
+      "sentence_tr": "Plastik mikro lifler onlarca yıl boyunca deniz besin ağlarında biriktiği için sentetik atığı kaynağında ortadan kaldırmak şarttır.",
+      "tips": "Püf noktası: 'Because' (-dığı için) neden ilişkisi ve Gerund özne ('eliminating ... is essential' = ortadan kaldırmak şarttır) yapısını yakala.",
+      "grammar_topic_ids": [
+        "conj_cause_effect",
+        "gi_gerund"
+      ]
     },
     {
       "id": "tr12",
@@ -1206,7 +1624,13 @@
         "Feribot seferlerinin askıya alınması, sonbahar fırtınası öncesinde alçak iskelelerin tahliyesini geciktirdi."
       ],
       "correct_index": 1,
-      "explanation": "'suspended ferry departures' (feribot seferlerini askıya aldı), 'evacuated low-lying piers' (alçak iskeleleri tahliye etti) ve 'as ... approached' B şıkkındadır."
+      "explanation": "'suspended ferry departures' (feribot seferlerini askıya aldı), 'evacuated low-lying piers' (alçak iskeleleri tahliye etti) ve 'as ... approached' B şıkkındadır.",
+      "sentence_tr": "Sonbahar fırtınası boğaza yaklaşırken yerel yetkililer feribot seferlerini askıya aldı ve alçak iskeleleri tahliye etti.",
+      "tips": "Püf noktası: 'as ... approached' zaman bağlacı ('yaklaşırken') ile 'suspended ... and evacuated' ikili geçmiş zaman fiillerini eksiksiz eşleştir.",
+      "grammar_topic_ids": [
+        "conj_time",
+        "tenses_simple_past"
+      ]
     },
     {
       "id": "tr13",
@@ -1223,7 +1647,13 @@
         "Enerji maliyetlerinin artması, iki bölgesel demiryolu işletmecisinin birleşme planlarını süresiz ertelemesine yol açtı."
       ],
       "correct_index": 2,
-      "explanation": "'decided to merge' (birleşmeye karar verdi), 'in order to remain financially viable' (mali açıdan sürdürülebilir kalabilmek için) C şıkkında doğrudur."
+      "explanation": "'decided to merge' (birleşmeye karar verdi), 'in order to remain financially viable' (mali açıdan sürdürülebilir kalabilmek için) C şıkkında doğrudur.",
+      "sentence_tr": "İki bölgesel demiryolu işletmecisi, artan enerji maliyetleri karşısında mali açıdan sürdürülebilir kalabilmek için birleşmeye karar verdi.",
+      "tips": "Püf noktası: 'in order to remain' amaç yapısını ('kalabilmek için') ve 'decided to merge' yüklemini ('birleşmeye karar verdi') kontrol et.",
+      "grammar_topic_ids": [
+        "conj_addition_purpose",
+        "gi_infinitive_meaning"
+      ]
     },
     {
       "id": "tr14",
@@ -1240,7 +1670,13 @@
         "Halk kütüphaneleri eğitim eşitsizliğini ortadan kaldırmak istiyorsa düşük gelirli mahallelerde daha fazla şube açmalıdır."
       ],
       "correct_index": 3,
-      "explanation": "'help narrow the educational disparity' (eğitim eşitsizliğini daraltmaya yardımcı olur) ve 'by offering free digital resources' D şıkkında tam karşılanır."
+      "explanation": "'help narrow the educational disparity' (eğitim eşitsizliğini daraltmaya yardımcı olur) ve 'by offering free digital resources' D şıkkında tam karşılanır.",
+      "sentence_tr": "Halk kütüphaneleri, ücretsiz dijital kaynaklar sunarak varlıklı ve düşük gelirli mahalleler arasındaki eğitim eşitsizliğini daraltmaya yardımcı olur.",
+      "tips": "Püf noktası: 'by offering' yöntem yapısını ('sunarak') ve 'help narrow' ana fiilini ('daraltmaya yardımcı olur') eşleştir.",
+      "grammar_topic_ids": [
+        "gi_gerund",
+        "tenses_simple_present"
+      ]
     },
     {
       "id": "tr15",
@@ -1257,7 +1693,13 @@
         "Çok az tarihçi, ucuz matbaaların on altıncı yüzyıl Avrupası boyunca okuryazarlık oranlarını ne denli derinden değiştireceğini öngörmüştü."
       ],
       "correct_index": 4,
-      "explanation": "'Few historians anticipated' (Çok az tarihçi ... öngörmüştü) ve 'how profoundly ... would alter' (ne denli derinden değiştireceğini) E şıkkında doğrudur."
+      "explanation": "'Few historians anticipated' (Çok az tarihçi ... öngörmüştü) ve 'how profoundly ... would alter' (ne denli derinden değiştireceğini) E şıkkında doğrudur.",
+      "sentence_tr": "Çok az tarihçi, ucuz matbaaların on altıncı yüzyıl Avrupası boyunca okuryazarlık oranlarını ne denli derinden değiştireceğini öngörmüştü.",
+      "tips": "Püf noktası: 'Few historians' (Çok az tarihçi — 'a few' değil!) öznesini ve 'how profoundly' isim cümleciğini ('ne denli derinden') yakala.",
+      "grammar_topic_ids": [
+        "quant_countable_uncountable",
+        "nc_whether_if"
+      ]
     },
     {
       "id": "tr16",
@@ -1274,7 +1716,13 @@
         "The new environmental law neither prohibits single-use plastic bags nor abolishes the outdated recycling tax."
       ],
       "correct_index": 0,
-      "explanation": "'yalnızca ... kalmıyor, aynı zamanda ...' yapısı 'not only ... but also ...' ile; 'yasaklamak' (prohibits) ve 'yürürlükten kaldırmak' (abolishes) A şıkkında doğru verilmiştir."
+      "explanation": "'yalnızca ... kalmıyor, aynı zamanda ...' yapısı 'not only ... but also ...' ile; 'yasaklamak' (prohibits) ve 'yürürlükten kaldırmak' (abolishes) A şıkkında doğru verilmiştir.",
+      "sentence_tr": "The new environmental law not only prohibits single-use plastic bags, but it also abolishes the outdated recycling tax.",
+      "tips": "Püf noktası: 'yalnızca ... kalmıyor, aynı zamanda ...' = 'not only ... but also ...'; 'Although / Unless / neither ... nor' içeren şıkları ele.",
+      "grammar_topic_ids": [
+        "conj_paired",
+        "tenses_simple_present"
+      ]
     },
     {
       "id": "tr17",
@@ -1291,7 +1739,13 @@
         "Examining the independent safety report prevented the city council from endorsing the new cycle lane network."
       ],
       "correct_index": 1,
-      "explanation": "'inceledikten sonra' (After examining), 'onaylamaya ikna oldu' (was convinced to endorse) B şıkkında bire bir karşılanır."
+      "explanation": "'inceledikten sonra' (After examining), 'onaylamaya ikna oldu' (was convinced to endorse) B şıkkında bire bir karşılanır.",
+      "sentence_tr": "After examining the independent safety report, the city council was convinced to endorse the new cycle lane network.",
+      "tips": "Püf noktası: 'inceledikten sonra' = 'After examining' zaman kısaltması; 'ikna oldu' edilgen anlamı = 'was convinced to endorse'.",
+      "grammar_topic_ids": [
+        "red_adverbial",
+        "passive_basics"
+      ]
     },
     {
       "id": "tr18",
@@ -1308,7 +1762,13 @@
         "Strong upper-atmosphere winds damaged the research satellite forty-eight hours after the space agency launched it."
       ],
       "correct_index": 2,
-      "explanation": "'nedeniyle' (Due to), 'ertelemek zorunda kaldı' (had to defer) ve 'fırlatılışını' (the launch of) C şıkkında tam karşılık bulur."
+      "explanation": "'nedeniyle' (Due to), 'ertelemek zorunda kaldı' (had to defer) ve 'fırlatılışını' (the launch of) C şıkkında tam karşılık bulur.",
+      "sentence_tr": "Due to strong upper-atmosphere winds, the space agency had to defer the launch of the research satellite by forty-eight hours.",
+      "tips": "Püf noktası: 'nedeniyle' (+ isim öbeği) = 'Due to'; 'ertelemek zorunda kaldı' geçmiş zorunluluk = 'had to defer'.",
+      "grammar_topic_ids": [
+        "conj_cause_effect",
+        "modals_obligation"
+      ]
     },
     {
       "id": "tr19",
@@ -1325,7 +1785,13 @@
         "Despite growing pressure on local infrastructure, cultural tourism revenue remained unchanged throughout the summer."
       ],
       "correct_index": 3,
-      "explanation": "'beklentileri aştı' (exceeded expectations) ve 'ancak ... de arttı' (; however, ... also increased) D şıkkında tam olarak çevrilmiştir."
+      "explanation": "'beklentileri aştı' (exceeded expectations) ve 'ancak ... de arttı' (; however, ... also increased) D şıkkında tam olarak çevrilmiştir.",
+      "sentence_tr": "Revenue from cultural tourism exceeded expectations this summer; however, pressure on local infrastructure also increased.",
+      "tips": "Püf noktası: 'ancak' zıtlık geçişini '; however,' ile kur; 'beklentileri aştı' (exceeded) ve 'arttı' (increased) geçmiş zaman uyumunu koru.",
+      "grammar_topic_ids": [
+        "conj_contrast",
+        "tenses_simple_past"
+      ]
     },
     {
       "id": "tr20",
@@ -1342,7 +1808,13 @@
         "The company denied deliberately concealing the data breach, yet it acknowledged delaying notification to customers."
       ],
       "correct_index": 4,
-      "explanation": "'kasten gizlediğini reddetti' (denied deliberately concealing) ve 'ancak ... kabul etti' (yet it acknowledged) E şıkkında doğrudur."
+      "explanation": "'kasten gizlediğini reddetti' (denied deliberately concealing) ve 'ancak ... kabul etti' (yet it acknowledged) E şıkkında doğrudur.",
+      "sentence_tr": "The company denied deliberately concealing the data breach, yet it acknowledged delaying notification to customers.",
+      "tips": "Püf noktası: 'deny + V-ing' (concealing) ve 'acknowledge + V-ing' (delaying) Gerund fiillerine ve 'yet' (ancak) zıtlığına dikkat et.",
+      "grammar_topic_ids": [
+        "gi_gerund",
+        "conj_contrast"
+      ]
     },
     {
       "id": "tr21",
@@ -1359,7 +1831,13 @@
         "The historic arch had weakened over centuries of intense winter storms even before nearby excavations began."
       ],
       "correct_index": 0,
-      "explanation": "'dayanmasına rağmen' (Although ... had withstood) ve 'çöktü' (collapsed) A şıkkında doğru zaman uyumuyla verilmiştir."
+      "explanation": "'dayanmasına rağmen' (Although ... had withstood) ve 'çöktü' (collapsed) A şıkkında doğru zaman uyumuyla verilmiştir.",
+      "sentence_tr": "Although the historic arch had withstood intense winter storms for centuries, it collapsed when nearby excavations weakened its foundations.",
+      "tips": "Püf noktası: Yüzyıllar süren daha eski eylem Past Perfect ('had withstood'), çökme anı Simple Past ('collapsed') — zaman sırasını koru.",
+      "grammar_topic_ids": [
+        "tenses_past_perfect",
+        "conj_contrast"
+      ]
     },
     {
       "id": "tr22",
@@ -1376,7 +1854,13 @@
         "Without tax incentives, small manufacturers would have adopted clean solar technologies at the expected pace."
       ],
       "correct_index": 1,
-      "explanation": "'vergi teşvikleri ... benimsemesini sağladı' (Tax incentives enabled ... to adopt) ve 'beklenenden daha hızlı' (faster than expected) B şıkkındadır."
+      "explanation": "'vergi teşvikleri ... benimsemesini sağladı' (Tax incentives enabled ... to adopt) ve 'beklenenden daha hızlı' (faster than expected) B şıkkındadır.",
+      "sentence_tr": "Tax incentives enabled small manufacturers to adopt clean solar technologies faster than expected.",
+      "tips": "Püf noktası: 'enable sb to V1' (...-mesini sağlamak) kalıbı ve 'faster than expected' (beklenenden daha hızlı) karşılaştırmasına bak.",
+      "grammar_topic_ids": [
+        "gi_infinitive_meaning",
+        "tenses_simple_past"
+      ]
     },
     {
       "id": "tr23",
@@ -1393,7 +1877,13 @@
         "Fertile valley soils consume far less groundwater when excessive irrigation is avoided."
       ],
       "correct_index": 2,
-      "explanation": "'sağlasa da' (Although ... yield), 'verimli vadi toprakları' (fertile valley soils) ve 'hızla tüketmektedir' (is rapidly consuming) C şıkkında doğrudur."
+      "explanation": "'sağlasa da' (Although ... yield), 'verimli vadi toprakları' (fertile valley soils) ve 'hızla tüketmektedir' (is rapidly consuming) C şıkkında doğrudur.",
+      "sentence_tr": "Although fertile valley soils yield abundant harvests, excessive irrigation is rapidly consuming groundwater.",
+      "tips": "Püf noktası: '-sa da' zıtlığı = 'Although'; 'hızla tüketmektedir' şimdiki süreç = 'is rapidly consuming'.",
+      "grammar_topic_ids": [
+        "conj_contrast",
+        "tenses_present_continuous"
+      ]
     },
     {
       "id": "tr24",
@@ -1410,7 +1900,13 @@
         "Because mutual trade barriers were reduced, two neighbouring countries no longer needed a new customs agreement."
       ],
       "correct_index": 3,
-      "explanation": "'müzakere etmek için bir araya geldi' (met to negotiate) ve 'karşılıklı ticaret engellerini azaltacak' (that would reduce mutual trade barriers) D şıkkındadır."
+      "explanation": "'müzakere etmek için bir araya geldi' (met to negotiate) ve 'karşılıklı ticaret engellerini azaltacak' (that would reduce mutual trade barriers) D şıkkındadır.",
+      "sentence_tr": "Two neighbouring countries met to negotiate a new customs agreement that would reduce mutual trade barriers.",
+      "tips": "Püf noktası: 'müzakere etmek için' = 'to negotiate' amaç mastarı; 'azaltacak ... anlaşma' = 'agreement that would reduce' sıfat cümleciği.",
+      "grammar_topic_ids": [
+        "rel_defining_nondefining",
+        "gi_infinitive_meaning"
+      ]
     },
     {
       "id": "tr25",
@@ -1427,7 +1923,13 @@
         "Economists believe that the shift to remote work is not a temporary trend, but a permanent change in the labour market."
       ],
       "correct_index": 4,
-      "explanation": "'geçişin' (the shift to), 'geçici bir eğilim değil, kalıcı bir değişim' (not a temporary trend, but a permanent change) E şıkkında tam verilir."
+      "explanation": "'geçişin' (the shift to), 'geçici bir eğilim değil, kalıcı bir değişim' (not a temporary trend, but a permanent change) E şıkkında tam verilir.",
+      "sentence_tr": "Economists believe that the shift to remote work is not a temporary trend, but a permanent change in the labour market.",
+      "tips": "Püf noktası: '... değil, ...' karşıtlığı = 'not ..., but ...' ikili yapısı + 'believe that' isim cümleciği.",
+      "grammar_topic_ids": [
+        "conj_paired",
+        "nc_that_fact"
+      ]
     },
     {
       "id": "tr26",
@@ -1444,7 +1946,13 @@
         "Despite the sophistication of modern telescopes, data from distant exoplanets remains difficult to acquire."
       ],
       "correct_index": 0,
-      "explanation": "'sayesinde' (Thanks to), 'son derece gelişmiş veriler edinmektedir' (are acquiring highly sophisticated data) A şıkkında tam karşılanır."
+      "explanation": "'sayesinde' (Thanks to), 'son derece gelişmiş veriler edinmektedir' (are acquiring highly sophisticated data) A şıkkında tam karşılanır.",
+      "sentence_tr": "Thanks to modern telescopes, astronomers are acquiring highly sophisticated data about the atmospheres of distant exoplanets.",
+      "tips": "Püf noktası: 'sayesinde' olumlu neden edatı = 'Thanks to'; 'edinmektedir' = 'are acquiring'.",
+      "grammar_topic_ids": [
+        "conj_cause_effect",
+        "tenses_present_continuous"
+      ]
     },
     {
       "id": "tr27",
@@ -1461,7 +1969,13 @@
         "International observers demanded new laws so that legal fishing would not cease in marine ecosystems."
       ],
       "correct_index": 1,
-      "explanation": "'kınadı' (condemned), 'zarar veren' (that harms) ve 'derhâl durmasını talep etti' (demanded that the activity cease immediately) B şıkkındadır."
+      "explanation": "'kınadı' (condemned), 'zarar veren' (that harms) ve 'derhâl durmasını talep etti' (demanded that the activity cease immediately) B şıkkındadır.",
+      "sentence_tr": "International observers condemned illegal fishing that harms marine ecosystems and demanded that the activity cease immediately.",
+      "tips": "Püf noktası: 'demand that + S + V1 (yalın fiil)' Subjunctive yapısına ('cease' — 'ceases' değil!) dikkat et.",
+      "grammar_topic_ids": [
+        "nc_ever_subjunctive",
+        "rel_defining_nondefining"
+      ]
     },
     {
       "id": "tr28",
@@ -1478,7 +1992,13 @@
         "Applicants are advised not to submit irrelevant documents until the online system confirms the deadline."
       ],
       "correct_index": 2,
-      "explanation": "'ilgili tüm destekleyici belgeleri ... sunmalıdır' (must submit all relevant supporting documents) ve 'son teslim tarihinden önce' (prior to the deadline) C şıkkındadır."
+      "explanation": "'ilgili tüm destekleyici belgeleri ... sunmalıdır' (must submit all relevant supporting documents) ve 'son teslim tarihinden önce' (prior to the deadline) C şıkkındadır.",
+      "sentence_tr": "Applicants must submit all relevant supporting documents through the online system prior to the deadline.",
+      "tips": "Püf noktası: 'sunmalıdır' zorunluluk kipi = 'must submit'; 'son teslim tarihinden önce' = 'prior to the deadline'.",
+      "grammar_topic_ids": [
+        "modals_obligation",
+        "prep_time_place"
+      ]
     },
     {
       "id": "tr29",
@@ -1495,7 +2015,13 @@
         "To emphasize the importance of the study, the author replaced key written findings with statistical charts."
       ],
       "correct_index": 3,
-      "explanation": "'önemini vurguladı' (emphasized the importance of) ve 'açıkça göstermek için' (to illustrate ... clearly) D şıkkında tam olarak çevrilmiştir."
+      "explanation": "'önemini vurguladı' (emphasized the importance of) ve 'açıkça göstermek için' (to illustrate ... clearly) D şıkkında tam olarak çevrilmiştir.",
+      "sentence_tr": "The author of the study emphasized the importance of using updated statistical charts in every chapter to illustrate the key findings clearly.",
+      "tips": "Püf noktası: 'importance of + V-ing' (edattan sonra Gerund) ve 'göstermek için' = 'to illustrate' amaç mastarı.",
+      "grammar_topic_ids": [
+        "gi_gerund",
+        "gi_infinitive_meaning"
+      ]
     },
     {
       "id": "tr30",
@@ -1512,7 +2038,13 @@
         "After undergoing an extensive restoration, the historic library assured researchers that precious manuscripts would remain safe."
       ],
       "correct_index": 4,
-      "explanation": "'Kapsamlı bir restorasyon geçirdikten sonra' (After undergoing an extensive restoration) ve 'güvence verdi' (assured) E şıkkında doğrudur."
+      "explanation": "'Kapsamlı bir restorasyon geçirdikten sonra' (After undergoing an extensive restoration) ve 'güvence verdi' (assured) E şıkkında doğrudur.",
+      "sentence_tr": "After undergoing an extensive restoration, the historic library assured researchers that precious manuscripts would remain safe.",
+      "tips": "Püf noktası: 'geçirdikten sonra' = 'After undergoing' (V-ing); 'güvende olacağına dair' geçmişte gelecek = 'would remain safe'.",
+      "grammar_topic_ids": [
+        "red_adverbial",
+        "tenses_agreement"
+      ]
     }
   ],
   "restatement": [
@@ -1532,7 +2064,13 @@
         "Only a small amount of data suggests that European bees have been affected by climate changes recently."
       ],
       "correct_index": 0,
-      "explanation": "'significant evidence' = 'substantial proof', 'declined sharply' = 'dropped steeply', 'past twenty years' = 'last two decades'."
+      "explanation": "'significant evidence' = 'substantial proof', 'declined sharply' = 'dropped steeply', 'past twenty years' = 'last two decades'.",
+      "sentence_tr": "Artık son yirmi yılda Avrupa genelinde arı popülasyonlarının keskin biçimde azaldığına dair önemli kanıtlar bulunmaktadır.",
+      "tips": "Püf noktası: Eş anlamlı dönüşümleri eşleştir: 'significant evidence' = 'substantial proof', 'declined sharply' = 'dropped steeply', 'past twenty years' = 'last two decades'.",
+      "grammar_topic_ids": [
+        "tenses_present_perfect",
+        "nc_that_fact"
+      ]
     },
     {
       "id": "rs02",
@@ -1550,7 +2088,13 @@
         "Protecting coastal towns requires draining nearby marshes so that water can flow away rapidly."
       ],
       "correct_index": 0,
-      "explanation": "'Maintaining' = 'Preserving', 'crucial' = 'vital', 'vulnerable towns' = 'exposed settlements'."
+      "explanation": "'Maintaining' = 'Preserving', 'crucial' = 'vital', 'vulnerable towns' = 'exposed settlements'.",
+      "sentence_tr": "Çeşitli kıyı sulak alanlarını korumak hayati önem taşır çünkü bunlar savunmasız kasabaları fırtına kabarmalarından korur.",
+      "tips": "Püf noktası: 'because' neden bağlacı doğru şıkta 'since' ile korunur; 'crucial' = 'vital', 'protect ... from' = 'shield ... against'.",
+      "grammar_topic_ids": [
+        "conj_cause_effect",
+        "gi_gerund"
+      ]
     },
     {
       "id": "rs03",
@@ -1568,7 +2112,13 @@
         "Only after replacing the hospital board could the clinic begin planning a digital record system."
       ],
       "correct_index": 0,
-      "explanation": "'Despite initial reluctance' = 'Although ... hesitant at first', 'implement' = 'put into practice'."
+      "explanation": "'Despite initial reluctance' = 'Although ... hesitant at first', 'implement' = 'put into practice'.",
+      "sentence_tr": "Başlangıçtaki isteksizliğe rağmen hastane yönetim kurulu sonunda dijital kayıt sistemini uygulamaya karar verdi.",
+      "tips": "Püf noktası: Edat → bağlaç dönüşümü! 'Despite initial reluctance' (+ isim) = 'Although ... was hesitant at first' (+ tam cümle).",
+      "grammar_topic_ids": [
+        "conj_contrast",
+        "gi_infinitive_meaning"
+      ]
     },
     {
       "id": "rs04",
@@ -1586,7 +2136,13 @@
         "Only wealthy nations were allowed to endorse the agreement regarding medical trade tariffs."
       ],
       "correct_index": 0,
-      "explanation": "'endorsed' = 'supported', 'abolish tariffs' = 'eliminate customs duties', 'essential' = 'vital'."
+      "explanation": "'endorsed' = 'supported', 'abolish tariffs' = 'eliminate customs duties', 'essential' = 'vital'.",
+      "sentence_tr": "Üye devletlerin çoğu temel tıbbi malzemelerdeki gümrük vergilerini kaldırma önerisini destekledi.",
+      "tips": "Püf noktası: 'Most' = 'The majority of', 'endorsed' = 'supported', 'abolish tariffs' = 'eliminate customs duties'; özne kapsamını ('a few / only wealthy') daraltan şıkları ele.",
+      "grammar_topic_ids": [
+        "quant_countable_uncountable",
+        "gi_infinitive_meaning"
+      ]
     },
     {
       "id": "rs05",
@@ -1604,7 +2160,13 @@
         "Temporary forests absorb far more carbon dioxide than older woodlands that have never been logged."
       ],
       "correct_index": 0,
-      "explanation": "'absorb enormous quantities' = 'take in vast amounts', 'temporary' = 'might not last', 'continues' = 'persists'."
+      "explanation": "'absorb enormous quantities' = 'take in vast amounts', 'temporary' = 'might not last', 'continues' = 'persists'.",
+      "sentence_tr": "Ormanlar muazzam miktarda karbondioksit emer; ancak ağaç kesimi sürerse depolama kapasiteleri yalnızca geçici olabilir.",
+      "tips": "Püf noktası: 'yet' zıtlığı = 'but', 'may only be temporary' olasılığı = 'might not last', 'if logging continues' = 'if tree felling persists'.",
+      "grammar_topic_ids": [
+        "conj_contrast",
+        "cond_type01"
+      ]
     },
     {
       "id": "rs06",
@@ -1622,7 +2184,13 @@
         "The province experienced fuel shortages long before the bridge showed signs of structural weakness."
       ],
       "correct_index": 0,
-      "explanation": "'sudden collapse' = 'unexpectedly fell down', 'temporary fuel shortages' = 'brief fuel scarcities'."
+      "explanation": "'sudden collapse' = 'unexpectedly fell down', 'temporary fuel shortages' = 'brief fuel scarcities'.",
+      "sentence_tr": "Köprünün ani çöküşü ticaret yollarını sekteye uğrattı ve il genelinde geçici yakıt kıtlıklarına yol açtı.",
+      "tips": "Püf noktası: İsim öbeği → zaman cümleciği dönüşümü ('The sudden collapse' = 'When the bridge unexpectedly fell down') + etken → edilgen ('disrupted' = 'were interrupted').",
+      "grammar_topic_ids": [
+        "conj_time",
+        "passive_basics"
+      ]
     },
     {
       "id": "rs07",
@@ -1640,7 +2208,13 @@
         "Delicate coral habitats change slowly, giving almost every species plenty of time to adjust."
       ],
       "correct_index": 0,
-      "explanation": "'minor rises' = 'slight increases', 'alter fragile' = 'transform delicate', 'adapt' = 'adjust'."
+      "explanation": "'minor rises' = 'slight increases', 'alter fragile' = 'transform delicate', 'adapt' = 'adjust'.",
+      "sentence_tr": "Okyanus sıcaklığındaki küçük artışlar bile kırılgan mercan ekosistemlerini türlerin uyum sağlayabileceğinden daha hızlı değiştirebilir.",
+      "tips": "Püf noktası: Karşılaştırma yönünü koru: 'faster than species can adapt' = 'more rapidly than marine life can adjust'; 'minor rises' = 'slight increases'.",
+      "grammar_topic_ids": [
+        "modals_ability_permission",
+        "tenses_simple_present"
+      ]
     },
     {
       "id": "rs08",
@@ -1658,7 +2232,13 @@
         "Prohibiting disposable plastics was the only measure the city took to cut packaging waste."
       ],
       "correct_index": 0,
-      "explanation": "'merely prohibiting' = 'only banning', 'promoted' = 'encouraged', 'financial rewards' = 'monetary incentives'."
+      "explanation": "'merely prohibiting' = 'only banning', 'promoted' = 'encouraged', 'financial rewards' = 'monetary incentives'.",
+      "sentence_tr": "Şehir, tek kullanımlık plastikleri yalnızca yasaklamak yerine mali ödüller aracılığıyla yeniden kullanılabilir ambalajı teşvik etti.",
+      "tips": "Püf noktası: 'Rather than merely V-ing' = 'Instead of only V-ing'; olumlu teşvik ('promoted' = 'encouraged') yönünü ters çeviren şıkları ele.",
+      "grammar_topic_ids": [
+        "prep_movement_relation",
+        "gi_gerund"
+      ]
     },
     {
       "id": "rs09",
@@ -1676,7 +2256,13 @@
         "Researchers rarely notice bias in their own studies unless the data set is exceptionally small."
       ],
       "correct_index": 0,
-      "explanation": "'eliminate bias' = 'so that prejudice does not distort', 'thoroughly verify' = 'check carefully'."
+      "explanation": "'eliminate bias' = 'so that prejudice does not distort', 'thoroughly verify' = 'check carefully'.",
+      "sentence_tr": "Önyargıyı ortadan kaldırmak için araştırmacılar herhangi bir sonuç yayımlamadan önce verilerini kapsamlı biçimde doğrulamalıdır.",
+      "tips": "Püf noktası: Amaç dönüşümü: 'To eliminate bias' → 'so that prejudice does not distort'; zorunluluk dönüşümü: 'must' = 'need to'.",
+      "grammar_topic_ids": [
+        "conj_addition_purpose",
+        "modals_obligation"
+      ]
     },
     {
       "id": "rs10",
@@ -1694,7 +2280,13 @@
         "The plant was ordered to expand operations even though observers had raised serious concerns."
       ],
       "correct_index": 0,
-      "explanation": "'condemned' = 'strongly criticized', 'deliberately' = 'intentionally', 'cease' = 'stop'."
+      "explanation": "'condemned' = 'strongly criticized', 'deliberately' = 'intentionally', 'cease' = 'stop'.",
+      "sentence_tr": "Uluslararası gözlemciler, durma emri verildikten sonra faaliyetlerini kasten sürdürdüğü için fabrikayı kınadı.",
+      "tips": "Püf noktası: 'for V-ing' neden yapısı 'because it intentionally kept running' ile; 'after being ordered' ise 'despite an official instruction' ile eşleşir.",
+      "grammar_topic_ids": [
+        "gi_gerund",
+        "passive_basics"
+      ]
     },
     {
       "id": "rs11",
@@ -1712,7 +2304,13 @@
         "Inconsistent public transport prevented yearly tourism income from reaching the expected level."
       ],
       "correct_index": 0,
-      "explanation": "'exceeded initial forecasts' = 'surpassed early projections', 'consistent improvements' = 'steadily upgraded'."
+      "explanation": "'exceeded initial forecasts' = 'surpassed early projections', 'consistent improvements' = 'steadily upgraded'.",
+      "sentence_tr": "Yıllık turizm geliri, toplu ulaşımdaki tutarlı iyileştirmeler sayesinde ilk tahminleri aştı.",
+      "tips": "Püf noktası: 'thanks to' (+ isim) → 'because' (+ tam cümle); 'exceeded initial forecasts' = 'surpassed early projections'.",
+      "grammar_topic_ids": [
+        "conj_cause_effect",
+        "passive_basics"
+      ]
     },
     {
       "id": "rs12",
@@ -1730,7 +2328,13 @@
         "Even if factories stop using groundwater completely, underground aquifers will still run dry immediately."
       ],
       "correct_index": 0,
-      "explanation": "'Unless ... consume less' = 'If ... do not reduce use', 'massive' = 'large-scale', 'exhaust' = 'deplete'."
+      "explanation": "'Unless ... consume less' = 'If ... do not reduce use', 'massive' = 'large-scale', 'exhaust' = 'deplete'.",
+      "sentence_tr": "Sanayiler daha az yeraltı suyu tüketmedikçe, devasa çekim yeraltı akiferlerini yakında tüketecektir.",
+      "tips": "Püf noktası: 'Unless + olumlu fiil' = 'If + olumsuz fiil' ('Unless industries consume less' = 'If industrial users do not reduce'); 'exhaust' = 'deplete'.",
+      "grammar_topic_ids": [
+        "cond_alternatives",
+        "cond_type01"
+      ]
     },
     {
       "id": "rs13",
@@ -1748,7 +2352,13 @@
         "Even after reviewing the new study, doctors remained unconvinced that sleep plays any role in health."
       ],
       "correct_index": 0,
-      "explanation": "'convinced sceptical doctors' = 'doubtful physicians were persuaded', 'acknowledge' = 'accept'."
+      "explanation": "'convinced sceptical doctors' = 'doubtful physicians were persuaded', 'acknowledge' = 'accept'.",
+      "sentence_tr": "Yeni klinik çalışma, şüpheci doktorları uyku kalitesinin bağışıklığı doğrudan etkilediğini kabul etmeye ikna etti.",
+      "tips": "Püf noktası: Etken → edilgen dönüşümü: 'The trial convinced doctors' = 'Physicians were persuaded by the study'; neden-sonuç yönünü ters çeviren şıkkı ele.",
+      "grammar_topic_ids": [
+        "passive_basics",
+        "nc_that_fact"
+      ]
     },
     {
       "id": "rs14",
@@ -1766,7 +2376,13 @@
         "Health risks from heavy metals occur only in rural farms and not in urban environments."
       ],
       "correct_index": 0,
-      "explanation": "'accumulate' = 'build-up', 'severely impair' = 'seriously hinder', 'adverse' = 'harmful'."
+      "explanation": "'accumulate' = 'build-up', 'severely impair' = 'seriously hinder', 'adverse' = 'harmful'.",
+      "sentence_tr": "Kentsel toprakta biriken ağır metaller bitki büyümesini ciddi biçimde bozabilir ve olumsuz sağlık riskleri oluşturabilir.",
+      "tips": "Püf noktası: 'Heavy metals that accumulate' (sıfat cümleciği) → 'The build-up of heavy metals' (isimleştirme); 'can impair' olasılık kipini koru.",
+      "grammar_topic_ids": [
+        "rel_defining_nondefining",
+        "modals_ability_permission"
+      ]
     },
     {
       "id": "rs15",
@@ -1784,7 +2400,13 @@
         "Digital libraries proved too expensive for rural schools despite increased ministry funding."
       ],
       "correct_index": 0,
-      "explanation": "'allocating more resources' = 'dedicating greater funding', 'made accessible' = 'enabled ... to reach'."
+      "explanation": "'allocating more resources' = 'dedicating greater funding', 'made accessible' = 'enabled ... to reach'.",
+      "sentence_tr": "Bakanlık kırsal okullara daha fazla kaynak tahsis ederek dijital kütüphaneleri binlerce öğrenci için erişilebilir hâle getirdi.",
+      "tips": "Püf noktası: 'By allocating' yöntem yapısı özneye taşınarak 'Dedicating greater funding ... enabled ... to reach' biçiminde yeniden kurulmuş.",
+      "grammar_topic_ids": [
+        "gi_gerund",
+        "gi_infinitive_meaning"
+      ]
     },
     {
       "id": "rs16",
@@ -1802,7 +2424,13 @@
         "Analysts doubted whether acquiring any software company could ever help overseas sales."
       ],
       "correct_index": 0,
-      "explanation": "'Acquiring' = 'Purchasing', 'viable' = 'practical', 'overseas markets' = 'foreign markets'."
+      "explanation": "'Acquiring' = 'Purchasing', 'viable' = 'practical', 'overseas markets' = 'foreign markets'.",
+      "sentence_tr": "Daha küçük bir yazılım firmasını satın almak, yurt dışı pazarlara açılmanın en uygulanabilir yolu olarak görülüyordu.",
+      "tips": "Püf noktası: 'was viewed as' = 'was considered', 'most viable way' = 'most practical path', 'overseas' = 'foreign'.",
+      "grammar_topic_ids": [
+        "passive_basics",
+        "gi_gerund"
+      ]
     },
     {
       "id": "rs17",
@@ -1820,7 +2448,13 @@
         "Neither side was willing to delay the ballot or enter further negotiations."
       ],
       "correct_index": 0,
-      "explanation": "'defer' = 'postpone', 'negotiate a mutual compromise' = 'reach a shared settlement'."
+      "explanation": "'defer' = 'postpone', 'negotiate a mutual compromise' = 'reach a shared settlement'.",
+      "sentence_tr": "Her iki taraf da karşılıklı bir uzlaşma müzakere edene kadar nihai oylamayı ertelemeyi kabul etti.",
+      "tips": "Püf noktası: 'Both sides' = 'The two parties', 'defer' = 'postpone', 'until they could negotiate' = 'so that they could reach'.",
+      "grammar_topic_ids": [
+        "conj_time",
+        "gi_infinitive_meaning"
+      ]
     },
     {
       "id": "rs18",
@@ -1838,7 +2472,13 @@
         "Meteorologists warned of the storm only after it had already struck the coastal villages."
       ],
       "correct_index": 0,
-      "explanation": "'anticipated ... early' = 'predicted ... in advance', 'evacuate' = 'move residents to safety'."
+      "explanation": "'anticipated ... early' = 'predicted ... in advance', 'evacuate' = 'move residents to safety'.",
+      "sentence_tr": "Meteorologlar kasırgayı erken öngördüğü için yetkililerin kıyı köylerini tahliye etmek için yeterli zamanı oldu.",
+      "tips": "Püf noktası: 'Because ... anticipated early' neden cümlesi, 'predicted in advance, allowing...' sonuç ortacıyla bire bir korunmuş.",
+      "grammar_topic_ids": [
+        "conj_cause_effect",
+        "red_adverbial"
+      ]
     },
     {
       "id": "rs19",
@@ -1856,7 +2496,13 @@
         "Physicians rarely need written permission once a patient has entered the clinic."
       ],
       "correct_index": 0,
-      "explanation": "'assure' = 'guarantee', 'without their explicit consent' = 'clear permission is always needed before'."
+      "explanation": "'assure' = 'guarantee', 'without their explicit consent' = 'clear permission is always needed before'.",
+      "sentence_tr": "Doktorlar, hastaların açık rızası olmadan hiçbir işlemin yapılmayacağına dair hastalara güvence vermelidir.",
+      "tips": "Püf noktası: 'must' = 'are required to', 'without explicit consent' = 'clear permission is always needed before'; istisna ekleyen şıkları ele.",
+      "grammar_topic_ids": [
+        "modals_obligation",
+        "passive_basics"
+      ]
     },
     {
       "id": "rs20",
@@ -1874,7 +2520,13 @@
         "The study ignores renewable energy and focuses solely on traditional electricity generation."
       ],
       "correct_index": 0,
-      "explanation": "'emphasizes' = 'highlights', 'constitute nearly half' = 'makes up almost fifty percent'."
+      "explanation": "'emphasizes' = 'highlights', 'constitute nearly half' = 'makes up almost fifty percent'.",
+      "sentence_tr": "Rapor, yenilenebilir kaynakların artık ülkenin elektrik arzının neredeyse yarısını oluşturduğunu vurguluyor.",
+      "tips": "Püf noktası: 'nearly half' = 'almost fifty percent', 'now constitute' = 'currently makes up'; zamanı geçmişe çeken şıkları ele.",
+      "grammar_topic_ids": [
+        "nc_that_fact",
+        "tenses_simple_present"
+      ]
     },
     {
       "id": "rs21",
@@ -1892,7 +2544,13 @@
         "Tax breaks were eliminated once private firms began investing in renewable energy."
       ],
       "correct_index": 0,
-      "explanation": "'incentives' = 'tax breaks', 'augment' = 'boost', 'ventures' = 'enterprises'."
+      "explanation": "'incentives' = 'tax breaks', 'augment' = 'boost', 'ventures' = 'enterprises'.",
+      "sentence_tr": "Hükümet vergi teşvikleri, temiz enerji girişimlerine özel yatırımı artırmak için tasarlandı.",
+      "tips": "Püf noktası: Edilgen amaç yapısı korunur: 'were designed to augment' = 'were introduced to boost'; 'ventures' = 'enterprises'.",
+      "grammar_topic_ids": [
+        "passive_basics",
+        "gi_infinitive_meaning"
+      ]
     },
     {
       "id": "rs22",
@@ -1910,7 +2568,13 @@
         "Airlines decided to cancel the merger voluntarily due to declining passenger numbers."
       ],
       "correct_index": 0,
-      "explanation": "'blocked the merger' = 'prevented ... from joining', 'dominate' = 'control'."
+      "explanation": "'blocked the merger' = 'prevented ... from joining', 'dominate' = 'control'.",
+      "sentence_tr": "Düzenleyiciler, birleşen şirketin iç hat havayolu pazarına hâkim olacağı gerekçesiyle birleşmeyi engelledi.",
+      "tips": "Püf noktası: 'on the grounds that' (-dığı gerekçesiyle) = 'because'; 'blocked' = 'prevented ... from joining'.",
+      "grammar_topic_ids": [
+        "conj_cause_effect",
+        "gi_gerund"
+      ]
     },
     {
       "id": "rs23",
@@ -1928,7 +2592,13 @@
         "Only daytime trains were stopped while engineers inspected the newly built bridge."
       ],
       "correct_index": 0,
-      "explanation": "'suspended' = 'temporarily halted', 'underwent structural repairs' = 'during the strengthening'."
+      "explanation": "'suspended' = 'temporarily halted', 'underwent structural repairs' = 'during the strengthening'.",
+      "sentence_tr": "Eski köprü yapısal onarımlardan geçerken demiryolu şirketi gece seferlerini askıya aldı.",
+      "tips": "Püf noktası: Etken → edilgen ('company suspended' = 'trains were halted by...') + zaman bağlacı → edat ('while ... underwent' = 'during ...').",
+      "grammar_topic_ids": [
+        "conj_time",
+        "passive_basics"
+      ]
     },
     {
       "id": "rs24",
@@ -1946,7 +2616,13 @@
         "Interactive exhibits proved less effective than textbooks at teaching basic astronomy."
       ],
       "correct_index": 0,
-      "explanation": "'inspired' = 'motivated', 'become actively involved' = 'take an active part'."
+      "explanation": "'inspired' = 'motivated', 'become actively involved' = 'take an active part'.",
+      "sentence_tr": "Müzenin etkileşimli sergileri genç ziyaretçilere astronomiyle aktif olarak ilgilenmeleri için ilham verdi.",
+      "tips": "Püf noktası: 'interactive exhibits' = 'hands-on displays', 'inspired ... to become involved' = 'motivated ... to take an active part'.",
+      "grammar_topic_ids": [
+        "gi_infinitive_meaning",
+        "tenses_simple_past"
+      ]
     },
     {
       "id": "rs25",
@@ -1964,7 +2640,13 @@
         "Snowstorms only occur in the pass when temperatures drop well below winter averages."
       ],
       "correct_index": 0,
-      "explanation": "'notorious for' = 'well known for (in a negative sense)', 'intense blizzards' = 'severe snowstorms', 'occur without warning' = 'strike unexpectedly'."
+      "explanation": "'notorious for' = 'well known for (in a negative sense)', 'intense blizzards' = 'severe snowstorms', 'occur without warning' = 'strike unexpectedly'.",
+      "sentence_tr": "Dağ geçidi, geç ilkbaharda bile uyarı vermeden ortaya çıkabilen şiddetli kar fırtınalarıyla kötü bir üne sahiptir.",
+      "tips": "Püf noktası: 'even in late spring' (geç ilkbaharda bile) zaman vurgusunu yalnızca kışa daraltan çeldiricileri ele; 'can occur' = 'may strike'.",
+      "grammar_topic_ids": [
+        "rel_defining_nondefining",
+        "modals_ability_permission"
+      ]
     }
   ],
   "passages": [
@@ -1991,7 +2673,17 @@
             "Waterproofing membranes prevent heat from escaping through rural soil."
           ],
           "correct_index": 0,
-          "explanation": "İlk cümlede koyu asfalt sokakların ve beton çatıların yüksek miktarda güneş ısısı emdiği belirtilmektedir."
+          "explanation": "İlk cümlede koyu asfalt sokakların ve beton çatıların yüksek miktarda güneş ısısı emdiği belirtilmektedir.",
+          "sentence_tr": "Kentler genişledikçe koyu asfalt sokaklar ve beton çatılar muazzam miktarda güneş ısısı emerek kent merkezlerini çevre kırsal alanlardan belirgin biçimde daha sıcak hâle getirir. Bu ısı adası etkisine karşı koymak için birçok belediye kuraklığa dayanıklı bitkilerle kaplı yeşil çatılar kurmaya başlamıştır. Binaları doğal olarak serinletmenin ötesinde, bu bitkili katmanlar yoğun yağmur suyunu emerek fırtınalar sırasında savunmasız drenaj ağları üzerindeki baskıyı azaltır. İlk kurulum maliyeti geleneksel bir çatınınkinden yüksek olsa da yeşil çatılar su yalıtım zarlarını güneş ışığından korur ve bir çatının ömrünü iki katına çıkararak bina sahiplerinin zamanla masraflarını telafi etmesini sağlar.",
+          "tips": "Anahtar ipucu: Paragrafın 1. cümlesindeki 'dark asphalt streets and concrete roofs absorb enormous amounts of solar heat' ifadesi doğru şıktaki 'trap large quantities of heat' ile bire bir örtüşür.",
+          "grammar_topic_ids": [
+            "conj_time"
+          ],
+          "word_ids": [
+            3,
+            289,
+            896
+          ]
         },
         {
           "id": "pg01_q2",
@@ -2004,7 +2696,17 @@
             "They completely prevent storms from reaching surrounding rural areas."
           ],
           "correct_index": 1,
-          "explanation": "Metne göre bitkili katmanlar yoğun yağmur suyunu emerek fırtınalarda drenaj ağları üzerindeki baskıyı azaltır."
+          "explanation": "Metne göre bitkili katmanlar yoğun yağmur suyunu emerek fırtınalarda drenaj ağları üzerindeki baskıyı azaltır.",
+          "sentence_tr": "Kentler genişledikçe koyu asfalt sokaklar ve beton çatılar muazzam miktarda güneş ısısı emerek kent merkezlerini çevre kırsal alanlardan belirgin biçimde daha sıcak hâle getirir. Bu ısı adası etkisine karşı koymak için birçok belediye kuraklığa dayanıklı bitkilerle kaplı yeşil çatılar kurmaya başlamıştır. Binaları doğal olarak serinletmenin ötesinde, bu bitkili katmanlar yoğun yağmur suyunu emerek fırtınalar sırasında savunmasız drenaj ağları üzerindeki baskıyı azaltır. İlk kurulum maliyeti geleneksel bir çatınınkinden yüksek olsa da yeşil çatılar su yalıtım zarlarını güneş ışığından korur ve bir çatının ömrünü iki katına çıkararak bina sahiplerinin zamanla masraflarını telafi etmesini sağlar.",
+          "tips": "Anahtar ipucu: 'Beyond cooling...' ifadesi ikinci faydaya geçiş sinyalidir; devamında 'absorb heavy rainwater, reducing pressure on drainage networks' yer alır.",
+          "grammar_topic_ids": [
+            "red_adverbial"
+          ],
+          "word_ids": [
+            3,
+            289,
+            896
+          ]
         },
         {
           "id": "pg01_q3",
@@ -2017,9 +2719,20 @@
             "Plant maintenance makes green roofs unsuitable for commercial buildings."
           ],
           "correct_index": 2,
-          "explanation": "Son cümlede ilk kurulum maliyetinin yüksek olduğu ancak çatının ömrünü iki katına çıkararak zamanla maliyeti karşıladığı vurgulanır."
+          "explanation": "Son cümlede ilk kurulum maliyetinin yüksek olduğu ancak çatının ömrünü iki katına çıkararak zamanla maliyeti karşıladığı vurgulanır.",
+          "sentence_tr": "Kentler genişledikçe koyu asfalt sokaklar ve beton çatılar muazzam miktarda güneş ısısı emerek kent merkezlerini çevre kırsal alanlardan belirgin biçimde daha sıcak hâle getirir. Bu ısı adası etkisine karşı koymak için birçok belediye kuraklığa dayanıklı bitkilerle kaplı yeşil çatılar kurmaya başlamıştır. Binaları doğal olarak serinletmenin ötesinde, bu bitkili katmanlar yoğun yağmur suyunu emerek fırtınalar sırasında savunmasız drenaj ağları üzerindeki baskıyı azaltır. İlk kurulum maliyeti geleneksel bir çatınınkinden yüksek olsa da yeşil çatılar su yalıtım zarlarını güneş ışığından korur ve bir çatının ömrünü iki katına çıkararak bina sahiplerinin zamanla masraflarını telafi etmesini sağlar.",
+          "tips": "Anahtar ipucu: Çıkarım sorularında son cümledeki zıtlığa ('Although initial cost is higher... can double lifespan, allowing owners to recover') odaklanın.",
+          "grammar_topic_ids": [
+            "conj_contrast"
+          ],
+          "word_ids": [
+            3,
+            289,
+            896
+          ]
         }
-      ]
+      ],
+      "text_tr": "Kentler genişledikçe koyu asfalt sokaklar ve beton çatılar muazzam miktarda güneş ısısı emerek kent merkezlerini çevre kırsal alanlardan belirgin biçimde daha sıcak hâle getirir. Bu ısı adası etkisine karşı koymak için birçok belediye kuraklığa dayanıklı bitkilerle kaplı yeşil çatılar kurmaya başlamıştır. Binaları doğal olarak serinletmenin ötesinde, bu bitkili katmanlar yoğun yağmur suyunu emerek fırtınalar sırasında savunmasız drenaj ağları üzerindeki baskıyı azaltır. İlk kurulum maliyeti geleneksel bir çatınınkinden yüksek olsa da yeşil çatılar su yalıtım zarlarını güneş ışığından korur ve bir çatının ömrünü iki katına çıkararak bina sahiplerinin zamanla masraflarını telafi etmesini sağlar."
     },
     {
       "id": "pg02",
@@ -2044,7 +2757,18 @@
             "It has revealed that sleep affects physical strength but not mental tasks."
           ],
           "correct_index": 0,
-          "explanation": "İkinci cümlede modern nörogörüntülemenin uyuyan beynin son derece aktif olduğunu kanıtladığı ifade edilir."
+          "explanation": "İkinci cümlede modern nörogörüntülemenin uyuyan beynin son derece aktif olduğunu kanıtladığı ifade edilir.",
+          "sentence_tr": "Onlarca yıl boyunca uyku, beynin enerji tasarrufu yapmak için basitçe kapandığı edilgen bir dönem olarak yaygın biçimde kabul edildi. Ancak modern nörogörüntüleme, uyuyan beynin olağanüstü derecede aktif olduğuna dair ikna edici kanıtlar sunmuştur. Derin uyku sırasında sinir devreleri yeni edinilen bilgileri tekrar oynatarak kırılgan, geçici anıları daha kararlı uzun süreli depolamaya aktarır. Bu nedenle düzenli uyku alışkanlıkları akademik öğrenmede ve problem çözmede hayati bir rol oynar. Buna karşılık kronik uyku yoksunluğu dikkati bozar ve öğrencilerin karmaşık kelimeleri akılda tutmasını veya ince mantıksal örüntüleri fark etmesini çok daha zor hâle getirir.",
+          "tips": "Anahtar ipucu: 'However' geçişi eski görüşü çürütür; modern bulgu hemen devamındaki 'the sleeping brain is remarkably active' cümlesindedir.",
+          "grammar_topic_ids": [
+            "conj_contrast",
+            "tenses_present_perfect"
+          ],
+          "word_ids": [
+            272,
+            376,
+            506
+          ]
         },
         {
           "id": "pg02_q2",
@@ -2057,7 +2781,17 @@
             "It disappears completely unless reviewed immediately before waking."
           ],
           "correct_index": 1,
-          "explanation": "Derin uykuda sinir devrelerinin yeni bilgileri tekrar oynatarak geçici bellekten kalıcı uzun süreli belleğe aktardığı belirtilir."
+          "explanation": "Derin uykuda sinir devrelerinin yeni bilgileri tekrar oynatarak geçici bellekten kalıcı uzun süreli belleğe aktardığı belirtilir.",
+          "sentence_tr": "Onlarca yıl boyunca uyku, beynin enerji tasarrufu yapmak için basitçe kapandığı edilgen bir dönem olarak yaygın biçimde kabul edildi. Ancak modern nörogörüntüleme, uyuyan beynin olağanüstü derecede aktif olduğuna dair ikna edici kanıtlar sunmuştur. Derin uyku sırasında sinir devreleri yeni edinilen bilgileri tekrar oynatarak kırılgan, geçici anıları daha kararlı uzun süreli depolamaya aktarır. Bu nedenle düzenli uyku alışkanlıkları akademik öğrenmede ve problem çözmede hayati bir rol oynar. Buna karşılık kronik uyku yoksunluğu dikkati bozar ve öğrencilerin karmaşık kelimeleri akılda tutmasını veya ince mantıksal örüntüleri fark etmesini çok daha zor hâle getirir.",
+          "tips": "Anahtar ipucu: 'During deep sleep' ifadesini metinde tarayın: 'replay newly acquired information, transferring ... into stable long-term storage'.",
+          "grammar_topic_ids": [
+            "red_adverbial"
+          ],
+          "word_ids": [
+            272,
+            376,
+            506
+          ]
         },
         {
           "id": "pg02_q3",
@@ -2070,9 +2804,20 @@
             "Vocabulary learning is unaffected as long as study hours are increased."
           ],
           "correct_index": 2,
-          "explanation": "Son cümlede kronik uyku yoksunluğunun dikkati bozduğu ve karmaşık sözcükleri/örüntüleri akılda tutmayı zorlaştırdığı söylenir."
+          "explanation": "Son cümlede kronik uyku yoksunluğunun dikkati bozduğu ve karmaşık sözcükleri/örüntüleri akılda tutmayı zorlaştırdığı söylenir.",
+          "sentence_tr": "Onlarca yıl boyunca uyku, beynin enerji tasarrufu yapmak için basitçe kapandığı edilgen bir dönem olarak yaygın biçimde kabul edildi. Ancak modern nörogörüntüleme, uyuyan beynin olağanüstü derecede aktif olduğuna dair ikna edici kanıtlar sunmuştur. Derin uyku sırasında sinir devreleri yeni edinilen bilgileri tekrar oynatarak kırılgan, geçici anıları daha kararlı uzun süreli depolamaya aktarır. Bu nedenle düzenli uyku alışkanlıkları akademik öğrenmede ve problem çözmede hayati bir rol oynar. Buna karşılık kronik uyku yoksunluğu dikkati bozar ve öğrencilerin karmaşık kelimeleri akılda tutmasını veya ince mantıksal örüntüleri fark etmesini çok daha zor hâle getirir.",
+          "tips": "Anahtar ipucu: 'Conversely' (buna karşılık) ile başlayan son cümle kronik uykusuzluğun doğrudan sonuçlarını ('impairs attention', 'harder to retain') verir.",
+          "grammar_topic_ids": [
+            "conj_contrast"
+          ],
+          "word_ids": [
+            272,
+            376,
+            506
+          ]
         }
-      ]
+      ],
+      "text_tr": "Onlarca yıl boyunca uyku, beynin enerji tasarrufu yapmak için basitçe kapandığı edilgen bir dönem olarak yaygın biçimde kabul edildi. Ancak modern nörogörüntüleme, uyuyan beynin olağanüstü derecede aktif olduğuna dair ikna edici kanıtlar sunmuştur. Derin uyku sırasında sinir devreleri yeni edinilen bilgileri tekrar oynatarak kırılgan, geçici anıları daha kararlı uzun süreli depolamaya aktarır. Bu nedenle düzenli uyku alışkanlıkları akademik öğrenmede ve problem çözmede hayati bir rol oynar. Buna karşılık kronik uyku yoksunluğu dikkati bozar ve öğrencilerin karmaşık kelimeleri akılda tutmasını veya ince mantıksal örüntüleri fark etmesini çok daha zor hâle getirir."
     },
     {
       "id": "pg03",
@@ -2097,7 +2842,17 @@
             "Governments taxed railway operators heavily while subsidising fuel."
           ],
           "correct_index": 1,
-          "explanation": "İlk cümlede kamyonların kapıdan kapıya esneklik sunduğu için yük taşımacılığında baskın hâle geldiği anlatılır."
+          "explanation": "İlk cümlede kamyonların kapıdan kapıya esneklik sunduğu için yük taşımacılığında baskın hâle geldiği anlatılır.",
+          "sentence_tr": "Yirminci yüzyılın ikinci yarısında kamyonlar kapıdan kapıya esneklik sunduğu için karayolu taşımacılığı birçok sanayileşmiş ülkede yük teslimatına giderek hâkim oldu. Yine de yükselen akaryakıt fiyatları, otoyol sıkışıklığı ve sıkı karbon hedefleri politika yapıcıları yeniden demiryoluna geçişi teşvik etmeye yöneltti. Tek bir yük treni, taşınan ton başına enerjinin çok küçük bir kısmını tüketirken onlarca ağır kamyonun yerini alabilir. Demiryolunu zamana duyarlı ürünler için uygulanabilir bir rakip hâline getirmek amacıyla hükümetler terminalleri modernize etmek ve trenler ile yerel dağıtım araçları arasındaki yük aktarmalarını hızlandırmak için mali teşvikler sunmaktadır.",
+          "tips": "Anahtar ipucu: 'because' neden bağlacının hemen sağındaki 'trucks offered door-to-door flexibility' cümlesi doğrudan cevaptır.",
+          "grammar_topic_ids": [
+            "conj_cause_effect"
+          ],
+          "word_ids": [
+            890,
+            241,
+            768
+          ]
         },
         {
           "id": "pg03_q2",
@@ -2110,7 +2865,17 @@
             "They completely eliminate fuel costs for manufacturing firms."
           ],
           "correct_index": 2,
-          "explanation": "Üçüncü cümlede tek bir yük treninin onlarca ağır kamyonun yerini alırken ton başına çok daha az enerji tükettiği vurgulanır."
+          "explanation": "Üçüncü cümlede tek bir yük treninin onlarca ağır kamyonun yerini alırken ton başına çok daha az enerji tükettiği vurgulanır.",
+          "sentence_tr": "Yirminci yüzyılın ikinci yarısında kamyonlar kapıdan kapıya esneklik sunduğu için karayolu taşımacılığı birçok sanayileşmiş ülkede yük teslimatına giderek hâkim oldu. Yine de yükselen akaryakıt fiyatları, otoyol sıkışıklığı ve sıkı karbon hedefleri politika yapıcıları yeniden demiryoluna geçişi teşvik etmeye yöneltti. Tek bir yük treni, taşınan ton başına enerjinin çok küçük bir kısmını tüketirken onlarca ağır kamyonun yerini alabilir. Demiryolunu zamana duyarlı ürünler için uygulanabilir bir rakip hâline getirmek amacıyla hükümetler terminalleri modernize etmek ve trenler ile yerel dağıtım araçları arasındaki yük aktarmalarını hızlandırmak için mali teşvikler sunmaktadır.",
+          "tips": "Anahtar ipucu: Verimlilik vurgusu 'replace dozens of heavy lorries while consuming a fraction of the energy' karşılaştırmasındadır.",
+          "grammar_topic_ids": [
+            "conj_contrast"
+          ],
+          "word_ids": [
+            890,
+            241,
+            768
+          ]
         },
         {
           "id": "pg03_q3",
@@ -2123,9 +2888,20 @@
             "Requiring all factories to relocate directly beside train stations."
           ],
           "correct_index": 1,
-          "explanation": "Son cümlede terminalleri modernize etmek ve aktarmaları hızlandırmak için mali teşvikler verildiği belirtilir."
+          "explanation": "Son cümlede terminalleri modernize etmek ve aktarmaları hızlandırmak için mali teşvikler verildiği belirtilir.",
+          "sentence_tr": "Yirminci yüzyılın ikinci yarısında kamyonlar kapıdan kapıya esneklik sunduğu için karayolu taşımacılığı birçok sanayileşmiş ülkede yük teslimatına giderek hâkim oldu. Yine de yükselen akaryakıt fiyatları, otoyol sıkışıklığı ve sıkı karbon hedefleri politika yapıcıları yeniden demiryoluna geçişi teşvik etmeye yöneltti. Tek bir yük treni, taşınan ton başına enerjinin çok küçük bir kısmını tüketirken onlarca ağır kamyonun yerini alabilir. Demiryolunu zamana duyarlı ürünler için uygulanabilir bir rakip hâline getirmek amacıyla hükümetler terminalleri modernize etmek ve trenler ile yerel dağıtım araçları arasındaki yük aktarmalarını hızlandırmak için mali teşvikler sunmaktadır.",
+          "tips": "Anahtar ipucu: Hükümet eylemleri son cümlede 'offering financial incentives to modernise terminals and speed up cargo transfers' olarak özetlenir.",
+          "grammar_topic_ids": [
+            "gi_infinitive_meaning"
+          ],
+          "word_ids": [
+            890,
+            241,
+            768
+          ]
         }
-      ]
+      ],
+      "text_tr": "Yirminci yüzyılın ikinci yarısında kamyonlar kapıdan kapıya esneklik sunduğu için karayolu taşımacılığı birçok sanayileşmiş ülkede yük teslimatına giderek hâkim oldu. Yine de yükselen akaryakıt fiyatları, otoyol sıkışıklığı ve sıkı karbon hedefleri politika yapıcıları yeniden demiryoluna geçişi teşvik etmeye yöneltti. Tek bir yük treni, taşınan ton başına enerjinin çok küçük bir kısmını tüketirken onlarca ağır kamyonun yerini alabilir. Demiryolunu zamana duyarlı ürünler için uygulanabilir bir rakip hâline getirmek amacıyla hükümetler terminalleri modernize etmek ve trenler ile yerel dağıtım araçları arasındaki yük aktarmalarını hızlandırmak için mali teşvikler sunmaktadır."
     },
     {
       "id": "pg04",
@@ -2150,7 +2926,17 @@
             "They cover nearly a quarter of the entire ocean floor."
           ],
           "correct_index": 1,
-          "explanation": "İlk cümlede deniz tabanının %1'inden azını kaplamalarına karşın bilinen deniz türlerinin yaklaşık dörtte birini barındırdıkları belirtilir."
+          "explanation": "İlk cümlede deniz tabanının %1'inden azını kaplamalarına karşın bilinen deniz türlerinin yaklaşık dörtte birini barındırdıkları belirtilir.",
+          "sentence_tr": "Mercan resifleri okyanus tabanının yüzde birinden azını kaplamasına rağmen bilinen tüm deniz türlerinin yaklaşık dörtte birini barındırır. Bu kırılgan yapılar, mercan canlıları ile fotosentez yoluyla onlara besin sağlayan mikroskobik algler arasındaki hassas bir ortaklığa dayanır. Deniz sıcaklıkları birkaç hafta boyunca olağandışı yüksek kaldığında mercanlar bu algleri dışarı atar ve beyazlaşma (bleaching) olarak bilinen süreçte hayaletimsi beyaza döner. Sıcak koşullar sürerse geniş resif bölümleri çökebilir; bu da gıda ve kıyı koruması için resiflere bel bağlayan kıyı balıkçılığı ve topluluklar üzerinde ciddi olumsuz etkiler yaratır.",
+          "tips": "Anahtar ipucu: 'Although ... less than one percent' → 'roughly a quarter' = doğru şıktaki 'about one-fourth' sayısal eşleşmesini yakalayın.",
+          "grammar_topic_ids": [
+            "conj_contrast"
+          ],
+          "word_ids": [
+            436,
+            34,
+            202
+          ]
         },
         {
           "id": "pg04_q2",
@@ -2163,7 +2949,17 @@
             "Too much shade preventing algae from leaving the coral."
           ],
           "correct_index": 2,
-          "explanation": "Deniz sıcaklığı birkaç hafta boyunca olağandışı yüksek kaldığında mercanların algleri dışarı attığı ve beyazlaştığı açıklanır."
+          "explanation": "Deniz sıcaklığı birkaç hafta boyunca olağandışı yüksek kaldığında mercanların algleri dışarı attığı ve beyazlaştığı açıklanır.",
+          "sentence_tr": "Mercan resifleri okyanus tabanının yüzde birinden azını kaplamasına rağmen bilinen tüm deniz türlerinin yaklaşık dörtte birini barındırır. Bu kırılgan yapılar, mercan canlıları ile fotosentez yoluyla onlara besin sağlayan mikroskobik algler arasındaki hassas bir ortaklığa dayanır. Deniz sıcaklıkları birkaç hafta boyunca olağandışı yüksek kaldığında mercanlar bu algleri dışarı atar ve beyazlaşma (bleaching) olarak bilinen süreçte hayaletimsi beyaza döner. Sıcak koşullar sürerse geniş resif bölümleri çökebilir; bu da gıda ve kıyı koruması için resiflere bel bağlayan kıyı balıkçılığı ve topluluklar üzerinde ciddi olumsuz etkiler yaratır.",
+          "tips": "Anahtar ipucu: Metinde terim arayın: 'known as bleaching' cümlesinin başına dönün → 'When sea temperatures remain unusually high... corals expel these algae'.",
+          "grammar_topic_ids": [
+            "conj_time"
+          ],
+          "word_ids": [
+            436,
+            34,
+            202
+          ]
         },
         {
           "id": "pg04_q3",
@@ -2176,9 +2972,20 @@
             "It would encourage coral species to relocate into freshwater rivers."
           ],
           "correct_index": 1,
-          "explanation": "Son cümlede resiflerin çökmesinin kıyı balıkçılığı, gıda ve kıyı koruması açısından ciddi olumsuz etkiler yaratacağı belirtilir."
+          "explanation": "Son cümlede resiflerin çökmesinin kıyı balıkçılığı, gıda ve kıyı koruması açısından ciddi olumsuz etkiler yaratacağı belirtilir.",
+          "sentence_tr": "Mercan resifleri okyanus tabanının yüzde birinden azını kaplamasına rağmen bilinen tüm deniz türlerinin yaklaşık dörtte birini barındırır. Bu kırılgan yapılar, mercan canlıları ile fotosentez yoluyla onlara besin sağlayan mikroskobik algler arasındaki hassas bir ortaklığa dayanır. Deniz sıcaklıkları birkaç hafta boyunca olağandışı yüksek kaldığında mercanlar bu algleri dışarı atar ve beyazlaşma (bleaching) olarak bilinen süreçte hayaletimsi beyaza döner. Sıcak koşullar sürerse geniş resif bölümleri çökebilir; bu da gıda ve kıyı koruması için resiflere bel bağlayan kıyı balıkçılığı ve topluluklar üzerinde ciddi olumsuz etkiler yaratır.",
+          "tips": "Anahtar ipucu: 'If warm conditions persist' koşulunun sonucu son cümlede 'food and shoreline protection' olarak açıkça geçer.",
+          "grammar_topic_ids": [
+            "cond_type01"
+          ],
+          "word_ids": [
+            436,
+            34,
+            202
+          ]
         }
-      ]
+      ],
+      "text_tr": "Mercan resifleri okyanus tabanının yüzde birinden azını kaplamasına rağmen bilinen tüm deniz türlerinin yaklaşık dörtte birini barındırır. Bu kırılgan yapılar, mercan canlıları ile fotosentez yoluyla onlara besin sağlayan mikroskobik algler arasındaki hassas bir ortaklığa dayanır. Deniz sıcaklıkları birkaç hafta boyunca olağandışı yüksek kaldığında mercanlar bu algleri dışarı atar ve beyazlaşma (bleaching) olarak bilinen süreçte hayaletimsi beyaza döner. Sıcak koşullar sürerse geniş resif bölümleri çökebilir; bu da gıda ve kıyı koruması için resiflere bel bağlayan kıyı balıkçılığı ve topluluklar üzerinde ciddi olumsuz etkiler yaratır."
     },
     {
       "id": "pg05",
@@ -2203,7 +3010,17 @@
             "An inland river system stretching directly from China to Europe."
           ],
           "correct_index": 1,
-          "explanation": "İlk cümlede İpek Yolu'nun tek bir asfalt/döşeli yol değil, değişen kervan yolları ve deniz hatları ağı olduğu belirtilir."
+          "explanation": "İlk cümlede İpek Yolu'nun tek bir asfalt/döşeli yol değil, değişen kervan yolları ve deniz hatları ağı olduğu belirtilir.",
+          "sentence_tr": "İpek Yolu hiçbir zaman tek bir döşeli anayol değil, Doğu Asya'yı Akdeniz dünyasına bağlayan değişken bir kervan yolları ve deniz hatları ağıydı. İpek en ünlü lüks emtiası olsa da bu rotalar boyunca yapılan ticaret kumaştan çok daha fazlasını içeriyordu: baharat, cam, kâğıt ve atlar her iki yönde düzenli biçimde taşınıyordu. Aynı derecede önemli olan bir diğer unsur ise vaha kentleri arasında fikirlerin, astronominin ve tıp bilgisinin karşılıklı değişimiydi. Bilim insanları bu yüzyıllar süren temasın, kâğıt yapımı ve matbaa dâhil olmak üzere, doğdukları yerlerin çok ötesindeki toplumları derinden yeniden şekillendiren teknolojik ilerlemelere ilham verdiğini savunmaktadır.",
+          "tips": "Anahtar ipucu: 'never a single paved highway, but rather a shifting network' zıtlık yapısı 'single road' diyen çeldiriciyi eler.",
+          "grammar_topic_ids": [
+            "conj_paired"
+          ],
+          "word_ids": [
+            19,
+            404,
+            544
+          ]
         },
         {
           "id": "pg05_q2",
@@ -2216,7 +3033,17 @@
             "Papermaking was invented simultaneously in every Mediterranean city."
           ],
           "correct_index": 2,
-          "explanation": "Metinde malların yanında fikir, astronomi, tıp bilgisi ve kâğıt yapımı gibi teknolojik gelişmelerin karşılıklı aktarıldığı vurgulanır."
+          "explanation": "Metinde malların yanında fikir, astronomi, tıp bilgisi ve kâğıt yapımı gibi teknolojik gelişmelerin karşılıklı aktarıldığı vurgulanır.",
+          "sentence_tr": "İpek Yolu hiçbir zaman tek bir döşeli anayol değil, Doğu Asya'yı Akdeniz dünyasına bağlayan değişken bir kervan yolları ve deniz hatları ağıydı. İpek en ünlü lüks emtiası olsa da bu rotalar boyunca yapılan ticaret kumaştan çok daha fazlasını içeriyordu: baharat, cam, kâğıt ve atlar her iki yönde düzenli biçimde taşınıyordu. Aynı derecede önemli olan bir diğer unsur ise vaha kentleri arasında fikirlerin, astronominin ve tıp bilgisinin karşılıklı değişimiydi. Bilim insanları bu yüzyıllar süren temasın, kâğıt yapımı ve matbaa dâhil olmak üzere, doğdukları yerlerin çok ötesindeki toplumları derinden yeniden şekillendiren teknolojik ilerlemelere ilham verdiğini savunmaktadır.",
+          "tips": "Anahtar ipucu: 'Equally significant' ifadesi metnin geniş önemini işaret eder: ticaretin yanında bilim ve teknoloji alışverişi.",
+          "grammar_topic_ids": [
+            "inv_negative_adverbs"
+          ],
+          "word_ids": [
+            19,
+            404,
+            544
+          ]
         },
         {
           "id": "pg05_q3",
@@ -2229,9 +3056,20 @@
             "They had little influence outside a few small oasis towns."
           ],
           "correct_index": 1,
-          "explanation": "Son cümlede kâğıt yapımı ve matbaa gibi yeniliklerin doğdukları yerlerin çok ötesindeki toplumları derinden dönüştürdüğü söylenir."
+          "explanation": "Son cümlede kâğıt yapımı ve matbaa gibi yeniliklerin doğdukları yerlerin çok ötesindeki toplumları derinden dönüştürdüğü söylenir.",
+          "sentence_tr": "İpek Yolu hiçbir zaman tek bir döşeli anayol değil, Doğu Asya'yı Akdeniz dünyasına bağlayan değişken bir kervan yolları ve deniz hatları ağıydı. İpek en ünlü lüks emtiası olsa da bu rotalar boyunca yapılan ticaret kumaştan çok daha fazlasını içeriyordu: baharat, cam, kâğıt ve atlar her iki yönde düzenli biçimde taşınıyordu. Aynı derecede önemli olan bir diğer unsur ise vaha kentleri arasında fikirlerin, astronominin ve tıp bilgisinin karşılıklı değişimiydi. Bilim insanları bu yüzyıllar süren temasın, kâğıt yapımı ve matbaa dâhil olmak üzere, doğdukları yerlerin çok ötesindeki toplumları derinden yeniden şekillendiren teknolojik ilerlemelere ilham verdiğini savunmaktadır.",
+          "tips": "Anahtar ipucu: Son cümledeki 'far beyond their places of origin' (doğdukları yerlerin çok ötesinde) çıkarımının karşılığı 'spread ... and transformed distant societies'tir.",
+          "grammar_topic_ids": [
+            "rel_defining_nondefining"
+          ],
+          "word_ids": [
+            19,
+            404,
+            544
+          ]
         }
-      ]
+      ],
+      "text_tr": "İpek Yolu hiçbir zaman tek bir döşeli anayol değil, Doğu Asya'yı Akdeniz dünyasına bağlayan değişken bir kervan yolları ve deniz hatları ağıydı. İpek en ünlü lüks emtiası olsa da bu rotalar boyunca yapılan ticaret kumaştan çok daha fazlasını içeriyordu: baharat, cam, kâğıt ve atlar her iki yönde düzenli biçimde taşınıyordu. Aynı derecede önemli olan bir diğer unsur ise vaha kentleri arasında fikirlerin, astronominin ve tıp bilgisinin karşılıklı değişimiydi. Bilim insanları bu yüzyıllar süren temasın, kâğıt yapımı ve matbaa dâhil olmak üzere, doğdukları yerlerin çok ötesindeki toplumları derinden yeniden şekillendiren teknolojik ilerlemelere ilham verdiğini savunmaktadır."
     },
     {
       "id": "pg06",
@@ -2256,7 +3094,17 @@
             "It turns fertile soil into rocky ground within a single season."
           ],
           "correct_index": 1,
-          "explanation": "İlk cümlede aynı ürünün her yıl ekilmesinin belirli besinleri tükettiği ve özelleşmiş zararlıları çoğalttığı belirtilir."
+          "explanation": "İlk cümlede aynı ürünün her yıl ekilmesinin belirli besinleri tükettiği ve özelleşmiş zararlıları çoğalttığı belirtilir.",
+          "sentence_tr": "Bir tarlaya yıl be yıl aynı ürünü ekmek hasadı kolaylaştırabilir; ancak belirli toprak besinlerini düzenli olarak tüketir ve özelleşmiş zararlıların çoğalmasına yol açar. Yalnızca sentetik gübrelere dayanmadan verimli toprağı korumak için tarım uzmanları çiftçileri ekim nöbetini benimsemeye çağırır. Tahıl ürünlerini fasulye veya yonca gibi baklagillerle dönüşümlü ekerek çiftçiler topraktaki azot düzeyini doğal olarak artırır; çünkü baklagil köklerinde yaşayan bakteriler atmosferik azotu kullanılabilir bir biçime dönüştürür. Araştırmalar, ekim nöbeti uygulanan tarlaların kuraklıkta erozyona daha iyi direnmekle kalmayıp uzun vadede daha istikrarlı verim de sağladığını göstermektedir.",
+          "tips": "Anahtar ipucu: İlk cümledeki 'yet' sonrası iki olumsuz sonuç sıralanır: 'exhausts specific nutrients' = 'drains particular nutrients' ve 'pests multiply'.",
+          "grammar_topic_ids": [
+            "conj_contrast"
+          ],
+          "word_ids": [
+            383,
+            408,
+            24
+          ]
         },
         {
           "id": "pg06_q2",
@@ -2269,7 +3117,18 @@
             "They release natural pesticides that eliminate every insect in the field."
           ],
           "correct_index": 1,
-          "explanation": "Baklagil köklerindeki bakterilerin atmosferdeki azotu bitkinin kullanabileceği biçime dönüştürerek topraktaki azotu artırdığı açıklanır."
+          "explanation": "Baklagil köklerindeki bakterilerin atmosferdeki azotu bitkinin kullanabileceği biçime dönüştürerek topraktaki azotu artırdığı açıklanır.",
+          "sentence_tr": "Bir tarlaya yıl be yıl aynı ürünü ekmek hasadı kolaylaştırabilir; ancak belirli toprak besinlerini düzenli olarak tüketir ve özelleşmiş zararlıların çoğalmasına yol açar. Yalnızca sentetik gübrelere dayanmadan verimli toprağı korumak için tarım uzmanları çiftçileri ekim nöbetini benimsemeye çağırır. Tahıl ürünlerini fasulye veya yonca gibi baklagillerle dönüşümlü ekerek çiftçiler topraktaki azot düzeyini doğal olarak artırır; çünkü baklagil köklerinde yaşayan bakteriler atmosferik azotu kullanılabilir bir biçime dönüştürür. Araştırmalar, ekim nöbeti uygulanan tarlaların kuraklıkta erozyona daha iyi direnmekle kalmayıp uzun vadede daha istikrarlı verim de sağladığını göstermektedir.",
+          "tips": "Anahtar ipucu: 'because bacteria living on legume roots convert atmospheric nitrogen into a usable form' doğrudan mekanizmayı açıklar.",
+          "grammar_topic_ids": [
+            "conj_cause_effect",
+            "red_relative_active_passive"
+          ],
+          "word_ids": [
+            383,
+            408,
+            24
+          ]
         },
         {
           "id": "pg06_q3",
@@ -2282,9 +3141,20 @@
             "Immediate doubling of grain prices in international markets."
           ],
           "correct_index": 0,
-          "explanation": "Son cümlede ekim nöbeti uygulanan tarlaların kuraklıkta erozyona daha dayanıklı olduğu ve uzun vadede daha istikrarlı verim verdiği belirtilir."
+          "explanation": "Son cümlede ekim nöbeti uygulanan tarlaların kuraklıkta erozyona daha dayanıklı olduğu ve uzun vadede daha istikrarlı verim verdiği belirtilir.",
+          "sentence_tr": "Bir tarlaya yıl be yıl aynı ürünü ekmek hasadı kolaylaştırabilir; ancak belirli toprak besinlerini düzenli olarak tüketir ve özelleşmiş zararlıların çoğalmasına yol açar. Yalnızca sentetik gübrelere dayanmadan verimli toprağı korumak için tarım uzmanları çiftçileri ekim nöbetini benimsemeye çağırır. Tahıl ürünlerini fasulye veya yonca gibi baklagillerle dönüşümlü ekerek çiftçiler topraktaki azot düzeyini doğal olarak artırır; çünkü baklagil köklerinde yaşayan bakteriler atmosferik azotu kullanılabilir bir biçime dönüştürür. Araştırmalar, ekim nöbeti uygulanan tarlaların kuraklıkta erozyona daha iyi direnmekle kalmayıp uzun vadede daha istikrarlı verim de sağladığını göstermektedir.",
+          "tips": "Anahtar ipucu: 'not only resist erosion ... but also produce more stable yields' ikili bağlacı doğru şıkta iki avantajı birleştirir.",
+          "grammar_topic_ids": [
+            "conj_paired"
+          ],
+          "word_ids": [
+            383,
+            408,
+            24
+          ]
         }
-      ]
+      ],
+      "text_tr": "Bir tarlaya yıl be yıl aynı ürünü ekmek hasadı kolaylaştırabilir; ancak belirli toprak besinlerini düzenli olarak tüketir ve özelleşmiş zararlıların çoğalmasına yol açar. Yalnızca sentetik gübrelere dayanmadan verimli toprağı korumak için tarım uzmanları çiftçileri ekim nöbetini benimsemeye çağırır. Tahıl ürünlerini fasulye veya yonca gibi baklagillerle dönüşümlü ekerek çiftçiler topraktaki azot düzeyini doğal olarak artırır; çünkü baklagil köklerinde yaşayan bakteriler atmosferik azotu kullanılabilir bir biçime dönüştürür. Araştırmalar, ekim nöbeti uygulanan tarlaların kuraklıkta erozyona daha iyi direnmekle kalmayıp uzun vadede daha istikrarlı verim de sağladığını göstermektedir."
     },
     {
       "id": "pg07",
@@ -2309,7 +3179,17 @@
             "Digital workshops would replace all formal university courses."
           ],
           "correct_index": 0,
-          "explanation": "İlk cümlede birçok yorumcunun fiziksel halk kütüphanelerinin hızla işlevini yitireceğini öngördüğü belirtilir."
+          "explanation": "İlk cümlede birçok yorumcunun fiziksel halk kütüphanelerinin hızla işlevini yitireceğini öngördüğü belirtilir.",
+          "sentence_tr": "Elektronik kitaplar ve yüksek hızlı internet ilk yaygınlaştığında birçok yorumcu fiziksel halk kütüphanelerinin hızla işlevini yitireceğini öngörmüştü. Gerçekte ise modern kütüphaneler basılı rafların çok ötesine genişleyerek uyum sağladı. Bugün ücretsiz bilgisayar erişimi, dijital okuryazarlık atölyeleri ve özellikle evde güvenilir donanımı bulunmayan öğrenciler için değerli olan sessiz çalışma alanları sunmaktadırlar. Dar belediye bütçeleri zaman zaman finansmanı tehdit etse de anketler yurttaşların kütüphaneleri bilgiye eşit erişimi ve yaşam boyu öğrenmeyi destekleyen hayati toplum merkezleri olarak gördüğünü tutarlı biçimde ortaya koymaktadır.",
+          "tips": "Anahtar ipucu: İlk cümledeki 'obsolete' (işlevini yitirmiş) kelimesinin doğru şıktaki karşılığı 'lose their usefulness'tır.",
+          "grammar_topic_ids": [
+            "conj_time"
+          ],
+          "word_ids": [
+            9,
+            8,
+            29
+          ]
         },
         {
           "id": "pg07_q2",
@@ -2322,7 +3202,17 @@
             "Software companies testing high-speed internet cables."
           ],
           "correct_index": 1,
-          "explanation": "Üçüncü cümlede evde güvenilir donanımı olmayan öğrencilerin ücretsiz bilgisayar, dijital okuryazarlık ve sessiz çalışma alanlarından özellikle yararlandığı belirtilir."
+          "explanation": "Üçüncü cümlede evde güvenilir donanımı olmayan öğrencilerin ücretsiz bilgisayar, dijital okuryazarlık ve sessiz çalışma alanlarından özellikle yararlandığı belirtilir.",
+          "sentence_tr": "Elektronik kitaplar ve yüksek hızlı internet ilk yaygınlaştığında birçok yorumcu fiziksel halk kütüphanelerinin hızla işlevini yitireceğini öngörmüştü. Gerçekte ise modern kütüphaneler basılı rafların çok ötesine genişleyerek uyum sağladı. Bugün ücretsiz bilgisayar erişimi, dijital okuryazarlık atölyeleri ve özellikle evde güvenilir donanımı bulunmayan öğrenciler için değerli olan sessiz çalışma alanları sunmaktadırlar. Dar belediye bütçeleri zaman zaman finansmanı tehdit etse de anketler yurttaşların kütüphaneleri bilgiye eşit erişimi ve yaşam boyu öğrenmeyi destekleyen hayati toplum merkezleri olarak gördüğünü tutarlı biçimde ortaya koymaktadır.",
+          "tips": "Anahtar ipucu: 'especially valuable for' vurgusu hedef kitleyi gösterir: 'students who lack reliable equipment at home'.",
+          "grammar_topic_ids": [
+            "rel_defining_nondefining"
+          ],
+          "word_ids": [
+            9,
+            8,
+            29
+          ]
         },
         {
           "id": "pg07_q3",
@@ -2335,9 +3225,20 @@
             "Printed books have been completely removed from public libraries."
           ],
           "correct_index": 1,
-          "explanation": "Son cümlede anketlerin yurttaşların kütüphaneleri bilgiye eşit erişimi destekleyen hayati toplum merkezleri olarak gördüğünü ortaya koyduğu söylenir."
+          "explanation": "Son cümlede anketlerin yurttaşların kütüphaneleri bilgiye eşit erişimi destekleyen hayati toplum merkezleri olarak gördüğünü ortaya koyduğu söylenir.",
+          "sentence_tr": "Elektronik kitaplar ve yüksek hızlı internet ilk yaygınlaştığında birçok yorumcu fiziksel halk kütüphanelerinin hızla işlevini yitireceğini öngörmüştü. Gerçekte ise modern kütüphaneler basılı rafların çok ötesine genişleyerek uyum sağladı. Bugün ücretsiz bilgisayar erişimi, dijital okuryazarlık atölyeleri ve özellikle evde güvenilir donanımı bulunmayan öğrenciler için değerli olan sessiz çalışma alanları sunmaktadırlar. Dar belediye bütçeleri zaman zaman finansmanı tehdit etse de anketler yurttaşların kütüphaneleri bilgiye eşit erişimi ve yaşam boyu öğrenmeyi destekleyen hayati toplum merkezleri olarak gördüğünü tutarlı biçimde ortaya koymaktadır.",
+          "tips": "Anahtar ipucu: 'Although tight budgets...' zıtlığından sonraki ana yargıya bakın: 'vital community hubs that promote equal access'.",
+          "grammar_topic_ids": [
+            "conj_contrast"
+          ],
+          "word_ids": [
+            9,
+            8,
+            29
+          ]
         }
-      ]
+      ],
+      "text_tr": "Elektronik kitaplar ve yüksek hızlı internet ilk yaygınlaştığında birçok yorumcu fiziksel halk kütüphanelerinin hızla işlevini yitireceğini öngörmüştü. Gerçekte ise modern kütüphaneler basılı rafların çok ötesine genişleyerek uyum sağladı. Bugün ücretsiz bilgisayar erişimi, dijital okuryazarlık atölyeleri ve özellikle evde güvenilir donanımı bulunmayan öğrenciler için değerli olan sessiz çalışma alanları sunmaktadırlar. Dar belediye bütçeleri zaman zaman finansmanı tehdit etse de anketler yurttaşların kütüphaneleri bilgiye eşit erişimi ve yaşam boyu öğrenmeyi destekleyen hayati toplum merkezleri olarak gördüğünü tutarlı biçimde ortaya koymaktadır."
     },
     {
       "id": "pg08",
@@ -2362,7 +3263,17 @@
             "It replaces human managers in final salary negotiations."
           ],
           "correct_index": 1,
-          "explanation": "İlk iki cümlede yazılımların binlerce başvuruyu saniyeler içinde tarayarak zaman kazandırdığı ve tek tip ölçüt uyguladığı belirtilir."
+          "explanation": "İlk iki cümlede yazılımların binlerce başvuruyu saniyeler içinde tarayarak zaman kazandırdığı ve tek tip ölçüt uyguladığı belirtilir.",
+          "sentence_tr": "Büyük şirketler binlerce iş başvurusunu saniyeler içinde taramak için giderek artan biçimde otomatik yazılımlar kullanmaktadır. Destekçiler bu araçların zaman kazandırdığını ve her adaya tek tip ölçüt uyguladığını savunur. Ancak bağımsız denetimler, işe alım algoritmalarının geçmiş istihdam verilerinden gizli önyargılar devralabileceğini ortaya koymuştur. Bir firmanın geçmiş iş gücü ezici biçimde tek bir demografik gruptan oluşuyorsa yazılım farklı eğitim geçmişleri veya kariyer araları içeren özgeçmişleri cezalandırmayı öğrenebilir. Bu nedenle uzmanlar, işverenlerin adayları reddetmeden önce otomatik tarama araçlarını kapsamlı biçimde test etmesi ve insan gözetimini sürdürmesi gerektiğini vurgulamaktadır.",
+          "tips": "Anahtar ipucu: 'Supporters argue that' kalıbı taraftar görüşünü işaretler: 'save time' + 'apply uniform criteria' = 'rapidly using standard rules'.",
+          "grammar_topic_ids": [
+            "nc_that_fact"
+          ],
+          "word_ids": [
+            81,
+            507,
+            1017
+          ]
         },
         {
           "id": "pg08_q2",
@@ -2375,7 +3286,17 @@
             "By limiting the number of applications a company can receive."
           ],
           "correct_index": 0,
-          "explanation": "Geçmiş istihdam verileri tek bir demografik gruptan oluşuyorsa yazılımın bu gizli önyargıyı devralabileceği açıklanır."
+          "explanation": "Geçmiş istihdam verileri tek bir demografik gruptan oluşuyorsa yazılımın bu gizli önyargıyı devralabileceği açıklanır.",
+          "sentence_tr": "Büyük şirketler binlerce iş başvurusunu saniyeler içinde taramak için giderek artan biçimde otomatik yazılımlar kullanmaktadır. Destekçiler bu araçların zaman kazandırdığını ve her adaya tek tip ölçüt uyguladığını savunur. Ancak bağımsız denetimler, işe alım algoritmalarının geçmiş istihdam verilerinden gizli önyargılar devralabileceğini ortaya koymuştur. Bir firmanın geçmiş iş gücü ezici biçimde tek bir demografik gruptan oluşuyorsa yazılım farklı eğitim geçmişleri veya kariyer araları içeren özgeçmişleri cezalandırmayı öğrenebilir. Bu nedenle uzmanlar, işverenlerin adayları reddetmeden önce otomatik tarama araçlarını kapsamlı biçimde test etmesi ve insan gözetimini sürdürmesi gerektiğini vurgulamaktadır.",
+          "tips": "Anahtar ipucu: 'However' sonrası 'inherit hidden bias from historical employment data' = 'picking up skewed patterns from past hiring records'.",
+          "grammar_topic_ids": [
+            "conj_contrast"
+          ],
+          "word_ids": [
+            81,
+            507,
+            1017
+          ]
         },
         {
           "id": "pg08_q3",
@@ -2388,9 +3309,21 @@
             "Relying only on automated scores so that human managers save time."
           ],
           "correct_index": 2,
-          "explanation": "Son cümlede işverenlerin otomatik araçları kapsamlı biçimde test etmesi ve insan gözetimini koruması gerektiği vurgulanır."
+          "explanation": "Son cümlede işverenlerin otomatik araçları kapsamlı biçimde test etmesi ve insan gözetimini koruması gerektiği vurgulanır.",
+          "sentence_tr": "Büyük şirketler binlerce iş başvurusunu saniyeler içinde taramak için giderek artan biçimde otomatik yazılımlar kullanmaktadır. Destekçiler bu araçların zaman kazandırdığını ve her adaya tek tip ölçüt uyguladığını savunur. Ancak bağımsız denetimler, işe alım algoritmalarının geçmiş istihdam verilerinden gizli önyargılar devralabileceğini ortaya koymuştur. Bir firmanın geçmiş iş gücü ezici biçimde tek bir demografik gruptan oluşuyorsa yazılım farklı eğitim geçmişleri veya kariyer araları içeren özgeçmişleri cezalandırmayı öğrenebilir. Bu nedenle uzmanlar, işverenlerin adayları reddetmeden önce otomatik tarama araçlarını kapsamlı biçimde test etmesi ve insan gözetimini sürdürmesi gerektiğini vurgulamaktadır.",
+          "tips": "Anahtar ipucu: 'Experts therefore stress that' uzman önerisini verir: 'thoroughly test' + 'maintain human oversight'.",
+          "grammar_topic_ids": [
+            "conj_cause_effect",
+            "modals_obligation"
+          ],
+          "word_ids": [
+            81,
+            507,
+            1017
+          ]
         }
-      ]
+      ],
+      "text_tr": "Büyük şirketler binlerce iş başvurusunu saniyeler içinde taramak için giderek artan biçimde otomatik yazılımlar kullanmaktadır. Destekçiler bu araçların zaman kazandırdığını ve her adaya tek tip ölçüt uyguladığını savunur. Ancak bağımsız denetimler, işe alım algoritmalarının geçmiş istihdam verilerinden gizli önyargılar devralabileceğini ortaya koymuştur. Bir firmanın geçmiş iş gücü ezici biçimde tek bir demografik gruptan oluşuyorsa yazılım farklı eğitim geçmişleri veya kariyer araları içeren özgeçmişleri cezalandırmayı öğrenebilir. Bu nedenle uzmanlar, işverenlerin adayları reddetmeden önce otomatik tarama araçlarını kapsamlı biçimde test etmesi ve insan gözetimini sürdürmesi gerektiğini vurgulamaktadır."
     },
     {
       "id": "pg09",
@@ -2415,7 +3348,17 @@
             "Weather stations alone are enough to prevent all disaster casualties."
           ],
           "correct_index": 1,
-          "explanation": "Metnin ana fikri, doğru tahminin açık iletişim ve tatbikatlı tahliye planlarıyla birleştirildiğinde can kayıplarını büyük ölçüde azalttığıdır."
+          "explanation": "Metnin ana fikri, doğru tahminin açık iletişim ve tatbikatlı tahliye planlarıyla birleştirildiğinde can kayıplarını büyük ölçüde azalttığıdır.",
+          "sentence_tr": "Kasırgalar ve volkanik patlamalar gibi doğal tehlikeler önlenemese de etkili erken uyarı sistemleri sayesinde insan kaybı çarpıcı biçimde azaltılabilir. Uydu görüntüleri, okyanus şamandıraları ve yerel hava istasyonlarını birleştiren meteorologlar şiddetli fırtınaları karaya ulaşmadan günler önce öngörebilmektedir. Yine de doğru tahmin tek başına yeterli değildir: uyarılar yerel dillerde açıkça iletilmeli ve prova edilmiş tahliye yollarıyla eşleştirilmelidir. İzleme teknolojisinin yanında halka açık tatbikatlara yatırım yapan topluluklar, şiddetli afetler vurduğunda tutarlı biçimde çok daha az kayıp bildirmektedir.",
+          "tips": "Anahtar ipucu: Ana fikir sorularında 'Yet ... alone is not sufficient' geçişini kapsayan (hem tahmin hem iletişim/tatbikat) bütüncül şıkkı seçin.",
+          "grammar_topic_ids": [
+            "conj_contrast"
+          ],
+          "word_ids": [
+            314,
+            44,
+            375
+          ]
         },
         {
           "id": "pg09_q2",
@@ -2428,7 +3371,17 @@
             "Because most residents ignore technology unless it is installed indoors."
           ],
           "correct_index": 1,
-          "explanation": "Uyarıların yerel dillerde açıkça iletilmesi ve prova edilmiş tahliye yollarıyla desteklenmesi gerektiği vurgulanır."
+          "explanation": "Uyarıların yerel dillerde açıkça iletilmesi ve prova edilmiş tahliye yollarıyla desteklenmesi gerektiği vurgulanır.",
+          "sentence_tr": "Kasırgalar ve volkanik patlamalar gibi doğal tehlikeler önlenemese de etkili erken uyarı sistemleri sayesinde insan kaybı çarpıcı biçimde azaltılabilir. Uydu görüntüleri, okyanus şamandıraları ve yerel hava istasyonlarını birleştiren meteorologlar şiddetli fırtınaları karaya ulaşmadan günler önce öngörebilmektedir. Yine de doğru tahmin tek başına yeterli değildir: uyarılar yerel dillerde açıkça iletilmeli ve prova edilmiş tahliye yollarıyla eşleştirilmelidir. İzleme teknolojisinin yanında halka açık tatbikatlara yatırım yapan topluluklar, şiddetli afetler vurduğunda tutarlı biçimde çok daha az kayıp bildirmektedir.",
+          "tips": "Anahtar ipucu: İki nokta üst üste (:) açıklamasına odaklanın: 'delivered clearly in local languages' + 'rehearsed evacuation routes'.",
+          "grammar_topic_ids": [
+            "passive_basics"
+          ],
+          "word_ids": [
+            314,
+            44,
+            375
+          ]
         },
         {
           "id": "pg09_q3",
@@ -2441,9 +3394,20 @@
             "They suspend weather broadcasts during late spring storms."
           ],
           "correct_index": 2,
-          "explanation": "Son cümlede izleme teknolojisinin yanında halka açık tatbikatlara yatırım yapan toplulukların çok daha az kayıp bildirdiği belirtilir."
+          "explanation": "Son cümlede izleme teknolojisinin yanında halka açık tatbikatlara yatırım yapan toplulukların çok daha az kayıp bildirdiği belirtilir.",
+          "sentence_tr": "Kasırgalar ve volkanik patlamalar gibi doğal tehlikeler önlenemese de etkili erken uyarı sistemleri sayesinde insan kaybı çarpıcı biçimde azaltılabilir. Uydu görüntüleri, okyanus şamandıraları ve yerel hava istasyonlarını birleştiren meteorologlar şiddetli fırtınaları karaya ulaşmadan günler önce öngörebilmektedir. Yine de doğru tahmin tek başına yeterli değildir: uyarılar yerel dillerde açıkça iletilmeli ve prova edilmiş tahliye yollarıyla eşleştirilmelidir. İzleme teknolojisinin yanında halka açık tatbikatlara yatırım yapan topluluklar, şiddetli afetler vurduğunda tutarlı biçimde çok daha az kayıp bildirmektedir.",
+          "tips": "Anahtar ipucu: 'far fewer casualties' sonucuna ulaşan toplulukların ayırt edici özelliği 'invest in public drills alongside monitoring technology'dir.",
+          "grammar_topic_ids": [
+            "rel_defining_nondefining"
+          ],
+          "word_ids": [
+            314,
+            44,
+            375
+          ]
         }
-      ]
+      ],
+      "text_tr": "Kasırgalar ve volkanik patlamalar gibi doğal tehlikeler önlenemese de etkili erken uyarı sistemleri sayesinde insan kaybı çarpıcı biçimde azaltılabilir. Uydu görüntüleri, okyanus şamandıraları ve yerel hava istasyonlarını birleştiren meteorologlar şiddetli fırtınaları karaya ulaşmadan günler önce öngörebilmektedir. Yine de doğru tahmin tek başına yeterli değildir: uyarılar yerel dillerde açıkça iletilmeli ve prova edilmiş tahliye yollarıyla eşleştirilmelidir. İzleme teknolojisinin yanında halka açık tatbikatlara yatırım yapan topluluklar, şiddetli afetler vurduğunda tutarlı biçimde çok daha az kayıp bildirmektedir."
     },
     {
       "id": "pg10",
@@ -2468,7 +3432,17 @@
             "They cannot reduce any operating costs during the recession."
           ],
           "correct_index": 0,
-          "explanation": "İkinci cümlede yenilik ve personel eğitimini tamamen donduran firmaların toparlanma başladığında zorlandığı vurgulanır."
+          "explanation": "İkinci cümlede yenilik ve personel eğitimini tamamen donduran firmaların toparlanma başladığında zorlandığı vurgulanır.",
+          "sentence_tr": "Ekonomik durgunluk sırasında düşen tüketici harcamaları işletmeleri hayatta kalmak için maliyetleri hızla kısmaya zorlar. İsraf niteliğindeki giderleri budamak mantıklı olsa da ekonomistler tüm yenilikçiliği ve personel eğitimini donduran firmaların toparlanma başladığında sıklıkla zorlandığını vurgular. Buna karşılık ürün geliştirme ve yeni girişimlere ölçülü fon ayırmaya devam eden işletmeler talep geri döndüğünde pazar payı kazanma eğilimindedir. Uzun vadede kısa vadeli mali disiplini stratejik yatırımla birleştiren dengeli planlama, panik kaynaklı kesintilerden çok daha etkili olmaktadır.",
+          "tips": "Anahtar ipucu: 'freeze all innovation and staff training' yapan firmaların riski 'struggle once recovery begins' = 'likely to fall behind'.",
+          "grammar_topic_ids": [
+            "rel_defining_nondefining"
+          ],
+          "word_ids": [
+            795,
+            826,
+            29
+          ]
         },
         {
           "id": "pg10_q2",
@@ -2481,7 +3455,17 @@
             "They rely solely on panic-driven budget cuts to expand market share."
           ],
           "correct_index": 1,
-          "explanation": "Ürün geliştirme ve yeni girişimlere ölçülü fon ayırmaya devam eden işletmelerin talep dönünce pazar payı kazandığı belirtilir."
+          "explanation": "Ürün geliştirme ve yeni girişimlere ölçülü fon ayırmaya devam eden işletmelerin talep dönünce pazar payı kazandığı belirtilir.",
+          "sentence_tr": "Ekonomik durgunluk sırasında düşen tüketici harcamaları işletmeleri hayatta kalmak için maliyetleri hızla kısmaya zorlar. İsraf niteliğindeki giderleri budamak mantıklı olsa da ekonomistler tüm yenilikçiliği ve personel eğitimini donduran firmaların toparlanma başladığında sıklıkla zorlandığını vurgular. Buna karşılık ürün geliştirme ve yeni girişimlere ölçülü fon ayırmaya devam eden işletmeler talep geri döndüğünde pazar payı kazanma eğilimindedir. Uzun vadede kısa vadeli mali disiplini stratejik yatırımla birleştiren dengeli planlama, panik kaynaklı kesintilerden çok daha etkili olmaktadır.",
+          "tips": "Anahtar ipucu: 'By contrast' zıtlığı dayanıklı işletmeleri gösterir: 'allocate modest funds to product improvement and new ventures'.",
+          "grammar_topic_ids": [
+            "conj_contrast"
+          ],
+          "word_ids": [
+            795,
+            826,
+            29
+          ]
         },
         {
           "id": "pg10_q3",
@@ -2494,7 +3478,777 @@
             "Focusing exclusively on short-term survival rather than recovery."
           ],
           "correct_index": 1,
-          "explanation": "Son cümlede kısa vadeli mali disiplin ile stratejik yatırımın dengeli biçimde birleştirilmesinin çok daha etkili olduğu ifade edilir."
+          "explanation": "Son cümlede kısa vadeli mali disiplin ile stratejik yatırımın dengeli biçimde birleştirilmesinin çok daha etkili olduğu ifade edilir.",
+          "sentence_tr": "Ekonomik durgunluk sırasında düşen tüketici harcamaları işletmeleri hayatta kalmak için maliyetleri hızla kısmaya zorlar. İsraf niteliğindeki giderleri budamak mantıklı olsa da ekonomistler tüm yenilikçiliği ve personel eğitimini donduran firmaların toparlanma başladığında sıklıkla zorlandığını vurgular. Buna karşılık ürün geliştirme ve yeni girişimlere ölçülü fon ayırmaya devam eden işletmeler talep geri döndüğünde pazar payı kazanma eğilimindedir. Uzun vadede kısa vadeli mali disiplini stratejik yatırımla birleştiren dengeli planlama, panik kaynaklı kesintilerden çok daha etkili olmaktadır.",
+          "tips": "Anahtar ipucu: 'In the long run' ile başlayan son cümle yazarın kesin önerisidir: 'short-term financial discipline' + 'strategic investment'.",
+          "grammar_topic_ids": [
+            "red_relative_active_passive"
+          ],
+          "word_ids": [
+            795,
+            826,
+            29
+          ]
+        }
+      ],
+      "text_tr": "Ekonomik durgunluk sırasında düşen tüketici harcamaları işletmeleri hayatta kalmak için maliyetleri hızla kısmaya zorlar. İsraf niteliğindeki giderleri budamak mantıklı olsa da ekonomistler tüm yenilikçiliği ve personel eğitimini donduran firmaların toparlanma başladığında sıklıkla zorlandığını vurgular. Buna karşılık ürün geliştirme ve yeni girişimlere ölçülü fon ayırmaya devam eden işletmeler talep geri döndüğünde pazar payı kazanma eğilimindedir. Uzun vadede kısa vadeli mali disiplini stratejik yatırımla birleştiren dengeli planlama, panik kaynaklı kesintilerden çok daha etkili olmaktadır."
+    }
+  ],
+  "cloze_passages": [
+    {
+      "id": "cp01",
+      "title": "Vertical Farming in Megacities",
+      "word_ids": [
+        241,
+        894,
+        507,
+        1083,
+        272
+      ],
+      "text": "Rapid urban growth has placed intense pressure on traditional farmland, prompting engineers to design indoor vertical farms inside converted warehouses. These stacked systems {{1}} up to ninety percent less freshwater than open fields because moisture is continuously recycled. {{2}} the technology eliminates pesticide runoff, high electricity bills for LED lighting remain a serious obstacle. Over the past decade, researchers {{3}} more efficient light spectra to cut operating costs. City planners must also invest {{4}} cold-storage hubs near metro stations so that leafy greens reach households within hours. If clean power becomes cheaper, vertical agriculture could soon evolve into a commercially {{5}} supplement to rural harvests.",
+      "text_tr": "Hızlı kentsel büyüme geleneksel tarım arazileri üzerinde yoğun baskı oluşturmuş ve mühendisleri dönüştürülmüş depoların içinde kapalı dikey çiftlikler tasarlamaya yöneltmiştir. Bu katmanlı sistemler, nem sürekli geri dönüştürüldüğü için açık tarlalara göre yüzde doksana kadar daha az tatlı su tüketir. Teknoloji tarım ilacı akıntısını ortadan kaldırsa da LED aydınlatma için yüksek elektrik faturaları ciddi bir engel olmaya devam etmektedir. Son on yılda araştırmacılar işletme maliyetlerini düşürmek amacıyla daha verimli ışık tayfları geliştirmiştir. Kent planlamacıları, yapraklı yeşilliklerin birkaç saat içinde hanelere ulaşması için metro istasyonları yakınındaki soğuk hava depolarına da yatırım yapmalıdır. Temiz enerji ucuzlarsa dikey tarım yakında kırsal hasatlara ticari açıdan uygulanabilir bir tamamlayıcıya dönüşebilir.",
+      "questions": [
+        {
+          "id": "cp01_q1",
+          "blank_number": 1,
+          "answer": "consume",
+          "word_ids": [
+            241
+          ],
+          "grammar_topic_ids": [
+            "tenses_simple_present"
+          ],
+          "prompt": "Paragraftaki (1) numaralı boşluğa en uygun sözcük hangisidir?",
+          "options": [
+            "consume",
+            "abolish",
+            "condemn",
+            "evacuate",
+            "suspend"
+          ],
+          "correct_index": 0,
+          "explanation": "Açık tarlalara kıyasla yüzde doksan daha az su 'tüketmek' anlamında 'consume' fiili doğrudur.",
+          "tips": "Kelime sorusu: 'ninety percent less freshwater' (su miktarı) + 'moisture is recycled' ipucu tüketim fiilini gösterir."
+        },
+        {
+          "id": "cp01_q2",
+          "blank_number": 2,
+          "answer": "Although",
+          "word_ids": [
+            1960
+          ],
+          "grammar_topic_ids": [
+            "conj_contrast"
+          ],
+          "prompt": "Paragraftaki (2) numaralı boşluğa en uygun bağlaç hangisidir?",
+          "options": [
+            "Despite",
+            "Although",
+            "Because of",
+            "Therefore",
+            "Unless"
+          ],
+          "correct_index": 1,
+          "explanation": "Ardında tam cümle ('the technology eliminates...') ve devamında olumsuz zıtlık ('serious obstacle') bulunduğu için 'Although' gerekir.",
+          "tips": "Bağlaç sorusu: Boşluk + S + V olduğu için isim alan 'Despite / Because of' elenir; olumlu→olumsuz zıtlıkta 'Although' seçilir."
+        },
+        {
+          "id": "cp01_q3",
+          "blank_number": 3,
+          "answer": "have developed",
+          "word_ids": [
+            507
+          ],
+          "grammar_topic_ids": [
+            "tenses_present_perfect"
+          ],
+          "prompt": "Paragraftaki (3) numaralı boşluğa en uygun zaman yapısı hangisidir?",
+          "options": [
+            "had developed",
+            "were developing",
+            "have developed",
+            "will be developed",
+            "developed"
+          ],
+          "correct_index": 2,
+          "explanation": "'Over the past decade' (son on yıldır) geçmişten bugüne uzanan süreç bildirdiği için Present Perfect ('have developed') zorunludur.",
+          "tips": "Tense sorusu: 'Over the past / last + süre' kalıbı YDS'de doğrudan Present Perfect (have/has + V3) işaretidir."
+        },
+        {
+          "id": "cp01_q4",
+          "blank_number": 4,
+          "answer": "in",
+          "word_ids": [
+            29
+          ],
+          "grammar_topic_ids": [
+            "prep_collocations"
+          ],
+          "prompt": "Paragraftaki (4) numaralı boşluğa en uygun edat hangisidir?",
+          "options": [
+            "off",
+            "against",
+            "between",
+            "in",
+            "without"
+          ],
+          "correct_index": 3,
+          "explanation": "Bir alana veya altyapıya yatırım yapmak anlamındaki yerleşik fiil+edat kalıbı 'invest in'dir.",
+          "tips": "Edat sorusu: Boşluğun hemen solundaki 'invest' fiili her zaman 'in' edatıyla eşdizim kurar."
+        },
+        {
+          "id": "cp01_q5",
+          "blank_number": 5,
+          "answer": "viable",
+          "word_ids": [
+            1083
+          ],
+          "grammar_topic_ids": [
+            "cond_type01"
+          ],
+          "prompt": "Paragraftaki (5) numaralı boşluğa en uygun sıfat hangisidir?",
+          "options": [
+            "notorious",
+            "fragile",
+            "adverse",
+            "reluctant",
+            "viable"
+          ],
+          "correct_index": 4,
+          "explanation": "Temiz enerji ucuzladığında ticari olarak 'uygulanabilir / sürdürülebilir' anlamı için 'commercially viable' kullanılır.",
+          "tips": "Kelime sorusu: 'commercially _____' YDS'de çok sık geçen akademik eşdizimdir ('commercially viable')."
+        }
+      ]
+    },
+    {
+      "id": "cp02",
+      "title": "Deep-Sea Hydrothermal Vents",
+      "word_ids": [
+        376,
+        436,
+        11,
+        34,
+        604
+      ],
+      "text": "Until the late 1970s, marine biologists assumed that all complex life on Earth depended directly on sunlight. That view changed dramatically when a submersible discovered thriving ecosystems {{1}} pitch-black volcanic vents miles beneath the Pacific surface. Instead of using photosynthesis, bacteria near these vents convert dissolved hydrogen sulphide into food, {{2}} supports giant tube worms and blind shrimp. Because mineral-rich chimneys harbour rare metals, mining companies have shown growing interest {{3}} excavating the seabed. Marine ecologists warn that heavy machinery could permanently {{4}} these slow-growing habitats. {{5}}, international ocean treaties are now debating strict moratoriums before commercial extraction begins.",
+      "text_tr": "1970'lerin sonlarına kadar deniz biyologları Dünya'daki tüm karmaşık yaşamın doğrudan güneş ışığına bağlı olduğunu varsayıyordu. Bir denizaltı Pasifik yüzeyinin miller altında zifiri karanlık volkanik bacaların etrafında gelişen ekosistemler keşfettiğinde bu görüş kökten değişti. Fotosentez kullanmak yerine bu bacaların yakınındaki bakteriler çözünmüş hidrojen sülfürü besine dönüştürür; bu da dev tüp solucanlarını ve kör karidesleri destekler. Mineral bakımından zengin bacalar nadir metaller barındırdığı için madencilik şirketleri deniz tabanını kazmaya giderek artan bir ilgi göstermektedir. Deniz ekologları ağır makinelerin bu yavaş büyüyen yaşam alanlarını kalıcı olarak değiştirebileceği konusunda uyarıyor. Bu nedenle uluslararası okyanus antlaşmaları ticari çıkarma başlamadan önce sıkı moratoryumları tartışmaktadır.",
+      "questions": [
+        {
+          "id": "cp02_q1",
+          "blank_number": 1,
+          "answer": "around",
+          "word_ids": [
+            376
+          ],
+          "grammar_topic_ids": [
+            "prep_time_place"
+          ],
+          "prompt": "Paragraftaki (1) numaralı boşluğa en uygun edat hangisidir?",
+          "options": [
+            "around",
+            "during",
+            "despite",
+            "unless",
+            "until"
+          ],
+          "correct_index": 0,
+          "explanation": "Volkanik bacaların 'etrafında / çevresinde' gelişen ekosistemleri belirtmek için yer edatı 'around' kullanılır.",
+          "tips": "Edat sorusu: Fiziksel konum ('ecosystems _____ volcanic vents') söz konusudur; zaman edatı 'during' ve bağlaçlar elenir."
+        },
+        {
+          "id": "cp02_q2",
+          "blank_number": 2,
+          "answer": "which",
+          "word_ids": [
+            604
+          ],
+          "grammar_topic_ids": [
+            "rel_quantifiers_sentential"
+          ],
+          "prompt": "Paragraftaki (2) numaralı boşluğa en uygun ilgi zamiri hangisidir?",
+          "options": [
+            "that",
+            "which",
+            "who",
+            "whose",
+            "where"
+          ],
+          "correct_index": 1,
+          "explanation": "Virgülden sonra önceki tüm cümleyi ('convert hydrogen sulphide into food') niteleyen cümle niteleyici ilgi zamiri yalnızca 'which' olabilir.",
+          "tips": "Relative Clause sorusu: Virgülden sonra 'that' kesinlikle gelmez; tüm önceki yargıyı özetleyen yapı ', which + tekil fiil'dir."
+        },
+        {
+          "id": "cp02_q3",
+          "blank_number": 3,
+          "answer": "in",
+          "word_ids": [
+            11
+          ],
+          "grammar_topic_ids": [
+            "prep_collocations",
+            "gi_gerund"
+          ],
+          "prompt": "Paragraftaki (3) numaralı boşluğa en uygun edat hangisidir?",
+          "options": [
+            "to",
+            "by",
+            "in",
+            "from",
+            "with"
+          ],
+          "correct_index": 2,
+          "explanation": "'interest in + V-ing / isim' yerleşik isim+edat kalıbı nedeniyle 'in' doğrudur.",
+          "tips": "Edat + Gerund sorusu: 'show interest in doing sth' kalıbı YDS'de sık test edilir; ardından 'excavating' (V-ing) gelir."
+        },
+        {
+          "id": "cp02_q4",
+          "blank_number": 4,
+          "answer": "alter",
+          "word_ids": [
+            34
+          ],
+          "grammar_topic_ids": [
+            "modals_ability_permission"
+          ],
+          "prompt": "Paragraftaki (4) numaralı boşluğa en uygun fiil hangisidir?",
+          "options": [
+            "endorse",
+            "assure",
+            "donate",
+            "alter",
+            "negotiate"
+          ],
+          "correct_index": 3,
+          "explanation": "Ağır makinelerin hassas yaşam alanlarını kalıcı olarak 'değiştirmesi / bozması' anlamında 'alter' uygundur.",
+          "tips": "Kelime sorusu: 'warn that heavy machinery could permanently _____ habitats' bağlamında olumsuz etki/değişim fiili aranır."
+        },
+        {
+          "id": "cp02_q5",
+          "blank_number": 5,
+          "answer": "Consequently",
+          "word_ids": [
+            235
+          ],
+          "grammar_topic_ids": [
+            "conj_cause_effect"
+          ],
+          "prompt": "Paragraftaki (5) numaralı boşluğa en uygun geçiş zarfı hangisidir?",
+          "options": [
+            "However",
+            "Nevertheless",
+            "Otherwise",
+            "In contrast",
+            "Consequently"
+          ],
+          "correct_index": 4,
+          "explanation": "Ekologların uyarısının doğal sonucu olarak sıkı moratoryumların tartışılmasını bağlayan sonuç zarfı 'Consequently'dir.",
+          "tips": "Geçiş zarfı sorusu: Boşluk cümle başında ve ardından virgül var; önceki uyarı ile uyumlu sonuç akışı 'Consequently' ister."
+        }
+      ]
+    },
+    {
+      "id": "cp03",
+      "title": "Restoring Historic Wooden Bridges",
+      "word_ids": [
+        202,
+        1017,
+        1058,
+        981,
+        29
+      ],
+      "text": "Across mountainous regions of northern Europe, dozens of covered wooden bridges built in the nineteenth century still carry local traffic. Because untreated timber decays rapidly when exposed {{1}} freezing rain, craftsmen originally shielded the trusses beneath pitched roofs. Last winter, heavy snowloads nearly caused one landmark span to {{2}}, prompting engineers to close the crossing immediately. Before any replacement beams could be installed, specialists had to inspect every joint {{3}} using ultrasonic scanners. {{4}} tearing down the bridge and pouring concrete, the municipality funded traditional joinery repairs. Today the bridge {{5}} as a living monument to sustainable regional carpentry.",
+      "text_tr": "Kuzey Avrupa'nın dağlık bölgelerinde on dokuzuncu yüzyılda inşa edilen onlarca üstü kapalı ahşap köprü hâlâ yerel trafiği taşımaktadır. İşlenmemiş kereste dondurucu yağmura maruz kaldığında hızla çürüdüğü için ustalar başlangıçta kafes kirişleri eğimli çatıların altında koruma altına almıştır. Geçen kış ağır kar yükleri tarihî bir açıklığın neredeyse çökmesine neden olmuş, bu da mühendisleri geçidi derhâl kapatmaya yöneltmiştir. Herhangi bir yedek kiriş yerleştirilmeden önce uzmanlar ultrasonik tarayıcılar kullanarak her eklemi kapsamlı biçimde incelemek zorunda kalmıştır. Köprüyü yıkıp beton dökmek yerine belediye geleneksel marangozluk onarımlarını finanse etmiştir. Bugün köprü, sürdürülebilir bölgesel ahşap işçiliğinin yaşayan bir anıtı olarak ayakta durmaktadır.",
+      "questions": [
+        {
+          "id": "cp03_q1",
+          "blank_number": 1,
+          "answer": "to",
+          "word_ids": [
+            1095
+          ],
+          "grammar_topic_ids": [
+            "prep_collocations",
+            "red_adverbial"
+          ],
+          "prompt": "Paragraftaki (1) numaralı boşluğa en uygun edat hangisidir?",
+          "options": [
+            "to",
+            "of",
+            "on",
+            "for",
+            "at"
+          ],
+          "correct_index": 0,
+          "explanation": "Bir etkene 'maruz kalmak' anlamındaki sabit kalıp 'be exposed to'dur.",
+          "tips": "Edat sorusu: 'exposed' sıfat/ortacı YDS'de neredeyse her zaman 'to' edatıyla kullanılır."
+        },
+        {
+          "id": "cp03_q2",
+          "blank_number": 2,
+          "answer": "collapse",
+          "word_ids": [
+            202
+          ],
+          "grammar_topic_ids": [
+            "gi_infinitive_meaning"
+          ],
+          "prompt": "Paragraftaki (2) numaralı boşluğa en uygun fiil hangisidir?",
+          "options": [
+            "merge",
+            "collapse",
+            "acquire",
+            "promote",
+            "allocate"
+          ],
+          "correct_index": 1,
+          "explanation": "Ağır kar yükü altında köprü açıklığının 'çökmesi' ve trafiğe kapatılması 'collapse' fiiliyle ifade edilir.",
+          "tips": "Kelime sorusu: 'cause sth to + V1' yapısında 'heavy snowloads' + 'close the crossing' ipuçları 'collapse'ı kesinleştirir."
+        },
+        {
+          "id": "cp03_q3",
+          "blank_number": 3,
+          "answer": "thoroughly",
+          "word_ids": [
+            1017
+          ],
+          "grammar_topic_ids": [
+            "modals_obligation"
+          ],
+          "prompt": "Paragraftaki (3) numaralı boşluğa en uygun zarf hangisidir?",
+          "options": [
+            "merely",
+            "reluctantly",
+            "thoroughly",
+            "adversely",
+            "temporarily"
+          ],
+          "correct_index": 2,
+          "explanation": "Ultrasonik tarayıcılarla her bir eklemi 'eksiksiz / ayrıntılı biçimde' incelemek anlamında 'thoroughly' doğrudur.",
+          "tips": "Zarf sorusu: 'inspect every joint _____ using ultrasonic scanners' titiz ve eksiksiz bir denetimi anlatır."
+        },
+        {
+          "id": "cp03_q4",
+          "blank_number": 4,
+          "answer": "Instead of",
+          "word_ids": [
+            1982
+          ],
+          "grammar_topic_ids": [
+            "prep_movement_relation",
+            "gi_gerund"
+          ],
+          "prompt": "Paragraftaki (4) numaralı boşluğa en uygun edat öbeği hangisidir?",
+          "options": [
+            "Although",
+            "Because",
+            "Unless",
+            "Instead of",
+            "Moreover"
+          ],
+          "correct_index": 3,
+          "explanation": "Ardında 'tearing down' (V-ing) geldiği ve yıkıp beton dökmek yerine geleneksel onarımın seçildiğini anlattığı için 'Instead of' gerekir.",
+          "tips": "Edat öbeği sorusu: Boşluktan sonra V-ing var; cümle bağlaçları ('Although / Because / Unless') otomatik elenir."
+        },
+        {
+          "id": "cp03_q5",
+          "blank_number": 5,
+          "answer": "stands",
+          "word_ids": [
+            604
+          ],
+          "grammar_topic_ids": [
+            "tenses_simple_present"
+          ],
+          "prompt": "Paragraftaki (5) numaralı boşluğa en uygun zaman çekimi hangisidir?",
+          "options": [
+            "had stood",
+            "was standing",
+            "would stand",
+            "stood",
+            "stands"
+          ],
+          "correct_index": 4,
+          "explanation": "Cümle başındaki 'Today' (bugün) zaman zarfı güncel ve kalıcı durumu Simple Present ('stands') ile ister.",
+          "tips": "Tense sorusu: Paragraftaki geçmiş anlatımdan 'Today' ile bugüne dönülüyor; geçmiş zaman şıkları anında elenir."
+        }
+      ]
+    },
+    {
+      "id": "cp04",
+      "title": "Bilingualism and Cognitive Flexibility",
+      "word_ids": [
+        376,
+        896,
+        506,
+        237,
+        272
+      ],
+      "text": "For much of the early twentieth century, educators mistakenly feared that raising children with two languages would confuse their vocabulary development. Modern cognitive neuroscience, {{1}}, has overturned that assumption with compelling experimental data. Because bilingual speakers constantly monitor which language to use in a given setting, their brains exercise executive control networks daily. As a result, lifelong bilinguals often display a {{2}} advantage in switching smoothly between competing mental tasks. Researchers have also observed that symptoms of age-related memory decline tend to appear later in adults {{3}} speak two languages regularly. Such findings suggest that active language practice {{4}} strengthen mental resilience well into old age, {{5}} people begin learning a second language in childhood or adulthood.",
+      "text_tr": "Yirminci yüzyılın başlarının büyük bölümünde eğitimciler çocukları iki dille yetiştirmenin kelime gelişimlerini karıştıracağından hatalı biçimde korkuyordu. Ancak modern bilişsel sinirbilim ikna edici deneysel verilerle bu varsayımı tersine çevirdi. İki dilli konuşucular belirli bir ortamda hangi dili kullanacaklarını sürekli izledikleri için beyinleri yürütücü kontrol ağlarını her gün çalıştırır. Sonuç olarak ömür boyu iki dilli olanlar birbiriyle yarışan zihinsel görevler arasında sorunsuz geçiş yapmada kayda değer bir avantaj sergiler. Araştırmacılar ayrıca yaşa bağlı bellek gerilemesi belirtilerinin düzenli olarak iki dil konuşan yetişkinlerde daha geç ortaya çıkma eğiliminde olduğunu gözlemlemiştir. Bu bulgular, aktif dil pratiğinin insanlar ikinci bir dili ister çocuklukta ister yetişkinlikte öğrenmeye başlasın, ileri yaşlara kadar zihinsel dayanıklılığı güçlendirebileceğini göstermektedir.",
+      "questions": [
+        {
+          "id": "cp04_q1",
+          "blank_number": 1,
+          "answer": "however",
+          "word_ids": [
+            1973
+          ],
+          "grammar_topic_ids": [
+            "conj_contrast"
+          ],
+          "prompt": "Paragraftaki (1) numaralı boşluğa en uygun geçiş ifadesi hangisidir?",
+          "options": [
+            "however",
+            "therefore",
+            "moreover",
+            "similarly",
+            "otherwise"
+          ],
+          "correct_index": 0,
+          "explanation": "İlk cümledeki hatalı eski inanç ile modern sinirbilimin bunu çürütmesi arasındaki zıtlık iki virgül arasında 'however' ile kurulur.",
+          "tips": "Geçiş zarfı sorusu: İki virgül arasında (, _____ ,) ve 'mistakenly feared' ↔ 'overturned' zıtlığında 'however' seçilir."
+        },
+        {
+          "id": "cp04_q2",
+          "blank_number": 2,
+          "answer": "significant",
+          "word_ids": [
+            896
+          ],
+          "grammar_topic_ids": [
+            "tenses_simple_present"
+          ],
+          "prompt": "Paragraftaki (2) numaralı boşluğa en uygun sıfat hangisidir?",
+          "options": [
+            "crude",
+            "significant",
+            "adverse",
+            "fragile",
+            "reluctant"
+          ],
+          "correct_index": 1,
+          "explanation": "Zihinsel görevler arasında geçişte 'kayda değer / belirgin' avantaj anlamında 'significant advantage' kullanılır.",
+          "tips": "Kelime sorusu: 'display a _____ advantage' olumlu bir sıfat ister; olumsuz çeldiriciler ('adverse', 'fragile', 'crude') elenir."
+        },
+        {
+          "id": "cp04_q3",
+          "blank_number": 3,
+          "answer": "who",
+          "word_ids": [
+            237
+          ],
+          "grammar_topic_ids": [
+            "rel_defining_nondefining"
+          ],
+          "prompt": "Paragraftaki (3) numaralı boşluğa en uygun ilgi zamiri hangisidir?",
+          "options": [
+            "which",
+            "whose",
+            "who",
+            "where",
+            "whom"
+          ],
+          "correct_index": 2,
+          "explanation": "İnsan olan 'adults' ismini niteleyip ardından doğrudan fiil ('speak') aldığı için özne konumlu 'who' gerekir.",
+          "tips": "Relative Clause sorusu: İnsan + _____ + fiil ('speak') kalıbında 'who' seçilir; 'whom' ardından özne ister, 'which' insan için kullanılmaz."
+        },
+        {
+          "id": "cp04_q4",
+          "blank_number": 4,
+          "answer": "can",
+          "word_ids": [
+            272
+          ],
+          "grammar_topic_ids": [
+            "modals_ability_permission"
+          ],
+          "prompt": "Paragraftaki (4) numaralı boşluğa en uygun kip (modal) hangisidir?",
+          "options": [
+            "must not",
+            "ought",
+            "used to",
+            "can",
+            "had better not"
+          ],
+          "correct_index": 3,
+          "explanation": "Bilimsel bulguların ihtiyatlı olasılık/yetenek bildiren 'suggest that ... can strengthen' kalıbında 'can' kullanılır.",
+          "tips": "Modal sorusu: 'findings suggest that' bilimsel kesinlik değil genel olasılık bildirir; 'ought' ise 'to' olmadan tek başına gelmez."
+        },
+        {
+          "id": "cp04_q5",
+          "blank_number": 5,
+          "answer": "whether",
+          "word_ids": [
+            2007
+          ],
+          "grammar_topic_ids": [
+            "nc_whether_if",
+            "conj_paired"
+          ],
+          "prompt": "Paragraftaki (5) numaralı boşluğa en uygun bağlaç hangisidir?",
+          "options": [
+            "despite",
+            "unless",
+            "because",
+            "due to",
+            "whether"
+          ],
+          "correct_index": 4,
+          "explanation": "Cümlenin devamındaki 'in childhood or adulthood' ikilemi ('ister ... ister ...') doğrudan 'whether ... or ...' yapısını gerektirir.",
+          "tips": "İkili yapı sorusu: Sağdaki 'or' ipucunu görünce 'whether ... or' kalıbını kontrol edin."
+        }
+      ]
+    },
+    {
+      "id": "cp05",
+      "title": "Precision Satellites in Agriculture",
+      "word_ids": [
+        29,
+        383,
+        408,
+        44,
+        511
+      ],
+      "text": "Faced with erratic rainfall and shrinking groundwater reserves, modern farmers are turning to orbital imaging to manage irrigation. Multispectral cameras mounted on small satellites detect subtle shifts in leaf reflection days before drought stress becomes visible {{1}} the naked eye. By reading these weekly maps, growers can {{2}} water only to the exact rows that need moisture rather than flooding an entire valley. {{3}} this targeted strategy cuts pumping energy dramatically, it also prevents excess fertiliser from washing into nearby rivers. In regions where smallholders cannot afford subscriptions alone, agricultural cooperatives {{4}} shared data platforms since 2021. If public grants expand, precision monitoring will help farmers {{5}} sudden crop failures more reliably.",
+      "text_tr": "Düzensiz yağışlar ve daralan yeraltı suyu rezervleriyle karşı karşıya kalan modern çiftçiler sulamayı yönetmek için yörünge görüntülemeye yönelmektedir. Küçük uydulara yerleştirilen çok bantlı kameralar, kuraklık stresi çıplak gözle görünür hâle gelmeden günler önce yaprak yansımasındaki ince değişimleri tespit eder. Bu haftalık haritaları okuyarak üreticiler tüm vadiyi su basmak yerine suyu yalnızca neme ihtiyaç duyan sıralara tahsis edebilir. Bu hedefli strateji pompalama enerjisini çarpıcı biçimde düşürmekle kalmaz, aynı zamanda fazla gübrenin yakındaki nehirlere karışmasını da önler. Küçük üreticilerin abonelikleri tek başına karşılayamadığı bölgelerde tarım kooperatifleri 2021'den beri ortak veri platformları işletmektedir. Kamu hibeleri genişlerse hassas izleme çiftçilerin ani ürün kayıplarını daha güvenilir biçimde öngörmesine yardımcı olacaktır.",
+      "questions": [
+        {
+          "id": "cp05_q1",
+          "blank_number": 1,
+          "answer": "to",
+          "word_ids": [
+            408
+          ],
+          "grammar_topic_ids": [
+            "prep_collocations"
+          ],
+          "prompt": "Paragraftaki (1) numaralı boşluğa en uygun edat hangisidir?",
+          "options": [
+            "to",
+            "into",
+            "between",
+            "over",
+            "without"
+          ],
+          "correct_index": 0,
+          "explanation": "'Çıplak gözle görünür' anlamındaki kalıp ifade 'visible to the naked eye'dır.",
+          "tips": "Edat sorusu: 'visible to' (birine/göze görünür) İngilizcede sabit sıfat+edat eşdizimidir."
+        },
+        {
+          "id": "cp05_q2",
+          "blank_number": 2,
+          "answer": "allocate",
+          "word_ids": [
+            29
+          ],
+          "grammar_topic_ids": [
+            "modals_ability_permission"
+          ],
+          "prompt": "Paragraftaki (2) numaralı boşluğa en uygun fiil hangisidir?",
+          "options": [
+            "prohibit",
+            "allocate",
+            "cease",
+            "defer",
+            "impair"
+          ],
+          "correct_index": 1,
+          "explanation": "Suyu yalnızca ihtiyaç duyan sıralara paylaştırmak / tahsis etmek anlamında 'allocate ... to' kullanılır.",
+          "tips": "Kelime sorusu: '_____ water only to the exact rows' yapısındaki 'to' edatı ve kaynak dağıtımı bağlamı 'allocate'i gösterir."
+        },
+        {
+          "id": "cp05_q3",
+          "blank_number": 3,
+          "answer": "While",
+          "word_ids": [
+            511
+          ],
+          "grammar_topic_ids": [
+            "inv_only_so_neither",
+            "conj_paired"
+          ],
+          "prompt": "Paragraftaki (3) numaralı boşluğa en uygun yapı hangisidir?",
+          "options": [
+            "Despite",
+            "Because of",
+            "While",
+            "Unless",
+            "Even though"
+          ],
+          "correct_index": 2,
+          "explanation": "İki cümleyi 'bir yandan ... yaparken, aynı zamanda ... da önler' biçiminde bağlayan ve ardından normal özne+fiil ('this strategy cuts') alan bağlaç 'While'dır.",
+          "tips": "Bağlaç + Yapı sorusu: Sağdaki fiil 'cuts' çekimli olduğundan devrik yapı ('Not only does') yerine normal cümle alan 'While' (hem ... hem de / -iken) uyar."
+        },
+        {
+          "id": "cp05_q4",
+          "blank_number": 4,
+          "answer": "have operated",
+          "word_ids": [
+            383
+          ],
+          "grammar_topic_ids": [
+            "tenses_present_perfect"
+          ],
+          "prompt": "Paragraftaki (4) numaralı boşluğa en uygun zaman çekimi hangisidir?",
+          "options": [
+            "operated",
+            "had operated",
+            "will operate",
+            "have operated",
+            "were operating"
+          ],
+          "correct_index": 3,
+          "explanation": "Cümle sonundaki 'since 2021' (2021'den beri) belirteci Present Perfect ('have operated') zamanını zorunlu kılar.",
+          "tips": "Tense sorusu: 'since + geçmiş yıl' gördüğünüzde ana cümlede Present Perfect / Present Perfect Continuous arayın."
+        },
+        {
+          "id": "cp05_q5",
+          "blank_number": 5,
+          "answer": "anticipate",
+          "word_ids": [
+            44
+          ],
+          "grammar_topic_ids": [
+            "cond_type01"
+          ],
+          "prompt": "Paragraftaki (5) numaralı boşluğa en uygun fiil hangisidir?",
+          "options": [
+            "abolish",
+            "exhaust",
+            "condemn",
+            "suspend",
+            "anticipate"
+          ],
+          "correct_index": 4,
+          "explanation": "Hassas izleme sayesinde ani ürün kayıplarını önceden 'öngörmek' anlamı için 'anticipate' doğrudur.",
+          "tips": "Kelime sorusu: 'help farmers _____ sudden crop failures' uydu erken uyarısının amacını ('önceden tahmin etmek') anlatır."
+        }
+      ]
+    },
+    {
+      "id": "cp06",
+      "title": "Public Transit and Urban Air Quality",
+      "word_ids": [
+        289,
+        768,
+        767,
+        811,
+        319
+      ],
+      "text": "Over the past twenty years, several European capitals have redesigned their inner-city districts to curb particulate emissions from private cars. Officials first expanded electric bus lanes and protected cycling corridors {{1}} commuters would have dependable alternatives before any restrictions took effect. Once those networks matured, municipalities began to {{2}} older diesel vehicles from entering historic squares during weekday peak hours. Although shopkeepers were initially {{3}} to support car-free streets, foot traffic and retail sales rose steadily within twelve months. Air-monitoring stations recorded a sharp {{4}} in nitrogen dioxide concentrations across school zones. Today urban health experts point {{5}} these cities as practical blueprints for cleaner metropolitan living.",
+      "text_tr": "Son yirmi yılda birçok Avrupa başkenti özel otomobillerden kaynaklanan partikül emisyonlarını dizginlemek için kent içi bölgelerini yeniden tasarladı. Yetkililer, herhangi bir kısıtlama yürürlüğe girmeden önce işe gidip gelenlerin güvenilir alternatiflere sahip olması için önce elektrikli otobüs şeritlerini ve korumalı bisiklet koridorlarını genişletti. Bu ağlar olgunlaştığında belediyeler hafta içi yoğun saatlerde eski dizel araçların tarihî meydanlara girmesini yasaklamaya başladı. Esnaf başlangıçta araçsız sokakları desteklemeye isteksiz olsa da yaya trafiği ve perakende satışlar on iki ay içinde istikrarlı biçimde arttı. Hava izleme istasyonları okul bölgelerinde azot dioksit yoğunluğunda keskin bir düşüş kaydetti. Bugün kent sağlığı uzmanları bu şehirleri daha temiz büyükşehir yaşamı için pratik örnekler olarak göstermektedir.",
+      "questions": [
+        {
+          "id": "cp06_q1",
+          "blank_number": 1,
+          "answer": "so that",
+          "word_ids": [
+            2000
+          ],
+          "grammar_topic_ids": [
+            "conj_addition_purpose"
+          ],
+          "prompt": "Paragraftaki (1) numaralı boşluğa en uygun amaç bağlacı hangisidir?",
+          "options": [
+            "so that",
+            "in order to",
+            "despite",
+            "because of",
+            "whereas"
+          ],
+          "correct_index": 0,
+          "explanation": "Ardında farklı özne + 'would have' tam cümlesi geldiği için amaç bildiren 'so that' bağlacı gerekir; 'in order to' yalnız fiil alır.",
+          "tips": "Amaç bağlacı sorusu: Boşluk + S ('commuters') + modal ('would have') → 'so that' kalıbı."
+        },
+        {
+          "id": "cp06_q2",
+          "blank_number": 2,
+          "answer": "prohibit",
+          "word_ids": [
+            767
+          ],
+          "grammar_topic_ids": [
+            "gi_gerund",
+            "prep_collocations"
+          ],
+          "prompt": "Paragraftaki (2) numaralı boşluğa en uygun fiil hangisidir?",
+          "options": [
+            "endorse",
+            "prohibit",
+            "inspire",
+            "acquire",
+            "allocate"
+          ],
+          "correct_index": 1,
+          "explanation": "Devamındaki 'from entering' yapısı doğrudan 'prohibit ... from V-ing' (bir şeyden men etmek / yasaklamak) kalıbını gerektirir.",
+          "tips": "Kelime + Edat sorusu: '_____ older diesel vehicles from entering' kalıbı 'prohibit ... from V-ing' ile eşleşir."
+        },
+        {
+          "id": "cp06_q3",
+          "blank_number": 3,
+          "answer": "reluctant",
+          "word_ids": [
+            811
+          ],
+          "grammar_topic_ids": [
+            "conj_contrast",
+            "gi_infinitive_meaning"
+          ],
+          "prompt": "Paragraftaki (3) numaralı boşluğa en uygun sıfat hangisidir?",
+          "options": [
+            "fertile",
+            "viable",
+            "reluctant",
+            "ample",
+            "mutual"
+          ],
+          "correct_index": 2,
+          "explanation": "'Although' zıtlığı ve '_____ to support' mastar yapısı başlangıçta 'isteksiz' anlamındaki 'reluctant to' sıfatını ister.",
+          "tips": "Kelime sorusu: 'Although ... initially _____ to support' yapısında satışların sonradan artmasıyla zıtlık kuran 'reluctant' seçilir."
+        },
+        {
+          "id": "cp06_q4",
+          "blank_number": 4,
+          "answer": "decline",
+          "word_ids": [
+            289
+          ],
+          "grammar_topic_ids": [
+            "tenses_simple_past"
+          ],
+          "prompt": "Paragraftaki (4) numaralı boşluğa en uygun isim hangisidir?",
+          "options": [
+            "shortage",
+            "heritage",
+            "bias",
+            "decline",
+            "venture"
+          ],
+          "correct_index": 3,
+          "explanation": "Azot dioksit yoğunluğunda keskin bir 'düşüş / azalma' anlamında 'a sharp decline in' kalıbı kullanılır.",
+          "tips": "Kelime sorusu: 'a sharp _____ in ... concentrations' akademik eşdiziminde 'decline' doğrudur."
+        },
+        {
+          "id": "cp06_q5",
+          "blank_number": 5,
+          "answer": "to",
+          "word_ids": [
+            768
+          ],
+          "grammar_topic_ids": [
+            "prep_collocations"
+          ],
+          "prompt": "Paragraftaki (5) numaralı boşluğa en uygun edat hangisidir?",
+          "options": [
+            "off",
+            "under",
+            "among",
+            "against",
+            "to"
+          ],
+          "correct_index": 4,
+          "explanation": "Bir örneği kanıt/model olarak işaret etmek anlamındaki yerleşik fiil+edat kalıbı 'point to'dur.",
+          "tips": "Edat sorusu: 'point to sth as ...' (bir şeyi ... olarak göstermek) kalıbı nedeniyle 'to' seçilir."
         }
       ]
     }
