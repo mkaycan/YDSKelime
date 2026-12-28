@@ -1,9 +1,30 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
     id("com.google.devtools.ksp")
 }
+
+// Gizli Supabase yapılandırması yalnızca Git dışındaki local.properties veya .env dosyasından okunur.
+val secretProps = Properties().apply {
+    listOf(rootProject.file("local.properties"), rootProject.file(".env")).forEach { file ->
+        if (file.exists()) {
+            file.readLines().forEach { line ->
+                val trimmed = line.trim()
+                if (trimmed.isNotEmpty() && !trimmed.startsWith("#") && "=" in trimmed) {
+                    val idx = trimmed.indexOf('=')
+                    val key = trimmed.substring(0, idx).trim()
+                    val value = trimmed.substring(idx + 1).trim().trim('"', '\'')
+                    if (key.isNotEmpty()) setProperty(key, value)
+                }
+            }
+        }
+    }
+}
+fun secretValue(key: String): String =
+    (secretProps.getProperty(key) ?: System.getenv(key) ?: "").replace("\"", "\\\"")
 
 android {
     namespace = "com.ydskelime.app"
@@ -13,8 +34,10 @@ android {
         applicationId = "com.ydskelime.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 20
-        versionName = "5.1"
+        versionCode = 21
+        versionName = "5.2"
+        buildConfigField("String", "SUPABASE_URL", "\"${secretValue("SUPABASE_URL")}\"")
+        buildConfigField("String", "SUPABASE_ANON_KEY", "\"${secretValue("SUPABASE_ANON_KEY")}\"")
     }
 
     buildTypes {
@@ -36,6 +59,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     testOptions {
         unitTests.isReturnDefaultValues = true

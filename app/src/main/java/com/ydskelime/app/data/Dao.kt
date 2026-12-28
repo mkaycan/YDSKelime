@@ -139,6 +139,19 @@ interface WordDao {
 
     @Query("UPDATE words SET timesWrong = timesWrong + 1 WHERE id = :id")
     suspend fun incWrong(id: Int)
+
+    /** Senkronizasyon: etkileşim görmüş veya dirty işaretli kelimeler. */
+    @Query(
+        "SELECT * FROM words WHERE studied = 1 OR inReviewList = 1 OR isFavorite = 1 " +
+            "OR isStuck = 1 OR timesCorrect > 0 OR timesWrong > 0 OR syncDirty = 1"
+    )
+    suspend fun syncCandidates(): List<WordEntity>
+
+    @Query("UPDATE words SET updatedAt = :now, syncDirty = 1 WHERE id IN (:ids)")
+    suspend fun touchForSync(ids: List<Int>, now: Long)
+
+    @Query("UPDATE words SET syncDirty = 0 WHERE id IN (:ids)")
+    suspend fun clearSyncDirty(ids: List<Int>)
 }
 
 @Dao
@@ -225,6 +238,15 @@ interface ResultDao {
 
     @Query("SELECT COUNT(*) FROM quiz_results")
     fun countFlow(): Flow<Int>
+
+    @Query("SELECT * FROM quiz_results ORDER BY finishedAt DESC, id DESC LIMIT 200")
+    suspend fun all(): List<QuizResultEntity>
+
+    @Query("SELECT * FROM quiz_results WHERE clientId = :clientId LIMIT 1")
+    suspend fun byClientId(clientId: String): QuizResultEntity?
+
+    @Query("UPDATE quiz_results SET syncDirty = 0")
+    suspend fun clearAllSyncDirty()
 }
 
 @Dao
@@ -237,6 +259,15 @@ interface YdsExamDao {
 
     @Query("SELECT * FROM yds_exams ORDER BY createdAt DESC, id DESC")
     fun examsFlow(): Flow<List<YdsExamEntity>>
+
+    @Query("SELECT * FROM yds_exams ORDER BY createdAt DESC, id DESC")
+    suspend fun allExams(): List<YdsExamEntity>
+
+    @Query("SELECT * FROM yds_exams WHERE clientId = :clientId LIMIT 1")
+    suspend fun examByClientId(clientId: String): YdsExamEntity?
+
+    @Query("UPDATE yds_exams SET syncDirty = 0")
+    suspend fun clearAllSyncDirty()
 
     @Query("SELECT * FROM yds_exams WHERE id = :examId")
     suspend fun examById(examId: Long): YdsExamEntity?
@@ -280,6 +311,9 @@ interface GrammarProgressDao {
 
     @Query("DELETE FROM grammar_progress")
     suspend fun deleteAll()
+
+    @Query("UPDATE grammar_progress SET syncDirty = 0")
+    suspend fun clearAllSyncDirty()
 }
 
 @Dao
@@ -289,6 +323,15 @@ interface GrammarQuizResultDao {
 
     @Query("SELECT * FROM grammar_quiz_results ORDER BY finishedAt DESC, id DESC")
     fun allFlow(): Flow<List<GrammarQuizResultEntity>>
+
+    @Query("SELECT * FROM grammar_quiz_results ORDER BY finishedAt DESC, id DESC")
+    suspend fun all(): List<GrammarQuizResultEntity>
+
+    @Query("SELECT * FROM grammar_quiz_results WHERE clientId = :clientId LIMIT 1")
+    suspend fun byClientId(clientId: String): GrammarQuizResultEntity?
+
+    @Query("UPDATE grammar_quiz_results SET syncDirty = 0")
+    suspend fun clearAllSyncDirty()
 
     @Query("DELETE FROM grammar_quiz_results")
     suspend fun deleteAll()

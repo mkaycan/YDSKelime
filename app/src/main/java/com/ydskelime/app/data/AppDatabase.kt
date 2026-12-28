@@ -14,7 +14,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         YdsExamEntity::class, YdsExamQuestionEntity::class,
         GrammarProgressEntity::class, GrammarQuizResultEntity::class,
     ],
-    version = 8,
+    version = 9,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -173,11 +173,35 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * v9: Çevrimdışı öncelikli bulut senkronizasyonu için updatedAt, syncDirty ve
+         * deterministik clientId sütunlarını ekler; mevcut kullanıcı ilerlemesine dokunmaz.
+         */
+        val MIGRATION_8_9 = object : Migration(8, 9) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `words` ADD COLUMN `updatedAt` INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE `words` ADD COLUMN `syncDirty` INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE `app_state` ADD COLUMN `updatedAt` INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE `app_state` ADD COLUMN `syncDirty` INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE `grammar_progress` ADD COLUMN `updatedAt` INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE `grammar_progress` ADD COLUMN `syncDirty` INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE `yds_exams` ADD COLUMN `clientId` TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE `yds_exams` ADD COLUMN `syncDirty` INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("UPDATE `yds_exams` SET `clientId` = 'and_' || `id` || '_' || `createdAt` WHERE `clientId` = ''")
+                db.execSQL("ALTER TABLE `quiz_results` ADD COLUMN `clientId` TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE `quiz_results` ADD COLUMN `syncDirty` INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("UPDATE `quiz_results` SET `clientId` = 'qr_' || `id` || '_' || `finishedAt` WHERE `clientId` = ''")
+                db.execSQL("ALTER TABLE `grammar_quiz_results` ADD COLUMN `clientId` TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE `grammar_quiz_results` ADD COLUMN `syncDirty` INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("UPDATE `grammar_quiz_results` SET `clientId` = 'gqr_' || `id` || '_' || `finishedAt` WHERE `clientId` = ''")
+            }
+        }
+
         fun create(context: Context): AppDatabase =
             Room.databaseBuilder(context, AppDatabase::class.java, NAME)
                 .addMigrations(
                     MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5,
-                    MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8,
+                    MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9,
                 )
                 .build()
     }

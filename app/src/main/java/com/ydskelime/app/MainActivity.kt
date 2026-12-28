@@ -40,7 +40,7 @@ class MainActivity : ComponentActivity() {
                     val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark }
                     enableEdgeToEdge(bars, bars)
                 }
-                YdsTheme(m) { AppNav(app.repository, app.settings) }
+                YdsTheme(m) { AppNav(app.repository, app.settings, app.cloudSync) }
             }
         }
     }

@@ -11,8 +11,13 @@ captures/
 .externalNativeBuild/
 .cxx/
 
-# Makineye özel
+# Makineye özel ve gizli anahtarlar (ASLA commit edilmez)
 local.properties
+.env
+.env.*
+!.env.example
+google-services.json
+**/google-services.json
 
 # İmza anahtarları
 *.jks

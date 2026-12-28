@@ -1,4 +1,4 @@
-# YDS Kelime — Mimari ve veri modeli (uygulama 5.1, Room v8)
+# YDS Kelime — Mimari ve veri modeli (uygulama 5.2, Room v9)
 
 ## Katmanlar (MVVM)
 
@@ -6,8 +6,8 @@
 Listeler/*.pdf (+ Drive YDS PDF'leri) ─► tools/extract_words.py ─► data/merged_words.json + merge_report.json
 data/gen, data/gloss, data/pos_overrides.txt, data/prep_conj_usage.txt, data/synonyms.txt, data/yds_exam_bank.json, data/grammar_cards.json, data/grammar_quizzes.json ─► tools/build_words.py (glosses, interlinear, grammar, pronounce, rank, pos, usage, synonyms, yds_exam, grammar_cards, grammar_quizzes) ─► assets/words.json + assets/yds_exam.json + assets/grammar_cards.json + assets/grammar_quizzes.json
 
-assets/words.json ─► WordImporter ─► ContentSync ─► Room (AppDatabase v8)
-assets/yds_exam.json ─► YdsExamImporter (IO önbellekli) ─► Repository
+assets/words.json ─► WordImporter ─► ContentSync ─► Room (AppDatabase v9)
+assets/yds_exam.json ─► YdsExamImporter (IO önbellekli) ─► Repository ◄─► CloudSyncManager (isteğe bağlı Supabase Auth + Sync)
 assets/grammar_cards.json ─► GrammarImporter (IO önbellekli) ─► Repository
 assets/grammar_quizzes.json ─► GrammarQuizImporter (IO önbellekli) ─► Repository
                                                        │
@@ -26,33 +26,36 @@ assets/grammar_quizzes.json ─► GrammarQuizImporter (IO önbellekli) ─► R
     WordKeys       : kelime eşleşmesi (küçük harf + kırpma), cümlede kelimeyi bulma
     WordSearch     : Kelime Bul araması ve süzgeçleri
     ReminderRules  : hatırlatma saatleri, bir sonraki tetik zamanı
+    SyncMerger     : Android (Room v9) ve Web (IndexedDB) için ortak ilk-giriş birleştirme ve LWW çakışma çözücü
                                │
   reminder/Reminders.kt : AlarmManager, bildirim, ReminderReceiver
                                │
   ui/ (Jetpack Compose + ViewModel)
     Home · Session(kart/quiz/sonuç) · ReviewHub · Review(3 sekme) · ExamsHub · YdsExam · YdsExamReview · Grammar(liste/çift yüzlü detay) · GrammarQuiz(5 şıklı) · WordTypeStudy · WordCard · GeneralReview
-    TypingExam · AddWord · MyStudies · Find · ReminderQuestion · Stats · Settings       Speaker (çevrimdışı TextToSpeech)
+    TypingExam · AddWord · MyStudies · Find · ReminderQuestion · Stats · Settings · Auth       Speaker (çevrimdışı TextToSpeech)
     theme/Theme.kt        : bilimsel ezberleme ilkelerine göre sıcak parşömen açık (#EFECE2) / derin gece arduvazı koyu (#0F141D) yüzey, tonlu TopBar, odak indigosu, adaçayı ikincil, amber taktik ve `LocalExtendedColors` (ui/theme dışında 0 sabit renk)
     theme/ActionColors.kt : menü renklerinin tek kaynağı (iki temada tüm düğmelerde >= 4,5:1 WCAG AA kontrastı)
     theme/Motion.kt       : 300 ms geçişler; cihazda animasyonlar kapalıysa hepsi anlıktır
 ```
 
-Bağımlılık enjeksiyonu yok: `YdsApp.repository`, `YdsApp.settings` (DataStore) ve `YdsApp.reminders`. INTERNET izni yoktur. İzinler yalnızca
-hatırlatma içindir: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`. Görsel seçimi izin gerektirmeyen sistem fotoğraf seçicisiyle yapılır.
+Bağımlılık enjeksiyonu yok: `YdsApp.repository`, `YdsApp.settings` (DataStore), `YdsApp.reminders` ve `YdsApp.cloudSync` (isteğe bağlı Supabase senkronizasyonu).
+Uygulama **çevrimdışı öncelikli (offline-first)** çalışır; kullanıcı giriş yapmadan (misafir modunda) veya internet olmadan tüm özellikleri %100 kullanabilir.
+v5.2 ile birlikte yalnızca isteğe bağlı bulut kimlik doğrulama ve ilerleme senkronizasyonu için `INTERNET` ve `ACCESS_NETWORK_STATE` izinleri eklenmiştir.
+Diğer izinler hatırlatma içindir: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`. Görsel seçimi izin gerektirmeyen sistem fotoğraf seçicisiyle yapılır.
 
-## Veri modeli (Room v8)
+## Veri modeli (Room v9)
 
 | Tablo | Alanlar (kalın: v2+ yeni) |
 |---|---|
-| `words` | id, word, turkish, pronunciation, exampleEn, exampleTr, answerForm, imageFile, emoji, needsReview, groupIndex, position, studied, inReviewList, timesCorrect, timesWrong, **exampleGlosses, grammarNote, isFavorite, isStuck, isUser**; v3: **frequencyRank**; v4: **partOfSpeech**; v5: **usageFunction, usageReason**; v7: **synonyms** |
-| `app_state` (tek satır) | nextGroup, studiesSinceReview, pendingGroups, completedStudies, totalAnswered, totalCorrect, groupCount, **contentVersion, lastDailyReview, pendingUserWords**; v8: **lastMandatoryExamMilestone** |
-| `quiz_results` | id, kind, finishedAt, correct, wrong, wrongWordIds |
+| `words` | id, word, turkish, pronunciation, exampleEn, exampleTr, answerForm, imageFile, emoji, needsReview, groupIndex, position, studied, inReviewList, timesCorrect, timesWrong, **exampleGlosses, grammarNote, isFavorite, isStuck, isUser**; v3: **frequencyRank**; v4: **partOfSpeech**; v5: **usageFunction, usageReason**; v7: **synonyms**; v9: **updatedAt, syncDirty** |
+| `app_state` (tek satır) | nextGroup, studiesSinceReview, pendingGroups, completedStudies, totalAnswered, totalCorrect, groupCount, **contentVersion, lastDailyReview, pendingUserWords**; v8: **lastMandatoryExamMilestone**; v9: **updatedAt** |
+| `quiz_results` | id, kind, finishedAt, correct, wrong, wrongWordIds; v9: **clientId (indeks), syncDirty** |
 | **`user_studies`** | id, name, createdAt |
 | **`user_study_words`** | studyId + wordId (anahtar), position, done |
-| **`yds_exams`** (v6) | id, createdAt (indeks), sizeName, totalQuestions, correctCount, wrongCount, blankCount, scorePercent, sourceExamId |
+| **`yds_exams`** (v6/v9) | id, createdAt (indeks), sizeName, totalQuestions, correctCount, wrongCount, blankCount, scorePercent, sourceExamId; v9: **clientId (indeks), syncDirty** |
 | **`yds_exam_questions`** (v6/v8) | examId + position (anahtar; indeks: examId, bankGroupId), itemId, bankGroupId, section, prompt, optionsJson, correctIndex, selectedIndex (`-1` = boş), explanation, passageTitle, passageText, wordId, askedAt; v8: **sentenceTr, tips, grammarTopicIdsCsv, wordIdsCsv** |
-| **`grammar_progress`** (v8) | topicId (anahtar), category (indeks), completed, completedAt, reviewCount |
-| **`grammar_quiz_results`** (v8) | id, category (indeks), finishedAt, totalQuestions, correctCount, scorePercent |
+| **`grammar_progress`** (v8/v9) | topicId (anahtar), category (indeks), completed, completedAt, reviewCount; v9: **updatedAt, syncDirty** |
+| **`grammar_quiz_results`** (v8/v9) | id, category (indeks), finishedAt, totalQuestions, correctCount, scorePercent; v9: **clientId (indeks), syncDirty** |
 
 * `inReviewList` = **Yanlış Cevap Tekrarları** (v1'deki "Tekrar Listesi"nin ta kendisi; ikinci liste yok).
 * Kullanıcı kelimeleri `words` tablosundadır: `isUser = 1`, `id >= 1_000_000`, `groupIndex = -1`.
@@ -75,13 +78,19 @@ hatırlatma içindir: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_
 | `recent_exam_words` | ardışık sınavlarda yakın zamanda sorulan kelime kimlikleri | silinir |
 | `recent_yds_items` | ardışık YDS denemelerinde yakın zamanda sorulan banka öğesi/paragraf kimlikleri | silinir |
 
-### Geçişler (v1 → v2 → v3 → v4 → v5 → v6 → v7 → v8)
+### Geçişler (v1 → v2 → v3 → v4 → v5 → v6 → v7 → v8 → v9)
 
 `MIGRATION_1_2` yalnızca `ALTER TABLE … ADD COLUMN` ve `CREATE TABLE` çalıştırır; veri silinmez,
 yıkıcı geçiş (destructive) kullanılmaz. Geçişten sonra `contentVersion` eski kaldığı için
 `ContentSync` çalışır: ilerleme korunur, havuz kelimelerinin yazımı, karşılığı (`xxx, yyy` virgüllü biçimde), `partOfSpeech`, `synonyms` ve (örnek cümle aynıysa) `usageFunction`/`usageReason` alanları `words.json`'dan güncellenir, öbür alanların yalnızca boşları dolar, yeni kelimeler eklenir ve
 **yalnızca çalışılmamış** kelimeler `frequencyRank` sırasıyla `nextGroup`'tan itibaren çalışma boyutuna göre gruplanır.
-Tamamlanmış grupların numaraları ve içerikleri değişmez. `MIGRATION_2_3` `frequencyRank`, `MIGRATION_3_4` `partOfSpeech`, `MIGRATION_4_5` `usageFunction`/`usageReason` sütunlarını; `MIGRATION_5_6` geçmiş YDS denemelerini saklayan `yds_exams` ve `yds_exam_questions` tablolarını (indeksleriyle); `MIGRATION_6_7` `words.synonyms` sütununu; `MIGRATION_7_8` ise `app_state.lastMandatoryExamMilestone` (mevcut kullanıcılara geriye dönük kilit oluşturmamak için `(completedStudies / 7) * 7` olarak başlatılır), `yds_exam_questions` zengin çözüm sütunlarını (`sentenceTr`, `tips`, `grammarTopicIdsCsv`, `wordIdsCsv`) ve `grammar_progress` / `grammar_quiz_results` tablolarını (indeksleriyle) ekler.
+Tamamlanmış grupların numaraları ve içerikleri değişmez. `MIGRATION_2_3` `frequencyRank`, `MIGRATION_3_4` `partOfSpeech`, `MIGRATION_4_5` `usageFunction`/`usageReason` sütunlarını; `MIGRATION_5_6` geçmiş YDS denemelerini saklayan `yds_exams` ve `yds_exam_questions` tablolarını (indeksleriyle); `MIGRATION_6_7` `words.synonyms` sütununu; `MIGRATION_7_8` ise `app_state.lastMandatoryExamMilestone` (mevcut kullanıcılara geriye dönük kilit oluşturmamak için `(completedStudies / 7) * 7` olarak başlatılır), `yds_exam_questions` zengin çözüm sütunlarını (`sentenceTr`, `tips`, `grammarTopicIdsCsv`, `wordIdsCsv`) ve `grammar_progress` / `grammar_quiz_results` tablolarını (indeksleriyle); `MIGRATION_8_9` ise isteğe bağlı bulut senkronizasyonu için `updatedAt`, `syncDirty` ve geriye dönük doldurulmuş `clientId` sütunlarını (indeksleriyle) ekler.
+
+### İsteğe Bağlı Bulut Senkronizasyonu (Android ↔ Web)
+* Kurulum ve Supabase RLS detayları: [`docs/SYNC_SETUP.md`](SYNC_SETUP.md) ve `cross-platform/supabase/migrations/0004_unified_sync_schema.sql`.
+* Tüm yerel yazmalar önce Room/DataStore'a (Web'de IndexedDB/localStorage) kaydedilir; `CloudSyncManager` oturum ve ağ varsa `Dispatchers.IO` üzerinde 1,5 sn gecikmeli (debounce) çift yönlü birleştirme yapar.
+* Çakışma çözümü (`SyncMerger`): `studied` ve `grammar.completed` → **OR**, sayaçlar (`timesCorrect`, `timesWrong`, `completedStudies`, `lastMandatoryExamMilestone`) → **max**, bayrak/tercihler (`isFavorite`, `inReviewList`, `isStuck`, `theme`, `translationView`, `studySize`, `reminders`) → **`updatedAt` Last-Write-Wins**, geçmiş sınav/quiz kayıtları → **`clientId` tekrarsız birleşim**.
+* Gizlilik: `SUPABASE_URL` ve `SUPABASE_ANON_KEY` yalnızca Git dışındaki `local.properties` / `.env` üzerinden okunur.
 
 ## Kurallar
 
@@ -133,6 +142,8 @@ Tamamlanmış grupların numaraları ve içerikleri değişmez. `MIGRATION_2_3` 
 * `Migration5To6Test`: `5.json`'dan kurulan v5 veritabanından `MIGRATION_5_6` geçişini, ilerleme korunmasını, geçmiş YDS denemelerinin kaydını/okumasını/yeniden çözümünü ve `yds_exam.json` ile `words.json` arasında sıfır cümle çakışmasını doğrular.
 * `Migration6To7Test`: `6.json`'dan kurulan v6 veritabanından `MIGRATION_6_7` geçişini, ilerleme korunmasını, `synonyms` dolumunu ve 126 yeni Drive kelimesinin eklenmesini, 42 alt başlıklı `grammarTopics()` (87 tekil bağlaç/edat tanımı), tüm 2.886 havuz kelimesinde `GrammarMatcher` geçerliliğini ve `QuizGenerator`'ın eş anlamlıları çeldirici olarak seçmemesini doğrular.
 * `Migration7To8Test`: `7.json`'dan kurulan v7 veritabanından `MIGRATION_7_8` geçişini, mevcut kullanıcıya geriye dönük zorunlu sınav kilidi oluşmamasını (`completedStudies = 10 → lastMandatoryExamMilestone = 7`), tüm 2.886 kelimede numaralı anlam kalmamasını (`1) ... 2) ... → xxx, yyy`), `grammar_progress` / `grammar_quiz_results` kalıcılığını, 60 soruluk `grammarQuizQuestions()` havuzunu, 6 Cloze Test paragrafını ve O(1) `wordIdIndex()` eş anlamlı indeksini doğrular.
+* `Migration8To9Test`: `8.json`'dan kurulan v8 veritabanından `MIGRATION_8_9` geçişini, mevcut tüm ilerleme/sınav/gramer verilerinin korunmasını, `clientId` geriye dönük dolumunu ve yerel değişikliklerin `syncDirty`/`updatedAt` işaretlemesini doğrular.
+* `SyncMergerTest`: ilk girişte yerel misafir verisinin bulutla veri kaybetmeden birleşmesini, LWW çakışma çözümünü, `clientId` tekrarsız birleşimini ve misafir/çevrimdışı mod güvenliğini doğrular.
 * `MandatoryExamCycleTest` & `TurkishMeaningFormatTest` & `GrammarQuizGeneratorTest` (`NewRulesTest.kt`): 7/14/28 zorunlu deneme döngüsünü (20/40/80 soru), virgüllü Türkçe anlam biçimlendirmesini ve 5 şıklı gramer quizi şık karıştırmasını doğrular.
 * `GrammarMatcherTest`: 12 ana gramer kategorisinden notların doğru kart kimliğine eşlenmesini, edat/bağlaç sözcük türü yedeğini ve eşleşmeyen/boş notlarda güvenli `null` dönüşünü doğrular.
 * `YdsExamTest`: 6 bağımsız bölümde (Cloze Test dahil) 20/40/80 soru üretimini, Cloze Test paragrafının 3/4/5 boşluk biçimlendirmesini, zengin inceleme alanlarını (`sentenceTr`, `tips`, `grammarTopicIds`), her seferinde tekrarsız yeni soru seçimini, tükenme bildirimini, dengeli devamı ve yeniden çözmeyi doğrular.

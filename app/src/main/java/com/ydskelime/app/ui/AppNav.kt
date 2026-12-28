@@ -20,6 +20,7 @@ import androidx.navigation.navArgument
 import com.ydskelime.app.data.Repository
 import com.ydskelime.app.data.SettingsStore
 import com.ydskelime.app.data.TranslationViewMode
+import com.ydskelime.app.data.sync.CloudSyncManager
 import com.ydskelime.app.domain.QuizKind
 import com.ydskelime.app.domain.WordKeys
 import com.ydskelime.app.domain.WordType
@@ -56,6 +57,7 @@ object Routes {
     const val GRAMMAR_QUIZ = "grammarQuiz/{category}"
     const val STATS = "stats"
     const val SETTINGS = "settings"
+    const val AUTH = "auth"
 
     fun session(
         kind: QuizKind,
@@ -75,17 +77,17 @@ object Routes {
 }
 
 @Composable
-fun AppNav(repo: Repository, settings: SettingsStore) {
+fun AppNav(repo: Repository, settings: SettingsStore, cloudSync: CloudSyncManager? = null) {
     val translationView by remember(settings) { settings.translationView }
         .collectAsState(TranslationViewMode.INTERLINEAR, Dispatchers.Main.immediate)
     CompositionLocalProvider(
         LocalSpeaker provides rememberSpeaker(),
         LocalTranslationView provides translationView,
-    ) { AppNavHost(repo, settings) }
+    ) { AppNavHost(repo, settings, cloudSync) }
 }
 
 @Composable
-private fun AppNavHost(repo: Repository, settings: SettingsStore) {
+private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: CloudSyncManager?) {
     val animate = LocalAnimationsOn.current
     val context = LocalContext.current.applicationContext
     val reminders = remember { Reminders(context, settings) }
@@ -321,7 +323,14 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore) {
                 repo, settings, reminders, onBack = goBack, onReset = goHome,
                 onFind = { nav.navigate(Routes.FIND) },
                 onAddWord = { nav.navigate(Routes.wordForm()) },
+                cloudSync = cloudSync,
+                onOpenAuth = { nav.navigate(Routes.AUTH) },
             )
+        }
+        composable(Routes.AUTH) {
+            if (cloudSync != null) {
+                AuthScreen(sync = cloudSync, onBack = goBack, onContinueGuest = goHome)
+            }
         }
         composable(Routes.GRAMMAR) {
             GrammarListScreen(

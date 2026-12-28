@@ -4,9 +4,11 @@
 
 ## 1. Güncel Sürüm ve Ortam Özeti
 - **Son güncelleme:** 28.12.2026
-- **Uygulama sürümü:** `5.1` (`versionCode 20`)
-- **Room veritabanı sürümü:** `8` (`app/schemas/com.ydskelime.app.data.AppDatabase/8.json` — `MIGRATION_1_2` … `MIGRATION_7_8`; v5.1'de şema değişmedi)
+- **Uygulama sürümü:** `5.2` (`versionCode 21`)
+- **Room veritabanı sürümü:** `9` (`app/schemas/com.ydskelime.app.data.AppDatabase/9.json` — `MIGRATION_1_2` … `MIGRATION_8_9`)
+- **İzinler:** Çevrimdışı öncelikli (offline-first); v5.2 ile isteğe bağlı bulut senkronizasyonu için `INTERNET` ve `ACCESS_NETWORK_STATE` eklendi (+ hatırlatma izinleri: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`)
 - **İçerik sürümü (`WordImporter.CONTENT_VERSION`):** `12` (`assets/words.json` [3.109 kelime] + 175 soruluk `assets/yds_exam.json` + 42 alt başlıklı `assets/grammar_cards.json` + 60 soruluk `assets/grammar_quizzes.json`)
+- **Bağımsız Web PWA (`D:\Mustafa Kemal AYCAN\YDSKelime-Web`):** React 19 + Vite 6 + TypeScript + Tailwind v4 + IndexedDB + `@supabase/supabase-js` ortak kimlik doğrulama ve çift yönlü bulut senkronizasyonu ile tam uyumlu.
 - **Kelime havuzu:** **3.109 kelime** (v5.1'de eş anlamlılarda geçip kartı eksik olan **+223 yüksek değerli YDS kelimesi** eklendi; 4 katmanlı YDS öncelik sıralaması; `needs_review: 0`; 73 edat/bağlaç kullanım ve tercih gerekçesi; 2.927 kelimede tıklanabilir eş anlamlı) + 175 soruluk 6 bölümlü bağımsız YDS bankası + 42 çift yüzlü Gramer kartı + 60 soruluk 5 şıklı Gramer konu quizi
 - **Web / Cross-Platform (`cross-platform/`):** **v5.1 (`5.1.0`, `versionCode 20`, `CONTENT_VERSION 12`) ile tam senkron** — 3.109 kelime, 175 soruluk 6 bölümlü YDS bankası (Cloze Test + zengin çözüm incelemesi + önizleme), 42 çift yüzlü Gramer kartı, 60 soruluk 5 şıklı kategori Gramer quizi, tıklanabilir eş anlamlılar, Yeni Kelime/Gramer Çalışması ana ekran butonları, bilimsel parşömen/gece-arduvazı tema ve `0003_v51_cloze_and_rich_exam.sql` + yenilenmiş Supabase SQL seed dosyaları (`01`, `02`, `03`).
 - **Git / GitHub durumu:** `https://github.com/mkaycan/YDSKelime` (`main` dalı; Android v5.0–v5.1 ve Web/Supabase v5.1 değişiklikleri `origin/main`'e aktarıldı)
@@ -14,7 +16,7 @@
 - **İmza anahtarı:** yerel `~/.android/debug.keystore`
 
 ## 2. Doğrulama ve Test Durumu
-- **`.\gradlew.bat testDebugUnitTest lintDebug assembleDebug`:** Geçti (**146/146** Android birim/geçiş/UI testi, `lintDebug` temiz)
+- **`.\gradlew.bat testDebugUnitTest lintDebug assembleDebug`:** Geçti (**154/154** Android birim/geçiş/UI testi — `Migration8To9Test` ve `SyncMergerTest` dahil, `lintDebug` temiz)
 - **`python tools/test_merge.py`:** Geçti (**2/2**)
 - **`python tools/test_content.py`:** Geçti (**20/20** — 3.109 kelime, `needs_review: 0`, YDS öncelik sıralaması doğrulaması dahil)
 - **Görsel doğrulama:** Yeni parşömen/gece-arduvazı bilimsel tema + tonlu TopBar, **"Yeni Kelime Çalışması" / "Yeni Gramer Çalışması"** ana ekranı, **"Sınav Önizleme / Konu ve Soru Dağılımı"** ekranı ve gerçek sınav modu (`04_ana_acik.png`, `14_ana_koyu.png`, `56_yds_onizleme.png`, `42_yds_deneme.png`, `48_gramer_detay_acik.png`, `55_es_anlamli_tikla.png`) doğrulandı.
@@ -22,6 +24,14 @@
 - **Gerçek cihaz / emülatör doğrulaması:** v5.0 ve v5.1 (`versionCode 20`) APK emülatörde doğrulandı; GitHub `origin/main`'e gönderildi.
 
 ## 3. Son Oturumda Yapılan Değişiklikler
+- **v5.2 (`versionCode 21`, Room v8 → v9 `MIGRATION_8_9`, Android + Web Ortak Auth ve Çift Yönlü Bulut Senkronizasyonu):**
+  - **Ortak Supabase Şeması ve RLS (`cross-platform/supabase/migrations/0004_unified_sync_schema.sql`, `docs/SYNC_SETUP.md`):** Android APK ve Web PWA'nın birebir aynı şemayla senkronize olduğu 6 tablo (`sync_user_state`, `sync_word_progress`, `sync_grammar_progress`, `sync_grammar_quiz_results`, `sync_yds_exams`, `sync_quiz_results`) ve sıkı `user_id = (select auth.uid())` RLS politikaları eklendi.
+  - **Android Room v9 + Çevrimdışı Öncelikli Sync (`Entities.kt`, `Dao.kt`, `AppDatabase.kt`, `SyncMerger.kt`, `SupabaseSyncClient.kt`, `CloudSyncManager.kt`, `Repository.kt`, `AuthScreen.kt`, `SettingsScreen.kt`):**
+    - `MIGRATION_8_9` mevcut tüm kullanıcı ilerlemesini koruyarak `updatedAt`, `syncDirty` ve `clientId` sütunlarını ekledi.
+    - Sıfır ek Gradle bağımlılığıyla (`HttpURLConnection` + `org.json`) E-posta/Şifre kayıt-giriş-şifre sıfırlama, isteğe bağlı Google OAuth ve **"Misafir / Çevrimdışı Devam Et"** akışı kuruldu.
+    - `ConnectivityManager.NetworkCallback` + `Dispatchers.IO` arka plan senkronizasyonu eklendi; ilk girişte yerel misafir verileri silinmeden bulutla birleştirilir.
+  - **Web PWA (`D:\Mustafa Kemal AYCAN\YDSKelime-Web`):** `@supabase/supabase-js`, `src/services/supabase.ts`, `src/domain/syncMerger.ts`, `src/services/cloudSync.ts`, `src/screens/AuthScreen.tsx`, çevrimdışı durum çubuğu (`"Çevrimdışı mod — bağlantı gelince eşitlenecek"`) ve Ayarlar senkronizasyon kartı eklendi.
+  - **Gizlilik Hijyeni:** Her iki projede `.gitignore` güncellendi (`.env`, `.env.*`, `local.properties`, `google-services.json`), `.env.example` oluşturuldu; gerçek anahtarlar Git'e dahil edilmedi.
 - **Web / Cross-Platform + Supabase v5.1 Senkronu (`cross-platform/`):**
   - `cross-platform/src/data/` altına `words.json` (3.109 kelime), `yds_exam.json` (175 soru), `grammar_cards.json` (42 kart) ve `grammar_quizzes.json` (60 soru) kopyalandı; `app.json` sürümü `5.1.0` (`versionCode 20`) olarak güncellendi.
   - Supabase `cross-platform/supabase/migrations/0003_v51_cloze_and_rich_exam.sql` eklendi (`CLOZE_TEST` bölüm desteği + `sentence_tr`, `tips`, `grammar_topic_ids` alanları); `generate_seed.py` (`CONTENT_VERSION = 12`) ile `01_system_decks.sql`, `02_system_cards.sql` (3.109 kart) ve `03_yds_exam_bank.sql` (175 soru) yeniden üretildi; `AppDataContext.tsx` sistem kart senkronu `range(3000, 3999)` ile 3.109 kartı kapsayacak şekilde genişletildi.

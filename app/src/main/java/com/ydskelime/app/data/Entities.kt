@@ -49,6 +49,9 @@ data class WordEntity(
     // --- v7 ---
     /** Virgülle ayrılmış İngilizce eş anlamlılar. */
     @ColumnInfo(defaultValue = "") val synonyms: String = "",
+    // --- v9 (Bulut senkronizasyonu) ---
+    @ColumnInfo(defaultValue = "0") val updatedAt: Long = 0L,
+    @ColumnInfo(defaultValue = "0") val syncDirty: Boolean = false,
 ) {
     fun toDomain() = Word(
         id, word, TurkishMeaning.format(turkish), pronunciation, exampleEn, exampleTr, answerForm, imageFile, emoji, needsReview,
@@ -83,6 +86,9 @@ data class AppStateEntity(
     // --- v8 ---
     /** Son tamamlanan zorunlu YDS deneme eşiği (7, 14, 21, 28...). */
     @ColumnInfo(defaultValue = "0") val lastMandatoryExamMilestone: Int = 0,
+    // --- v9 (Bulut senkronizasyonu) ---
+    @ColumnInfo(defaultValue = "0") val updatedAt: Long = 0L,
+    @ColumnInfo(defaultValue = "0") val syncDirty: Boolean = false,
 ) {
     fun toProgress() = StudyProgress(
         nextGroup = nextGroup,
@@ -148,6 +154,9 @@ data class QuizResultEntity(
     val wrong: Int,
     /** Virgülle ayrılmış yanlış kelime kimlikleri. */
     val wrongWordIds: String,
+    // --- v9 ---
+    @ColumnInfo(defaultValue = "") val clientId: String = "",
+    @ColumnInfo(defaultValue = "0") val syncDirty: Boolean = false,
 )
 
 /** Kayıtlı bir YDS deneme sınavının özet kaydı (Room v6). */
@@ -162,6 +171,9 @@ data class YdsExamEntity(
     val blankCount: Int,
     val scorePercent: Int,
     val sourceExamId: Long? = null,
+    // --- v9 ---
+    @ColumnInfo(defaultValue = "") val clientId: String = "",
+    @ColumnInfo(defaultValue = "0") val syncDirty: Boolean = false,
 )
 
 /** Kayıtlı bir YDS deneme sınavındaki tek soru ve kullanıcının cevabı (Room v6). */
@@ -208,6 +220,9 @@ data class GrammarProgressEntity(
     val completed: Boolean = false,
     val completedAt: Long = 0L,
     val reviewCount: Int = 0,
+    // --- v9 ---
+    @ColumnInfo(defaultValue = "0") val updatedAt: Long = 0L,
+    @ColumnInfo(defaultValue = "0") val syncDirty: Boolean = false,
 )
 
 /** Gramer ana başlığı 5 şıklı quiz sonuç kaydı (Room v8). */
@@ -219,4 +234,7 @@ data class GrammarQuizResultEntity(
     val totalQuestions: Int,
     val correctCount: Int,
     val scorePercent: Int,
+    // --- v9 ---
+    @ColumnInfo(defaultValue = "") val clientId: String = "",
+    @ColumnInfo(defaultValue = "0") val syncDirty: Boolean = false,
 )

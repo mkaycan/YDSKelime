@@ -87,6 +87,7 @@ class Repository(
     /** Bir çalışmadaki kelime sayısı (ayar). */
     val studySize: Flow<Int> = flowOf(Grouping.DEFAULT_SIZE),
     private val settings: SettingsStore? = null,
+    private val onLocalMutation: () -> Unit = {},
     private val today: () -> String = { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()) },
 ) {
     private val words = db.words()
@@ -204,8 +205,16 @@ class Repository(
 
     fun wordFlow(id: Int): Flow<Word?> = words.byIdFlow(id).map { it?.toDomain() }
 
-    suspend fun setFavorite(id: Int, on: Boolean) = words.setFavorite(id, on)
-    suspend fun setStuck(id: Int, on: Boolean) = words.setStuck(id, on)
+    suspend fun setFavorite(id: Int, on: Boolean) {
+        words.setFavorite(id, on)
+        words.touchForSync(listOf(id), System.currentTimeMillis())
+        onLocalMutation()
+    }
+    suspend fun setStuck(id: Int, on: Boolean) {
+        words.setStuck(id, on)
+        words.touchForSync(listOf(id), System.currentTimeMillis())
+        onLocalMutation()
+    }
 
     fun statsFlow(): Flow<Stats> = combine(
         words.learnedCountFlow(), words.studiedCountFlow(), state.flow(), words.reviewListFlow(),
@@ -322,12 +331,16 @@ class Repository(
                 completed = true,
                 completedAt = if (prev?.completed == true && prev.completedAt > 0L) prev.completedAt else now,
                 reviewCount = (prev?.reviewCount ?: 0) + 1,
+                updatedAt = now,
+                syncDirty = true,
             ),
         )
+        onLocalMutation()
     }
 
     /** Gramer kartının serbest tekrar sayacını artırır. */
     suspend fun recordGrammarTopicReview(topicId: String, category: String) = withContext(Dispatchers.IO) {
+        val now = System.currentTimeMillis()
         val prev = grammarProgress.byId(topicId)
         grammarProgress.upsert(
             GrammarProgressEntity(
@@ -336,8 +349,11 @@ class Repository(
                 completed = prev?.completed ?: false,
                 completedAt = prev?.completedAt ?: 0L,
                 reviewCount = (prev?.reviewCount ?: 0) + 1,
+                updatedAt = now,
+                syncDirty = true,
             ),
         )
+        onLocalMutation()
     }
 
     /** Tamamlanan 5 şıklı gramer ana başlık quiz sonuçları. */
@@ -350,15 +366,19 @@ class Repository(
         finishedAt: Long = System.currentTimeMillis(),
     ): Long = withContext(Dispatchers.IO) {
         val pct = YdsExamGenerator.scorePercent(correctCount, totalQuestions)
-        grammarQuizResults.insert(
+        val id = grammarQuizResults.insert(
             GrammarQuizResultEntity(
                 category = category,
                 finishedAt = finishedAt,
                 totalQuestions = totalQuestions,
                 correctCount = correctCount,
                 scorePercent = pct,
+                clientId = "gqr_${finishedAt}_${UUID.randomUUID().toString().take(8)}",
+                syncDirty = true,
             ),
         )
+        onLocalMutation()
+        id
     }
 
     /** Geçmiş YDS deneme sınavları (en yeniden eskiye). */
@@ -421,7 +441,7 @@ class Repository(
         val scorePct = YdsExamGenerator.scorePercent(correct, total)
         val wrongWordIds = answers.filter { it.isWrong }.mapNotNull { it.question.wordId }.distinct()
 
-        db.withTransaction {
+        val savedId = db.withTransaction {
             val examId = ydsExams.insertExam(
                 YdsExamEntity(
                     createdAt = createdAt,
@@ -432,6 +452,8 @@ class Repository(
                     blankCount = blank,
                     scorePercent = scorePct,
                     sourceExamId = sourceExamId,
+                    clientId = "yds_${createdAt}_${size.name}_${UUID.randomUUID().toString().take(6)}",
+                    syncDirty = true,
                 )
             )
             val questionRows = answers.mapIndexed { idx, ans ->
@@ -465,6 +487,8 @@ class Repository(
                 st.withProgress(updatedProgress).copy(
                     totalAnswered = st.totalAnswered + answeredCount,
                     totalCorrect = st.totalCorrect + correct,
+                    updatedAt = createdAt,
+                    syncDirty = true,
                 )
             )
             db.results().insert(
@@ -474,10 +498,14 @@ class Repository(
                     correct = correct,
                     wrong = wrong,
                     wrongWordIds = wrongWordIds.joinToString(","),
+                    clientId = "qr_${createdAt}_${UUID.randomUUID().toString().take(6)}",
+                    syncDirty = true,
                 )
             )
             examId
         }
+        onLocalMutation()
+        savedId
     }
 
     suspend fun byIds(ids: List<Int>): List<Word> {
@@ -541,22 +569,31 @@ class Repository(
             correctByWord.forEach { (id, delta) -> words.addCorrect(id, delta) }
             wrongByWord.forEach { (id, delta) -> words.addWrong(id, delta) }
 
+            val nowMs = System.currentTimeMillis()
+            val touched = (studiedIds + answers.map { it.wordId }).distinct()
+            touched.chunked(500).forEach { words.touchForSync(it, nowMs) }
+
             val next = st.withProgress(progress).copy(
                 totalAnswered = st.totalAnswered + answers.size,
                 totalCorrect = st.totalCorrect + answers.count { it.correct },
                 lastDailyReview = lastDaily,
+                updatedAt = nowMs,
+                syncDirty = true,
             )
             state.put(if (kind.isStudy) aligned(next, size) else next)
             db.results().insert(
                 QuizResultEntity(
                     kind = kind.name,
-                    finishedAt = System.currentTimeMillis(),
+                    finishedAt = nowMs,
                     correct = answers.count { it.correct },
                     wrong = answers.count { !it.correct },
                     wrongWordIds = wrongIds.joinToString(","),
+                    clientId = "qr_${nowMs}_${UUID.randomUUID().toString().take(6)}",
+                    syncDirty = true,
                 )
             )
         }
+        onLocalMutation()
     }
 
     /**

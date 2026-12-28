@@ -51,9 +51,14 @@ import com.ydskelime.app.data.Repository
 import com.ydskelime.app.data.SettingsStore
 import com.ydskelime.app.data.ThemeMode
 import com.ydskelime.app.data.TranslationViewMode
+import com.ydskelime.app.data.sync.CloudSyncManager
+import com.ydskelime.app.data.sync.SyncUiState
 import com.ydskelime.app.domain.Grouping
 import com.ydskelime.app.reminder.Reminders
 import com.ydskelime.app.ui.theme.ActionColor
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
@@ -85,6 +90,8 @@ fun SettingsScreen(
     onReset: () -> Unit,
     onFind: () -> Unit,
     onAddWord: () -> Unit,
+    cloudSync: CloudSyncManager? = null,
+    onOpenAuth: () -> Unit = {},
 ) {
     val mode by remember { settings.theme }.collectAsState(null, Dispatchers.Main.immediate)
     val translationView by remember { settings.translationView }.collectAsState(null, Dispatchers.Main.immediate)
@@ -149,6 +156,66 @@ fun SettingsScreen(
                 Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
+                if (cloudSync != null) {
+                    val syncState by cloudSync.uiState.collectAsState(SyncUiState(), Dispatchers.Main.immediate)
+                    val lastSyncLabel = remember(syncState.lastSyncedAt) {
+                        if (syncState.lastSyncedAt > 0L) {
+                            SimpleDateFormat("dd.MM.yyyy HH:mm", Locale("tr", "TR")).format(Date(syncState.lastSyncedAt))
+                        } else {
+                            "Henüz eşitlenmedi"
+                        }
+                    }
+                    AppCard {
+                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text("Hesap ve Bulut Senkronizasyonu", style = MaterialTheme.typography.titleMedium)
+                            if (syncState.signedIn) {
+                                Text(
+                                    "Aktif hesap: ${syncState.email.orEmpty()}",
+                                    style = MaterialTheme.typography.bodyLarge,
+                                )
+                                Text(
+                                    "Son senkronizasyon: $lastSyncLabel",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                                if (!syncState.isOnline) {
+                                    Text(
+                                        "Çevrimdışı mod — bağlantı gelince eşitlenecek",
+                                        color = MaterialTheme.colorScheme.tertiary,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                    )
+                                }
+                                syncState.lastError?.let { err ->
+                                    Text(err, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                                }
+                                ActionButton(
+                                    ActionColor.REVIEW,
+                                    if (syncState.syncing) "Eşitleniyor…" else "Şimdi Senkronize Et",
+                                    rememberVectorPainter(Icons.Filled.Refresh),
+                                    { scope.launch { cloudSync.syncNow() } },
+                                    enabled = !syncState.syncing,
+                                )
+                                OutlinedButton(
+                                    onClick = { cloudSync.signOut() },
+                                    enabled = !syncState.syncing,
+                                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                                ) {
+                                    Text("Çıkış Yap (Misafir Moda Geç)")
+                                }
+                            } else {
+                                Text(
+                                    "Şu an Misafir / Çevrimdışı moddasın. Giriş yaparak telefon ve Web arasında ilerlemeni otomatik eşitleyebilirsin.",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                                ActionButton(
+                                    ActionColor.NEW_STUDY,
+                                    "Giriş Yap / Kayıt Ol",
+                                    rememberVectorPainter(Icons.Filled.Add),
+                                    onOpenAuth,
+                                )
+                            }
+                        }
+                    }
+                }
                 AppCard {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text("Kelime Yönetimi", style = MaterialTheme.typography.titleMedium)
