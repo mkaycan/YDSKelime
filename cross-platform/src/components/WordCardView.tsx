@@ -6,6 +6,7 @@ import { matchGrammarTopicId } from '@/domain/grammar';
 import { formatIntervalTr, srsStateLabelTr } from '@/domain/srs';
 import { normalizeWord } from '@/domain/typingRules';
 import { wordTypeLabel, type WordWithProgress } from '@/domain/types';
+import { getWordIdIndex } from '@/lib/catalog';
 import { useSpeaker } from '@/lib/speaker';
 import { getActionColor } from '@/theme/colors';
 
@@ -40,6 +41,7 @@ export function WordCardView({
   const targetNorm = normalizeWord(word.answerForm || word.word);
   const wordNorm = normalizeWord(word.word);
   const synonyms = word.synonyms ?? [];
+  const wordIdIndex = useMemo(() => getWordIdIndex(), []);
   const matchedGrammarId = useMemo(
     () => (word.grammarNote ? matchGrammarTopicId(word) : null),
     [word.id, word.word, word.grammarNote, word.partOfSpeech, word.usageFunction],
@@ -183,7 +185,7 @@ export function WordCardView({
             <Text style={[styles.meaningText, { color: palette.text }]}>{word.turkish}</Text>
           </View>
 
-          {/* Eş Anlamlılar */}
+          {/* Eş Anlamlılar (Veritabanındaki kartlara tıklanabilir yönlendirme) */}
           {synonyms.length > 0 ? (
             <View
               style={[
@@ -195,16 +197,48 @@ export function WordCardView({
                 Eş Anlamlılar
               </Text>
               <View style={styles.synFlow}>
-                {synonyms.map((syn, idx) => (
-                  <View
-                    key={`${idx}-${syn}`}
-                    style={[styles.synChip, { backgroundColor: palette.highlightBg }]}
-                  >
-                    <Text style={[styles.synText, { color: palette.highlightBorder }]}>
-                      {syn}
-                    </Text>
-                  </View>
-                ))}
+                {synonyms.map((syn, idx) => {
+                  const targetId = wordIdIndex.get(normalizeWord(syn));
+                  const isLink = targetId !== undefined && targetId !== word.id;
+                  if (isLink) {
+                    return (
+                      <Pressable
+                        key={`${idx}-${syn}`}
+                        onPress={() => router.push(`/word/${targetId}` as Href)}
+                        style={({ pressed }) => [
+                          styles.synChip,
+                          styles.synChipClickable,
+                          {
+                            backgroundColor: palette.highlightBg,
+                            borderColor: palette.highlightBorder,
+                            opacity: pressed ? 0.78 : 1,
+                          },
+                        ]}
+                      >
+                        <Text
+                          style={[
+                            styles.synText,
+                            styles.synTextLink,
+                            { color: palette.highlightBorder },
+                          ]}
+                        >
+                          {syn} →
+                        </Text>
+                      </Pressable>
+                    );
+                  }
+                  return (
+                    <View
+                      key={`${idx}-${syn}`}
+                      style={[
+                        styles.synChip,
+                        { backgroundColor: palette.surface, borderWidth: 1, borderColor: palette.border },
+                      ]}
+                    >
+                      <Text style={[styles.synText, { color: palette.textMuted }]}>{syn}</Text>
+                    </View>
+                  );
+                })}
               </View>
             </View>
           ) : null}
@@ -437,7 +471,9 @@ const styles = StyleSheet.create({
   noteBody: { fontSize: 13, lineHeight: 19 },
   grammarLink: { fontSize: 12, fontWeight: '700' },
   synFlow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 },
-  synChip: { borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 },
+  synChip: { borderRadius: 8, paddingHorizontal: 10, paddingVertical: 5 },
+  synChipClickable: { borderWidth: 1 },
   synText: { fontSize: 13, fontWeight: '700' },
+  synTextLink: { textDecorationLine: 'underline' },
   bold: { fontWeight: '700' },
 });

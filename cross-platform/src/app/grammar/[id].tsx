@@ -1,19 +1,24 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Stack, useLocalSearchParams, useRouter, type Href } from 'expo-router';
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useAppTheme } from '@/context/ThemeContext';
-import { getGrammarTopicById, type GrammarEntry, type GrammarExample } from '@/domain/grammar';
+import {
+  getGrammarTopicById,
+  getGrammarTopics,
+  type GrammarEntry,
+  type GrammarExample,
+} from '@/domain/grammar';
+import { getGrammarQuizzes } from '@/lib/catalog';
 import { useSpeaker } from '@/lib/speaker';
 import { getActionColor } from '@/theme/colors';
 
+const GRAMMAR_DONE_KEY = '@ydskelime/grammar_done_v1';
+
 /**
- * 6 bölümlü YDS Gramer detay kartı:
- *  1. Hafızada Kalıcı Özet
- *  2. Hızlı Formüller ve Kalıplar
- *  3. Detaylı Konu Anlatımı ve Önemli Vurgular (+ Bağlaç/Edat kartlarında tekil tanımlar)
- *  4. Orta Seviye Örnek Cümleler
- *  5. YDS Formatında Örnek Cümleler
- *  6. Taktikler ve ÖSYM Tuzakları
+ * Çift Yüzlü (Flip) YDS Gramer Çalışma Kartı (Android v5.0/v5.1 ile uyumlu):
+ *  - Ön Yüz: Hafızada Kalıcı Özet, Hızlı Formüller, Detaylı Anlatım, Taktikler & ÖSYM Tuzakları
+ *  - Arka Yüz: Orta Seviye Örnek Cümleler, YDS Formatında Örnek Cümleler (+ Tekil Bağlaç/Edat Tanımları)
  */
 export default function GrammarDetailScreen() {
   const router = useRouter();
@@ -21,18 +26,26 @@ export default function GrammarDetailScreen() {
   const { palette } = useAppTheme();
   const { speak } = useSpeaker();
   const grammarColor = getActionColor('GRAMMAR', palette.isDark);
+  const examColor = getActionColor('EXAM', palette.isDark);
   const wrongColor = getActionColor('WRONG', palette.isDark);
 
+  const allTopics = useMemo(() => getGrammarTopics(), []);
   const topic = useMemo(() => getGrammarTopicById(id), [id]);
+  const quizzes = useMemo(() => getGrammarQuizzes(), []);
 
-  // Açık ve koyu temada yüksek kontrastlı amber/altın vurgu renkleri (Android GrammarScreen.kt ile aynı)
-  const tacticBg = palette.isDark ? '#2B2200' : '#FFF8E1';
-  const tacticBorder = palette.isDark ? '#FBC02D' : '#E69F00';
-  const tacticHeader = palette.isDark ? '#FFD54F' : '#8A4B00';
-  const tacticText = palette.isDark ? '#FFF8E1' : '#3E2700';
-  const tacticBadgeBg = palette.isDark ? '#4E3B00' : '#FFE082';
-  const trapBg = palette.isDark ? '#321417' : '#FFF1F2';
-  const trapBorder = palette.isDark ? '#EF9A9A' : '#E57373';
+  const [face, setFace] = useState<'FRONT' | 'BACK'>('FRONT');
+  const [doneIds, setDoneIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    setFace('FRONT');
+    AsyncStorage.getItem(GRAMMAR_DONE_KEY)
+      .then((raw) => {
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) setDoneIds(parsed);
+      })
+      .catch(() => {});
+  }, [id]);
 
   if (!topic) {
     return (
@@ -56,6 +69,32 @@ export default function GrammarDetailScreen() {
   }
 
   const orderStr = String(topic.order).padStart(2, '0');
+  const isDone = doneIds.includes(topic.id);
+  const topicIdx = allTopics.findIndex((t) => t.id === topic.id);
+  const nextTopic = topicIdx >= 0 && topicIdx + 1 < allTopics.length ? allTopics[topicIdx + 1] : null;
+  const sameCategoryTopics = allTopics.filter((t) => t.category === topic.category);
+  const categoryDoneCount = sameCategoryTopics.filter((t) => doneIds.includes(t.id)).length;
+  const hasCategoryQuiz = quizzes.some((q) => q.category === topic.category);
+
+  const markCompleteAndAdvance = async () => {
+    const nextDone = isDone ? doneIds : [...doneIds, topic.id];
+    setDoneIds(nextDone);
+    try {
+      await AsyncStorage.setItem(GRAMMAR_DONE_KEY, JSON.stringify(nextDone));
+    } catch {
+      // Depolama hatası akışı durdurmaz
+    }
+    const allInCategoryDone = sameCategoryTopics.every((t) => nextDone.includes(t.id));
+    if (allInCategoryDone && hasCategoryQuiz) {
+      router.push({
+        pathname: '/grammar/quiz' as Href & string,
+        params: { category: topic.category },
+      } as unknown as Href);
+    } else if (nextTopic) {
+      router.replace(`/grammar/${encodeURIComponent(nextTopic.id)}` as Href);
+    }
+  };
+
   const entriesHeading =
     topic.category === 'Prepositions'
       ? `Tekil Edat Tanımları (${topic.entries.length})`
@@ -94,10 +133,10 @@ export default function GrammarDetailScreen() {
         <View
           style={[
             styles.focusBox,
-            { backgroundColor: tacticBg, borderColor: tacticBorder },
+            { backgroundColor: palette.tacticBg, borderColor: palette.tacticBorder },
           ]}
         >
-          <Text style={[styles.focusText, { color: tacticText }]}>
+          <Text style={[styles.focusText, { color: palette.tacticText }]}>
             Odak: {ex.focus}
           </Text>
         </View>
@@ -170,10 +209,17 @@ export default function GrammarDetailScreen() {
             { backgroundColor: palette.highlightBg, borderColor: palette.highlightBorder },
           ]}
         >
-          <View style={[styles.heroBadge, { backgroundColor: grammarColor.container }]}>
-            <Text style={[styles.heroBadgeText, { color: grammarColor.content }]}>
-              {orderStr} · {topic.category}
-            </Text>
+          <View style={styles.rowBetween}>
+            <View style={[styles.heroBadge, { backgroundColor: grammarColor.container }]}>
+              <Text style={[styles.heroBadgeText, { color: grammarColor.content }]}>
+                {orderStr} · {topic.category} ({categoryDoneCount}/{sameCategoryTopics.length})
+              </Text>
+            </View>
+            {isDone ? (
+              <Text style={[styles.doneStatus, { color: palette.correctGreen }]}>
+                ✓ Tamamlandı
+              </Text>
+            ) : null}
           </View>
           <Text style={[styles.heroTitle, { color: palette.text }]}>{topic.title}</Text>
           {topic.subtitle ? (
@@ -183,152 +229,249 @@ export default function GrammarDetailScreen() {
           ) : null}
         </View>
 
-        {/* 1. Hafızada Kalıcı Özet */}
+        {/* Çift Yüzlü (Flip) Sekme Anahtarı */}
         <View
           style={[
-            styles.card,
-            { backgroundColor: palette.surface, borderColor: palette.border },
+            styles.flipBar,
+            { backgroundColor: palette.surfaceVariant, borderColor: palette.border },
           ]}
         >
-          <Text style={[styles.sectionHeading, { color: palette.highlightBorder }]}>
-            Hafızada Kalıcı Özet
-          </Text>
-          <Text style={[styles.bodyLarge, { color: palette.text }]}>{topic.summary}</Text>
-        </View>
-
-        {/* 2. Hızlı Formüller ve Kalıplar (özetin hemen altında) */}
-        <View
-          style={[
-            styles.card,
-            { backgroundColor: palette.surface, borderColor: palette.border },
-          ]}
-        >
-          <Text style={[styles.sectionHeading, { color: palette.highlightBorder }]}>
-            Hızlı Formüller ve Kalıplar
-          </Text>
-          {topic.keyPatterns.map((p, idx) => (
-            <View
-              key={`pat-${idx}`}
-              style={[
-                styles.patternRow,
-                idx > 0 && { borderTopWidth: 1, borderTopColor: palette.border, paddingTop: 10 },
-              ]}
-            >
-              <View
-                style={[
-                  styles.patternPill,
-                  { backgroundColor: palette.surfaceVariant, borderColor: palette.border },
-                ]}
-              >
-                <Text style={[styles.patternCode, { color: palette.text }]}>
-                  {p.pattern}
-                </Text>
-              </View>
-              <Text style={[styles.body, { color: palette.textMuted }]}>{p.meaning}</Text>
-            </View>
-          ))}
-        </View>
-
-        {/* 3. Detaylı Konu Anlatımı ve Önemli Vurgular */}
-        <View
-          style={[
-            styles.card,
-            { backgroundColor: palette.surface, borderColor: palette.border },
-          ]}
-        >
-          <Text style={[styles.sectionHeading, { color: palette.highlightBorder }]}>
-            Detaylı Konu Anlatımı ve Önemli Vurgular
-          </Text>
-          {topic.explanation ? (
-            <Text style={[styles.body, { color: palette.text }]}>{topic.explanation}</Text>
-          ) : null}
-          {topic.keyHighlights.length > 0 ? (
-            <View
-              style={[
-                styles.highlightBox,
-                { backgroundColor: palette.surfaceVariant, borderColor: palette.border },
-              ]}
-            >
-              <Text style={[styles.highlightTitle, { color: palette.text }]}>
-                Önemli Vurgular
-              </Text>
-              {topic.keyHighlights.map((h, idx) => (
-                <Text key={`hl-${idx}`} style={[styles.body, { color: palette.text }]}>
-                  • {h}
-                </Text>
-              ))}
-            </View>
-          ) : null}
-        </View>
-
-        {/* 3b. Bağlaç / Edat kartlarında tekil tanımlar */}
-        {topic.entries.length > 0 ? (
-          <>
-            <Text style={[styles.groupTitle, { color: palette.text }]}>
-              {entriesHeading}
-            </Text>
-            {topic.entries.map((entry, idx) => renderEntryCard(entry, idx))}
-          </>
-        ) : null}
-
-        {/* 4. Orta Seviye Örnek Cümleler */}
-        <Text style={[styles.groupTitle, { color: palette.text }]}>
-          Orta Seviye Örnek Cümleler
-        </Text>
-        {topic.intermediateExamples.map((ex, idx) =>
-          renderExampleCard(ex, idx, 'Orta Seviye'),
-        )}
-
-        {/* 5. YDS Formatında Örnek Cümleler */}
-        <Text style={[styles.groupTitle, { color: palette.text }]}>
-          YDS Formatında Örnek Cümleler
-        </Text>
-        {topic.ydsExamples.map((ex, idx) => renderExampleCard(ex, idx, 'YDS Formatı'))}
-
-        {/* 6. Taktikler ve ÖSYM Tuzakları */}
-        <View
-          style={[
-            styles.tacticBox,
-            { backgroundColor: tacticBg, borderColor: tacticBorder },
-          ]}
-        >
-          <View style={styles.tacticHeaderRow}>
-            <View style={[styles.tacticIconBox, { backgroundColor: tacticBadgeBg }]}>
-              <Text style={[styles.tacticIcon, { color: tacticHeader }]}>★</Text>
-            </View>
-            <Text style={[styles.tacticHeading, { color: tacticHeader }]}>
-              Taktikler ve ÖSYM Tuzakları
-            </Text>
-          </View>
-
-          {topic.tactics.map((tac, idx) => (
-            <View key={`tac-${idx}`} style={styles.tacticRow}>
-              <View style={[styles.tacticNum, { backgroundColor: tacticBadgeBg }]}>
-                <Text style={[styles.tacticNumText, { color: tacticHeader }]}>
-                  {idx + 1}
-                </Text>
-              </View>
-              <Text style={[styles.tacticBody, { color: tacticText }]}>{tac}</Text>
-            </View>
-          ))}
-        </View>
-
-        {topic.commonTraps.length > 0 ? (
-          <View
+          <Pressable
+            onPress={() => setFace('FRONT')}
             style={[
-              styles.trapBox,
-              { backgroundColor: trapBg, borderColor: trapBorder },
+              styles.flipTab,
+              face === 'FRONT' && { backgroundColor: palette.primary },
             ]}
           >
-            <Text style={[styles.trapTitle, { color: wrongColor.container }]}>
-              ⚠ ÖSYM Tuzaklarına Dikkat
+            <Text
+              style={[
+                styles.flipTabText,
+                { color: face === 'FRONT' ? palette.onPrimary : palette.text },
+              ]}
+            >
+              Ön Yüz: Anlatım & Taktikler
             </Text>
-            {topic.commonTraps.map((trap, idx) => (
-              <Text key={`trap-${idx}`} style={[styles.body, { color: palette.text }]}>
-                • {trap}
+          </Pressable>
+          <Pressable
+            onPress={() => setFace('BACK')}
+            style={[
+              styles.flipTab,
+              face === 'BACK' && { backgroundColor: palette.primary },
+            ]}
+          >
+            <Text
+              style={[
+                styles.flipTabText,
+                { color: face === 'BACK' ? palette.onPrimary : palette.text },
+              ]}
+            >
+              Arka Yüz: Örnekler ({topic.intermediateExamples.length + topic.ydsExamples.length})
+            </Text>
+          </Pressable>
+        </View>
+
+        {face === 'FRONT' ? (
+          <>
+            {/* 1. Hafızada Kalıcı Özet */}
+            <View
+              style={[
+                styles.card,
+                { backgroundColor: palette.surface, borderColor: palette.border },
+              ]}
+            >
+              <Text style={[styles.sectionHeading, { color: palette.highlightBorder }]}>
+                Hafızada Kalıcı Özet
               </Text>
-            ))}
-          </View>
+              <Text style={[styles.bodyLarge, { color: palette.text }]}>{topic.summary}</Text>
+            </View>
+
+            {/* 2. Hızlı Formüller ve Kalıplar */}
+            <View
+              style={[
+                styles.card,
+                { backgroundColor: palette.surface, borderColor: palette.border },
+              ]}
+            >
+              <Text style={[styles.sectionHeading, { color: palette.highlightBorder }]}>
+                Hızlı Formüller ve Kalıplar
+              </Text>
+              {topic.keyPatterns.map((p, idx) => (
+                <View
+                  key={`pat-${idx}`}
+                  style={[
+                    styles.patternRow,
+                    idx > 0 && { borderTopWidth: 1, borderTopColor: palette.border, paddingTop: 10 },
+                  ]}
+                >
+                  <View
+                    style={[
+                      styles.patternPill,
+                      { backgroundColor: palette.surfaceVariant, borderColor: palette.border },
+                    ]}
+                  >
+                    <Text style={[styles.patternCode, { color: palette.text }]}>
+                      {p.pattern}
+                    </Text>
+                  </View>
+                  <Text style={[styles.body, { color: palette.textMuted }]}>{p.meaning}</Text>
+                </View>
+              ))}
+            </View>
+
+            {/* 3. Detaylı Konu Anlatımı ve Önemli Vurgular */}
+            <View
+              style={[
+                styles.card,
+                { backgroundColor: palette.surface, borderColor: palette.border },
+              ]}
+            >
+              <Text style={[styles.sectionHeading, { color: palette.highlightBorder }]}>
+                Detaylı Konu Anlatımı ve Önemli Vurgular
+              </Text>
+              {topic.explanation ? (
+                <Text style={[styles.body, { color: palette.text }]}>{topic.explanation}</Text>
+              ) : null}
+              {topic.keyHighlights.length > 0 ? (
+                <View
+                  style={[
+                    styles.highlightBox,
+                    { backgroundColor: palette.surfaceVariant, borderColor: palette.border },
+                  ]}
+                >
+                  <Text style={[styles.highlightTitle, { color: palette.text }]}>
+                    Önemli Vurgular
+                  </Text>
+                  {topic.keyHighlights.map((h, idx) => (
+                    <Text key={`hl-${idx}`} style={[styles.body, { color: palette.text }]}>
+                      • {h}
+                    </Text>
+                  ))}
+                </View>
+              ) : null}
+            </View>
+
+            {/* 4. Taktikler ve ÖSYM Tuzakları */}
+            <View
+              style={[
+                styles.tacticBox,
+                { backgroundColor: palette.tacticBg, borderColor: palette.tacticBorder },
+              ]}
+            >
+              <View style={styles.tacticHeaderRow}>
+                <View style={[styles.tacticIconBox, { backgroundColor: palette.tacticBadgeBg }]}>
+                  <Text style={[styles.tacticIcon, { color: palette.tacticHeader }]}>★</Text>
+                </View>
+                <Text style={[styles.tacticHeading, { color: palette.tacticHeader }]}>
+                  Taktikler ve ÖSYM Tuzakları
+                </Text>
+              </View>
+
+              {topic.tactics.map((tac, idx) => (
+                <View key={`tac-${idx}`} style={styles.tacticRow}>
+                  <View style={[styles.tacticNum, { backgroundColor: palette.tacticBadgeBg }]}>
+                    <Text style={[styles.tacticNumText, { color: palette.tacticHeader }]}>
+                      {idx + 1}
+                    </Text>
+                  </View>
+                  <Text style={[styles.tacticBody, { color: palette.tacticText }]}>{tac}</Text>
+                </View>
+              ))}
+            </View>
+
+            {topic.commonTraps.length > 0 ? (
+              <View
+                style={[
+                  styles.trapBox,
+                  { backgroundColor: palette.trapBg, borderColor: palette.trapBorder },
+                ]}
+              >
+                <Text style={[styles.trapTitle, { color: wrongColor.container }]}>
+                  ⚠ ÖSYM Tuzaklarına Dikkat
+                </Text>
+                {topic.commonTraps.map((trap, idx) => (
+                  <Text key={`trap-${idx}`} style={[styles.body, { color: palette.text }]}>
+                    • {trap}
+                  </Text>
+                ))}
+              </View>
+            ) : null}
+
+            <Pressable
+              onPress={() => setFace('BACK')}
+              style={[styles.actionBtn, { backgroundColor: palette.primary }]}
+            >
+              <Text style={[styles.actionBtnText, { color: palette.onPrimary }]}>
+                Örnekleri Gör (Kartı Çevir) ↻
+              </Text>
+            </Pressable>
+          </>
+        ) : (
+          <>
+            {/* Arka Yüz: Orta Seviye + YDS Örnekleri + Tekil Bağlaç/Edat Tanımları */}
+            <Text style={[styles.groupTitle, { color: palette.text }]}>
+              Orta Seviye Örnek Cümleler
+            </Text>
+            {topic.intermediateExamples.map((ex, idx) =>
+              renderExampleCard(ex, idx, 'Orta Seviye'),
+            )}
+
+            <Text style={[styles.groupTitle, { color: palette.text }]}>
+              YDS Formatında Örnek Cümleler
+            </Text>
+            {topic.ydsExamples.map((ex, idx) => renderExampleCard(ex, idx, 'YDS Formatı'))}
+
+            {topic.entries.length > 0 ? (
+              <>
+                <Text style={[styles.groupTitle, { color: palette.text }]}>
+                  {entriesHeading}
+                </Text>
+                {topic.entries.map((entry, idx) => renderEntryCard(entry, idx))}
+              </>
+            ) : null}
+
+            <View style={styles.bottomActions}>
+              <Pressable
+                onPress={() => setFace('FRONT')}
+                style={[
+                  styles.secondaryBtn,
+                  { backgroundColor: palette.surface, borderColor: palette.border },
+                ]}
+              >
+                <Text style={[styles.secondaryBtnText, { color: palette.text }]}>
+                  ← Ön Yüze Dön
+                </Text>
+              </Pressable>
+
+              <Pressable
+                onPress={() => void markCompleteAndAdvance()}
+                style={[styles.primaryFinishBtn, { backgroundColor: grammarColor.container }]}
+              >
+                <Text style={[styles.actionBtnText, { color: grammarColor.content }]}>
+                  {isDone
+                    ? nextTopic
+                      ? 'Sonraki Kart →'
+                      : 'Tamamlandı ✓'
+                    : 'Tamamla ve İlerle ✓'}
+                </Text>
+              </Pressable>
+            </View>
+          </>
+        )}
+
+        {hasCategoryQuiz ? (
+          <Pressable
+            onPress={() =>
+              router.push({
+                pathname: '/grammar/quiz' as Href & string,
+                params: { category: topic.category },
+              } as unknown as Href)
+            }
+            style={[styles.quizBtn, { backgroundColor: examColor.container }]}
+          >
+            <Text style={[styles.actionBtnText, { color: examColor.content }]}>
+              📝 {topic.category} 5 Şıklı Gramer Quizi →
+            </Text>
+          </Pressable>
         ) : null}
       </ScrollView>
     </>
@@ -344,8 +487,18 @@ const styles = StyleSheet.create({
   heroCard: { borderWidth: 1, borderRadius: 18, padding: 18, gap: 8 },
   heroBadge: { alignSelf: 'flex-start', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 },
   heroBadgeText: { fontSize: 12, fontWeight: '800' },
+  doneStatus: { fontSize: 12, fontWeight: '800' },
   heroTitle: { fontSize: 22, fontWeight: '800', lineHeight: 28 },
   heroSubtitle: { fontSize: 14, lineHeight: 20, fontWeight: '500' },
+  flipBar: {
+    flexDirection: 'row',
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 4,
+    gap: 4,
+  },
+  flipTab: { flex: 1, borderRadius: 9, paddingVertical: 10, alignItems: 'center' },
+  flipTabText: { fontSize: 12, fontWeight: '800' },
   card: { borderWidth: 1, borderRadius: 16, padding: 16, gap: 10 },
   sectionHeading: { fontSize: 16, fontWeight: '800' },
   groupTitle: { fontSize: 16, fontWeight: '800', marginTop: 4, paddingHorizontal: 2 },
@@ -404,4 +557,17 @@ const styles = StyleSheet.create({
   tacticBody: { flex: 1, fontSize: 14, fontWeight: '600', lineHeight: 21 },
   trapBox: { borderWidth: 1.5, borderRadius: 16, padding: 16, gap: 8 },
   trapTitle: { fontSize: 15, fontWeight: '800' },
+  bottomActions: { flexDirection: 'row', gap: 10, marginTop: 4 },
+  secondaryBtn: {
+    flex: 1,
+    borderWidth: 1,
+    borderRadius: 12,
+    paddingVertical: 13,
+    alignItems: 'center',
+  },
+  secondaryBtnText: { fontSize: 14, fontWeight: '700' },
+  primaryFinishBtn: { flex: 1.3, borderRadius: 12, paddingVertical: 13, alignItems: 'center' },
+  actionBtn: { borderRadius: 12, paddingVertical: 14, alignItems: 'center' },
+  quizBtn: { borderRadius: 12, paddingVertical: 13, alignItems: 'center', marginTop: 2 },
+  actionBtnText: { fontSize: 14, fontWeight: '800' },
 });

@@ -277,6 +277,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
                 supabase.from('cards').select('id, source_word_id').eq('is_system', true).range(0, 999),
                 supabase.from('cards').select('id, source_word_id').eq('is_system', true).range(1000, 1999),
                 supabase.from('cards').select('id, source_word_id').eq('is_system', true).range(2000, 2999),
+                supabase.from('cards').select('id, source_word_id').eq('is_system', true).range(3000, 3999),
               ])
             : Promise.resolve(null);
 
@@ -391,6 +392,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
         const qsByExam = new Map<number, YdsAnswer[]>();
         for (const qr of examQRows ?? []) {
           const list = qsByExam.get(qr.exam_id) ?? [];
+          const meta = (qr.metadata ?? {}) as Record<string, unknown>;
           list.push({
             question: {
               id: qr.item_id,
@@ -400,6 +402,16 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
               options: Array.isArray(qr.options) ? qr.options : [],
               correctIndex: qr.correct_index,
               explanation: qr.explanation ?? '',
+              sentenceTr: typeof meta.sentence_tr === 'string' ? meta.sentence_tr : '',
+              tips: typeof meta.tips === 'string' ? meta.tips : '',
+              grammarTopicIds: Array.isArray(meta.grammar_topic_ids)
+                ? (meta.grammar_topic_ids as string[])
+                : [],
+              wordIds: Array.isArray(meta.word_ids)
+                ? (meta.word_ids as number[])
+                : qr.source_word_id
+                  ? [qr.source_word_id]
+                  : [],
               passageTitle: qr.passage_title ?? null,
               passageText: qr.passage_text ?? null,
               wordId: qr.source_word_id ?? null,
@@ -1341,6 +1353,12 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
               passage_text: a.question.passageText,
               source_word_id: a.question.wordId,
               asked_at: createdAt,
+              metadata: {
+                sentence_tr: a.question.sentenceTr ?? '',
+                tips: a.question.tips ?? '',
+                grammar_topic_ids: a.question.grammarTopicIds ?? [],
+                word_ids: a.question.wordIds ?? (a.question.wordId ? [a.question.wordId] : []),
+              },
             })),
           );
         }

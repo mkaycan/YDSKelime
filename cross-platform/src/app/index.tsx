@@ -1,5 +1,6 @@
-import { useRouter, type Href } from 'expo-router';
-import React from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useFocusEffect, useRouter, type Href } from 'expo-router';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -11,7 +12,10 @@ import {
 import { useAppData } from '@/context/AppDataContext';
 import { useAuth } from '@/context/AuthContext';
 import { useAppTheme } from '@/context/ThemeContext';
+import { getGrammarTopics } from '@/domain/grammar';
 import { getActionColor } from '@/theme/colors';
+
+const GRAMMAR_DONE_KEY = '@ydskelime/grammar_done_v1';
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -35,6 +39,29 @@ export default function HomeScreen() {
       : user?.email ?? null;
 
   const canStartNewStudy = gate === 'OPEN';
+  const grammarTopics = useMemo(() => getGrammarTopics(), []);
+  const [completedGrammarIds, setCompletedGrammarIds] = useState<string[]>([]);
+
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+      AsyncStorage.getItem(GRAMMAR_DONE_KEY)
+        .then((raw) => {
+          if (!active || !raw) return;
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) setCompletedGrammarIds(parsed);
+        })
+        .catch(() => {});
+      return () => {
+        active = false;
+      };
+    }, []),
+  );
+
+  const nextGrammarTopic = useMemo(() => {
+    const doneSet = new Set(completedGrammarIds);
+    return grammarTopics.find((t) => !doneSet.has(t.id)) ?? grammarTopics[0];
+  }, [grammarTopics, completedGrammarIds]);
 
   if (!ready) {
     return (
@@ -166,30 +193,65 @@ export default function HomeScreen() {
         </View>
       )}
 
-      {/* Ana 4 Kutu */}
-      <View style={styles.grid}>
+      {/* Birincil Çalışma Butonları: Yeni Kelime Çalışması + Yeni Gramer Çalışması */}
+      <View style={styles.primaryActions}>
         <Pressable
           disabled={!canStartNewStudy}
           onPress={() => router.push({ pathname: '/session', params: { kind: 'STUDY' } })}
           style={({ pressed }) => [
-            styles.tile,
+            styles.primaryStudyBtn,
             {
               backgroundColor: studyColor.container,
               opacity: !canStartNewStudy ? 0.45 : pressed ? 0.88 : 1,
             },
           ]}
         >
-          <Text style={[styles.tileIcon, { color: studyColor.content }]}>📖</Text>
+          <Text style={[styles.primaryStudyIcon, { color: studyColor.content }]}>📖</Text>
           <View style={styles.tileBottom}>
-            <Text style={[styles.tileTitle, { color: studyColor.content }]}>Yeni Çalışma</Text>
+            <Text style={[styles.tileTitle, { color: studyColor.content }]}>
+              Yeni Kelime Çalışması
+            </Text>
             <Text style={[styles.tileDesc, { color: studyColor.content }]}>
               {canStartNewStudy
-                ? `Grup ${state.nextGroup + 1} • ${state.studySize} kelime`
-                : 'Tekrar tamamlanınca açılır'}
+                ? `Grup ${state.nextGroup + 1} • ${state.studySize} kelime (YDS öncelikli)`
+                : 'Zorunlu tekrar tamamlanınca açılır'}
             </Text>
           </View>
+          <Text style={[styles.primaryArrow, { color: studyColor.content }]}>→</Text>
         </Pressable>
 
+        <Pressable
+          onPress={() =>
+            router.push(
+              (nextGrammarTopic
+                ? `/grammar/${encodeURIComponent(nextGrammarTopic.id)}`
+                : '/grammar') as Href,
+            )
+          }
+          style={({ pressed }) => [
+            styles.primaryStudyBtn,
+            {
+              backgroundColor: grammarColor.container,
+              opacity: pressed ? 0.88 : 1,
+            },
+          ]}
+        >
+          <Text style={[styles.primaryStudyIcon, { color: grammarColor.content }]}>🎓</Text>
+          <View style={styles.tileBottom}>
+            <Text style={[styles.tileTitle, { color: grammarColor.content }]}>
+              Yeni Gramer Çalışması
+            </Text>
+            <Text style={[styles.tileDesc, { color: grammarColor.content }]}>
+              {completedGrammarIds.length}/{grammarTopics.length} kart •{' '}
+              {nextGrammarTopic ? `Sıradaki: ${nextGrammarTopic.title}` : 'Tüm konular'}
+            </Text>
+          </View>
+          <Text style={[styles.primaryArrow, { color: grammarColor.content }]}>→</Text>
+        </Pressable>
+      </View>
+
+      {/* Ana Modüller */}
+      <View style={styles.grid}>
         <Pressable
           onPress={() => router.push('/review')}
           style={({ pressed }) => [
@@ -377,15 +439,28 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     rowGap: 12,
   },
+  primaryActions: {
+    gap: 10,
+  },
+  primaryStudyBtn: {
+    borderRadius: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 15,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  primaryStudyIcon: { fontSize: 24 },
+  primaryArrow: { fontSize: 20, fontWeight: '800', marginLeft: 'auto' },
   tile: {
     width: '48.5%',
-    minHeight: 124,
+    minHeight: 118,
     borderRadius: 16,
     padding: 16,
     justifyContent: 'space-between',
   },
   tileIcon: { fontSize: 24 },
-  tileBottom: { gap: 3 },
+  tileBottom: { flex: 1, gap: 3 },
   tileTitle: { fontSize: 17, fontWeight: '800' },
   tileDesc: { fontSize: 12, opacity: 0.92 },
   secondaryRow: {

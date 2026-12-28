@@ -36,7 +36,7 @@ export default function ExamsHubScreen() {
           </Text>
           <Text style={[styles.cardDesc, { color: palette.textMuted }]}>
             {canTakeYds
-              ? 'Çalışma kartlarından tamamen bağımsız 145 özgün soru havuzu (Boşluk, Edat/Bağlaç, Çeviri, Yakın Anlam, Paragraf).'
+              ? 'Çalışma kartlarından tamamen bağımsız 175 özgün soru havuzu (Boşluk, Edat/Bağlaç, Cloze Test, Çeviri, Yakın Anlam, Paragraf). 20 / 40 / 80 soru.'
               : `YDS Deneme Sınavı en az ${YDS_MIN_STUDIED_WORDS} kelime çalıştıktan sonra açılır (şu an: ${studiedWords.length}/${YDS_MIN_STUDIED_WORDS}).`}
           </Text>
 

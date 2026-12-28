@@ -1,13 +1,14 @@
-import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { Stack, useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useAppData } from '@/context/AppDataContext';
 import { useAppTheme } from '@/context/ThemeContext';
+import { getGrammarTopicById } from '@/domain/grammar';
 import {
   YDS_BLANK_OPTION,
   YDS_OPTION_LETTERS,
   YDS_SECTION_LABELS,
-  type YdsSection,
+  YDS_SECTION_ORDER,
 } from '@/domain/ydsExam';
 import { getActionColor } from '@/theme/colors';
 
@@ -17,7 +18,7 @@ export default function YdsExamReviewScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ id?: string }>();
   const { palette } = useAppTheme();
-  const { getYdsExamById } = useAppData();
+  const { getYdsExamById, getWordById } = useAppData();
 
   const examId = Number(params.id);
   const record = Number.isFinite(examId) ? getYdsExamById(examId) : undefined;
@@ -25,19 +26,17 @@ export default function YdsExamReviewScreen() {
 
   const examColor = getActionColor('EXAM', palette.isDark);
   const wrongColor = getActionColor('WRONG', palette.isDark);
+  const grammarColor = getActionColor('GRAMMAR', palette.isDark);
 
   const sections = useMemo(() => {
     if (!record) return [];
-    const order: YdsSection[] = ['CLOZE', 'PREP_CONJ', 'TRANSLATION', 'RESTATEMENT', 'PASSAGE'];
-    return order
-      .map((sec) => {
-        const list = record.answers.filter((a) => a.question.section === sec);
-        if (list.length === 0) return null;
-        const ok = list.filter((a) => a.selectedIndex === a.question.correctIndex).length;
-        const blank = list.filter((a) => a.selectedIndex === YDS_BLANK_OPTION).length;
-        return { sec, total: list.length, ok, wrong: list.length - ok - blank, blank };
-      })
-      .filter((x): x is NonNullable<typeof x> => x !== null);
+    return YDS_SECTION_ORDER.map((sec) => {
+      const list = record.answers.filter((a) => a.question.section === sec);
+      if (list.length === 0) return null;
+      const ok = list.filter((a) => a.selectedIndex === a.question.correctIndex).length;
+      const blank = list.filter((a) => a.selectedIndex === YDS_BLANK_OPTION).length;
+      return { sec, total: list.length, ok, wrong: list.length - ok - blank, blank };
+    }).filter((x): x is NonNullable<typeof x> => x !== null);
   }, [record]);
 
   const filteredAnswers = useMemo(() => {
@@ -108,7 +107,7 @@ export default function YdsExamReviewScreen() {
             Doğru: {record.correctCount} • Yanlış: {record.wrongCount} • Boş: {record.blankCount}
           </Text>
 
-          {/* 5 Bölüm Dağılımı */}
+          {/* 6 Bölüm Dağılımı */}
           <View style={styles.secGrid}>
             {sections.map((s) => (
               <View
@@ -149,7 +148,9 @@ export default function YdsExamReviewScreen() {
                   },
                 ]}
               >
-                <Text style={[styles.chipText, { color: active ? palette.onPrimary : palette.text }]}>
+                <Text
+                  style={[styles.chipText, { color: active ? palette.onPrimary : palette.text }]}
+                >
                   {label}
                 </Text>
               </Pressable>
@@ -158,30 +159,35 @@ export default function YdsExamReviewScreen() {
         </View>
 
         {filteredAnswers.map(({ ans, idx }) => {
-          const ok = ans.selectedIndex === ans.question.correctIndex;
+          const q = ans.question;
+          const ok = ans.selectedIndex === q.correctIndex;
           const blank = ans.selectedIndex === YDS_BLANK_OPTION;
           const border = ok
             ? palette.correctGreen
             : blank
               ? palette.border
               : wrongColor.container;
+          const linkedWordIds = Array.from(
+            new Set([...(q.wordIds ?? []), ...(q.wordId ? [q.wordId] : [])]),
+          );
+          const linkedGrammarIds = Array.from(new Set(q.grammarTopicIds ?? []));
 
           return (
             <View
-              key={`${ans.question.id}-${idx}`}
+              key={`${q.id}-${idx}`}
               style={[styles.card, { backgroundColor: palette.surface, borderColor: border }]}
             >
               <Text style={[styles.tag, { color: palette.primary }]}>
-                Soru {idx + 1} • {YDS_SECTION_LABELS[ans.question.section].label}
+                Soru {idx + 1} • {YDS_SECTION_LABELS[q.section].label}
               </Text>
-              {ans.question.passageText ? (
+              {q.passageText ? (
                 <Text style={[styles.passage, { color: palette.textMuted }]}>
-                  {ans.question.passageText}
+                  {q.passageText}
                 </Text>
               ) : null}
-              <Text style={[styles.prompt, { color: palette.text }]}>{ans.question.prompt}</Text>
-              {ans.question.options.map((opt, oIdx) => {
-                const isRight = oIdx === ans.question.correctIndex;
+              <Text style={[styles.prompt, { color: palette.text }]}>{q.prompt}</Text>
+              {q.options.map((opt, oIdx) => {
+                const isRight = oIdx === q.correctIndex;
                 const isChosen = oIdx === ans.selectedIndex;
                 const color = isRight
                   ? palette.correctGreen
@@ -206,11 +212,85 @@ export default function YdsExamReviewScreen() {
                   ○ Boş bırakıldı
                 </Text>
               )}
-              {ans.question.explanation ? (
-                <Text style={[styles.exp, { color: palette.textMuted }]}>
-                  {ans.question.explanation}
-                </Text>
+
+              {q.sentenceTr ? (
+                <View
+                  style={[
+                    styles.infoBox,
+                    { backgroundColor: palette.surfaceVariant, borderColor: palette.border },
+                  ]}
+                >
+                  <Text style={[styles.infoLabel, { color: palette.textMuted }]}>
+                    Tam Türkçe Çeviri
+                  </Text>
+                  <Text style={[styles.infoBody, { color: palette.text }]}>{q.sentenceTr}</Text>
+                </View>
               ) : null}
+
+              {q.explanation ? (
+                <Text style={[styles.exp, { color: palette.text }]}>{q.explanation}</Text>
+              ) : null}
+
+              {q.tips ? (
+                <View
+                  style={[
+                    styles.infoBox,
+                    { backgroundColor: palette.tacticBg, borderColor: palette.tacticBorder },
+                  ]}
+                >
+                  <Text style={[styles.infoLabel, { color: palette.tacticHeader }]}>
+                    ★ Püf Noktası / İpucu
+                  </Text>
+                  <Text style={[styles.infoBody, { color: palette.tacticText }]}>{q.tips}</Text>
+                </View>
+              ) : null}
+
+              {(linkedWordIds.length > 0 || linkedGrammarIds.length > 0) && (
+                <View style={styles.linkRow}>
+                  {linkedWordIds.map((wid) => {
+                    const w = getWordById(wid);
+                    if (!w) return null;
+                    return (
+                      <Pressable
+                        key={`w-${wid}`}
+                        onPress={() => router.push(`/word/${wid}` as Href)}
+                        style={[
+                          styles.linkChip,
+                          {
+                            backgroundColor: palette.highlightBg,
+                            borderColor: palette.highlightBorder,
+                          },
+                        ]}
+                      >
+                        <Text style={[styles.linkChipText, { color: palette.highlightBorder }]}>
+                          Kelime: {w.word} →
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                  {linkedGrammarIds.map((gid) => {
+                    const g = getGrammarTopicById(gid);
+                    if (!g) return null;
+                    return (
+                      <Pressable
+                        key={`g-${gid}`}
+                        onPress={() => router.push(`/grammar/${encodeURIComponent(gid)}` as Href)}
+                        style={[
+                          styles.linkChip,
+                          {
+                            backgroundColor: grammarColor.container,
+                            borderColor: grammarColor.container,
+                          },
+                        ]}
+                      >
+                        <Text style={[styles.linkChipText, { color: grammarColor.content }]}>
+                          Gramer: {g.title} →
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              )}
             </View>
           );
         })}
@@ -220,7 +300,7 @@ export default function YdsExamReviewScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 18, gap: 12 },
+  container: { padding: 18, gap: 12, paddingBottom: 32 },
   empty: { flex: 1, padding: 24, alignItems: 'center', justifyContent: 'center' },
   emptyText: { fontSize: 16, fontWeight: '700' },
   card: { borderWidth: 1, borderRadius: 14, padding: 15, gap: 8 },
@@ -247,5 +327,11 @@ const styles = StyleSheet.create({
   passage: { fontSize: 13, lineHeight: 19, fontStyle: 'italic' },
   prompt: { fontSize: 15, fontWeight: '700', lineHeight: 22 },
   optLine: { fontSize: 13, lineHeight: 19 },
-  exp: { fontSize: 12, lineHeight: 18, marginTop: 4 },
+  exp: { fontSize: 13, lineHeight: 19, marginTop: 2 },
+  infoBox: { borderWidth: 1, borderRadius: 10, padding: 10, gap: 4 },
+  infoLabel: { fontSize: 12, fontWeight: '800' },
+  infoBody: { fontSize: 13, lineHeight: 19 },
+  linkRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 },
+  linkChip: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 5 },
+  linkChipText: { fontSize: 12, fontWeight: '700' },
 });

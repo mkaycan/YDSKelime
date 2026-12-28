@@ -1,5 +1,6 @@
-import { Stack, useRouter, type Href } from 'expo-router';
-import React, { useMemo, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Stack, useFocusEffect, useRouter, type Href } from 'expo-router';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
   FlatList,
   Pressable,
@@ -15,15 +16,20 @@ import {
   getGrammarTopics,
   type GrammarTopic,
 } from '@/domain/grammar';
+import { getGrammarQuizzes } from '@/lib/catalog';
 import { getActionColor } from '@/theme/colors';
+
+const GRAMMAR_DONE_KEY = '@ydskelime/grammar_done_v1';
 
 export default function GrammarListScreen() {
   const router = useRouter();
   const { palette } = useAppTheme();
   const grammarColor = getActionColor('GRAMMAR', palette.isDark);
+  const examColor = getActionColor('EXAM', palette.isDark);
 
   const topics = useMemo(() => getGrammarTopics(), []);
   const categories = useMemo(() => getGrammarCategories(), []);
+  const quizzes = useMemo(() => getGrammarQuizzes(), []);
   const totalEntries = useMemo(
     () => topics.reduce((sum, t) => sum + t.entries.length, 0),
     [topics],
@@ -31,6 +37,30 @@ export default function GrammarListScreen() {
 
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('Tümü');
+  const [doneIds, setDoneIds] = useState<string[]>([]);
+
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+      AsyncStorage.getItem(GRAMMAR_DONE_KEY)
+        .then((raw) => {
+          if (!active || !raw) return;
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) setDoneIds(parsed);
+        })
+        .catch(() => {});
+      return () => {
+        active = false;
+      };
+    }, []),
+  );
+
+  const doneSet = useMemo(() => new Set(doneIds), [doneIds]);
+
+  const categoryHasQuiz = useMemo(() => {
+    if (selectedCategory === 'Tümü') return false;
+    return quizzes.some((q) => q.category === selectedCategory);
+  }, [selectedCategory, quizzes]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLocaleLowerCase('tr-TR');
@@ -52,11 +82,10 @@ export default function GrammarListScreen() {
     });
   }, [topics, query, selectedCategory]);
 
-  const tacticHeaderColor = palette.isDark ? '#FFD54F' : '#8A4B00';
-
   const renderTopic = ({ item }: { item: GrammarTopic }) => {
     const totalExamples = item.intermediateExamples.length + item.ydsExamples.length;
     const orderStr = String(item.order).padStart(2, '0');
+    const isDone = doneSet.has(item.id);
     return (
       <Pressable
         onPress={() =>
@@ -66,21 +95,35 @@ export default function GrammarListScreen() {
           styles.topicCard,
           {
             backgroundColor: palette.surface,
-            borderColor: palette.border,
+            borderColor: isDone ? palette.correctGreen : palette.border,
             opacity: pressed ? 0.9 : 1,
           },
         ]}
       >
         <View style={styles.topicTopRow}>
-          <View
-            style={[
-              styles.orderBadge,
-              { backgroundColor: grammarColor.container },
-            ]}
-          >
-            <Text style={[styles.orderText, { color: grammarColor.content }]}>
-              {orderStr}
-            </Text>
+          <View style={styles.leftBadges}>
+            <View
+              style={[
+                styles.orderBadge,
+                { backgroundColor: grammarColor.container },
+              ]}
+            >
+              <Text style={[styles.orderText, { color: grammarColor.content }]}>
+                {orderStr}
+              </Text>
+            </View>
+            {isDone ? (
+              <View
+                style={[
+                  styles.doneBadge,
+                  { backgroundColor: palette.highlightBg },
+                ]}
+              >
+                <Text style={[styles.doneText, { color: palette.correctGreen }]}>
+                  ✓ Tamamlandı
+                </Text>
+              </View>
+            ) : null}
           </View>
           <View
             style={[
@@ -112,7 +155,7 @@ export default function GrammarListScreen() {
               {item.entries.length} tekil tanım
             </Text>
           ) : null}
-          <Text style={[styles.metaItem, { color: tacticHeaderColor }]}>
+          <Text style={[styles.metaItem, { color: palette.tacticHeader }]}>
             ★ {item.tactics.length} taktik
           </Text>
         </View>
@@ -142,12 +185,12 @@ export default function GrammarListScreen() {
               ]}
             >
               <Text style={[styles.introTitle, { color: palette.highlightBorder }]}>
-                Sınav Odaklı Gramer Kartları
+                İlerlemeli Çift Yüzlü Gramer Kartları ({doneIds.length}/{topics.length})
               </Text>
               <Text style={[styles.introDesc, { color: palette.text }]}>
                 {topics.length} alt başlıklı YDS gramer kartı ({Math.max(0, categories.length - 1)}{' '}
-                ana başlık) · Orta seviye ve YDS örnekleri, {totalEntries} tekil bağlaç/edat tanımı
-                ve ÖSYM taktikleri.
+                ana başlık) · Çift yüzlü çalışma, {totalEntries} tekil bağlaç/edat tanımı ve
+                kategori bazlı 5 şıklı YDS gramer quizleri.
               </Text>
             </View>
 
@@ -214,6 +257,22 @@ export default function GrammarListScreen() {
                 );
               })}
             </ScrollView>
+
+            {categoryHasQuiz ? (
+              <Pressable
+                onPress={() =>
+                  router.push({
+                    pathname: '/grammar/quiz' as Href & string,
+                    params: { category: selectedCategory },
+                  } as unknown as Href)
+                }
+                style={[styles.quizBanner, { backgroundColor: examColor.container }]}
+              >
+                <Text style={[styles.quizBannerText, { color: examColor.content }]}>
+                  📝 {selectedCategory} — 5 Şıklı Gramer Quizini Başlat →
+                </Text>
+              </Pressable>
+            ) : null}
           </View>
         }
         ListEmptyComponent={
@@ -268,6 +327,8 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
   },
   chipText: { fontSize: 13, fontWeight: '700' },
+  quizBanner: { borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12, alignItems: 'center' },
+  quizBannerText: { fontSize: 13, fontWeight: '800' },
   topicCard: {
     borderWidth: 1,
     borderRadius: 16,
@@ -278,13 +339,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    gap: 8,
   },
+  leftBadges: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   orderBadge: {
     borderRadius: 8,
     paddingHorizontal: 10,
     paddingVertical: 4,
   },
   orderText: { fontSize: 12, fontWeight: '800' },
+  doneBadge: { borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
+  doneText: { fontSize: 11, fontWeight: '800' },
   catBadge: {
     borderRadius: 8,
     paddingHorizontal: 10,

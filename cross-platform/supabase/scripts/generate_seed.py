@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Mevcut Android uygulamasının assets/words.json (2.760 kelime) ve
-assets/yds_exam.json (145 bağımsız YDS sorusu) dosyalarından
+Mevcut Android uygulamasının assets/words.json (3.109 kelime) ve
+assets/yds_exam.json (175 bağımsız YDS sorusu — Cloze Test dahil) dosyalarından
 Supabase PostgreSQL için idempotent (tekrar çalıştırılabilir) SQL seed
 dosyaları üretir.
 
@@ -19,11 +19,11 @@ ROOT = Path(__file__).resolve().parents[3]
 ASSETS_DIR = ROOT / "app" / "src" / "main" / "assets"
 SEED_DIR = ROOT / "cross-platform" / "supabase" / "seed"
 
-CONTENT_VERSION = 10
+CONTENT_VERSION = 12
 BATCH_SIZE = 250
 
 SYSTEM_DECKS = [
-    ("yds-core", "YDS Temel Havuz", "Sıklık sırasına göre tüm 2.886 YDS kelimesi", "system_pool", "", "NEW_STUDY", "📚", 0),
+    ("yds-core", "YDS Temel Havuz", "YDS öncelik sırasına göre tüm 3.109 YDS kelimesi", "system_pool", "", "NEW_STUDY", "📚", 0),
     ("pos-noun", "İsim (Noun)", "YDS isim türündeki kelimeler", "part_of_speech", "noun", "BY_TYPE", "🏷️", 1),
     ("pos-verb", "Fiil (Verb)", "YDS fiil türündeki kelimeler", "part_of_speech", "verb", "BY_TYPE", "⚡", 2),
     ("pos-adj", "Sıfat (Adjective)", "YDS sıfat türündeki kelimeler", "part_of_speech", "adj", "BY_TYPE", "🎨", 3),
@@ -215,10 +215,35 @@ def generate_yds_bank_sql(bank: dict) -> tuple[str, int]:
                 "options": item["options"],
                 "correct_index": int(item["correct_index"]),
                 "explanation": item.get("explanation") or "",
+                "sentence_tr": item.get("sentence_tr") or "",
+                "tips": item.get("tips") or "",
+                "grammar_topic_ids": [str(x) for x in item.get("grammar_topic_ids", [])],
                 "passage_title": None,
                 "passage_text": None,
                 "passage_question_order": 0,
                 "source_word_ids": [int(x) for x in item.get("word_ids", [])],
+            })
+
+    for cp in bank.get("cloze_passages", []):
+        cp_word_ids = [int(x) for x in cp.get("word_ids", [])]
+        for idx, b in enumerate(cp.get("questions", [])):
+            b_word_ids = [int(x) for x in b.get("word_ids", [])] or cp_word_ids
+            blank_no = int(b.get("blank_number") or (idx + 1))
+            flat_items.append({
+                "id": b["id"],
+                "bank_group_id": cp["id"],
+                "section": "CLOZE_TEST",
+                "prompt": b.get("prompt") or f"Paragraftaki ({blank_no}) numaralı boşluğa en uygun ifadeyi seçin.",
+                "options": b["options"],
+                "correct_index": int(b["correct_index"]),
+                "explanation": b.get("explanation") or "",
+                "sentence_tr": b.get("sentence_tr") or cp.get("text_tr") or "",
+                "tips": b.get("tips") or "",
+                "grammar_topic_ids": [str(x) for x in b.get("grammar_topic_ids", [])],
+                "passage_title": cp["title"],
+                "passage_text": cp["text"],
+                "passage_question_order": idx,
+                "source_word_ids": b_word_ids,
             })
 
     for passage in bank.get("passages", []):
@@ -233,6 +258,9 @@ def generate_yds_bank_sql(bank: dict) -> tuple[str, int]:
                 "options": q["options"],
                 "correct_index": int(q["correct_index"]),
                 "explanation": q.get("explanation") or "",
+                "sentence_tr": q.get("sentence_tr") or passage.get("text_tr") or "",
+                "tips": q.get("tips") or "",
+                "grammar_topic_ids": [str(x) for x in q.get("grammar_topic_ids", [])],
                 "passage_title": passage["title"],
                 "passage_text": passage["text"],
                 "passage_question_order": idx,
@@ -242,12 +270,14 @@ def generate_yds_bank_sql(bank: dict) -> tuple[str, int]:
     lines = [
         "-- ============================================================================",
         f"-- Seed 03: Bağımsız 5 Şıklı YDS Soru Bankası ({len(flat_items)} soru, CONTENT_VERSION {CONTENT_VERSION})",
+        "-- Önce 0003_v51_cloze_and_rich_exam.sql migration'ını çalıştırın.",
         "-- ============================================================================",
         "begin;",
         "",
         "insert into public.yds_exam_bank (",
         "  id, bank_group_id, section, prompt, options, correct_index,",
-        "  explanation, passage_title, passage_text, passage_question_order,",
+        "  explanation, sentence_tr, tips, grammar_topic_ids,",
+        "  passage_title, passage_text, passage_question_order,",
         "  source_word_ids, content_version, tags",
         ") values",
     ]
@@ -264,6 +294,9 @@ def generate_yds_bank_sql(bank: dict) -> tuple[str, int]:
             f"{sql_jsonb(item['options'])}, "
             f"{item['correct_index']}, "
             f"{sql_str(item['explanation'])}, "
+            f"{sql_str(item['sentence_tr'])}, "
+            f"{sql_str(item['tips'])}, "
+            f"{sql_text_array(item['grammar_topic_ids'])}, "
             f"{sql_str(item['passage_title'])}, "
             f"{sql_str(item['passage_text'])}, "
             f"{item['passage_question_order']}, "
@@ -282,6 +315,9 @@ def generate_yds_bank_sql(bank: dict) -> tuple[str, int]:
         "  options = excluded.options,",
         "  correct_index = excluded.correct_index,",
         "  explanation = excluded.explanation,",
+        "  sentence_tr = excluded.sentence_tr,",
+        "  tips = excluded.tips,",
+        "  grammar_topic_ids = excluded.grammar_topic_ids,",
         "  passage_title = excluded.passage_title,",
         "  passage_text = excluded.passage_text,",
         "  passage_question_order = excluded.passage_question_order,",
