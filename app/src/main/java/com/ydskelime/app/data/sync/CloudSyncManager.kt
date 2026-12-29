@@ -115,6 +115,15 @@ class CloudSyncManager(
 
     init {
         registerNetworkObserver()
+        if (initialSession != null && client.isConfigured) {
+            triggerBackgroundSync()
+        }
+    }
+
+    /** Uygulama ömrüne bağlı (UI ekranı kapansa da iptal olmayan) arka plan senkronizasyonu başlatır. */
+    fun triggerBackgroundSync() {
+        if (loadSession() == null || !client.isConfigured) return
+        scope.launch { syncNow() }
     }
 
     fun googleOAuthUrl(): String? =
@@ -175,7 +184,7 @@ class CloudSyncManager(
         return outcome
     }
 
-    private suspend fun activateAuthenticatedSession(session: AuthSession, note: String) {
+    private fun activateAuthenticatedSession(session: AuthSession, note: String) {
         saveSession(session)
         prefs.edit().putBoolean(KEY_GUEST_ACTIVE, false).apply()
         _uiState.update {
@@ -189,7 +198,8 @@ class CloudSyncManager(
                 statusNote = note,
             )
         }
-        syncNow()
+        // AuthScreen kapandığında iptal olmaması için CloudSyncManager'ın kendi scope'unda çalıştır.
+        triggerBackgroundSync()
     }
 
     suspend fun resetPassword(email: String): AuthOutcome = client.resetPassword(email)
@@ -287,7 +297,16 @@ class CloudSyncManager(
             }
 
             // 2. Yerel verileri oku ve SyncMerger ile kayıpsız birleştir (ilk giriş merge dahil!)
-            val merged = mergeLocalWithCloud(cloud)
+            val merged = runCatching { mergeLocalWithCloud(cloud) }.getOrElse { err ->
+                _uiState.update {
+                    it.copy(
+                        syncing = false,
+                        pendingChanges = true,
+                        lastError = err.localizedMessage ?: "Yerel veriler birleştirilemedi.",
+                    )
+                }
+                return@withLock Result.failure(err)
+            }
 
             // 3. Birleşmiş veriyi buluta yaz
             val pushRes = client.pushBundle(session, merged)
@@ -355,7 +374,7 @@ class CloudSyncManager(
         val allWordIds = (localWordMap.keys + cloudWordMap.keys).distinct()
         val mergedWords = ArrayList<SyncWordSnapshot>(allWordIds.size)
 
-        val localEntitiesById = db.words().byIds(allWordIds).associateBy { it.id }
+        val localEntitiesById = allWordIds.chunked(500).flatMap { db.words().byIds(it) }.associateBy { it.id }
         val updatedEntities = ArrayList<com.ydskelime.app.data.WordEntity>()
 
         for (wid in allWordIds) {

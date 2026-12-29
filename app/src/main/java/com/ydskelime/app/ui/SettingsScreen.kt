@@ -220,7 +220,7 @@ fun SettingsScreen(
                                     ActionColor.REVIEW,
                                     if (syncState.syncing) "Eşitleniyor…" else "Şimdi Senkronize Et",
                                     rememberVectorPainter(Icons.Filled.Refresh),
-                                    { scope.launch { cloudSync.syncNow() } },
+                                    { cloudSync.triggerBackgroundSync() },
                                     enabled = !syncState.syncing,
                                 )
                                 OutlinedButton(

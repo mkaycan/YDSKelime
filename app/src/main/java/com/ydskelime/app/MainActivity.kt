@@ -22,7 +22,9 @@ class MainActivity : ComponentActivity() {
     /** Uygulama durdurulunca ya da kesin alarm izni kaldırılınca Android alarmları siler; her açılışta yeniden kurulur. */
     override fun onStart() {
         super.onStart()
-        lifecycleScope.launch { (application as YdsApp).reminders.sync() }
+        val app = application as YdsApp
+        lifecycleScope.launch { app.reminders.sync() }
+        app.cloudSync.triggerBackgroundSync()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
