@@ -10,6 +10,8 @@ import re
 SRC_REL = os.path.join("data", "grammar_quizzes.json")
 OUT_REL = os.path.join("app", "src", "main", "assets", "grammar_quizzes.json")
 _WS = re.compile(r"\s+")
+VALID_TYPES = {"FILL_BLANK", "SENTENCE_COMPLETION", "TRANSLATION"}
+MIN_PER_TYPE = {"FILL_BLANK": 4, "SENTENCE_COMPLETION": 3, "TRANSLATION": 3}
 
 
 def _norm(text):
@@ -19,11 +21,12 @@ def _norm(text):
 def validate(data, valid_topic_ids, required_categories, forbidden_sentences=None):
     forbidden = {_norm(s) for s in (forbidden_sentences or ()) if _norm(s)}
     qs = data.get("questions")
-    if not isinstance(qs, list) or len(qs) < 60:
-        raise ValueError("grammar_quizzes.json en az 60 soru içermelidir")
+    if not isinstance(qs, list) or len(qs) < 120:
+        raise ValueError("grammar_quizzes.json en az 120 soru (her bölümde 10+ karma soru) içermelidir")
 
     seen_ids = set()
     by_cat = {}
+    by_cat_type = {}
     for q in qs:
         qid = str(q.get("id", "")).strip()
         if not qid or qid in seen_ids:
@@ -32,10 +35,13 @@ def validate(data, valid_topic_ids, required_categories, forbidden_sentences=Non
 
         cat = str(q.get("category", "")).strip()
         tid = str(q.get("grammar_topic_id", "")).strip()
+        qtype = str(q.get("question_type", "")).strip()
         if cat not in required_categories:
             raise ValueError(f"{qid}: geçersiz kategori: {cat!r}")
         if tid not in valid_topic_ids:
             raise ValueError(f"{qid}: grammar_cards.json içinde olmayan grammar_topic_id: {tid!r}")
+        if qtype not in VALID_TYPES:
+            raise ValueError(f"{qid}: geçersiz question_type: {qtype!r}")
 
         prompt = str(q.get("prompt", "")).strip()
         tr = str(q.get("sentence_tr", "")).strip()
@@ -61,10 +67,17 @@ def validate(data, valid_topic_ids, required_categories, forbidden_sentences=Non
                 raise ValueError(f"{qid}: mevcut havuz/sınav cümlesiyle çakışma -> {cand!r}")
 
         by_cat[cat] = by_cat.get(cat, 0) + 1
+        by_cat_type[(cat, qtype)] = by_cat_type.get((cat, qtype), 0) + 1
 
     for cat in sorted(required_categories):
-        if by_cat.get(cat, 0) < 5:
-            raise ValueError(f"grammar_quizzes: {cat} kategorisinde en az 5 soru olmalı ({by_cat.get(cat, 0)})")
+        if by_cat.get(cat, 0) < 10:
+            raise ValueError(f"grammar_quizzes: {cat} kategorisinde en az 10 soru olmalı ({by_cat.get(cat, 0)})")
+        for qtype, minimum in MIN_PER_TYPE.items():
+            cnt = by_cat_type.get((cat, qtype), 0)
+            if cnt < minimum:
+                raise ValueError(
+                    f"grammar_quizzes: {cat} kategorisinde en az {minimum} '{qtype}' sorusu olmalı ({cnt})"
+                )
 
     return len(qs), len(by_cat)
 

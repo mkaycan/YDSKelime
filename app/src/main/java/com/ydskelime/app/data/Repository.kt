@@ -7,12 +7,15 @@ import android.graphics.Matrix
 import android.media.ExifInterface
 import android.net.Uri
 import androidx.room.withTransaction
+import com.ydskelime.app.domain.AccuracyPoint
 import com.ydskelime.app.domain.Answer
 import com.ydskelime.app.domain.GrammarQuizQuestion
 import com.ydskelime.app.domain.GrammarTopic
 import com.ydskelime.app.domain.Grouping
 import com.ydskelime.app.domain.GuestQuotaCategory
 import com.ydskelime.app.domain.QuizKind
+import com.ydskelime.app.domain.StatsChartCalculator
+import com.ydskelime.app.domain.StatsTimeline
 import com.ydskelime.app.domain.StudyGate
 import com.ydskelime.app.domain.StudyProgress
 import com.ydskelime.app.domain.StudyRules
@@ -225,6 +228,35 @@ class Repository(
         val s = st ?: AppStateEntity()
         Stats(learned, studied, s.completedStudies, s.totalAnswered, s.totalCorrect, review.size, total)
     }
+
+    /** Günlük (7 gün) ve haftalık (6 hafta) ilerleme grafik serisi — Dispatchers.Default üzerinde hesaplanır. */
+    fun statsTimelineFlow(): Flow<StatsTimeline> = combine(
+        words.studiedTimestampsFlow(),
+        grammarProgress.allFlow(),
+        db.results().allFlow(),
+        ydsExams.examsFlow(),
+        grammarQuizResults.allFlow(),
+    ) { wordTs, gramProg, quizRes, ydsRes, gramQuizRes ->
+        val grammarTs = gramProg.mapNotNull { g ->
+            if (!g.completed) null else (g.completedAt.takeIf { it > 0L } ?: g.updatedAt.takeIf { it > 0L })
+        }
+        val points = ArrayList<AccuracyPoint>(quizRes.size + ydsRes.size + gramQuizRes.size)
+        for (q in quizRes) {
+            val total = q.correct + q.wrong
+            if (q.finishedAt > 0L && total > 0) points.add(AccuracyPoint(q.finishedAt, total, q.correct))
+        }
+        for (e in ydsRes) {
+            if (e.createdAt > 0L && e.totalQuestions > 0) points.add(AccuracyPoint(e.createdAt, e.totalQuestions, e.correctCount))
+        }
+        for (g in gramQuizRes) {
+            if (g.finishedAt > 0L && g.totalQuestions > 0) points.add(AccuracyPoint(g.finishedAt, g.totalQuestions, g.correctCount))
+        }
+        StatsChartCalculator.compute(
+            wordTimestamps = wordTs,
+            grammarTimestamps = grammarTs,
+            accuracyPoints = points,
+        )
+    }.flowOn(Dispatchers.Default)
 
     // ---------------------------------------------------------------- oturum kelimeleri
 

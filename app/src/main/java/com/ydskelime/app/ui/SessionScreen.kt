@@ -9,9 +9,14 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -22,9 +27,15 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -45,7 +56,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -55,15 +65,23 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -71,6 +89,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 import androidx.activity.compose.BackHandler
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ydskelime.app.R
@@ -398,31 +417,226 @@ private fun Feedback(s: SessionUi.Quiz) {
     }
 }
 
-/** Yazma sorusu: harf kutuları, metin alanı ve 3 haklı (ilk harf + 2 rastgele harf) "İpucu" düğmesi. */
+/**
+ * Satır içi (inline) yazma sorusu: ayrı bir alt metin kutusu açmadan doğrudan boşluk / ipucu
+ * çizgilerinin üstüne gerçek zamanlı yazma deneyimi ve 3 haklı ipucu kuralı.
+ */
+@OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 @Composable
 private fun TypingAnswer(q: Question, t: SessionUi.Typing, vm: SessionViewModel) {
     val target = q.accepted.first()
-    val letters = TypingRules.letterCount(target)
+    val letters = remember(target) { TypingRules.letterCount(target) }
+    val slotModel = remember(target, t.text, t.revealedIndices) {
+        TypingRules.buildInlineSlots(target, t.text, t.revealedIndices)
+    }
+    // Çok kelimeli ifadelerde kelime bütünlüğünü korumak için boşluklardan grupla
+    val wordGroups = remember(slotModel) {
+        val groups = ArrayList<List<TypingRules.InlineSlot>>()
+        var current = ArrayList<TypingRules.InlineSlot>()
+        for (slot in slotModel.slots) {
+            if (!slot.isLetter && slot.fixedChar == ' ') {
+                if (current.isNotEmpty()) {
+                    groups.add(current)
+                    current = ArrayList()
+                }
+            } else {
+                current.add(slot)
+            }
+        }
+        if (current.isNotEmpty()) groups.add(current)
+        groups
+    }
     val open = t.outcome == null
     val remaining = (TypingRules.MAX_HINTS - t.hints).coerceAtLeast(0)
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("$letters harf", style = MaterialTheme.typography.labelLarge)
-        Text(
-            TypingRules.mask(target, t.revealedIndices),
-            style = MaterialTheme.typography.titleLarge, fontFamily = FontFamily.Monospace,
-        )
-        OutlinedTextField(
-            value = t.text,
-            onValueChange = vm::onType,
-            enabled = open,
-            singleLine = true,
-            label = { Text("İngilizce kelime") },
-            keyboardOptions = KeyboardOptions(
-                capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, imeAction = ImeAction.Done,
-            ),
-            keyboardActions = KeyboardActions(onDone = { vm.submitTyped() }),
-            modifier = Modifier.fillMaxWidth(),
-        )
+    val focusRequester = remember { FocusRequester() }
+    val bringIntoView = remember { BringIntoViewRequester() }
+    val scope = rememberCoroutineScope()
+    var focused by remember { mutableStateOf(false) }
+
+    LaunchedEffect(target, open) {
+        if (open) {
+            runCatching { focusRequester.requestFocus() }
+        }
+    }
+
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .bringIntoViewRequester(bringIntoView),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("$letters harf", style = MaterialTheme.typography.labelLarge)
+            if (open) {
+                Text(
+                    "Çizgilerin üstüne dokunup yaz",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+
+        // Doğrudan boşluk çizgilerinin üzerine yazılan satır içi (inline) girdi alanı
+        val borderColor = when {
+            !open && t.outcome?.learned == true -> correctGreen
+            !open -> MaterialTheme.colorScheme.error
+            focused -> MaterialTheme.colorScheme.primary
+            else -> MaterialTheme.colorScheme.outline
+        }
+        Surface(
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            shape = RoundedCornerShape(18.dp),
+            border = BorderStroke(if (focused && open) 2.dp else 1.2.dp, borderColor),
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(enabled = open) {
+                    runCatching { focusRequester.requestFocus() }
+                    scope.launch { bringIntoView.bringIntoView() }
+                },
+        ) {
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 18.dp),
+            ) {
+                BasicTextField(
+                    value = t.text,
+                    onValueChange = { if (open) vm.onType(it) },
+                    enabled = open,
+                    singleLine = true,
+                    cursorBrush = SolidColor(Color.Transparent),
+                    keyboardOptions = KeyboardOptions(
+                        capitalization = KeyboardCapitalization.None,
+                        autoCorrectEnabled = false,
+                        imeAction = ImeAction.Done,
+                    ),
+                    keyboardActions = KeyboardActions(onDone = { vm.submitTyped() }),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .focusRequester(focusRequester)
+                        .onFocusChanged { st ->
+                            focused = st.isFocused
+                            if (st.isFocused) {
+                                scope.launch { bringIntoView.bringIntoView() }
+                            }
+                        }
+                        .semantics { contentDescription = "İngilizce kelime" },
+                    decorationBox = { innerTextField ->
+                        Box(Modifier.fillMaxWidth()) {
+                            // Görünmez yerel girdi (IME / klavye ve test düğümü doğrudan bağlı kalır)
+                            Box(Modifier.size(1.dp).alpha(0f)) { innerTextField() }
+
+                            FlowRow(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                wordGroups.forEach { group ->
+                                    Row(
+                                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                        verticalAlignment = Alignment.Bottom,
+                                    ) {
+                                        group.forEach { slot ->
+                                            if (!slot.isLetter) {
+                                                Text(
+                                                    text = slot.fixedChar?.toString().orEmpty(),
+                                                    style = MaterialTheme.typography.titleLarge,
+                                                    fontFamily = FontFamily.Monospace,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                    modifier = Modifier.padding(horizontal = 1.dp, vertical = 4.dp),
+                                                )
+                                            } else {
+                                                val displayChar = slot.typedChar ?: slot.hintChar
+                                                val isTyped = slot.typedChar != null
+                                                val isHintOnly = !isTyped && slot.hintChar != null
+                                                val activeCursor = open && focused && slot.isCursor
+                                                val underlineColor = when {
+                                                    !open && t.outcome?.learned == true -> correctGreen
+                                                    !open -> MaterialTheme.colorScheme.error
+                                                    activeCursor -> MaterialTheme.colorScheme.primary
+                                                    isTyped -> MaterialTheme.colorScheme.onSurface
+                                                    isHintOnly -> MaterialTheme.colorScheme.primary.copy(alpha = 0.65f)
+                                                    else -> MaterialTheme.colorScheme.outlineVariant
+                                                }
+                                                val charColor = when {
+                                                    isTyped -> MaterialTheme.colorScheme.onSurface
+                                                    isHintOnly -> MaterialTheme.colorScheme.primary.copy(alpha = 0.72f)
+                                                    else -> Color.Transparent
+                                                }
+                                                Column(
+                                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                                    modifier = Modifier
+                                                        .widthIn(min = 24.dp)
+                                                        .background(
+                                                            color = if (activeCursor) {
+                                                                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+                                                            } else {
+                                                                Color.Transparent
+                                                            },
+                                                            shape = RoundedCornerShape(6.dp),
+                                                        )
+                                                        .padding(horizontal = 2.dp, vertical = 2.dp),
+                                                ) {
+                                                    Box(
+                                                        contentAlignment = Alignment.Center,
+                                                        modifier = Modifier.height(30.dp),
+                                                    ) {
+                                                        if (displayChar != null) {
+                                                            Text(
+                                                                text = displayChar.toString(),
+                                                                style = MaterialTheme.typography.titleLarge,
+                                                                fontFamily = FontFamily.Monospace,
+                                                                fontWeight = if (isTyped) FontWeight.Bold else FontWeight.Medium,
+                                                                fontStyle = if (isHintOnly) FontStyle.Italic else FontStyle.Normal,
+                                                                color = charColor,
+                                                            )
+                                                        } else if (activeCursor) {
+                                                            Box(
+                                                                Modifier
+                                                                    .width(2.dp)
+                                                                    .height(22.dp)
+                                                                    .background(MaterialTheme.colorScheme.primary),
+                                                            )
+                                                        }
+                                                    }
+                                                    Box(
+                                                        Modifier
+                                                            .width(22.dp)
+                                                            .height(if (activeCursor) 3.dp else 2.dp)
+                                                            .background(underlineColor, RoundedCornerShape(2.dp)),
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                if (slotModel.overflow.isNotEmpty()) {
+                                    Surface(
+                                        color = MaterialTheme.colorScheme.errorContainer,
+                                        contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                                        shape = RoundedCornerShape(8.dp),
+                                    ) {
+                                        Text(
+                                            text = "+${slotModel.overflow}",
+                                            style = MaterialTheme.typography.titleMedium,
+                                            fontFamily = FontFamily.Monospace,
+                                            fontWeight = FontWeight.Bold,
+                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    },
+                )
+            }
+        }
+
         if (open) {
             OutlinedButton(
                 onClick = vm::hint, enabled = true, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),

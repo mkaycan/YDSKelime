@@ -109,6 +109,10 @@ interface WordDao {
     @Query("SELECT COUNT(*) FROM words WHERE studied = 1")
     fun studiedCountFlow(): Flow<Int>
 
+    /** İstatistik ilerleme grafiği için hafif zaman damgası sorgusu (tüm WordEntity satırlarını kopyalamaz). */
+    @Query("SELECT updatedAt FROM words WHERE studied = 1 AND updatedAt > 0")
+    fun studiedTimestampsFlow(): Flow<List<Long>>
+
     @Query("SELECT COUNT(*) FROM words WHERE studied = 1 AND inReviewList = 0")
     fun learnedCountFlow(): Flow<Int>
 
@@ -241,6 +245,9 @@ interface ResultDao {
 
     @Query("SELECT * FROM quiz_results ORDER BY finishedAt DESC, id DESC LIMIT 200")
     suspend fun all(): List<QuizResultEntity>
+
+    @Query("SELECT * FROM quiz_results ORDER BY finishedAt DESC, id DESC LIMIT 300")
+    fun allFlow(): Flow<List<QuizResultEntity>>
 
     @Query("SELECT * FROM quiz_results WHERE clientId = :clientId LIMIT 1")
     suspend fun byClientId(clientId: String): QuizResultEntity?

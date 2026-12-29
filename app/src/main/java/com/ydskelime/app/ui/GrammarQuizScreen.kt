@@ -76,6 +76,7 @@ sealed interface GrammarQuizUi {
 class GrammarQuizViewModel(
     private val repo: Repository,
     val category: String,
+    val preferredTopicId: String? = null,
 ) : ViewModel() {
     private val _ui = MutableStateFlow<GrammarQuizUi>(GrammarQuizUi.Loading)
     val ui: StateFlow<GrammarQuizUi> = _ui
@@ -96,7 +97,7 @@ class GrammarQuizViewModel(
                 val all = repo.grammarQuizQuestions()
                 val titles = repo.grammarTopics().associate { it.id to it.title }
                 val picked = withContext(Dispatchers.Default) {
-                    GrammarQuizGenerator.generateForCategory(all, category)
+                    GrammarQuizGenerator.generateForCategory(all, category, preferredTopicId = preferredTopicId)
                 }
                 picked to titles
             }
@@ -178,14 +179,14 @@ fun GrammarQuizScreen(
         )
     }
 
-    Scaffold(topBar = { TopBar("${vm.category} Quizi", requestBack) }) { pad ->
+    Scaffold(topBar = { TopBar("${vm.category} Bölüm Sınavı", requestBack) }) { pad ->
         ResponsiveBox(Modifier.padding(pad)) {
             when (val s = ui) {
                 GrammarQuizUi.Loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         CircularProgressIndicator()
                         Spacer(Modifier.height(12.dp))
-                        Text("5 şıklı gramer quizi hazırlanıyor…")
+                        Text("10 soruluk karma bölüm sınavı hazırlanıyor…")
                     }
                 }
                 is GrammarQuizUi.Empty -> Column(
@@ -242,7 +243,7 @@ private fun GrammarQuizQuestionBody(
                 shape = RoundedCornerShape(8.dp),
             ) {
                 Text(
-                    "YDS Gramer • 5 Şıklı",
+                    q.questionType.label,
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
@@ -324,7 +325,7 @@ private fun GrammarQuizQuestionBody(
                         Text(q.tips, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
                     }
                     OutlinedButton(onClick = { onOpenTopic(q.grammarTopicId) }) {
-                        Text("Gramer Kartı: ${state.topicTitle} →")
+                        Text("Konu Anlatımı: ${state.topicTitle} →")
                     }
                 }
             }
@@ -333,7 +334,7 @@ private fun GrammarQuizQuestionBody(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
             ) {
-                Text(if (state.index + 1 < state.total) "Sonraki Soru" else "Quizi Bitir")
+                Text(if (state.index + 1 < state.total) "Sonraki Soru" else "Sınavı Bitir")
             }
         }
     }
@@ -359,17 +360,18 @@ private fun GrammarQuizResultBody(
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     Text(
-                        "${result.category} Quiz Sonucu",
+                        "${result.category} Bölüm Sınavı Sonucu",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
                     Text(
-                        "${result.correct} / ${result.answers.size} (%${result.scorePercent})",
-                        style = MaterialTheme.typography.headlineMedium,
+                        "${result.correct} Doğru · ${result.answers.size - result.correct} Yanlış (%${result.scorePercent})",
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
                     Text(
-                        "Sonuç kaydedildi. Tüm gramer kartlarını dilediğin zaman tekrar edebilirsin.",
+                        "Sonuç kaydedildi. Tüm gramer konularını dilediğin zaman tekrar edebilirsin.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                         textAlign = TextAlign.Center,
@@ -389,7 +391,11 @@ private fun GrammarQuizResultBody(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text("Soru ${idx + 1}", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                        Text(
+                            "Soru ${idx + 1} · ${q.questionType.label}",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                        )
                         Text(
                             if (ans.correct) "Doğru" else "Yanlış",
                             style = MaterialTheme.typography.labelMedium,
@@ -408,8 +414,11 @@ private fun GrammarQuizResultBody(
                         Text(q.sentenceTr, style = MaterialTheme.typography.bodySmall, fontStyle = FontStyle.Italic)
                     }
                     Text(q.explanation, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (q.tips.isNotBlank()) {
+                        Text(q.tips, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
+                    }
                     OutlinedButton(onClick = { onOpenTopic(q.grammarTopicId) }) {
-                        Text("Gramer Kartı: $title →")
+                        Text("Konu Anlatımı: $title →")
                     }
                 }
             }
@@ -418,10 +427,10 @@ private fun GrammarQuizResultBody(
         item(key = "gq_res_actions") {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = onRestart, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
-                    Text("Quizi Tekrar Çöz")
+                    Text("Bölüm Sınavını Tekrar Çöz")
                 }
                 OutlinedButton(onClick = onDone, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
-                    Text("Gramer'e Dön")
+                    Text("Gramer Bölümüne Dön")
                 }
             }
         }

@@ -33,6 +33,11 @@ data class YdsExtendedColors(
     val targetWordBg: Color,
     val targetWordBorder: Color,
     val targetWordText: Color,
+    val roleSubject: Color,
+    val roleVerb: Color,
+    val roleConnector: Color,
+    val roleObject: Color,
+    val roleComplement: Color,
 )
 
 private val LightExtended = YdsExtendedColors(
@@ -46,6 +51,11 @@ private val LightExtended = YdsExtendedColors(
     targetWordBg = Color(0xFFDDE6FF),
     targetWordBorder = Color(0xFF2E47A6),
     targetWordText = Color(0xFF102266),
+    roleSubject = Color(0xFF2443A8),
+    roleVerb = Color(0xFF0E6E63),
+    roleConnector = Color(0xFF9C5400),
+    roleObject = Color(0xFF6B359C),
+    roleComplement = Color(0xFFA63A32),
 )
 
 private val DarkExtended = YdsExtendedColors(
@@ -59,6 +69,11 @@ private val DarkExtended = YdsExtendedColors(
     targetWordBg = Color(0xFF1C2E63),
     targetWordBorder = Color(0xFF9FB4FF),
     targetWordText = Color(0xFFE0E8FF),
+    roleSubject = Color(0xFF8FABFF),
+    roleVerb = Color(0xFF6DD6C9),
+    roleConnector = Color(0xFFF6C262),
+    roleObject = Color(0xFFD0A3FF),
+    roleComplement = Color(0xFFF59D95),
 )
 
 /**

@@ -167,12 +167,13 @@ class Migration7To8Test {
         assertEquals(2, progress["inv_negative_adverbs"]!!.reviewCount)
 
         val quizzes = repo.grammarQuizQuestions()
-        assertEquals("12 ana başlık x 5 soru = 60 gramer quiz sorusu olmalı", 60, quizzes.size)
+        assertEquals("12 ana başlık x 11 soru = 132 gramer sınav sorusu olmalı", 132, quizzes.size)
         val categories = repo.grammarTopics().map { it.category }.toSet()
         for (cat in categories) {
             val catQs = quizzes.filter { it.category == cat }
-            assertEquals("$cat için 5 soru olmalı", 5, catQs.size)
+            assertEquals("$cat için 11 soru olmalı", 11, catQs.size)
             assertTrue(catQs.all { it.options.size == 5 && it.sentenceTr.isNotBlank() && it.tips.isNotBlank() })
+            assertEquals(3, catQs.map { it.questionType }.toSet().size)
         }
 
         repo.saveGrammarQuizResult("Inversion", totalQuestions = 5, correctCount = 4, finishedAt = 3000L)

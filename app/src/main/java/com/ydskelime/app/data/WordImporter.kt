@@ -11,8 +11,8 @@ import java.io.StringReader
 
 /** assets/words.json içeriğini akış tabanlı (düşük bellekli) ayrıştırır. Kullanıcı ilerlemesi alanları sonradan atanır. */
 object WordImporter {
-    /** words.json, yds_exam.json veya grammar_cards.json içeriği değiştiğinde artırılır; kurulu uygulamalar bir sonraki açılışta eşitlenir. */
-    const val CONTENT_VERSION = 12
+    /** words.json, yds_exam.json, grammar_cards.json veya grammar_quizzes.json değiştiğinde artırılır; kurulu uygulamalar eşitlenir. */
+    const val CONTENT_VERSION = 13
 
     data class Raw(
         val id: Int, val word: String, val turkish: String, val pronunciation: String = "",

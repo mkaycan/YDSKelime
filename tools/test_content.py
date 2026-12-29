@@ -161,13 +161,20 @@ class ContentTest(unittest.TestCase):
         asset = load("app", "src", "main", "assets", "grammar_quizzes.json")
         self.assertEqual(src, asset)
         gq_n, gqc_n = grammar_quizzes.validate(asset, valid_gids, cats, forbidden)
-        self.assertGreaterEqual(gq_n, 60)
+        self.assertGreaterEqual(gq_n, 120)
         self.assertEqual(gqc_n, len(cats))
+        types_seen = {q["question_type"] for q in asset["questions"]}
+        self.assertEqual(types_seen, {"FILL_BLANK", "SENTENCE_COMPLETION", "TRANSLATION"})
 
         bad = json.loads(json.dumps(src))
         bad["questions"][0]["prompt"] = self.words[0]["example_en"]
         with self.assertRaises(ValueError):
             grammar_quizzes.validate(bad, valid_gids, cats, forbidden)
+
+        bad_type = json.loads(json.dumps(src))
+        bad_type["questions"][0]["question_type"] = "INVALID_TYPE"
+        with self.assertRaises(ValueError):
+            grammar_quizzes.validate(bad_type, valid_gids, cats, forbidden)
 
     def test_yds_exam_validator_rejects_malformed_and_overlapping_items(self):
         valid_ids = {w["id"] for w in self.words}
@@ -251,11 +258,16 @@ class ContentTest(unittest.TestCase):
         self.assertGreaterEqual(git_n, 70)
         self.assertGreaterEqual(gtc_n, 84)
 
-        # Bozuk / çakışan gramer kartı katı şekilde reddedilmeli
+        # Bozuk / çakışan gramer kartı ve hatalı cümle ögesi katı şekilde reddedilmeli
         bad = json.loads(json.dumps(src))
         bad["topics"][0]["intermediate_examples"][0]["en"] = self.words[0]["example_en"]
         with self.assertRaises(ValueError):
             grammar_cards.validate(bad, forbidden)
+
+        bad_seg = json.loads(json.dumps(src))
+        bad_seg["topics"][0]["intermediate_examples"][0]["segments"][0]["text"] = "Mismatched"
+        with self.assertRaises(ValueError):
+            grammar_cards.validate(bad_seg, forbidden)
         cats = {t["category"] for t in asset["topics"]}
         self.assertGreaterEqual(len(cats), 12)
         tense_ids = {t["id"] for t in asset["topics"] if t["category"] == "Tenses"}

@@ -8,11 +8,34 @@ data class GrammarPattern(
     val meaning: String,
 )
 
+/** Orta düzey örnek cümledeki yapılandırılmış cümle ögesi rolü. */
+enum class SentenceRole(val code: String) {
+    SUBJECT("subject"),
+    VERB("verb"),
+    CONNECTOR("connector"),
+    OBJECT("object"),
+    COMPLEMENT("complement"),
+    PLAIN("plain");
+
+    companion object {
+        fun fromCode(code: String): SentenceRole =
+            entries.firstOrNull { it.code.equals(code.trim(), ignoreCase = true) } ?: PLAIN
+    }
+}
+
+/** Orta düzey örnek cümlede altı çizili gösterilen tek bir öge parçası. */
+data class SentenceSegment(
+    val text: String,
+    val role: SentenceRole,
+    val label: String,
+)
+
 /** Kademeli örnek cümle (Orta Seviye veya YDS Formatı) ve Türkçe karşılığı. */
 data class GrammarExample(
     val en: String,
     val tr: String,
     val focus: String = "",
+    val segments: List<SentenceSegment> = emptyList(),
 )
 
 /** Bağlaç veya edat kartında tek tek tanımlanan öğe. */

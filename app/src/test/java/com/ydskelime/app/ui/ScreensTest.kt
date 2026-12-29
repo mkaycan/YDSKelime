@@ -733,49 +733,54 @@ class ScreensTest {
         shot("44_interlineer_koyu")
     }
 
-    @Test fun `gramer bolumu cift yuzlu kart, tekil baglac tanimlari, serbest tekrar ve 5 sikli konu quiziyle calisir`() {
+    @Test fun `gramer bolumu akici sayfa duzeni, alti cizili ogeler, tekil baglac tanimlari ve 10 soruluk karma sinavla calisir`() {
         launch()
         rule.onNodeWithText("Gramer").performScrollTo().performClick()
-        waitText("Sınav Odaklı Gramer Kartları")
+        waitText("Sınav Odaklı Gramer Konuları")
         waitText("Simple Present Tense (Geniş Zaman)")
         shot("47_gramer_liste")
 
-        // Passive kartı: Ön Yüz (Hafızada Kalıcı Özet -> Hızlı Formüller -> Anlatım -> Taktikler & ÖSYM Tuzakları)
+        // Passive konusu: Akıcı sayfa düzeni (flip kart YOK) ve zorunlu 5 bölüm sırası:
+        // 1. Özet -> 2. Formüller -> 3. Örnek Cümleler (Orta [altı çizili ögeler] + YDS) -> 4. Anlatım -> 5. Taktikler
         rule.onNode(hasSetTextAction()).performTextInput("passive")
         waitText("Passive Voice Temelleri (be + V3)")
         click("Passive Voice Temelleri (be + V3)", substring = true)
         waitText("Hafızada Kalıcı Özet")
+        assertEquals(0, count("Ön Yüz: Konu & Taktikler"))
+        assertEquals(0, count("Arka Yüz: Örnekler"))
+
         val summaryTop = rule.onNodeWithText("Hafızada Kalıcı Özet").fetchSemanticsNode().boundsInRoot.top
         val patternsTop = rule.onNodeWithText("Hızlı Formüller ve Kalıplar").fetchSemanticsNode().boundsInRoot.top
         assertTrue("Hızlı Formüller ve Kalıplar özetin hemen altında olmalı", patternsTop > summaryTop)
         shot("48_gramer_detay_acik")
 
         val list = rule.onNode(androidx.compose.ui.test.hasScrollAction())
+        // 3. Örnek Cümleler formüllerin hemen altında + orta düzey örneklerde altı çizili öge etiketleri
+        list.performScrollToNode(hasText("Orta Seviye Örnek Cümleler"))
+        rule.onNodeWithText("Orta Seviye Örnek Cümleler").assertExists()
+        list.performScrollToNode(hasText("Edilgen Özne"))
+        rule.onAllNodesWithText("Edilgen Özne").onFirst().assertExists()
+        rule.onAllNodesWithText("Edilgen Yüklem").onFirst().assertExists()
+        shot("53_gramer_ornek_ogeler")
+
+        list.performScrollToNode(hasText("YDS Formatında Örnek Cümleler"))
+        rule.onNodeWithText("YDS Formatında Örnek Cümleler").assertExists()
+
+        // 4. Detaylı Konu Anlatımı ve 5. Taktikler ve ÖSYM Tuzakları
         list.performScrollToNode(hasText("Detaylı Konu Anlatımı ve Önemli Vurgular"))
         rule.onNodeWithText("Önemli Vurgular").assertExists()
         list.performScrollToNode(hasText("Taktikler ve ÖSYM Tuzakları"))
         rule.onNodeWithText("Taktikler ve ÖSYM Tuzakları").assertExists()
-        assertEquals(0, count("YDS Taktiği / Sınav İpucu"))
-
-        // Kartı çevir -> Arka Yüz: kademeli örnek cümleler (Orta Seviye -> YDS Formatı)
-        rule.onNodeWithText("Arka Yüz: Örnekler", substring = true).performClick()
-        waitText("Orta Seviye Örnek Cümleler")
-        rule.onNode(androidx.compose.ui.test.hasScrollAction())
-            .performScrollToNode(hasText("YDS Formatında Örnek Cümleler"))
-        rule.onNodeWithText("YDS Formatında Örnek Cümleler").assertExists()
-        shot("53_gramer_arka_ornekler")
 
         runBlocking { settings.setTheme(ThemeMode.DARK) }
         waitTheme(ThemeMode.DARK)
-        rule.onNodeWithText("Ön Yüz: Konu & Taktikler", substring = true).performClick()
-        waitText("Hafızada Kalıcı Özet")
         shot("49_gramer_detay_koyu")
 
-        // Geri dön, Zıtlık Bağlaçları kartında tekil bağlaç tanımlarını doğrula
+        // Geri dön, Zıtlık Bağlaçları konusunda tekil bağlaç tanımlarını doğrula
         runBlocking { settings.setTheme(ThemeMode.LIGHT) }
         waitTheme(ThemeMode.LIGHT)
         back()
-        waitText("Sınav Odaklı Gramer Kartları")
+        waitText("Sınav Odaklı Gramer Konuları")
         rule.onNodeWithContentDescription("Temizle").performClick()
         rule.onNode(hasSetTextAction()).performTextInput("although")
         waitText("Zıtlık Bağlaçları (Contrast & Concession)")
@@ -788,32 +793,22 @@ class ScreensTest {
         rule.onNodeWithText("1. although").assertExists()
         shot("51_gramer_baglac_tekil")
 
-        // İlerlemeli tamamlama + 5 şıklı ana başlık quizi (Inversion: 2 kart)
+        // Konu tamamlama -> 10 soruluk 3-türlü karma bölüm sınavı geçişi
         back()
-        waitText("Sınav Odaklı Gramer Kartları")
+        waitText("Sınav Odaklı Gramer Konuları")
         rule.onNodeWithContentDescription("Temizle").performClick()
         rule.onAllNodes(androidx.compose.ui.test.hasScrollAction())[1]
             .performScrollToNode(hasText("Inversion", substring = true))
         rule.onNodeWithText("Inversion", substring = true).performClick()
-        waitText("Konu Quizini Başlat (5 Şıklı)")
-        // Tamamlanmadan quiz butonu pasif ve nedeni açıkça yazar
-        rule.onNodeWithText("Konu Quizini Başlat (5 Şıklı)").assertIsNotEnabled()
-        rule.onNodeWithText("kalan 2 kartı tamamla", substring = true).assertExists()
+        waitText("Bölüm Sınavına Başla (10 Soru)")
+        rule.onNodeWithText("Bölüm Sınavına Başla (10 Soru)").assertIsNotEnabled()
 
-        // 2 kartı tamamla
         rule.onNodeWithText("Olumsuz Zarf", substring = true).performClick()
         waitText("Hafızada Kalıcı Özet")
         rule.onNodeWithText("Tamamladım ✓").performClick()
-        waitText("Tekrar Ettim ✓")
-        rule.onNodeWithText("Sonraki").performClick()
-        rule.waitUntil(5_000) {
-            shadowOf(android.os.Looper.getMainLooper()).idle()
-            rule.onAllNodesWithText("Only İfadeleri", substring = true).fetchSemanticsNodes().isNotEmpty()
-        }
-        rule.onNodeWithText("Tamamladım ✓").performClick()
-        waitText("Inversion Quizini Başlat (5 Şıklı)")
-        rule.onNodeWithText("Inversion Quizini Başlat (5 Şıklı)").performClick()
-        waitText("Soru 1 / 5")
+        waitText("Bölüm Tamamlandı — 10 Soruluk Sınav")
+        rule.onNodeWithText("Bölüm Sınavına Başla").performClick()
+        waitText("Soru 1 / 10")
         for (letter in listOf("A)", "B)", "C)", "D)", "E)")) {
             rule.onNodeWithText(letter, substring = true).assertExists()
         }
@@ -824,8 +819,31 @@ class ScreensTest {
         back()
         waitText("Gramer quizinden çıkılsın mı?")
         rule.onNodeWithText("Çık").performClick()
-        // Tamamlanan karta serbestçe geri girilebilir (kilit yok)
+        // Tamamlanan konuya serbestçe geri dönülebilir (kilit yok)
         waitText("Tekrar Ettim ✓")
+    }
+
+    @Test fun `istatistik ekrani veri yokken uyari ve veri varken ilerleme grafigini gosterir`() {
+        launch()
+        click("İstatistik")
+        waitText("İlerleme Grafiği")
+        rule.onNode(androidx.compose.ui.test.hasScrollAction())
+            .performScrollToNode(hasText("Grafik için henüz yeterli çalışma verisi yok"))
+        rule.onNodeWithText("Grafik için henüz yeterli çalışma verisi yok").assertExists()
+        back()
+
+        // Çalışma ve gramer kaydı ekle -> grafik çizilmeli
+        study(wrong = 2)
+        runBlocking { repo.markGrammarTopicCompleted("tenses_simple_present", "Tenses") }
+        click("İstatistik")
+        waitText("İlerleme Grafiği")
+        rule.onNode(androidx.compose.ui.test.hasScrollAction())
+            .performScrollToNode(hasText("Çalışılan Kelime & Gramer"))
+        rule.onNodeWithText("Günlük (7 Gün)").assertExists()
+        rule.onNodeWithText("Haftalık (6 Hafta)").assertExists()
+        rule.onNode(androidx.compose.ui.test.hasScrollAction())
+            .performScrollToNode(hasText("Quiz & Deneme Başarı Eğilimi (%)"))
+        shot("57_istatistik_grafik")
     }
 
     @Test fun `kelime kartindaki gramer kutusu tiklaninca ilgili gramer kartina gider ve guvenli geri doner`() {

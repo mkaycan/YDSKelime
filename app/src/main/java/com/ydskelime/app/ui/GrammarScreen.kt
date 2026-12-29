@@ -1,10 +1,12 @@
 package com.ydskelime.app.ui
 
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -17,6 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -26,6 +29,7 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
@@ -38,6 +42,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -49,8 +54,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -64,10 +70,11 @@ import com.ydskelime.app.domain.GrammarPattern
 import com.ydskelime.app.domain.GrammarTopic
 import com.ydskelime.app.domain.GuestQuotaCategory
 import com.ydskelime.app.domain.GuestQuotaState
+import com.ydskelime.app.domain.SentenceRole
+import com.ydskelime.app.domain.SentenceSegment
 import com.ydskelime.app.ui.theme.ActionColor
 import com.ydskelime.app.ui.theme.LocalExtendedColors
 import com.ydskelime.app.ui.theme.correctGreen
-import com.ydskelime.app.ui.theme.motion
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -75,8 +82,8 @@ import java.util.Locale
 
 /**
  * Çevrimdışı YDS Gramer konu listesi ekranı:
- * - 12 ana başlık, 42 alt başlıklı çift yüzlü gramer kartı (hiçbiri kilitli değil — serbest tekrar hakkı)
- * - Her ana başlık için ilerleme takibi ve tüm kartları bitince açılan 5 şıklı YDS Gramer quizi
+ * - 12 ana başlık, 42 akıcı konu anlatım sayfası (hiçbiri kilitli değil — serbest tekrar hakkı)
+ * - Her bölüm için 10 soruluk 3-türlü karma bölüm sınavı (Boşluk Doldurma · Cümle Tamamlama · Çeviri)
  */
 @Composable
 fun GrammarListScreen(
@@ -133,7 +140,7 @@ fun GrammarListScreen(
             ) {
                 CircularProgressIndicator()
                 Spacer(Modifier.height(12.dp))
-                Text("Gramer kartları hazırlanıyor…")
+                Text("Gramer konuları hazırlanıyor…")
             }
             return@Scaffold
         }
@@ -161,7 +168,7 @@ fun GrammarListScreen(
                     AppCard(color = MaterialTheme.colorScheme.secondaryContainer) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(
-                                "Sınav Odaklı Gramer Kartları",
+                                "Sınav Odaklı Gramer Konuları",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -169,16 +176,16 @@ fun GrammarListScreen(
                             val groupCount = (categories.size - 1).coerceAtLeast(0)
                             val entryCount = remember(allTopics) { allTopics.sumOf { it.entries.size } }
                             Text(
-                                "${allTopics.size} çift yüzlü YDS gramer kartı ($groupCount ana başlık) · " +
-                                    "$entryCount tekil bağlaç/edat tanımı ve ana başlık 5 şıklı quizleri.",
+                                "${allTopics.size} akıcı YDS konu anlatım sayfası ($groupCount ana başlık) · " +
+                                    "$entryCount tekil bağlaç/edat tanımı ve her bölüm sonunda 10 soruluk karma sınav.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                             )
                             Text(
                                 if (isGuest) {
-                                    "İlerleme: $completedCount / ${allTopics.size} kart tamamlandı • Misafir ${guestQuota.remainingBadge(GuestQuotaCategory.GRAMMAR_STUDY)}"
+                                    "İlerleme: $completedCount / ${allTopics.size} konu tamamlandı • Misafir ${guestQuota.remainingBadge(GuestQuotaCategory.GRAMMAR_STUDY)}"
                                 } else {
-                                    "İlerleme: $completedCount / ${allTopics.size} kart tamamlandı • Dilediğin kartı kısıtlamasız tekrar edebilirsin."
+                                    "İlerleme: $completedCount / ${allTopics.size} konu tamamlandı • Dilediğin konuyu kısıtlamasız tekrar edebilirsin."
                                 },
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.SemiBold,
@@ -280,8 +287,7 @@ private fun CategoryQuizProgressCard(
     latestResult: GrammarQuizResultEntity?,
     onStartQuiz: () -> Unit,
 ) {
-    val ready = total > 0 && done >= total
-    val remaining = (total - done).coerceAtLeast(0)
+    val ready = done > 0
     AppCard(color = MaterialTheme.colorScheme.primaryContainer) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(
@@ -290,36 +296,42 @@ private fun CategoryQuizProgressCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    "$category • Ana Başlık İlerlemesi",
+                    "$category • Bölüm Sınavı (10 Soru)",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
                 Text(
-                    "$done / $total kart",
+                    "$done / $total konu",
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
             }
             if (total > 0) AppProgress(done.toFloat() / total)
+            Text(
+                "Karma sınav: Boşluk Doldurma · Cümle Tamamlama · Çeviri (5 şıklı, 10 soru)",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
             if (latestResult != null) {
                 Text(
-                    "Son quiz sonucu: %${latestResult.scorePercent} (${latestResult.correctCount} / ${latestResult.totalQuestions})",
+                    "Son sınav sonucu: %${latestResult.scorePercent} (${latestResult.correctCount} / ${latestResult.totalQuestions})",
                     style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
             }
             ActionButton(
                 color = ActionColor.GRAMMAR,
-                text = "Konu Quizini Başlat (5 Şıklı)",
+                text = "Bölüm Sınavına Başla (10 Soru)",
                 icon = rememberVectorPainter(Icons.Filled.PlayArrow),
                 onClick = onStartQuiz,
                 enabled = ready,
             )
             if (!ready) {
                 Text(
-                    "5 şıklı $category quizini açmak için bu başlıktaki kalan $remaining kartı tamamla (tüm kartlar serbestçe açılabilir).",
+                    "$category 10 soruluk bölüm sınavını açmak için bu başlıktan en az 1 konuyu tamamla (tüm konular serbestçe açılabilir).",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
@@ -427,11 +439,13 @@ private fun GrammarTopicListCard(
 }
 
 /**
- * Çift yüzlü (Flip) Gramer kartı ekranı:
- * - Ön Yüz: Hafızada Kalıcı Özet, Hızlı Formüller ve Kalıplar, Detaylı Konu Anlatımı (+ Tekil Bağlaç/Edat Tanımları),
- *   ve Taktikler ve ÖSYM Tuzakları.
- * - Arka Yüz: Orta Seviye Örnek Cümleler ve YDS Formatında Örnek Cümleler (sesli okuma + Türkçe çeviri + odak).
- * - Alt Çubuk: Önceki / Tamamladım ✓ / Sonraki ve ana başlık bitince 5 şıklı Konu Quizi başlatma.
+ * Akıcı, bölünmemiş Gramer konu anlatım sayfası (çift yüzlü kart yerine tek okuma akışı):
+ *  1. Hafızada Kalıcı Özet
+ *  2. Hızlı Formüller ve Kalıplar
+ *  3. Örnek Cümleler (önce altı çizili öge gösterimli Orta Düzey, ardından YDS Formatında)
+ *  4. Detaylı Konu Anlatımı ve Önemli Vurgular (+ tekil bağlaç/edat tanımları)
+ *  5. Taktikler ve ÖSYM Tuzakları
+ * Konu tamamlandığında doğrudan 10 soruluk 3-türlü bölüm sınavına geçiş sunulur.
  */
 @Composable
 fun GrammarDetailScreen(
@@ -440,12 +454,13 @@ fun GrammarDetailScreen(
     onBack: () -> Unit,
     onOpenTopic: (String) -> Unit = {},
     onStartCategoryQuiz: (String) -> Unit = {},
+    onStartSectionQuiz: (category: String, topicId: String) -> Unit = { cat, _ -> onStartCategoryQuiz(cat) },
     isGuest: Boolean = false,
     guestQuota: GuestQuotaState = GuestQuotaState(),
     onOpenAuth: () -> Unit = {},
 ) {
     var allTopics by remember { mutableStateOf<List<GrammarTopic>?>(null) }
-    var flipped by rememberSaveable(topicId) { mutableStateOf(false) }
+    var showSectionQuizPrompt by remember(topicId) { mutableStateOf(false) }
     val progressMap by remember { repo.grammarProgressFlow() }.collectAsState(emptyMap(), Dispatchers.Main.immediate)
     val scope = rememberCoroutineScope()
 
@@ -455,10 +470,8 @@ fun GrammarDetailScreen(
 
     val topic = remember(allTopics, topicId) { allTopics?.firstOrNull { it.id == topicId } }
     val loaded = allTopics != null
-    val angle by animateFloatAsState(if (flipped) 180f else 0f, motion(), label = "gramer_kart")
-    val showBack = angle > 90f
 
-    Scaffold(topBar = { TopBar(topic?.title ?: "Gramer Kartı", onBack) }) { pad ->
+    Scaffold(topBar = { TopBar(topic?.title ?: "Gramer Konusu", onBack) }) { pad ->
         if (!loaded) {
             Column(
                 Modifier.fillMaxSize().padding(pad),
@@ -491,53 +504,249 @@ fun GrammarDetailScreen(
         val nextTopic = catTopics.getOrNull(catIdx + 1)
         val isCompleted = progressMap[t.id]?.completed == true
         val catDoneCount = catTopics.count { progressMap[it.id]?.completed == true }
-        val categoryFinished = catTopics.isNotEmpty() && catDoneCount >= catTopics.size
+
+        if (showSectionQuizPrompt) {
+            AlertDialog(
+                onDismissRequest = { showSectionQuizPrompt = false },
+                title = { Text("Bölüm Tamamlandı — 10 Soruluk Sınav") },
+                text = {
+                    Text(
+                        "${t.title} konusunu tamamladın! ${t.category} bölümü için Boşluk Doldurma, " +
+                            "Cümle Tamamlama ve Çeviri sorularından oluşan 10 soruluk karma sınava geçmek ister misin?",
+                    )
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            showSectionQuizPrompt = false
+                            onStartSectionQuiz(t.category, t.id)
+                        },
+                    ) { Text("Bölüm Sınavına Başla") }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showSectionQuizPrompt = false }) { Text("Sonra") }
+                },
+            )
+        }
 
         ResponsiveBox(Modifier.padding(pad)) {
             Column(Modifier.fillMaxSize()) {
-                // Üst Yüz Değiştirme Çubuğu (Ön Yüz: Konu & Taktikler <-> Arka Yüz: Örnek Cümleler)
-                Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                LazyColumn(
+                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    FilterChip(
-                        selected = !flipped,
-                        onClick = { flipped = false },
-                        label = { Text("Ön Yüz: Konu & Taktikler") },
-                        modifier = Modifier.weight(1f),
-                    )
-                    FilterChip(
-                        selected = flipped,
-                        onClick = { flipped = true },
-                        label = { Text("Arka Yüz: Örnekler (${t.totalExamples})") },
-                        modifier = Modifier.weight(1f),
-                    )
-                }
+                    item(key = "header") {
+                        AppCard(color = MaterialTheme.colorScheme.primaryContainer) {
+                            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Row(
+                                    Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Surface(
+                                        color = ActionColor.GRAMMAR.container,
+                                        contentColor = ActionColor.GRAMMAR.content,
+                                        shape = RoundedCornerShape(8.dp),
+                                    ) {
+                                        Text(
+                                            "${String.format(Locale.US, "%02d", t.order)} · ${t.category}",
+                                            style = MaterialTheme.typography.labelMedium,
+                                            fontWeight = FontWeight.Bold,
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                        )
+                                    }
+                                    if (isCompleted) {
+                                        Surface(
+                                            color = MaterialTheme.colorScheme.secondaryContainer,
+                                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                                            shape = RoundedCornerShape(8.dp),
+                                        ) {
+                                            Text(
+                                                "✓ Tamamlandı",
+                                                style = MaterialTheme.typography.labelSmall,
+                                                fontWeight = FontWeight.Bold,
+                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                            )
+                                        }
+                                    }
+                                }
+                                Text(
+                                    t.title,
+                                    style = MaterialTheme.typography.headlineSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                )
+                                if (t.subtitle.isNotBlank()) {
+                                    Text(
+                                        t.subtitle,
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        fontWeight = FontWeight.Medium,
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    )
+                                }
+                            }
+                        }
+                    }
 
-                // Çift Yüzlü (Flip) Kart İçeriği
-                Box(
-                    Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
-                        .graphicsLayer { rotationY = angle; cameraDistance = 16f * density },
-                ) {
-                    Box(
-                        Modifier
-                            .fillMaxSize()
-                            .graphicsLayer { rotationY = if (showBack) 180f else 0f },
-                    ) {
-                        if (!showBack) {
-                            GrammarFrontSide(
-                                topic = t,
-                                isCompleted = isCompleted,
-                                onFlipToExamples = { flipped = true },
+                    // 1. Hafızada Kalıcı Özet
+                    item(key = "section_1_summary") {
+                        AppCard {
+                            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text(
+                                    "Hafızada Kalıcı Özet",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                                Text(t.summary, style = MaterialTheme.typography.bodyLarge)
+                            }
+                        }
+                    }
+
+                    // 2. Hızlı Formüller ve Kalıplar
+                    item(key = "section_2_patterns") {
+                        AppCard {
+                            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Text(
+                                    "Hızlı Formüller ve Kalıplar",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                                t.keyPatterns.forEachIndexed { idx, p ->
+                                    if (idx > 0) HorizontalDivider()
+                                    GrammarPatternRow(p)
+                                }
+                            }
+                        }
+                    }
+
+                    // 3. Örnek Cümleler (Formüllerin hemen altında: önce Orta Düzey [altı çizili ögeler], sonra YDS)
+                    item(key = "section_3a_intermediate_header") {
+                        Column(
+                            Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Text(
+                                "Orta Seviye Örnek Cümleler",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary,
                             )
+                            SentenceRoleLegend()
+                        }
+                    }
+                    items(t.intermediateExamples.indices.toList(), key = { idx -> "inter_$idx" }) { idx ->
+                        GrammarExampleCard(
+                            index = idx + 1,
+                            badge = "Orta Seviye",
+                            ex = t.intermediateExamples[idx],
+                            showUnderlinedStructure = true,
+                        )
+                    }
+
+                    item(key = "section_3b_yds_header") {
+                        Text(
+                            "YDS Formatında Örnek Cümleler",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
+                        )
+                    }
+                    items(t.ydsExamples.indices.toList(), key = { idx -> "yds_$idx" }) { idx ->
+                        GrammarExampleCard(
+                            index = idx + 1,
+                            badge = "YDS Formatı",
+                            ex = t.ydsExamples[idx],
+                            showUnderlinedStructure = false,
+                        )
+                    }
+
+                    // 4. Detaylı Konu Anlatımı ve Önemli Vurgular
+                    item(key = "section_4_explanation") {
+                        AppCard {
+                            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Text(
+                                    "Detaylı Konu Anlatımı ve Önemli Vurgular",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                                if (t.explanation.isNotBlank()) {
+                                    Text(t.explanation, style = MaterialTheme.typography.bodyMedium)
+                                }
+                                if (t.keyHighlights.isNotEmpty()) {
+                                    Surface(
+                                        color = MaterialTheme.colorScheme.secondaryContainer,
+                                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                                        shape = RoundedCornerShape(12.dp),
+                                        modifier = Modifier.fillMaxWidth(),
+                                    ) {
+                                        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                            Text(
+                                                "Önemli Vurgular",
+                                                style = MaterialTheme.typography.labelLarge,
+                                                fontWeight = FontWeight.Bold,
+                                            )
+                                            t.keyHighlights.forEach { h ->
+                                                Text("• $h", style = MaterialTheme.typography.bodyMedium)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // 4b. Bağlaç / Edat konularında tekil tanımlar
+                    if (t.entries.isNotEmpty()) {
+                        val entriesHeading = if (t.category == "Prepositions") {
+                            "Tekil Edat Tanımları (${t.entries.size})"
                         } else {
-                            GrammarBackSide(
-                                topic = t,
-                                onFlipToFront = { flipped = false },
+                            "Tekil Bağlaç Tanımları (${t.entries.size})"
+                        }
+                        item(key = "section_4b_entries_header") {
+                            Text(
+                                entriesHeading,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
                             )
+                        }
+                        items(t.entries.indices.toList(), key = { idx -> "entry_$idx" }) { idx ->
+                            GrammarEntryCard(idx + 1, t.entries[idx])
+                        }
+                    }
+
+                    // 5. Taktikler ve ÖSYM Tuzakları
+                    item(key = "section_5_tactics_traps") {
+                        TacticsAndOsymTrapsSection(t.tactics, t.commonTraps)
+                    }
+
+                    // Bölüm Sonu 10 Soruluk Karma Sınav Geçiş Kartı
+                    item(key = "section_quiz_cta") {
+                        AppCard(color = MaterialTheme.colorScheme.secondaryContainer) {
+                            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text(
+                                    "${t.category} — 10 Soruluk Bölüm Sınavı",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                )
+                                Text(
+                                    "Boşluk Doldurma, Cümle Tamamlama ve Çeviri sorularından oluşan 10 soruluk karma sınavla bu bölümü pekiştir.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                )
+                                ActionButton(
+                                    color = ActionColor.GRAMMAR,
+                                    text = "Bölüm Sınavına Başla (10 Soru)",
+                                    icon = rememberVectorPainter(Icons.Filled.PlayArrow),
+                                    onClick = { onStartSectionQuiz(t.category, t.id) },
+                                )
+                            }
                         }
                     }
                 }
@@ -558,27 +767,16 @@ fun GrammarDetailScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                "${t.category}: $catDoneCount / ${catTopics.size} kart tamamlandı",
+                                "${t.category}: $catDoneCount / ${catTopics.size} konu tamamlandı",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
-                            if (categoryFinished) {
-                                Text(
-                                    "Quiz açık!",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = correctGreen,
-                                )
+                            TextButton(
+                                onClick = { onStartSectionQuiz(t.category, t.id) },
+                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+                            ) {
+                                Text("Bölüm Sınavı (10) →", fontWeight = FontWeight.Bold)
                             }
-                        }
-
-                        if (categoryFinished) {
-                            ActionButton(
-                                color = ActionColor.GRAMMAR,
-                                text = "${t.category} Quizini Başlat (5 Şıklı)",
-                                icon = rememberVectorPainter(Icons.Filled.PlayArrow),
-                                onClick = { onStartCategoryQuiz(t.category) },
-                            )
                         }
 
                         val guestGrammarBlocked = isGuest && !isCompleted && guestQuota.isExhausted(GuestQuotaCategory.GRAMMAR_STUDY)
@@ -601,8 +799,12 @@ fun GrammarDetailScreen(
                             Button(
                                 onClick = {
                                     scope.launch {
-                                        if (isCompleted) repo.recordGrammarTopicReview(t.id, t.category)
-                                        else repo.markGrammarTopicCompleted(t.id, t.category)
+                                        if (isCompleted) {
+                                            repo.recordGrammarTopicReview(t.id, t.category)
+                                        } else {
+                                            repo.markGrammarTopicCompleted(t.id, t.category)
+                                            showSectionQuizPrompt = true
+                                        }
                                     }
                                 },
                                 enabled = !guestGrammarBlocked,
@@ -640,243 +842,112 @@ fun GrammarDetailScreen(
 }
 
 @Composable
-private fun GrammarFrontSide(
-    topic: GrammarTopic,
-    isCompleted: Boolean,
-    onFlipToExamples: () -> Unit,
-) {
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+private fun roleColor(role: SentenceRole): Color {
+    val ext = LocalExtendedColors.current
+    return when (role) {
+        SentenceRole.SUBJECT -> ext.roleSubject
+        SentenceRole.VERB -> ext.roleVerb
+        SentenceRole.CONNECTOR -> ext.roleConnector
+        SentenceRole.OBJECT -> ext.roleObject
+        SentenceRole.COMPLEMENT -> ext.roleComplement
+        SentenceRole.PLAIN -> MaterialTheme.colorScheme.outline
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SentenceRoleLegend() {
+    val items = listOf(
+        SentenceRole.SUBJECT to "Özne",
+        SentenceRole.VERB to "Yüklem",
+        SentenceRole.CONNECTOR to "Bağlaç/Edat",
+        SentenceRole.OBJECT to "Nesne",
+        SentenceRole.COMPLEMENT to "Tümleç",
+    )
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        item(key = "header") {
-            AppCard(color = MaterialTheme.colorScheme.primaryContainer) {
-                Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Surface(
-                            color = ActionColor.GRAMMAR.container,
-                            contentColor = ActionColor.GRAMMAR.content,
-                            shape = RoundedCornerShape(8.dp),
-                        ) {
-                            Text(
-                                "${String.format(Locale.US, "%02d", topic.order)} · ${topic.category}",
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                            )
-                        }
-                        if (isCompleted) {
-                            Surface(
-                                color = MaterialTheme.colorScheme.secondaryContainer,
-                                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                                shape = RoundedCornerShape(8.dp),
-                            ) {
-                                Text(
-                                    "✓ Tamamlandı",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                                )
-                            }
-                        }
-                    }
-                    Text(
-                        topic.title,
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    )
-                    if (topic.subtitle.isNotBlank()) {
-                        Text(
-                            topic.subtitle,
-                            style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        )
-                    }
-                }
-            }
-        }
-
-        // 1. Hafızada Kalıcı Özet
-        item(key = "section_1_summary") {
-            AppCard {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        "Hafızada Kalıcı Özet",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                    Text(topic.summary, style = MaterialTheme.typography.bodyLarge)
-                }
-            }
-        }
-
-        // 2. Hızlı Formüller ve Kalıplar (özetin hemen altında)
-        item(key = "section_2_patterns") {
-            AppCard {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(
-                        "Hızlı Formüller ve Kalıplar",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                    topic.keyPatterns.forEachIndexed { idx, p ->
-                        if (idx > 0) HorizontalDivider()
-                        GrammarPatternRow(p)
-                    }
-                }
-            }
-        }
-
-        // 3. Detaylı Konu Anlatımı ve Önemli Vurgular
-        item(key = "section_3_explanation") {
-            AppCard {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(
-                        "Detaylı Konu Anlatımı ve Önemli Vurgular",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                    if (topic.explanation.isNotBlank()) {
-                        Text(topic.explanation, style = MaterialTheme.typography.bodyMedium)
-                    }
-                    if (topic.keyHighlights.isNotEmpty()) {
-                        Surface(
-                            color = MaterialTheme.colorScheme.secondaryContainer,
-                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Text(
-                                    "Önemli Vurgular",
-                                    style = MaterialTheme.typography.labelLarge,
-                                    fontWeight = FontWeight.Bold,
-                                )
-                                topic.keyHighlights.forEach { h ->
-                                    Text("• $h", style = MaterialTheme.typography.bodyMedium)
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        // 3b. Bağlaç / Edat kartlarında tekil tanımlar
-        if (topic.entries.isNotEmpty()) {
-            val entriesHeading = if (topic.category == "Prepositions") {
-                "Tekil Edat Tanımları (${topic.entries.size})"
-            } else {
-                "Tekil Bağlaç Tanımları (${topic.entries.size})"
-            }
-            item(key = "section_3b_entries_header") {
-                Text(
-                    entriesHeading,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
-                )
-            }
-            items(topic.entries.indices.toList(), key = { idx -> "entry_$idx" }) { idx ->
-                GrammarEntryCard(idx + 1, topic.entries[idx])
-            }
-        }
-
-        // Taktikler ve ÖSYM Tuzakları (Ön yüzde açıklama ve kalıplarla birlikte)
-        item(key = "section_tactics_traps") {
-            TacticsAndOsymTrapsSection(topic.tactics, topic.commonTraps)
-        }
-
-        item(key = "flip_to_examples_cta") {
-            OutlinedButton(
-                onClick = onFlipToExamples,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-                shape = RoundedCornerShape(16.dp),
+        items.forEach { (role, name) ->
+            val c = roleColor(role)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Text("Arka Yüzü Gör: Örnek Cümleler (${topic.totalExamples}) →")
+                Box(Modifier.size(8.dp).background(c, CircleShape))
+                Text(
+                    name,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = c,
+                    fontWeight = FontWeight.SemiBold,
+                )
             }
         }
     }
 }
 
+/**
+ * Orta düzey örnek cümlelerde yapılandırılmış öge (Özne, Yüklem, Zaman Bağlacı, Nesne, Tümleç)
+ * alt çizgili ve renk etiketli gösterimi. Recomposition'da `remember` ile önbelleğe alınır.
+ */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun GrammarBackSide(
-    topic: GrammarTopic,
-    onFlipToFront: () -> Unit,
-) {
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+internal fun UnderlinedSentenceView(en: String, segments: List<SentenceSegment>) {
+    val cachedSegments = remember(en, segments) { segments }
+    if (cachedSegments.isEmpty()) {
+        Text(en, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+        return
+    }
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        item(key = "back_header") {
-            AppCard(color = MaterialTheme.colorScheme.secondaryContainer) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        cachedSegments.forEach { seg ->
+            if (seg.role == SentenceRole.PLAIN || seg.label.isBlank()) {
+                Text(
+                    text = seg.text,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+            } else {
+                val accent = roleColor(seg.role)
+                Column(
+                    horizontalAlignment = Alignment.Start,
+                    verticalArrangement = Arrangement.spacedBy(3.dp),
+                ) {
                     Text(
-                        "Arka Yüz • Kademeli Örnek Cümleler",
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        text = seg.text,
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier
+                            .drawBehind {
+                                val strokePx = 2.5.dp.toPx()
+                                val y = size.height - strokePx / 2f
+                                drawLine(
+                                    color = accent,
+                                    start = Offset(0f, y),
+                                    end = Offset(size.width, y),
+                                    strokeWidth = strokePx,
+                                )
+                            }
+                            .padding(bottom = 3.dp),
                     )
-                    Text(
-                        topic.title,
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
-                    )
+                    Surface(
+                        color = accent.copy(alpha = 0.14f),
+                        contentColor = accent,
+                        shape = RoundedCornerShape(6.dp),
+                    ) {
+                        Text(
+                            text = seg.label,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
+                        )
+                    }
                 }
-            }
-        }
-
-        item(key = "section_4_intermediate_header") {
-            Text(
-                "Orta Seviye Örnek Cümleler",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
-            )
-        }
-        items(topic.intermediateExamples.indices.toList(), key = { idx -> "inter_$idx" }) { idx ->
-            GrammarExampleCard(
-                index = idx + 1,
-                badge = "Orta Seviye",
-                ex = topic.intermediateExamples[idx],
-            )
-        }
-
-        item(key = "section_5_yds_header") {
-            Text(
-                "YDS Formatında Örnek Cümleler",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
-            )
-        }
-        items(topic.ydsExamples.indices.toList(), key = { idx -> "yds_$idx" }) { idx ->
-            GrammarExampleCard(
-                index = idx + 1,
-                badge = "YDS Formatı",
-                ex = topic.ydsExamples[idx],
-            )
-        }
-
-        item(key = "flip_to_front_cta") {
-            OutlinedButton(
-                onClick = onFlipToFront,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-                shape = RoundedCornerShape(16.dp),
-            ) {
-                Text("← Ön Yüze Dön: Konu & Taktikler")
             }
         }
     }
@@ -1075,7 +1146,12 @@ private fun GrammarEntryCard(index: Int, entry: GrammarEntry) {
 }
 
 @Composable
-private fun GrammarExampleCard(index: Int, badge: String, ex: GrammarExample) {
+private fun GrammarExampleCard(
+    index: Int,
+    badge: String,
+    ex: GrammarExample,
+    showUnderlinedStructure: Boolean = false,
+) {
     val ext = LocalExtendedColors.current
     AppCard {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1098,7 +1174,11 @@ private fun GrammarExampleCard(index: Int, badge: String, ex: GrammarExample) {
                 }
                 SpeakButton(ex.en, "Örnek cümleyi dinle")
             }
-            Text(ex.en, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+            if (showUnderlinedStructure && ex.segments.isNotEmpty()) {
+                UnderlinedSentenceView(ex.en, ex.segments)
+            } else {
+                Text(ex.en, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+            }
             Text(
                 ex.tr,
                 style = MaterialTheme.typography.bodyMedium,

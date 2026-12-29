@@ -5,6 +5,8 @@ import com.ydskelime.app.domain.GrammarEntry
 import com.ydskelime.app.domain.GrammarExample
 import com.ydskelime.app.domain.GrammarPattern
 import com.ydskelime.app.domain.GrammarTopic
+import com.ydskelime.app.domain.SentenceRole
+import com.ydskelime.app.domain.SentenceSegment
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -63,7 +65,24 @@ object GrammarImporter {
         if (arr == null) return emptyList()
         return (0 until arr.length()).map { i ->
             val o = arr.getJSONObject(i)
-            GrammarExample(o.getString("en"), o.getString("tr"), o.optString("focus", ""))
+            GrammarExample(
+                en = o.getString("en"),
+                tr = o.getString("tr"),
+                focus = o.optString("focus", ""),
+                segments = parseSegments(o.optJSONArray("segments")),
+            )
+        }
+    }
+
+    private fun parseSegments(arr: JSONArray?): List<SentenceSegment> {
+        if (arr == null) return emptyList()
+        return (0 until arr.length()).map { i ->
+            val o = arr.getJSONObject(i)
+            SentenceSegment(
+                text = o.getString("text"),
+                role = SentenceRole.fromCode(o.optString("role", "plain")),
+                label = o.optString("label", ""),
+            )
         }
     }
 

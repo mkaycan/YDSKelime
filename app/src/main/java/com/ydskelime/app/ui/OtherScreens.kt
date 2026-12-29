@@ -2,8 +2,10 @@ package com.ydskelime.app.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.MaterialTheme
@@ -58,18 +60,41 @@ fun CountPickerScreen(
 @Composable
 fun StatsScreen(repo: Repository, onBack: () -> Unit) {
     val stats by remember { repo.statsFlow() }.collectAsState(null, Dispatchers.Main.immediate)
+    val timeline by remember { repo.statsTimelineFlow() }.collectAsState(null, Dispatchers.Main.immediate)
     Scaffold(topBar = { TopBar("İstatistik", onBack) }) { pad ->
         val s = stats ?: return@Scaffold
-        Column(Modifier.fillMaxSize().padding(pad).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            StatCard("Öğrenilen kelime", "${s.learned} / ${s.totalWords}",
-                "Çalışılmış ve Yanlış Cevap Tekrarları'nda olmayan kelimeler")
-            StatCard("Tamamlanan çalışma", s.completedStudies.toString(), "Çalışılan kelime: ${s.studied}")
-            StatCard(
-                "Doğruluk oranı",
-                if (s.totalAnswered == 0) "—" else String.format(Locale("tr"), "%%%.1f", s.accuracy * 100),
-                "${s.totalCorrect} doğru / ${s.totalAnswered} cevap",
-            )
-            StatCard("Yanlış Cevap Tekrarları", s.reviewListSize.toString(), "Henüz öğrenilmemiş kelimeler")
+        ResponsiveBox(Modifier.padding(pad)) {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                item(key = "stat_learned") {
+                    StatCard(
+                        "Öğrenilen kelime",
+                        "${s.learned} / ${s.totalWords}",
+                        "Çalışılmış ve Yanlış Cevap Tekrarları'nda olmayan kelimeler",
+                    )
+                }
+                item(key = "stat_studies") {
+                    StatCard("Tamamlanan çalışma", s.completedStudies.toString(), "Çalışılan kelime: ${s.studied}")
+                }
+                item(key = "stat_accuracy") {
+                    StatCard(
+                        "Doğruluk oranı",
+                        if (s.totalAnswered == 0) "—" else String.format(Locale("tr"), "%%%.1f", s.accuracy * 100),
+                        "${s.totalCorrect} doğru / ${s.totalAnswered} cevap",
+                    )
+                }
+                item(key = "stat_review") {
+                    StatCard("Yanlış Cevap Tekrarları", s.reviewListSize.toString(), "Henüz öğrenilmemiş kelimeler")
+                }
+                timeline?.let { t ->
+                    item(key = "stat_progress_chart") {
+                        ProgressChartSection(t)
+                    }
+                }
+            }
         }
     }
 }

@@ -35,12 +35,56 @@
         {
           "en": "Water boils at 100 degrees Celsius at standard sea level.",
           "tr": "Su, standart deniz seviyesinde 100 santigrat derecede kaynar.",
-          "focus": "Her zaman geçerli bilimsel doğa kuralı (boils)."
+          "focus": "Her zaman geçerli bilimsel doğa kuralı (boils).",
+          "segments": [
+            {
+              "text": "Water",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "boils",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "at 100 degrees Celsius",
+              "role": "complement",
+              "label": "Tümleç"
+            },
+            {
+              "text": "at standard sea level.",
+              "role": "complement",
+              "label": "Yer Tümleci"
+            }
+          ]
         },
         {
           "en": "Our library opens at eight o'clock every weekday morning.",
           "tr": "Kütüphanemiz hafta içi her sabah saat sekizde açılır.",
-          "focus": "Düzenli tekrarlanan program ve üçüncü tekil -s eki (opens)."
+          "focus": "Düzenli tekrarlanan program ve üçüncü tekil -s eki (opens).",
+          "segments": [
+            {
+              "text": "Our library",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "opens",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "at eight o'clock",
+              "role": "complement",
+              "label": "Zaman Tümleci"
+            },
+            {
+              "text": "every weekday morning.",
+              "role": "complement",
+              "label": "Zaman Zarfı"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -96,12 +140,71 @@
         {
           "en": "I am staying with my cousin this month while my apartment is being painted.",
           "tr": "Dairem boyanırken bu ay kuzenimin yanında kalıyorum.",
-          "focus": "Sınırlı bir süre için geçici durum (am staying)."
+          "focus": "Sınırlı bir süre için geçici durum (am staying).",
+          "segments": [
+            {
+              "text": "I",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "am staying",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "with my cousin this month",
+              "role": "complement",
+              "label": "Tümleç"
+            },
+            {
+              "text": "while",
+              "role": "connector",
+              "label": "Zaman Bağlacı"
+            },
+            {
+              "text": "my apartment",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "is being painted.",
+              "role": "verb",
+              "label": "Edilgen Yüklem"
+            }
+          ]
         },
         {
           "en": "The students are preparing their science posters for Friday's fair right now.",
           "tr": "Öğrenciler şu anda cuma günkü fuar için bilim posterlerini hazırlıyorlar.",
-          "focus": "Tam konuşma anında süren eylem (are preparing)."
+          "focus": "Tam konuşma anında süren eylem (are preparing).",
+          "segments": [
+            {
+              "text": "The students",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "are preparing",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "their science posters",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "for Friday's fair",
+              "role": "complement",
+              "label": "Tümleç"
+            },
+            {
+              "text": "right now.",
+              "role": "complement",
+              "label": "Zaman Zarfı"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -156,12 +259,71 @@
         {
           "en": "We visited the archaeological museum in Izmir two summers ago.",
           "tr": "İki yaz önce İzmir'deki arkeoloji müzesini ziyaret ettik.",
-          "focus": "'two summers ago' kesin geçmiş zaman belirteci → V2 (visited)."
+          "focus": "'two summers ago' kesin geçmiş zaman belirteci → V2 (visited).",
+          "segments": [
+            {
+              "text": "We",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "visited",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "the archaeological museum",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "in Izmir",
+              "role": "complement",
+              "label": "Yer Tümleci"
+            },
+            {
+              "text": "two summers ago.",
+              "role": "complement",
+              "label": "Zaman Zarfı"
+            }
+          ]
         },
         {
           "en": "The technician repaired the faulty sensor and restarted the machine.",
           "tr": "Teknisyen arızalı sensörü onardı ve makineyi yeniden başlattı.",
-          "focus": "Geçmişte art arda tamamlanan iki eylem (repaired / restarted)."
+          "focus": "Geçmişte art arda tamamlanan iki eylem (repaired / restarted).",
+          "segments": [
+            {
+              "text": "The technician",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "repaired",
+              "role": "verb",
+              "label": "1. Yüklem"
+            },
+            {
+              "text": "the faulty sensor",
+              "role": "object",
+              "label": "1. Nesne"
+            },
+            {
+              "text": "and",
+              "role": "connector",
+              "label": "Bağlaç"
+            },
+            {
+              "text": "restarted",
+              "role": "verb",
+              "label": "2. Yüklem"
+            },
+            {
+              "text": "the machine.",
+              "role": "object",
+              "label": "2. Nesne"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -216,12 +378,86 @@
         {
           "en": "I was reviewing my lecture notes when the power suddenly went out.",
           "tr": "Elektrik aniden kesildiğinde ders notlarımı gözden geçiriyordum.",
-          "focus": "Süren eylem (was reviewing) + kesen kısa eylem (went out)."
+          "focus": "Süren eylem (was reviewing) + kesen kısa eylem (went out).",
+          "segments": [
+            {
+              "text": "I",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "was reviewing",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "my lecture notes",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "when",
+              "role": "connector",
+              "label": "Zaman Bağlacı"
+            },
+            {
+              "text": "the power",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "suddenly",
+              "role": "complement",
+              "label": "Zarf"
+            },
+            {
+              "text": "went out.",
+              "role": "verb",
+              "label": "Yan Yüklem"
+            }
+          ]
         },
         {
           "en": "While the chef was chopping vegetables, her assistant was preparing the sauce.",
           "tr": "Şef sebzeleri doğrarken yardımcısı sosu hazırlıyordu.",
-          "focus": "Geçmişte eşzamanlı süren iki paralel eylem (was chopping / was preparing)."
+          "focus": "Geçmişte eşzamanlı süren iki paralel eylem (was chopping / was preparing).",
+          "segments": [
+            {
+              "text": "While",
+              "role": "connector",
+              "label": "Zaman Bağlacı"
+            },
+            {
+              "text": "the chef",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "was chopping",
+              "role": "verb",
+              "label": "Yan Yüklem"
+            },
+            {
+              "text": "vegetables,",
+              "role": "object",
+              "label": "Yan Nesne"
+            },
+            {
+              "text": "her assistant",
+              "role": "subject",
+              "label": "Ana Özne"
+            },
+            {
+              "text": "was preparing",
+              "role": "verb",
+              "label": "Ana Yüklem"
+            },
+            {
+              "text": "the sauce.",
+              "role": "object",
+              "label": "Ana Nesne"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -280,12 +516,56 @@
         {
           "en": "She has worked as a pediatric nurse in Ankara since 2019.",
           "tr": "2019'dan beri Ankara'da çocuk hemşiresi olarak çalışmaktadır.",
-          "focus": "'since + yıl' ile geçmişten bugüne süren durum (has worked)."
+          "focus": "'since + yıl' ile geçmişten bugüne süren durum (has worked).",
+          "segments": [
+            {
+              "text": "She",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "has worked",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "as a pediatric nurse in Ankara",
+              "role": "complement",
+              "label": "Tümleç"
+            },
+            {
+              "text": "since 2019.",
+              "role": "connector",
+              "label": "Zaman İfadesi"
+            }
+          ]
         },
         {
           "en": "We have been waiting for the ferry for nearly forty minutes.",
           "tr": "Neredeyse kırk dakikadır feribotu bekliyoruz.",
-          "focus": "'for + süre' ile hâlâ devam eden eylem vurgusu (have been waiting)."
+          "focus": "'for + süre' ile hâlâ devam eden eylem vurgusu (have been waiting).",
+          "segments": [
+            {
+              "text": "We",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "have been waiting",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "for the ferry",
+              "role": "complement",
+              "label": "Edat Tümleci"
+            },
+            {
+              "text": "for nearly forty minutes.",
+              "role": "connector",
+              "label": "Süre İfadesi"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -344,12 +624,81 @@
         {
           "en": "By the time we reached the station, the evening train had already departed.",
           "tr": "İstasyona ulaştığımızda akşam treni çoktan hareket etmişti.",
-          "focus": "Ulaşma (V2) referansından önce biten ayrılış (had departed)."
+          "focus": "Ulaşma (V2) referansından önce biten ayrılış (had departed).",
+          "segments": [
+            {
+              "text": "By the time",
+              "role": "connector",
+              "label": "Zaman Bağlacı"
+            },
+            {
+              "text": "we",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "reached",
+              "role": "verb",
+              "label": "Yan Yüklem"
+            },
+            {
+              "text": "the station,",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "the evening train",
+              "role": "subject",
+              "label": "Ana Özne"
+            },
+            {
+              "text": "had already departed.",
+              "role": "verb",
+              "label": "Ana Yüklem"
+            }
+          ]
         },
         {
           "en": "The hikers were exhausted because they had been walking uphill for five hours.",
           "tr": "Yürüyüşçüler bitkindiler çünkü beş saattir yokuş yukarı yürüyorlardı.",
-          "focus": "Geçmişteki sonuca (were exhausted) kadar süren eylem (had been walking)."
+          "focus": "Geçmişteki sonuca (were exhausted) kadar süren eylem (had been walking).",
+          "segments": [
+            {
+              "text": "The hikers",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "were",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "exhausted",
+              "role": "complement",
+              "label": "Tümleç"
+            },
+            {
+              "text": "because",
+              "role": "connector",
+              "label": "Sebep Bağlacı"
+            },
+            {
+              "text": "they",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "had been walking",
+              "role": "verb",
+              "label": "Yan Yüklem"
+            },
+            {
+              "text": "uphill for five hours.",
+              "role": "complement",
+              "label": "Zarf Tümleci"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -408,12 +757,71 @@
         {
           "en": "By next Friday, the team will have completed all user interviews.",
           "tr": "Gelecek cumaya kadar ekip tüm kullanıcı görüşmelerini tamamlamış olacak.",
-          "focus": "'By next Friday' gelecek bitiş sınırı → Future Perfect (will have completed)."
+          "focus": "'By next Friday' gelecek bitiş sınırı → Future Perfect (will have completed).",
+          "segments": [
+            {
+              "text": "By next Friday,",
+              "role": "connector",
+              "label": "Zaman İfadesi"
+            },
+            {
+              "text": "the team",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "will have completed",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "all user interviews.",
+              "role": "object",
+              "label": "Nesne"
+            }
+          ]
         },
         {
           "en": "I will send you the updated schedule as soon as the manager approves it.",
           "tr": "Yönetici onaylar onaylamaz güncellenmiş programı sana göndereceğim.",
-          "focus": "Ana cümlede 'will send', zaman yan cümlesinde Simple Present (approves)."
+          "focus": "Ana cümlede 'will send', zaman yan cümlesinde Simple Present (approves).",
+          "segments": [
+            {
+              "text": "I",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "will send",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "you the updated schedule",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "as soon as",
+              "role": "connector",
+              "label": "Zaman Bağlacı"
+            },
+            {
+              "text": "the manager",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "approves",
+              "role": "verb",
+              "label": "Yan Yüklem"
+            },
+            {
+              "text": "it.",
+              "role": "object",
+              "label": "Yan Nesne"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -472,12 +880,101 @@
         {
           "en": "When the bell rang, the students closed their notebooks and left the hall.",
           "tr": "Zil çaldığında öğrenciler defterlerini kapattı ve salondan çıktı.",
-          "focus": "Past ↔ Past zaman uyumu (rang / closed / left)."
+          "focus": "Past ↔ Past zaman uyumu (rang / closed / left).",
+          "segments": [
+            {
+              "text": "When",
+              "role": "connector",
+              "label": "Zaman Bağlacı"
+            },
+            {
+              "text": "the bell",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "rang,",
+              "role": "verb",
+              "label": "Yan Yüklem"
+            },
+            {
+              "text": "the students",
+              "role": "subject",
+              "label": "Ana Özne"
+            },
+            {
+              "text": "closed",
+              "role": "verb",
+              "label": "1. Yüklem"
+            },
+            {
+              "text": "their notebooks",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "and",
+              "role": "connector",
+              "label": "Bağlaç"
+            },
+            {
+              "text": "left",
+              "role": "verb",
+              "label": "2. Yüklem"
+            },
+            {
+              "text": "the hall.",
+              "role": "object",
+              "label": "Nesne"
+            }
+          ]
         },
         {
           "en": "Whenever she travels abroad, she keeps a small notebook for new expressions.",
           "tr": "Ne zaman yurt dışına çıksa yeni ifadeler için küçük bir defter tutar.",
-          "focus": "Present ↔ Present zaman uyumu (travels / keeps)."
+          "focus": "Present ↔ Present zaman uyumu (travels / keeps).",
+          "segments": [
+            {
+              "text": "Whenever",
+              "role": "connector",
+              "label": "Zaman Bağlacı"
+            },
+            {
+              "text": "she",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "travels",
+              "role": "verb",
+              "label": "Yan Yüklem"
+            },
+            {
+              "text": "abroad,",
+              "role": "complement",
+              "label": "Yer Zarfı"
+            },
+            {
+              "text": "she",
+              "role": "subject",
+              "label": "Ana Özne"
+            },
+            {
+              "text": "keeps",
+              "role": "verb",
+              "label": "Ana Yüklem"
+            },
+            {
+              "text": "a small notebook",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "for new expressions.",
+              "role": "complement",
+              "label": "Tümleç"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -536,12 +1033,76 @@
         {
           "en": "Despite the heavy fog, the pilot was able to land the plane safely.",
           "tr": "Yoğun sise rağmen pilot uçağı güvenle indirebildi.",
-          "focus": "Geçmişte tek seferlik zor başarı → was able to (could değil)."
+          "focus": "Geçmişte tek seferlik zor başarı → was able to (could değil).",
+          "segments": [
+            {
+              "text": "Despite",
+              "role": "connector",
+              "label": "Zıtlık Edatı"
+            },
+            {
+              "text": "the heavy fog,",
+              "role": "complement",
+              "label": "İsim Öbeği"
+            },
+            {
+              "text": "the pilot",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "was able to land",
+              "role": "verb",
+              "label": "Kip + Yüklem"
+            },
+            {
+              "text": "the plane",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "safely.",
+              "role": "complement",
+              "label": "Zarf"
+            }
+          ]
         },
         {
           "en": "Bring a light jacket because the temperature might drop after sunset.",
           "tr": "Yanına ince bir ceket al çünkü gün batımından sonra sıcaklık düşebilir.",
-          "focus": "Geleceğe yönelik olasılık → might + V1 (might drop)."
+          "focus": "Geleceğe yönelik olasılık → might + V1 (might drop).",
+          "segments": [
+            {
+              "text": "Bring",
+              "role": "verb",
+              "label": "Emir Yüklemi"
+            },
+            {
+              "text": "a light jacket",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "because",
+              "role": "connector",
+              "label": "Sebep Bağlacı"
+            },
+            {
+              "text": "the temperature",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "might drop",
+              "role": "verb",
+              "label": "Kip + Yüklem"
+            },
+            {
+              "text": "after sunset.",
+              "role": "complement",
+              "label": "Zaman Tümleci"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -600,12 +1161,66 @@
         {
           "en": "Visitors must not touch the paintings inside the exhibition gallery.",
           "tr": "Ziyaretçiler sergi galerisindeki tablolara kesinlikle dokunmamalıdır.",
-          "focus": "Kesin kural ve yasak → must not + V1 (must not touch)."
+          "focus": "Kesin kural ve yasak → must not + V1 (must not touch).",
+          "segments": [
+            {
+              "text": "Visitors",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "must not touch",
+              "role": "verb",
+              "label": "Yasak Kipi + Yüklem"
+            },
+            {
+              "text": "the paintings",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "inside the exhibition gallery.",
+              "role": "complement",
+              "label": "Yer Tümleci"
+            }
+          ]
         },
         {
           "en": "You do not have to print your ticket; showing the barcode on your phone is enough.",
           "tr": "Biletini yazdırmana gerek yok; telefonundaki barkodu göstermek yeterli.",
-          "focus": "Zorunluluk olmaması → do not have to + V1 (do not have to print)."
+          "focus": "Zorunluluk olmaması → do not have to + V1 (do not have to print).",
+          "segments": [
+            {
+              "text": "You",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "do not have to print",
+              "role": "verb",
+              "label": "Kip + Yüklem"
+            },
+            {
+              "text": "your ticket;",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "showing the barcode on your phone",
+              "role": "subject",
+              "label": "2. Özne"
+            },
+            {
+              "text": "is",
+              "role": "verb",
+              "label": "2. Yüklem"
+            },
+            {
+              "text": "enough.",
+              "role": "complement",
+              "label": "Tümleç"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -660,12 +1275,81 @@
         {
           "en": "The streets are completely wet this morning; it must have rained heavily overnight.",
           "tr": "Bu sabah sokaklar tamamen ıslak; gece boyunca şiddetli yağmur yağmış olmalı.",
-          "focus": "Somut kanıta dayalı güçlü geçmiş çıkarım (must have rained)."
+          "focus": "Somut kanıta dayalı güçlü geçmiş çıkarım (must have rained).",
+          "segments": [
+            {
+              "text": "The streets",
+              "role": "subject",
+              "label": "1. Özne"
+            },
+            {
+              "text": "are",
+              "role": "verb",
+              "label": "1. Yüklem"
+            },
+            {
+              "text": "completely wet this morning;",
+              "role": "complement",
+              "label": "Tümleç"
+            },
+            {
+              "text": "it",
+              "role": "subject",
+              "label": "2. Özne"
+            },
+            {
+              "text": "must have rained",
+              "role": "verb",
+              "label": "Geçmiş Çıkarım"
+            },
+            {
+              "text": "heavily overnight.",
+              "role": "complement",
+              "label": "Zarf Tümleci"
+            }
+          ]
         },
         {
           "en": "He can't have written that message because his phone was switched off all afternoon.",
           "tr": "O mesajı yazmış olamaz çünkü telefonu bütün öğleden sonra kapalıydı.",
-          "focus": "Güçlü olumsuz geçmiş çıkarım (can't have written)."
+          "focus": "Güçlü olumsuz geçmiş çıkarım (can't have written).",
+          "segments": [
+            {
+              "text": "He",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "can't have written",
+              "role": "verb",
+              "label": "Olumsuz Çıkarım"
+            },
+            {
+              "text": "that message",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "because",
+              "role": "connector",
+              "label": "Sebep Bağlacı"
+            },
+            {
+              "text": "his phone",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "was switched off",
+              "role": "verb",
+              "label": "Edilgen Yüklem"
+            },
+            {
+              "text": "all afternoon.",
+              "role": "complement",
+              "label": "Zaman Tümleci"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -724,12 +1408,76 @@
         {
           "en": "We should have booked the train seats earlier because the morning carriages are full.",
           "tr": "Tren koltuklarını daha erken ayırtmalıydık çünkü sabah vagonları dolu.",
-          "focus": "Geçmişte yapılmadığı için duyulan pişmanlık (should have booked)."
+          "focus": "Geçmişte yapılmadığı için duyulan pişmanlık (should have booked).",
+          "segments": [
+            {
+              "text": "We",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "should have booked",
+              "role": "verb",
+              "label": "Pişmanlık Kipi"
+            },
+            {
+              "text": "the train seats",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "earlier",
+              "role": "complement",
+              "label": "Zarf"
+            },
+            {
+              "text": "because",
+              "role": "connector",
+              "label": "Sebep Bağlacı"
+            },
+            {
+              "text": "the morning carriages",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "are",
+              "role": "verb",
+              "label": "Yan Yüklem"
+            },
+            {
+              "text": "full.",
+              "role": "complement",
+              "label": "Tümleç"
+            }
+          ]
         },
         {
           "en": "My grandfather used to repair mechanical watches in a small shop near the harbour.",
           "tr": "Dedem liman yakınındaki küçük bir dükkânda mekanik saatler tamir ederdi.",
-          "focus": "Artık sürmeyen geçmiş alışkanlık (used to repair)."
+          "focus": "Artık sürmeyen geçmiş alışkanlık (used to repair).",
+          "segments": [
+            {
+              "text": "My grandfather",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "used to repair",
+              "role": "verb",
+              "label": "Geçmiş Alışkanlık"
+            },
+            {
+              "text": "mechanical watches",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "in a small shop near the harbour.",
+              "role": "complement",
+              "label": "Yer Tümleci"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -788,12 +1536,51 @@
         {
           "en": "Fresh bread is baked in this stone oven every morning before sunrise.",
           "tr": "Bu taş fırında her sabah gün doğumundan önce taze ekmek pişirilir.",
-          "focus": "Özne (ekmek) işi yapan değil etkilenen → Simple Present Passive (is baked)."
+          "focus": "Özne (ekmek) işi yapan değil etkilenen → Simple Present Passive (is baked).",
+          "segments": [
+            {
+              "text": "Fresh bread",
+              "role": "subject",
+              "label": "Edilgen Özne"
+            },
+            {
+              "text": "is baked",
+              "role": "verb",
+              "label": "Edilgen Yüklem"
+            },
+            {
+              "text": "in this stone oven",
+              "role": "complement",
+              "label": "Yer Tümleci"
+            },
+            {
+              "text": "every morning before sunrise.",
+              "role": "complement",
+              "label": "Zaman Tümleci"
+            }
+          ]
         },
         {
           "en": "The damaged pedestrian bridge was rebuilt within six months after the flood.",
           "tr": "Hasar gören yaya köprüsü selden sonra altı ay içinde yeniden inşa edildi.",
-          "focus": "Geçmişte tamamlanan edilgen eylem → Simple Past Passive (was rebuilt)."
+          "focus": "Geçmişte tamamlanan edilgen eylem → Simple Past Passive (was rebuilt).",
+          "segments": [
+            {
+              "text": "The damaged pedestrian bridge",
+              "role": "subject",
+              "label": "Edilgen Özne"
+            },
+            {
+              "text": "was rebuilt",
+              "role": "verb",
+              "label": "Edilgen Yüklem"
+            },
+            {
+              "text": "within six months after the flood.",
+              "role": "complement",
+              "label": "Zaman Tümleci"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -852,12 +1639,66 @@
         {
           "en": "It is widely believed that regular brisk walking improves heart health.",
           "tr": "Düzenli tempolu yürüyüşün kalp sağlığını iyileştirdiğine yaygın olarak inanılır.",
-          "focus": "Kişisiz aktarım kalıbı: It is believed that + cümle."
+          "focus": "Kişisiz aktarım kalıbı: It is believed that + cümle.",
+          "segments": [
+            {
+              "text": "It",
+              "role": "subject",
+              "label": "Biçimsel Özne"
+            },
+            {
+              "text": "is widely believed",
+              "role": "verb",
+              "label": "Aktarım Edilgeni"
+            },
+            {
+              "text": "that",
+              "role": "connector",
+              "label": "Bağlaç"
+            },
+            {
+              "text": "regular brisk walking",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "improves",
+              "role": "verb",
+              "label": "Yan Yüklem"
+            },
+            {
+              "text": "heart health.",
+              "role": "object",
+              "label": "Nesne"
+            }
+          ]
         },
         {
           "en": "This coastal castle is thought to have been built in the thirteenth century.",
           "tr": "Bu kıyı kalesinin on üçüncü yüzyılda inşa edilmiş olduğu düşünülmektedir.",
-          "focus": "Şimdiki görüş (is thought) + daha eski pasif olay (to have been built)."
+          "focus": "Şimdiki görüş (is thought) + daha eski pasif olay (to have been built).",
+          "segments": [
+            {
+              "text": "This coastal castle",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "is thought",
+              "role": "verb",
+              "label": "Aktarım Edilgeni"
+            },
+            {
+              "text": "to have been built",
+              "role": "verb",
+              "label": "Geçmiş Edilgen Mastar"
+            },
+            {
+              "text": "in the thirteenth century.",
+              "role": "complement",
+              "label": "Zaman Tümleci"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -916,12 +1757,71 @@
         {
           "en": "We had a local electrician check the wiring before moving into the house.",
           "tr": "Eve taşınmadan önce yerel bir elektrikçiye tesisatı kontrol ettirdik.",
-          "focus": "have + kişi (electrician) + yalın fiil V1 (check)."
+          "focus": "have + kişi (electrician) + yalın fiil V1 (check).",
+          "segments": [
+            {
+              "text": "We",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "had",
+              "role": "verb",
+              "label": "Ettirgen Fiil"
+            },
+            {
+              "text": "a local electrician",
+              "role": "object",
+              "label": "Yapan Kişi"
+            },
+            {
+              "text": "check",
+              "role": "verb",
+              "label": "Yalın Fiil (V1)"
+            },
+            {
+              "text": "the wiring",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "before moving into the house.",
+              "role": "complement",
+              "label": "Zaman Öbeği"
+            }
+          ]
         },
         {
           "en": "She got her bicycle brakes adjusted at the neighbourhood repair shop.",
           "tr": "Mahalledeki tamircide bisikletinin frenlerini ayarlattı.",
-          "focus": "get + nesne (bicycle brakes) + V3 (adjusted)."
+          "focus": "get + nesne (bicycle brakes) + V3 (adjusted).",
+          "segments": [
+            {
+              "text": "She",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "got",
+              "role": "verb",
+              "label": "Ettirgen Fiil"
+            },
+            {
+              "text": "her bicycle brakes",
+              "role": "object",
+              "label": "Etkilenen Nesne"
+            },
+            {
+              "text": "adjusted",
+              "role": "verb",
+              "label": "V3 (Edilgen)"
+            },
+            {
+              "text": "at the neighbourhood repair shop.",
+              "role": "complement",
+              "label": "Yer Tümleci"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -1066,12 +1966,81 @@
         {
           "en": "Although the café was crowded, we found a quiet table near the window.",
           "tr": "Kafe kalabalık olmasına rağmen pencere kenarında sakin bir masa bulduk.",
-          "focus": "Although + tam cümle (the café was crowded)."
+          "focus": "Although + tam cümle (the café was crowded).",
+          "segments": [
+            {
+              "text": "Although",
+              "role": "connector",
+              "label": "Zıtlık Bağlacı"
+            },
+            {
+              "text": "the café",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "was",
+              "role": "verb",
+              "label": "Yan Yüklem"
+            },
+            {
+              "text": "crowded,",
+              "role": "complement",
+              "label": "Tümleç"
+            },
+            {
+              "text": "we",
+              "role": "subject",
+              "label": "Ana Özne"
+            },
+            {
+              "text": "found",
+              "role": "verb",
+              "label": "Ana Yüklem"
+            },
+            {
+              "text": "a quiet table",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "near the window.",
+              "role": "complement",
+              "label": "Yer Tümleci"
+            }
+          ]
         },
         {
           "en": "Despite the cold rain, hundreds of volunteers joined the park cleanup.",
           "tr": "Soğuk yağmura rağmen yüzlerce gönüllü park temizliğine katıldı.",
-          "focus": "Despite + isim öbeği (the cold rain)."
+          "focus": "Despite + isim öbeği (the cold rain).",
+          "segments": [
+            {
+              "text": "Despite",
+              "role": "connector",
+              "label": "Zıtlık Edatı"
+            },
+            {
+              "text": "the cold rain,",
+              "role": "complement",
+              "label": "İsim Öbeği"
+            },
+            {
+              "text": "hundreds of volunteers",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "joined",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "the park cleanup.",
+              "role": "object",
+              "label": "Nesne"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -1210,12 +2179,71 @@
         {
           "en": "We postponed the outdoor concert because the forecast predicted heavy thunder.",
           "tr": "Hava tahmini şiddetli gök gürültüsü öngördüğü için açık hava konserini erteledik.",
-          "focus": "Sebep cümlesi → because + S + V."
+          "focus": "Sebep cümlesi → because + S + V.",
+          "segments": [
+            {
+              "text": "We",
+              "role": "subject",
+              "label": "Ana Özne"
+            },
+            {
+              "text": "postponed",
+              "role": "verb",
+              "label": "Ana Yüklem"
+            },
+            {
+              "text": "the outdoor concert",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "because",
+              "role": "connector",
+              "label": "Sebep Bağlacı"
+            },
+            {
+              "text": "the forecast",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "predicted",
+              "role": "verb",
+              "label": "Yan Yüklem"
+            },
+            {
+              "text": "heavy thunder.",
+              "role": "object",
+              "label": "Yan Nesne"
+            }
+          ]
         },
         {
           "en": "The mountain road was closed due to thick morning fog.",
           "tr": "Dağ yolu yoğun sabah sisi nedeniyle kapatıldı.",
-          "focus": "Sebep isim öbeği → due to + noun phrase."
+          "focus": "Sebep isim öbeği → due to + noun phrase.",
+          "segments": [
+            {
+              "text": "The mountain road",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "was closed",
+              "role": "verb",
+              "label": "Edilgen Yüklem"
+            },
+            {
+              "text": "due to",
+              "role": "connector",
+              "label": "Sebep Edatı"
+            },
+            {
+              "text": "thick morning fog.",
+              "role": "complement",
+              "label": "İsim Öbeği"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -1357,12 +2385,86 @@
         {
           "en": "I packed an extra umbrella in case it rains during our afternoon walk.",
           "tr": "Öğleden sonraki yürüyüşümüzde yağmur yağar diye fazladan bir şemsiye aldım.",
-          "focus": "Önceden alınan önlem → in case + Simple Present (rains)."
+          "focus": "Önceden alınan önlem → in case + Simple Present (rains).",
+          "segments": [
+            {
+              "text": "I",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "packed",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "an extra umbrella",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "in case",
+              "role": "connector",
+              "label": "Önlem Bağlacı"
+            },
+            {
+              "text": "it",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "rains",
+              "role": "verb",
+              "label": "Yan Yüklem"
+            },
+            {
+              "text": "during our afternoon walk.",
+              "role": "complement",
+              "label": "Zaman Tümleci"
+            }
+          ]
         },
         {
           "en": "She spoke slowly so that every guest in the room could follow the instructions.",
           "tr": "Odadaki her konuk yönergeleri takip edebilsin diye yavaş konuştu.",
-          "focus": "Farklı öznelerle amaç bağlacı → so that + S + could + V1."
+          "focus": "Farklı öznelerle amaç bağlacı → so that + S + could + V1.",
+          "segments": [
+            {
+              "text": "She",
+              "role": "subject",
+              "label": "Ana Özne"
+            },
+            {
+              "text": "spoke",
+              "role": "verb",
+              "label": "Ana Yüklem"
+            },
+            {
+              "text": "slowly",
+              "role": "complement",
+              "label": "Zarf"
+            },
+            {
+              "text": "so that",
+              "role": "connector",
+              "label": "Amaç Bağlacı"
+            },
+            {
+              "text": "every guest in the room",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "could follow",
+              "role": "verb",
+              "label": "Kip + Yüklem"
+            },
+            {
+              "text": "the instructions.",
+              "role": "object",
+              "label": "Nesne"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -1500,12 +2602,76 @@
         {
           "en": "Wait at the platform until the express train comes to a complete stop.",
           "tr": "Ekspres tren tamamen duruncaya kadar peronda bekle.",
-          "focus": "Süren eylem için bitiş sınırı → until + Simple Present."
+          "focus": "Süren eylem için bitiş sınırı → until + Simple Present.",
+          "segments": [
+            {
+              "text": "Wait",
+              "role": "verb",
+              "label": "Emir Yüklemi"
+            },
+            {
+              "text": "at the platform",
+              "role": "complement",
+              "label": "Yer Tümleci"
+            },
+            {
+              "text": "until",
+              "role": "connector",
+              "label": "Zaman Bağlacı"
+            },
+            {
+              "text": "the express train",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "comes",
+              "role": "verb",
+              "label": "Yan Yüklem"
+            },
+            {
+              "text": "to a complete stop.",
+              "role": "complement",
+              "label": "Tümleç"
+            }
+          ]
         },
         {
           "en": "As soon as the rain stopped, children ran back into the courtyard.",
           "tr": "Yağmur durur durmaz çocuklar yeniden avluya koştu.",
-          "focus": "Hemen ardından gerçekleşen olay → As soon as."
+          "focus": "Hemen ardından gerçekleşen olay → As soon as.",
+          "segments": [
+            {
+              "text": "As soon as",
+              "role": "connector",
+              "label": "Zaman Bağlacı"
+            },
+            {
+              "text": "the rain",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "stopped,",
+              "role": "verb",
+              "label": "Yan Yüklem"
+            },
+            {
+              "text": "children",
+              "role": "subject",
+              "label": "Ana Özne"
+            },
+            {
+              "text": "ran back",
+              "role": "verb",
+              "label": "Ana Yüklem"
+            },
+            {
+              "text": "into the courtyard.",
+              "role": "complement",
+              "label": "Yer Tümleci"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -1615,12 +2781,81 @@
         {
           "en": "Neither the coach nor the players were satisfied with the first-half score.",
           "tr": "Ne antrenör ne de oyuncular ilk yarı skorundan memnundu.",
-          "focus": "Fiil yakın özneye (players → çoğul) uyar ve olumlu kalır (were)."
+          "focus": "Fiil yakın özneye (players → çoğul) uyar ve olumlu kalır (were).",
+          "segments": [
+            {
+              "text": "Neither",
+              "role": "connector",
+              "label": "İkili Bağlaç"
+            },
+            {
+              "text": "the coach",
+              "role": "subject",
+              "label": "1. Özne"
+            },
+            {
+              "text": "nor",
+              "role": "connector",
+              "label": "İkili Bağlaç"
+            },
+            {
+              "text": "the players",
+              "role": "subject",
+              "label": "2. Özne"
+            },
+            {
+              "text": "were",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "satisfied with the first-half score.",
+              "role": "complement",
+              "label": "Tümleç"
+            }
+          ]
         },
         {
           "en": "The earlier we leave for the airport, the less traffic we will encounter.",
           "tr": "Havalimanı için ne kadar erken yola çıkarsak o kadar az trafikle karşılaşırız.",
-          "focus": "Orantılı ikili yapı: The earlier ..., the less ...."
+          "focus": "Orantılı ikili yapı: The earlier ..., the less ....",
+          "segments": [
+            {
+              "text": "The earlier",
+              "role": "connector",
+              "label": "Paralel Karşılaştırma"
+            },
+            {
+              "text": "we",
+              "role": "subject",
+              "label": "1. Özne"
+            },
+            {
+              "text": "leave",
+              "role": "verb",
+              "label": "1. Yüklem"
+            },
+            {
+              "text": "for the airport,",
+              "role": "complement",
+              "label": "Tümleç"
+            },
+            {
+              "text": "the less traffic",
+              "role": "connector",
+              "label": "Paralel Karşılaştırma"
+            },
+            {
+              "text": "we",
+              "role": "subject",
+              "label": "2. Özne"
+            },
+            {
+              "text": "will encounter.",
+              "role": "verb",
+              "label": "2. Yüklem"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -1758,12 +2993,61 @@
         {
           "en": "Our seminar starts at nine o'clock on Tuesday in the main lecture hall.",
           "tr": "Seminerimiz salı günü saat dokuzda ana konferans salonunda başlıyor.",
-          "focus": "at (saat) · on (gün) · in (kapalı salon) üçlüsü."
+          "focus": "at (saat) · on (gün) · in (kapalı salon) üçlüsü.",
+          "segments": [
+            {
+              "text": "Our seminar",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "starts",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "at nine o'clock",
+              "role": "connector",
+              "label": "Saat Edatı"
+            },
+            {
+              "text": "on Tuesday",
+              "role": "connector",
+              "label": "Gün Edatı"
+            },
+            {
+              "text": "in the main lecture hall.",
+              "role": "complement",
+              "label": "Yer Edatı"
+            }
+          ]
         },
         {
           "en": "Please submit your travel receipts within five working days.",
           "tr": "Lütfen seyahat fişlerini beş iş günü içinde teslim et.",
-          "focus": "Süre sınırı içinde → within five working days."
+          "focus": "Süre sınırı içinde → within five working days.",
+          "segments": [
+            {
+              "text": "Please submit",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "your travel receipts",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "within",
+              "role": "connector",
+              "label": "Süre Edatı"
+            },
+            {
+              "text": "five working days.",
+              "role": "complement",
+              "label": "Zaman Tümleci"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -1894,12 +3178,66 @@
         {
           "en": "A stone footbridge stretches across the narrow river behind the village.",
           "tr": "Köyün arkasındaki dar nehrin bir yakasından diğerine taş bir yaya köprüsü uzanıyor.",
-          "focus": "Bir yakadan diğerine yüzey geçişi → across."
+          "focus": "Bir yakadan diğerine yüzey geçişi → across.",
+          "segments": [
+            {
+              "text": "A stone footbridge",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "stretches",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "across",
+              "role": "connector",
+              "label": "Yön Edatı"
+            },
+            {
+              "text": "the narrow river",
+              "role": "complement",
+              "label": "Yer Tümleci"
+            },
+            {
+              "text": "behind the village.",
+              "role": "complement",
+              "label": "Konum Edatı"
+            }
+          ]
         },
         {
           "en": "Sunlight filtered through the tall pine trees onto the forest trail.",
           "tr": "Güneş ışığı uzun çam ağaçlarının içinden süzülerek orman patikasına düştü.",
-          "focus": "Üç boyutlu bir ortamın içinden geçiş → through."
+          "focus": "Üç boyutlu bir ortamın içinden geçiş → through.",
+          "segments": [
+            {
+              "text": "Sunlight",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "filtered",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "through",
+              "role": "connector",
+              "label": "İçinden Edatı"
+            },
+            {
+              "text": "the tall pine trees",
+              "role": "complement",
+              "label": "Tümleç"
+            },
+            {
+              "text": "onto the forest trail.",
+              "role": "complement",
+              "label": "Yön Edatı"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -2062,12 +3400,66 @@
         {
           "en": "Our success on this project depends on clear communication between both teams.",
           "tr": "Bu projedeki başarımız iki ekip arasındaki açık iletişime bağlıdır.",
-          "focus": "depend + on sabit edat eşleşmesi."
+          "focus": "depend + on sabit edat eşleşmesi.",
+          "segments": [
+            {
+              "text": "Our success on this project",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "depends",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "on",
+              "role": "connector",
+              "label": "Kalıp Edat"
+            },
+            {
+              "text": "clear communication",
+              "role": "object",
+              "label": "Edat Nesnesi"
+            },
+            {
+              "text": "between both teams.",
+              "role": "complement",
+              "label": "Tümleç"
+            }
+          ]
         },
         {
           "en": "The local museum is famous for its collection of ancient bronze coins.",
           "tr": "Yerel müze, antik bronz sikke koleksiyonuyla ünlüdür.",
-          "focus": "famous + for kalıplaşmış sıfat-edat uyumu."
+          "focus": "famous + for kalıplaşmış sıfat-edat uyumu.",
+          "segments": [
+            {
+              "text": "The local museum",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "is",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "famous",
+              "role": "complement",
+              "label": "Sıfat"
+            },
+            {
+              "text": "for",
+              "role": "connector",
+              "label": "Kalıp Edat"
+            },
+            {
+              "text": "its collection of ancient bronze coins.",
+              "role": "complement",
+              "label": "Edat Tümleci"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -2126,12 +3518,66 @@
         {
           "en": "The architect who designed our neighbourhood library won a national award.",
           "tr": "Mahalle kütüphanemizi tasarlayan mimar ulusal bir ödül kazandı.",
-          "focus": "Virgülsüz tanımlayıcı sıfat cümleciği (who designed)."
+          "focus": "Virgülsüz tanımlayıcı sıfat cümleciği (who designed).",
+          "segments": [
+            {
+              "text": "The architect",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "who",
+              "role": "connector",
+              "label": "İlgi Zamiri"
+            },
+            {
+              "text": "designed our neighbourhood library",
+              "role": "complement",
+              "label": "Sıfat Cümleciği"
+            },
+            {
+              "text": "won",
+              "role": "verb",
+              "label": "Ana Yüklem"
+            },
+            {
+              "text": "a national award.",
+              "role": "object",
+              "label": "Nesne"
+            }
+          ]
         },
         {
           "en": "Lake Van, which lies in eastern Türkiye, is famous for its alkaline water.",
           "tr": "Türkiye'nin doğusunda yer alan Van Gölü, sodalı suyuyla ünlüdür.",
-          "focus": "Özel isim + virgüllü ek bilgi → which ('that' kullanılamaz)."
+          "focus": "Özel isim + virgüllü ek bilgi → which ('that' kullanılamaz).",
+          "segments": [
+            {
+              "text": "Lake Van,",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "which",
+              "role": "connector",
+              "label": "İlgi Zamiri"
+            },
+            {
+              "text": "lies in eastern Türkiye,",
+              "role": "complement",
+              "label": "Ek Bilgi Cümleciği"
+            },
+            {
+              "text": "is",
+              "role": "verb",
+              "label": "Ana Yüklem"
+            },
+            {
+              "text": "famous for its alkaline water.",
+              "role": "complement",
+              "label": "Tümleç"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -2190,12 +3636,86 @@
         {
           "en": "This is the quiet harbour town where my parents spent their summer holidays.",
           "tr": "Burası anne babamın yaz tatillerini geçirdiği sakin liman kasabasıdır.",
-          "focus": "Devamında tam cümle (my parents spent their holidays [there]) → where."
+          "focus": "Devamında tam cümle (my parents spent their holidays [there]) → where.",
+          "segments": [
+            {
+              "text": "This",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "is",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "the quiet harbour town",
+              "role": "complement",
+              "label": "Yer İsmi"
+            },
+            {
+              "text": "where",
+              "role": "connector",
+              "label": "Yer İlgi Zarfı"
+            },
+            {
+              "text": "my parents",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "spent",
+              "role": "verb",
+              "label": "Yan Yüklem"
+            },
+            {
+              "text": "their summer holidays.",
+              "role": "object",
+              "label": "Nesne"
+            }
+          ]
         },
         {
           "en": "We stayed in a historic guesthouse whose wooden courtyard dates back to 1890.",
           "tr": "Ahşap avlusu 1890'a uzanan tarihî bir konukevinde kaldık.",
-          "focus": "Cansız isim için iyelik → guesthouse whose courtyard."
+          "focus": "Cansız isim için iyelik → guesthouse whose courtyard.",
+          "segments": [
+            {
+              "text": "We",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "stayed",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "in a historic guesthouse",
+              "role": "complement",
+              "label": "Yer Tümleci"
+            },
+            {
+              "text": "whose",
+              "role": "connector",
+              "label": "İyelik Zamiri"
+            },
+            {
+              "text": "wooden courtyard",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "dates back",
+              "role": "verb",
+              "label": "Yan Yüklem"
+            },
+            {
+              "text": "to 1890.",
+              "role": "complement",
+              "label": "Zaman Tümleci"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -2250,12 +3770,76 @@
         {
           "en": "The choir performed twelve traditional songs, half of which were sung in local dialects.",
           "tr": "Koro, yarısı yerel ağızlarla söylenen on iki geleneksel şarkı seslendirdi.",
-          "focus": "Virgül sonrası bağlaçsız miktar yapısı → half of which."
+          "focus": "Virgül sonrası bağlaçsız miktar yapısı → half of which.",
+          "segments": [
+            {
+              "text": "The choir",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "performed",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "twelve traditional songs,",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "half of which",
+              "role": "connector",
+              "label": "Miktar + İlgi Zamiri"
+            },
+            {
+              "text": "were sung",
+              "role": "verb",
+              "label": "Yan Yüklem"
+            },
+            {
+              "text": "in local dialects.",
+              "role": "complement",
+              "label": "Tümleç"
+            }
+          ]
         },
         {
           "en": "Our flight landed twenty minutes early, which gave us extra time to catch the shuttle.",
           "tr": "Uçağımız yirmi dakika erken indi, ki bu da bize servisi yakalamak için fazladan zaman kazandırdı.",
-          "focus": "Tüm cümleyi niteleyen Sentential Which + tekil anlam (which gave)."
+          "focus": "Tüm cümleyi niteleyen Sentential Which + tekil anlam (which gave).",
+          "segments": [
+            {
+              "text": "Our flight",
+              "role": "subject",
+              "label": "Ana Özne"
+            },
+            {
+              "text": "landed",
+              "role": "verb",
+              "label": "Ana Yüklem"
+            },
+            {
+              "text": "twenty minutes early,",
+              "role": "complement",
+              "label": "Zarf Tümleci"
+            },
+            {
+              "text": "which",
+              "role": "connector",
+              "label": "Cümle Zamiri"
+            },
+            {
+              "text": "gave",
+              "role": "verb",
+              "label": "Yan Yüklem"
+            },
+            {
+              "text": "us extra time to catch the shuttle.",
+              "role": "object",
+              "label": "Nesne"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -2314,12 +3898,66 @@
         {
           "en": "What surprised everyone at the workshop was how quickly the prototype worked.",
           "tr": "Atölyede herkesi şaşırtan şey, prototipin ne kadar hızlı çalıştığıydı.",
-          "focus": "Özne eksik (___ surprised everyone) → What + tekil fiil (was)."
+          "focus": "Özne eksik (___ surprised everyone) → What + tekil fiil (was).",
+          "segments": [
+            {
+              "text": "What surprised everyone at the workshop",
+              "role": "subject",
+              "label": "İsim Cümleciği (Özne)"
+            },
+            {
+              "text": "was",
+              "role": "verb",
+              "label": "Ana Yüklem"
+            },
+            {
+              "text": "how quickly",
+              "role": "connector",
+              "label": "Soru Bağlacı"
+            },
+            {
+              "text": "the prototype worked.",
+              "role": "complement",
+              "label": "İsim Cümleciği (Tümleç)"
+            }
+          ]
         },
         {
           "en": "Researchers agree that early reading habits strengthen vocabulary growth.",
           "tr": "Araştırmacılar, erken okuma alışkanlıklarının kelime dağarcığı gelişimini güçlendirdiği konusunda hemfikirdir.",
-          "focus": "Tam cümle nesne konumunda → that."
+          "focus": "Tam cümle nesne konumunda → that.",
+          "segments": [
+            {
+              "text": "Researchers",
+              "role": "subject",
+              "label": "Ana Özne"
+            },
+            {
+              "text": "agree",
+              "role": "verb",
+              "label": "Ana Yüklem"
+            },
+            {
+              "text": "that",
+              "role": "connector",
+              "label": "İsim Cümleciği Bağlacı"
+            },
+            {
+              "text": "early reading habits",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "strengthen",
+              "role": "verb",
+              "label": "Yan Yüklem"
+            },
+            {
+              "text": "vocabulary growth.",
+              "role": "object",
+              "label": "Nesne"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -2374,12 +4012,61 @@
         {
           "en": "Could you tell me where the nearest pharmacy is located?",
           "tr": "Bana en yakın eczanenin nerede bulunduğunu söyleyebilir misiniz?",
-          "focus": "Soru dizilişi değil düz cümle sırası (where + özne + fiil)."
+          "focus": "Soru dizilişi değil düz cümle sırası (where + özne + fiil).",
+          "segments": [
+            {
+              "text": "Could you tell",
+              "role": "verb",
+              "label": "Ana Yüklem"
+            },
+            {
+              "text": "me",
+              "role": "object",
+              "label": "Dolaylı Nesne"
+            },
+            {
+              "text": "where",
+              "role": "connector",
+              "label": "Soru Bağlacı"
+            },
+            {
+              "text": "the nearest pharmacy",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "is located?",
+              "role": "verb",
+              "label": "Düz Sıralı Yüklem"
+            }
+          ]
         },
         {
           "en": "Whether the outdoor market opens tomorrow depends on the morning wind speed.",
           "tr": "Açık hava pazarının yarın açılıp açılmayacağı sabahki rüzgâr hızına bağlıdır.",
-          "focus": "Cümle başında özne → yalnızca 'Whether' ('If' kullanılamaz)."
+          "focus": "Cümle başında özne → yalnızca 'Whether' ('If' kullanılamaz).",
+          "segments": [
+            {
+              "text": "Whether",
+              "role": "connector",
+              "label": "Koşul/Seçenek Bağlacı"
+            },
+            {
+              "text": "the outdoor market opens tomorrow",
+              "role": "subject",
+              "label": "İsim Cümleciği (Özne)"
+            },
+            {
+              "text": "depends on",
+              "role": "verb",
+              "label": "Ana Yüklem"
+            },
+            {
+              "text": "the morning wind speed.",
+              "role": "object",
+              "label": "Nesne"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -2438,12 +4125,81 @@
         {
           "en": "The safety officer recommended that every visitor wear a reflective vest on site.",
           "tr": "Güvenlik görevlisi, her ziyaretçinin sahada yansıtıcı yelek giymesini tavsiye etti.",
-          "focus": "Subjunctive: tekil özne (every visitor) + yalın fiil (wear)."
+          "focus": "Subjunctive: tekil özne (every visitor) + yalın fiil (wear).",
+          "segments": [
+            {
+              "text": "The safety officer",
+              "role": "subject",
+              "label": "Ana Özne"
+            },
+            {
+              "text": "recommended",
+              "role": "verb",
+              "label": "Öneri Fiili"
+            },
+            {
+              "text": "that",
+              "role": "connector",
+              "label": "Bağlaç"
+            },
+            {
+              "text": "every visitor",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "wear",
+              "role": "verb",
+              "label": "Subjunctive (Yalın V1)"
+            },
+            {
+              "text": "a reflective vest",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "on site.",
+              "role": "complement",
+              "label": "Yer Tümleci"
+            }
+          ]
         },
         {
           "en": "However busy the clinic becomes, urgent pediatric cases are seen immediately.",
           "tr": "Klinik ne kadar yoğun olursa olsun, acil çocuk vakalarına derhâl bakılır.",
-          "focus": "However + sıfat (busy) + S + V."
+          "focus": "However + sıfat (busy) + S + V.",
+          "segments": [
+            {
+              "text": "However",
+              "role": "connector",
+              "label": "-ever Bağlacı"
+            },
+            {
+              "text": "busy",
+              "role": "complement",
+              "label": "Sıfat"
+            },
+            {
+              "text": "the clinic becomes,",
+              "role": "complement",
+              "label": "Yan Cümle"
+            },
+            {
+              "text": "urgent pediatric cases",
+              "role": "subject",
+              "label": "Ana Özne"
+            },
+            {
+              "text": "are seen",
+              "role": "verb",
+              "label": "Edilgen Yüklem"
+            },
+            {
+              "text": "immediately.",
+              "role": "complement",
+              "label": "Zarf"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -2498,12 +4254,61 @@
         {
           "en": "Passengers waiting at Gate 4 should keep their boarding passes ready.",
           "tr": "4 numaralı kapıda bekleyen yolcular biniş kartlarını hazır tutmalıdır.",
-          "focus": "Yolcular işi yapıyor (aktif) → waiting (= who are waiting)."
+          "focus": "Yolcular işi yapıyor (aktif) → waiting (= who are waiting).",
+          "segments": [
+            {
+              "text": "Passengers",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "waiting at Gate 4",
+              "role": "complement",
+              "label": "Etken Kısaltma (V-ing)"
+            },
+            {
+              "text": "should keep",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "their boarding passes",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "ready.",
+              "role": "complement",
+              "label": "Tümleç"
+            }
+          ]
         },
         {
           "en": "The ceramic bowls displayed in the central case belong to the Roman period.",
           "tr": "Orta vitrinde sergilenen seramik kâseler Roma dönemine aittir.",
-          "focus": "Kâseler sergileniyor (pasif) → displayed (= which are displayed)."
+          "focus": "Kâseler sergileniyor (pasif) → displayed (= which are displayed).",
+          "segments": [
+            {
+              "text": "The ceramic bowls",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "displayed in the central case",
+              "role": "complement",
+              "label": "Edilgen Kısaltma (V3)"
+            },
+            {
+              "text": "belong to",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "the Roman period.",
+              "role": "object",
+              "label": "Nesne"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -2562,12 +4367,66 @@
         {
           "en": "Nadia was the first engineer in our firm to design a solar-powered water pump.",
           "tr": "Nadia, firmamızda güneş enerjili su pompası tasarlayan ilk mühendisti.",
-          "focus": "the first + kişi + aktif to V1 (to design)."
+          "focus": "the first + kişi + aktif to V1 (to design).",
+          "segments": [
+            {
+              "text": "Nadia",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "was",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "the first engineer in our firm",
+              "role": "complement",
+              "label": "Sıra Sıfatı + İsim"
+            },
+            {
+              "text": "to design",
+              "role": "verb",
+              "label": "To-Mastar Kısaltması"
+            },
+            {
+              "text": "a solar-powered water pump.",
+              "role": "object",
+              "label": "Nesne"
+            }
+          ]
         },
         {
           "en": "This is the only stone bridge in the valley to have survived three major earthquakes.",
           "tr": "Bu, vadide üç büyük depremden sağ çıkmış olan tek taş köprüdür.",
-          "focus": "the only + isim + Perfect Infinitive (to have survived)."
+          "focus": "the only + isim + Perfect Infinitive (to have survived).",
+          "segments": [
+            {
+              "text": "This",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "is",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "the only stone bridge in the valley",
+              "role": "complement",
+              "label": "Teklik Sıfatı + İsim"
+            },
+            {
+              "text": "to have survived",
+              "role": "verb",
+              "label": "Geçmiş Mastar"
+            },
+            {
+              "text": "three major earthquakes.",
+              "role": "object",
+              "label": "Nesne"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -2626,12 +4485,66 @@
         {
           "en": "Having finished all his morning deliveries, the courier stopped for tea.",
           "tr": "Sabah teslimatlarının tamamını bitirdikten sonra kurye çay için durdu.",
-          "focus": "Önce biten aktif eylem + aynı özne (the courier) → Having finished."
+          "focus": "Önce biten aktif eylem + aynı özne (the courier) → Having finished.",
+          "segments": [
+            {
+              "text": "Having finished",
+              "role": "verb",
+              "label": "Öncelik Kısaltması"
+            },
+            {
+              "text": "all his morning deliveries,",
+              "role": "object",
+              "label": "Yan Nesne"
+            },
+            {
+              "text": "the courier",
+              "role": "subject",
+              "label": "Ana Özne"
+            },
+            {
+              "text": "stopped",
+              "role": "verb",
+              "label": "Ana Yüklem"
+            },
+            {
+              "text": "for tea.",
+              "role": "complement",
+              "label": "Tümleç"
+            }
+          ]
         },
         {
           "en": "Stored in a cool, dark cellar, homemade olive oil keeps its aroma for over a year.",
           "tr": "Serin ve karanlık bir mahzende saklandığında ev yapımı zeytinyağı aromasını bir yıldan fazla korur.",
-          "focus": "Özne (olive oil) saklanan konumda (pasif) → Stored."
+          "focus": "Özne (olive oil) saklanan konumda (pasif) → Stored.",
+          "segments": [
+            {
+              "text": "Stored in a cool, dark cellar,",
+              "role": "complement",
+              "label": "Edilgen Ortaç (V3)"
+            },
+            {
+              "text": "homemade olive oil",
+              "role": "subject",
+              "label": "Ana Özne"
+            },
+            {
+              "text": "keeps",
+              "role": "verb",
+              "label": "Ana Yüklem"
+            },
+            {
+              "text": "its aroma",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "for over a year.",
+              "role": "complement",
+              "label": "Zaman Tümleci"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -2686,12 +4599,91 @@
         {
           "en": "If you heat copper wire evenly, it expands slightly in length.",
           "tr": "Bakır teli eşit biçimde ısıtırsan boyu hafifçe uzar.",
-          "focus": "Type 0: her zaman geçerli fiziksel kural (heat → expands)."
+          "focus": "Type 0: her zaman geçerli fiziksel kural (heat → expands).",
+          "segments": [
+            {
+              "text": "If",
+              "role": "connector",
+              "label": "Koşul Bağlacı"
+            },
+            {
+              "text": "you",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "heat",
+              "role": "verb",
+              "label": "Yan Yüklem"
+            },
+            {
+              "text": "copper wire evenly,",
+              "role": "object",
+              "label": "Nesne + Zarf"
+            },
+            {
+              "text": "it",
+              "role": "subject",
+              "label": "Ana Özne"
+            },
+            {
+              "text": "expands",
+              "role": "verb",
+              "label": "Ana Yüklem"
+            },
+            {
+              "text": "slightly in length.",
+              "role": "complement",
+              "label": "Tümleç"
+            }
+          ]
         },
         {
           "en": "If the ferry arrives on time, we can visit the maritime museum before lunch.",
           "tr": "Feribot zamanında gelirse öğle yemeğinden önce denizcilik müzesini gezebiliriz.",
-          "focus": "Type 1: olası gelecek koşulu (arrives → can visit)."
+          "focus": "Type 1: olası gelecek koşulu (arrives → can visit).",
+          "segments": [
+            {
+              "text": "If",
+              "role": "connector",
+              "label": "Koşul Bağlacı"
+            },
+            {
+              "text": "the ferry",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "arrives",
+              "role": "verb",
+              "label": "Yan Yüklem"
+            },
+            {
+              "text": "on time,",
+              "role": "complement",
+              "label": "Zaman Tümleci"
+            },
+            {
+              "text": "we",
+              "role": "subject",
+              "label": "Ana Özne"
+            },
+            {
+              "text": "can visit",
+              "role": "verb",
+              "label": "Kip + Yüklem"
+            },
+            {
+              "text": "the maritime museum",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "before lunch.",
+              "role": "complement",
+              "label": "Zaman Tümleci"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -2746,12 +4738,91 @@
         {
           "en": "If this apartment had a wider balcony, we would grow herbs and peppers there.",
           "tr": "Bu dairenin daha geniş bir balkonu olsaydı orada otlar ve biber yetiştirirdik.",
-          "focus": "Type 2: şimdiki gerçek dışı durum (had → would grow)."
+          "focus": "Type 2: şimdiki gerçek dışı durum (had → would grow).",
+          "segments": [
+            {
+              "text": "If",
+              "role": "connector",
+              "label": "Koşul Bağlacı"
+            },
+            {
+              "text": "this apartment",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "had",
+              "role": "verb",
+              "label": "Type 2 (V2)"
+            },
+            {
+              "text": "a wider balcony,",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "we",
+              "role": "subject",
+              "label": "Ana Özne"
+            },
+            {
+              "text": "would grow",
+              "role": "verb",
+              "label": "Ana Yüklem"
+            },
+            {
+              "text": "herbs and peppers",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "there.",
+              "role": "complement",
+              "label": "Yer Zarfı"
+            }
+          ]
         },
         {
           "en": "If we had checked the tire pressure before leaving, we would not have missed the ferry.",
           "tr": "Yola çıkmadan önce lastik basıncını kontrol etseydik feribotu kaçırmamış olurduk.",
-          "focus": "Type 3: geçmişte yaşanmamış pişmanlık (had checked → would not have missed)."
+          "focus": "Type 3: geçmişte yaşanmamış pişmanlık (had checked → would not have missed).",
+          "segments": [
+            {
+              "text": "If",
+              "role": "connector",
+              "label": "Koşul Bağlacı"
+            },
+            {
+              "text": "we",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "had checked",
+              "role": "verb",
+              "label": "Type 3 (Had V3)"
+            },
+            {
+              "text": "the tire pressure before leaving,",
+              "role": "object",
+              "label": "Nesne + Zaman"
+            },
+            {
+              "text": "we",
+              "role": "subject",
+              "label": "Ana Özne"
+            },
+            {
+              "text": "would not have missed",
+              "role": "verb",
+              "label": "Ana Yüklem"
+            },
+            {
+              "text": "the ferry.",
+              "role": "object",
+              "label": "Nesne"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -2810,12 +4881,81 @@
         {
           "en": "If I had studied medicine at university, I would be working in a hospital today.",
           "tr": "Üniversitede tıp okusaydım bugün bir hastanede çalışıyor olurdum.",
-          "focus": "Mixed Conditional: geçmiş koşul (had studied) → bugünkü sonuç (would be working today)."
+          "focus": "Mixed Conditional: geçmiş koşul (had studied) → bugünkü sonuç (would be working today).",
+          "segments": [
+            {
+              "text": "If",
+              "role": "connector",
+              "label": "Koşul Bağlacı"
+            },
+            {
+              "text": "I",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "had studied",
+              "role": "verb",
+              "label": "Geçmiş Koşul"
+            },
+            {
+              "text": "medicine at university,",
+              "role": "object",
+              "label": "Nesne + Yer"
+            },
+            {
+              "text": "I",
+              "role": "subject",
+              "label": "Ana Özne"
+            },
+            {
+              "text": "would be working",
+              "role": "verb",
+              "label": "Bugünkü Sonuç"
+            },
+            {
+              "text": "in a hospital today.",
+              "role": "complement",
+              "label": "Yer + Zaman"
+            }
+          ]
         },
         {
           "en": "I wish we had brought warmer gloves for this mountain hike.",
           "tr": "Keşke bu dağ yürüyüşü için daha sıcak eldivenler getirseydik.",
-          "focus": "Geçmişe dair pişmanlık → wish + had V3 (had brought)."
+          "focus": "Geçmişe dair pişmanlık → wish + had V3 (had brought).",
+          "segments": [
+            {
+              "text": "I",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "wish",
+              "role": "verb",
+              "label": "Dilek Fiili"
+            },
+            {
+              "text": "we",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "had brought",
+              "role": "verb",
+              "label": "Geçmiş Pişmanlık"
+            },
+            {
+              "text": "warmer gloves",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "for this mountain hike.",
+              "role": "complement",
+              "label": "Tümleç"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -2874,12 +5014,81 @@
         {
           "en": "Plants will not produce healthy fruit unless they receive adequate sunlight.",
           "tr": "Bitkiler yeterli güneş ışığı almadıkça sağlıklı meyve vermez.",
-          "focus": "unless + olumlu fiil (receive) = if they do not receive."
+          "focus": "unless + olumlu fiil (receive) = if they do not receive.",
+          "segments": [
+            {
+              "text": "Plants",
+              "role": "subject",
+              "label": "Ana Özne"
+            },
+            {
+              "text": "will not produce",
+              "role": "verb",
+              "label": "Ana Yüklem"
+            },
+            {
+              "text": "healthy fruit",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "unless",
+              "role": "connector",
+              "label": "Olumsuz Koşul Bağlacı"
+            },
+            {
+              "text": "they",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "receive",
+              "role": "verb",
+              "label": "Yan Yüklem"
+            },
+            {
+              "text": "adequate sunlight.",
+              "role": "object",
+              "label": "Yan Nesne"
+            }
+          ]
         },
         {
           "en": "Without your clear directions, we would have lost an hour searching for the office.",
           "tr": "Senin açık yön tarifin olmasaydı ofisi ararken bir saat kaybederdik.",
-          "focus": "Without + isim → gizli Type 3 (would have lost)."
+          "focus": "Without + isim → gizli Type 3 (would have lost).",
+          "segments": [
+            {
+              "text": "Without",
+              "role": "connector",
+              "label": "Koşul Edatı"
+            },
+            {
+              "text": "your clear directions,",
+              "role": "complement",
+              "label": "İsim Öbeği"
+            },
+            {
+              "text": "we",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "would have lost",
+              "role": "verb",
+              "label": "Ana Yüklem"
+            },
+            {
+              "text": "an hour",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "searching for the office.",
+              "role": "complement",
+              "label": "Tümleç"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -2938,12 +5147,71 @@
         {
           "en": "She improved her listening skills by watching documentary interviews without subtitles.",
           "tr": "Altyazısız belgesel röportajları izleyerek dinleme becerilerini geliştirdi.",
-          "focus": "'by' edatı + V-ing (by watching)."
+          "focus": "'by' edatı + V-ing (by watching).",
+          "segments": [
+            {
+              "text": "She",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "improved",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "her listening skills",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "by",
+              "role": "connector",
+              "label": "Yöntem Edatı"
+            },
+            {
+              "text": "watching",
+              "role": "verb",
+              "label": "Gerund (V-ing)"
+            },
+            {
+              "text": "documentary interviews without subtitles.",
+              "role": "object",
+              "label": "Nesne + Tümleç"
+            }
+          ]
         },
         {
           "en": "The residents strongly objected to building a noisy logistics depot near the school.",
           "tr": "Mahalle sakinleri okulun yakınına gürültülü bir lojistik deposu inşa edilmesine kesinlikle itiraz etti.",
-          "focus": "'object to' içindeki 'to' edattır → V-ing (objected to building)."
+          "focus": "'object to' içindeki 'to' edattır → V-ing (objected to building).",
+          "segments": [
+            {
+              "text": "The residents",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "strongly",
+              "role": "complement",
+              "label": "Zarf"
+            },
+            {
+              "text": "objected to",
+              "role": "verb",
+              "label": "Fiil + Edat"
+            },
+            {
+              "text": "building",
+              "role": "verb",
+              "label": "Gerund (V-ing)"
+            },
+            {
+              "text": "a noisy logistics depot near the school.",
+              "role": "object",
+              "label": "Nesne + Yer"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -3002,12 +5270,71 @@
         {
           "en": "We stopped to buy fresh peaches at a roadside stall on our way home.",
           "tr": "Eve dönerken yol kenarındaki bir tezgahtan taze şeftali almak için durduk.",
-          "focus": "stop + to V1 = bir şey yapmak amacıyla durmak (stop + V-ing = bırakmak)."
+          "focus": "stop + to V1 = bir şey yapmak amacıyla durmak (stop + V-ing = bırakmak).",
+          "segments": [
+            {
+              "text": "We",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "stopped",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "to buy",
+              "role": "verb",
+              "label": "Amaç Mastarı (to V1)"
+            },
+            {
+              "text": "fresh peaches",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "at a roadside stall on our way home.",
+              "role": "complement",
+              "label": "Yer Tümleci"
+            }
+          ]
         },
         {
           "en": "The instructions were clear enough for first-time users to assemble the desk alone.",
           "tr": "Yönergeler, ilk kez kullananların masayı tek başına kurabileceği kadar açıktı.",
-          "focus": "sıfat + enough + (for ...) + to V1."
+          "focus": "sıfat + enough + (for ...) + to V1.",
+          "segments": [
+            {
+              "text": "The instructions",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "were",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "clear enough",
+              "role": "complement",
+              "label": "Sıfat + Enough"
+            },
+            {
+              "text": "for first-time users",
+              "role": "connector",
+              "label": "Kişi Edatı"
+            },
+            {
+              "text": "to assemble",
+              "role": "verb",
+              "label": "Mastar (to V1)"
+            },
+            {
+              "text": "the desk alone.",
+              "role": "object",
+              "label": "Nesne + Zarf"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -3066,12 +5393,76 @@
         {
           "en": "Very few residents attended the evening meeting because of the sudden snowstorm.",
           "tr": "Ani kar fırtınası yüzünden akşam toplantısına çok az mahalle sakini katıldı.",
-          "focus": "Olumsuz yetersizlik + çoğul isim → few residents."
+          "focus": "Olumsuz yetersizlik + çoğul isim → few residents.",
+          "segments": [
+            {
+              "text": "Very few",
+              "role": "connector",
+              "label": "Miktar Belirleyici"
+            },
+            {
+              "text": "residents",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "attended",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "the evening meeting",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "because of",
+              "role": "connector",
+              "label": "Sebep Edatı"
+            },
+            {
+              "text": "the sudden snowstorm.",
+              "role": "complement",
+              "label": "İsim Öbeği"
+            }
+          ]
         },
         {
           "en": "The laboratory still has a little funding left to purchase replacement lenses.",
           "tr": "Laboratuvarın yedek mercek satın almaya yetecek kadar biraz fonu hâlâ var.",
-          "focus": "Yeterli küçük miktar + sayılamayan isim → a little funding."
+          "focus": "Yeterli küçük miktar + sayılamayan isim → a little funding.",
+          "segments": [
+            {
+              "text": "The laboratory",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "still",
+              "role": "complement",
+              "label": "Zarf"
+            },
+            {
+              "text": "has",
+              "role": "verb",
+              "label": "Yüklem"
+            },
+            {
+              "text": "a little",
+              "role": "connector",
+              "label": "Miktar Belirleyici"
+            },
+            {
+              "text": "funding left",
+              "role": "object",
+              "label": "Sayılamayan Nesne"
+            },
+            {
+              "text": "to purchase replacement lenses.",
+              "role": "complement",
+              "label": "Amaç Öbeği"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -3130,12 +5521,61 @@
         {
           "en": "One of the oldest cedar trees in the park needs protective support after the storm.",
           "tr": "Parktaki en eski sedir ağaçlarından biri fırtınadan sonra koruyucu desteğe ihtiyaç duyuyor.",
-          "focus": "One of the + çoğul isim (trees) + tekil fiil (needs)."
+          "focus": "One of the + çoğul isim (trees) + tekil fiil (needs).",
+          "segments": [
+            {
+              "text": "One of",
+              "role": "connector",
+              "label": "Tekil Yapı"
+            },
+            {
+              "text": "the oldest cedar trees in the park",
+              "role": "subject",
+              "label": "Çoğul İsim Öbeği"
+            },
+            {
+              "text": "needs",
+              "role": "verb",
+              "label": "Tekil Yüklem"
+            },
+            {
+              "text": "protective support",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "after the storm.",
+              "role": "complement",
+              "label": "Zaman Tümleci"
+            }
+          ]
         },
         {
           "en": "Neither of the two ferry routes operates during severe winter gales.",
           "tr": "İki feribot hattından hiçbiri şiddetli kış fırtınalarında çalışmaz.",
-          "focus": "İki öğe için 'Neither of' + tekil fiil (operates)."
+          "focus": "İki öğe için 'Neither of' + tekil fiil (operates).",
+          "segments": [
+            {
+              "text": "Neither of",
+              "role": "connector",
+              "label": "Tekil Yapı"
+            },
+            {
+              "text": "the two ferry routes",
+              "role": "subject",
+              "label": "Çoğul İsim Öbeği"
+            },
+            {
+              "text": "operates",
+              "role": "verb",
+              "label": "Tekil Yüklem"
+            },
+            {
+              "text": "during severe winter gales.",
+              "role": "complement",
+              "label": "Zaman Tümleci"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -3194,12 +5634,86 @@
         {
           "en": "Rarely have local residents witnessed such clear autumn skies over the harbour.",
           "tr": "Yerel halk liman üzerinde böylesine berrak sonbahar gökyüzüne nadiren tanık olmuştur.",
-          "focus": "Cümle başında 'Rarely' → yardımcı fiil (have) + özne (local residents) + V3."
+          "focus": "Cümle başında 'Rarely' → yardımcı fiil (have) + özne (local residents) + V3.",
+          "segments": [
+            {
+              "text": "Rarely",
+              "role": "connector",
+              "label": "Olumsuz Zarf"
+            },
+            {
+              "text": "have",
+              "role": "verb",
+              "label": "Devrik Yard. Fiil"
+            },
+            {
+              "text": "local residents",
+              "role": "subject",
+              "label": "Özne"
+            },
+            {
+              "text": "witnessed",
+              "role": "verb",
+              "label": "Ana Fiil"
+            },
+            {
+              "text": "such clear autumn skies",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "over the harbour.",
+              "role": "complement",
+              "label": "Yer Tümleci"
+            }
+          ]
         },
         {
           "en": "No sooner had the lecture ended than students gathered around the speaker.",
           "tr": "Ders biter bitmez öğrenciler konuşmacının etrafında toplandı.",
-          "focus": "No sooner + had + S + V3 ... than + V2."
+          "focus": "No sooner + had + S + V3 ... than + V2.",
+          "segments": [
+            {
+              "text": "No sooner",
+              "role": "connector",
+              "label": "Devrik Bağlaç"
+            },
+            {
+              "text": "had",
+              "role": "verb",
+              "label": "Devrik Yard. Fiil"
+            },
+            {
+              "text": "the lecture",
+              "role": "subject",
+              "label": "Yan Özne"
+            },
+            {
+              "text": "ended",
+              "role": "verb",
+              "label": "Yan Fiil"
+            },
+            {
+              "text": "than",
+              "role": "connector",
+              "label": "Eşleşen Bağlaç"
+            },
+            {
+              "text": "students",
+              "role": "subject",
+              "label": "Ana Özne"
+            },
+            {
+              "text": "gathered",
+              "role": "verb",
+              "label": "Ana Yüklem"
+            },
+            {
+              "text": "around the speaker.",
+              "role": "complement",
+              "label": "Yer Tümleci"
+            }
+          ]
         }
       ],
       "yds_examples": [
@@ -3258,12 +5772,76 @@
         {
           "en": "Only after the fog lifted did the ferries resume service across the bay.",
           "tr": "Feribotlar körfezdeki seferlere ancak sis dağıldıktan sonra yeniden başladı.",
-          "focus": "Yan cümle düz (the fog lifted), ana cümle devrik (did the ferries resume)."
+          "focus": "Yan cümle düz (the fog lifted), ana cümle devrik (did the ferries resume).",
+          "segments": [
+            {
+              "text": "Only after",
+              "role": "connector",
+              "label": "Only + Zaman Bağlacı"
+            },
+            {
+              "text": "the fog lifted",
+              "role": "complement",
+              "label": "Yan Cümle"
+            },
+            {
+              "text": "did",
+              "role": "verb",
+              "label": "Devrik Yard. Fiil"
+            },
+            {
+              "text": "the ferries",
+              "role": "subject",
+              "label": "Ana Özne"
+            },
+            {
+              "text": "resume",
+              "role": "verb",
+              "label": "Ana Fiil"
+            },
+            {
+              "text": "service across the bay.",
+              "role": "object",
+              "label": "Nesne + Yer"
+            }
+          ]
         },
         {
           "en": "The eastern wing does not have air conditioning, nor does the rooftop studio.",
           "tr": "Doğu kanadında klima yok, çatı stüdyosunda da yok.",
-          "focus": "Olumsuz cümleye katılım → nor + yardımcı fiil (does) + özne."
+          "focus": "Olumsuz cümleye katılım → nor + yardımcı fiil (does) + özne.",
+          "segments": [
+            {
+              "text": "The eastern wing",
+              "role": "subject",
+              "label": "1. Özne"
+            },
+            {
+              "text": "does not have",
+              "role": "verb",
+              "label": "1. Yüklem"
+            },
+            {
+              "text": "air conditioning,",
+              "role": "object",
+              "label": "Nesne"
+            },
+            {
+              "text": "nor",
+              "role": "connector",
+              "label": "Olumsuz Ek Bağlacı"
+            },
+            {
+              "text": "does",
+              "role": "verb",
+              "label": "Devrik Yard. Fiil"
+            },
+            {
+              "text": "the rooftop studio.",
+              "role": "subject",
+              "label": "2. Özne"
+            }
+          ]
         }
       ],
       "yds_examples": [

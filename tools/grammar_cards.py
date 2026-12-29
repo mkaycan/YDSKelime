@@ -18,13 +18,38 @@ import re
 SRC_REL = os.path.join("data", "grammar_cards.json")
 OUT_REL = os.path.join("app", "src", "main", "assets", "grammar_cards.json")
 _WS = re.compile(r"\s+")
+VALID_ROLES = {"subject", "verb", "connector", "object", "complement", "plain"}
 
 
 def _norm(text):
     return _WS.sub(" ", str(text or "").strip().lower()).strip("\"'“”‘’.,;:!? ")
 
 
-def _check_examples(tid, field, examples, forbidden):
+def _check_segments(tid, en, segments):
+    if not isinstance(segments, list) or len(segments) < 2:
+        raise ValueError(f"{tid}: orta düzey örnekte en az 2 yapısal cümle ögesi (segments) gereklidir -> {en!r}")
+    parts = []
+    for seg in segments:
+        if not isinstance(seg, dict):
+            raise ValueError(f"{tid}: geçersiz segment öğesi")
+        txt = str(seg.get("text", "")).strip()
+        role = str(seg.get("role", "")).strip()
+        label = str(seg.get("label", "")).strip()
+        if not txt:
+            raise ValueError(f"{tid}: segment text boş olamaz -> {en!r}")
+        if role not in VALID_ROLES:
+            raise ValueError(f"{tid}: geçersiz öge rolü {role!r} -> {en!r}")
+        if role != "plain" and not label:
+            raise ValueError(f"{tid}: '{role}' ögesi için Türkçe etiket (label) boş olamaz -> {en!r}")
+        parts.append(txt)
+    reconstructed = " ".join(parts)
+    if _WS.sub(" ", reconstructed) != _WS.sub(" ", en):
+        raise ValueError(
+            f"{tid}: segments birleşimi örnek cümleyle uyuşmuyor:\n  en: {en!r}\n  got: {reconstructed!r}"
+        )
+
+
+def _check_examples(tid, field, examples, forbidden, require_segments=False):
     if not isinstance(examples, list) or len(examples) < 2:
         raise ValueError(f"{tid}: '{field}' en az 2 özgün örnek cümle içermelidir")
     for ex in examples:
@@ -34,6 +59,8 @@ def _check_examples(tid, field, examples, forbidden):
             raise ValueError(f"{tid}: '{field}' içinde en/tr boş olamaz")
         if forbidden and (_norm(en) in forbidden or _norm(tr) in forbidden):
             raise ValueError(f"{tid}: '{field}' içindeki örnek cümle words.json ile çakışıyor -> {en!r}")
+        if require_segments:
+            _check_segments(tid, en, ex.get("segments"))
     return len(examples)
 
 
@@ -70,7 +97,9 @@ def validate(data, forbidden_sentences=None):
         if not isinstance(highlights, list) or len(highlights) < 2 or any(not str(x).strip() for x in highlights):
             raise ValueError(f"{tid}: en az 2 önemli vurgu (key_highlights) gereklidir")
 
-        total_inter += _check_examples(tid, "intermediate_examples", t.get("intermediate_examples"), forbidden)
+        total_inter += _check_examples(
+            tid, "intermediate_examples", t.get("intermediate_examples"), forbidden, require_segments=True
+        )
         total_yds += _check_examples(tid, "yds_examples", t.get("yds_examples"), forbidden)
 
         tactics = t.get("tactics")

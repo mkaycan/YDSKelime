@@ -117,4 +117,64 @@ object TypingRules {
     /** Baştan [hints] adet harfi açan yardımcı maske. */
     fun mask(answer: String, hints: Int): String =
         mask(answer, letterIndices(answer).take(hints).toSet())
+
+    /** Satır içi (inline) yazma alanında bir harf/ayraç yuvası. */
+    data class InlineSlot(
+        val answerIndex: Int,
+        val isLetter: Boolean,
+        val fixedChar: Char? = null,
+        val typedChar: Char? = null,
+        val hintChar: Char? = null,
+        val isCursor: Boolean = false,
+    )
+
+    /** Satır içi yazma görünümünün tamamı: harf yuvaları ve hedef uzunluğu aşan fazladan karakterler. */
+    data class InlineSlotModel(
+        val slots: List<InlineSlot>,
+        val overflow: String = "",
+    )
+
+    /**
+     * Kullanıcının yazdığı [typed] metnini doğrudan hedef kelimenin harf çizgileri ve ipucu harfleriyle hizalar.
+     * Boşluk, tire ve kesme işareti gibi ayraçlar otomatik korunur; sıradaki boş yuva imleç olarak işaretlenir.
+     */
+    fun buildInlineSlots(
+        answer: String,
+        typed: String,
+        revealedIndices: Set<Int>,
+    ): InlineSlotModel {
+        val slots = ArrayList<InlineSlot>(answer.length)
+        var ti = 0
+        var cursorAssigned = false
+
+        for (i in answer.indices) {
+            val c = answer[i]
+            if (!c.isLetter()) {
+                // Kullanıcı boşluk/ayraç girdiyse eşleştirip ilerle
+                while (ti < typed.length && typed[ti] == c) {
+                    ti++
+                    break
+                }
+                slots.add(InlineSlot(answerIndex = i, isLetter = false, fixedChar = c))
+            } else {
+                // Çok kelimeli ifadelerde fazladan boşluk yazıldıysa harf yuvasına tüketme
+                while (ti < typed.length && typed[ti] == ' ') ti++
+                val typedChar = if (ti < typed.length) typed[ti++] else null
+                val hintChar = if (i in revealedIndices) c else null
+                val isCursor = typedChar == null && !cursorAssigned
+                if (isCursor) cursorAssigned = true
+                slots.add(
+                    InlineSlot(
+                        answerIndex = i,
+                        isLetter = true,
+                        typedChar = typedChar,
+                        hintChar = hintChar,
+                        isCursor = isCursor,
+                    ),
+                )
+            }
+        }
+        val overflow = if (ti < typed.length) typed.substring(ti).trimStart() else ""
+        return InlineSlotModel(slots = slots, overflow = overflow)
+    }
 }

@@ -58,7 +58,7 @@ object Routes {
     const val REMINDER_QUESTION = "reminderQuestion"
     const val GRAMMAR = "grammar"
     const val GRAMMAR_DETAIL = "grammar/{id}"
-    const val GRAMMAR_QUIZ = "grammarQuiz/{category}"
+    const val GRAMMAR_QUIZ = "grammarQuiz/{category}?topicId={topicId}"
     const val STATS = "stats"
     const val SETTINGS = "settings"
     const val AUTH = "auth"
@@ -77,7 +77,8 @@ object Routes {
     fun word(id: Int) = "word/$id"
     fun wordForm(id: Int? = null) = "wordForm?id=${id ?: -1}"
     fun grammarDetail(id: String) = "grammar/$id"
-    fun grammarQuiz(category: String) = "grammarQuiz/${Uri.encode(category)}"
+    fun grammarQuiz(category: String, topicId: String? = null) =
+        "grammarQuiz/${Uri.encode(category)}?topicId=${Uri.encode(topicId.orEmpty())}"
 }
 
 @Composable
@@ -133,6 +134,9 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: Clo
     }
     val openGrammarQuiz: (String) -> Unit = { category ->
         nav.navigate(Routes.grammarQuiz(category))
+    }
+    val openGrammarSectionQuiz: (String, String) -> Unit = { category, topicId ->
+        nav.navigate(Routes.grammarQuiz(category, topicId))
     }
     fun start(
         kind: QuizKind,
@@ -426,6 +430,7 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: Clo
                     }
                 },
                 onStartCategoryQuiz = openGrammarQuiz,
+                onStartSectionQuiz = openGrammarSectionQuiz,
                 isGuest = isGuest,
                 guestQuota = guestQuota,
                 onOpenAuth = openAuth,
@@ -433,11 +438,15 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: Clo
         }
         composable(
             Routes.GRAMMAR_QUIZ,
-            arguments = listOf(navArgument("category") { type = NavType.StringType }),
+            arguments = listOf(
+                navArgument("category") { type = NavType.StringType },
+                navArgument("topicId") { type = NavType.StringType; defaultValue = "" },
+            ),
         ) { entry ->
             val category = Uri.decode(entry.arguments?.getString("category") ?: "")
+            val preferredTopicId = Uri.decode(entry.arguments?.getString("topicId") ?: "").ifBlank { null }
             val vm: GrammarQuizViewModel = viewModel(
-                factory = viewModelFactory { initializer { GrammarQuizViewModel(repo, category) } },
+                factory = viewModelFactory { initializer { GrammarQuizViewModel(repo, category, preferredTopicId) } },
             )
             GrammarQuizScreen(
                 vm = vm,
