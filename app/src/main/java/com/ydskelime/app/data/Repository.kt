@@ -11,6 +11,7 @@ import com.ydskelime.app.domain.Answer
 import com.ydskelime.app.domain.GrammarQuizQuestion
 import com.ydskelime.app.domain.GrammarTopic
 import com.ydskelime.app.domain.Grouping
+import com.ydskelime.app.domain.GuestQuotaCategory
 import com.ydskelime.app.domain.QuizKind
 import com.ydskelime.app.domain.StudyGate
 import com.ydskelime.app.domain.StudyProgress
@@ -88,6 +89,7 @@ class Repository(
     val studySize: Flow<Int> = flowOf(Grouping.DEFAULT_SIZE),
     private val settings: SettingsStore? = null,
     private val onLocalMutation: () -> Unit = {},
+    private val onGuestUsage: (GuestQuotaCategory) -> Unit = {},
     private val today: () -> String = { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()) },
 ) {
     private val words = db.words()
@@ -324,17 +326,19 @@ class Repository(
     suspend fun markGrammarTopicCompleted(topicId: String, category: String) = withContext(Dispatchers.IO) {
         val now = System.currentTimeMillis()
         val prev = grammarProgress.byId(topicId)
+        val wasCompleted = prev?.completed == true
         grammarProgress.upsert(
             GrammarProgressEntity(
                 topicId = topicId,
                 category = category,
                 completed = true,
-                completedAt = if (prev?.completed == true && prev.completedAt > 0L) prev.completedAt else now,
+                completedAt = if (wasCompleted && prev.completedAt > 0L) prev.completedAt else now,
                 reviewCount = (prev?.reviewCount ?: 0) + 1,
                 updatedAt = now,
                 syncDirty = true,
             ),
         )
+        if (!wasCompleted) onGuestUsage(GuestQuotaCategory.GRAMMAR_STUDY)
         onLocalMutation()
     }
 
@@ -504,6 +508,7 @@ class Repository(
             )
             examId
         }
+        onGuestUsage(GuestQuotaCategory.MINI_EXAM)
         onLocalMutation()
         savedId
     }
@@ -592,6 +597,15 @@ class Repository(
                     syncDirty = true,
                 )
             )
+        }
+        when (kind) {
+            QuizKind.STUDY, QuizKind.USER_STUDY, QuizKind.TYPE_STUDY ->
+                onGuestUsage(GuestQuotaCategory.WORD_STUDY)
+            QuizKind.SENTENCE_COMPLETION ->
+                onGuestUsage(GuestQuotaCategory.SENTENCE_COMPLETION)
+            QuizKind.TYPING_EXAM ->
+                onGuestUsage(GuestQuotaCategory.WRITING_LISTENING)
+            else -> Unit
         }
         onLocalMutation()
     }

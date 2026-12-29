@@ -17,11 +17,15 @@ import com.ydskelime.app.data.TranslationViewMode
 import com.ydskelime.app.data.YdsExamEntity
 import com.ydskelime.app.data.YdsExamQuestionEntity
 import com.ydskelime.app.domain.Grouping
+import com.ydskelime.app.domain.GuestQuotaCategory
+import com.ydskelime.app.domain.GuestQuotaState
 import com.ydskelime.app.domain.ReminderSettings
+import com.ydskelime.app.domain.SessionMode
 import com.ydskelime.app.domain.SyncGrammarSnapshot
 import com.ydskelime.app.domain.SyncMerger
 import com.ydskelime.app.domain.SyncUserStateSnapshot
 import com.ydskelime.app.domain.SyncWordSnapshot
+import com.ydskelime.app.domain.YdsExamSize
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -41,15 +45,27 @@ import org.json.JSONObject
 
 data class SyncUiState(
     val configured: Boolean = false,
+    val googleConfigured: Boolean = false,
+    val sessionMode: SessionMode = SessionMode.UNAUTHENTICATED,
     val signedIn: Boolean = false,
     val email: String? = null,
+    val displayName: String? = null,
+    val avatarUrl: String? = null,
+    val guestQuota: GuestQuotaState = GuestQuotaState(),
     val isOnline: Boolean = true,
     val syncing: Boolean = false,
     val pendingChanges: Boolean = false,
     val lastSyncedAt: Long = 0L,
     val statusNote: String? = null,
     val lastError: String? = null,
-)
+) {
+    val isGuest: Boolean get() = sessionMode == SessionMode.GUEST
+    val isAuthenticated: Boolean get() = sessionMode == SessionMode.AUTHENTICATED
+    fun canUse(category: GuestQuotaCategory): Boolean =
+        !isGuest || guestQuota.canUse(category)
+    fun canTakeYdsExam(size: YdsExamSize): Boolean =
+        !isGuest || guestQuota.canTakeYdsExam(size)
+}
 
 /**
  * Çevrimdışı öncelikli (Offline-First) arka plan senkronizasyon yöneticisi.
@@ -68,15 +84,29 @@ class CloudSyncManager(
 ) {
     private val appContext = context.applicationContext
     private val prefs = appContext.getSharedPreferences("yds_cloud_sync_v1", Context.MODE_PRIVATE)
+    /** Misafir deneme kotaları ayrı depoda tutulur; çıkış veya yeniden başlatma ile asla sıfırlanmaz. */
+    private val quotaPrefs = appContext.getSharedPreferences("yds_guest_quota_v1", Context.MODE_PRIVATE)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val syncMutex = Mutex()
     private var scheduledJob: Job? = null
 
+    private val initialSession = loadSession()
+    private val initialMode = when {
+        initialSession != null -> SessionMode.AUTHENTICATED
+        prefs.getBoolean(KEY_GUEST_ACTIVE, false) -> SessionMode.GUEST
+        else -> SessionMode.UNAUTHENTICATED
+    }
+
     private val _uiState = MutableStateFlow(
         SyncUiState(
             configured = client.isConfigured,
-            signedIn = loadSession() != null,
-            email = loadSession()?.email,
+            googleConfigured = GoogleSignInHelper.isConfigured(),
+            sessionMode = initialMode,
+            signedIn = initialSession != null,
+            email = initialSession?.email,
+            displayName = initialSession?.displayName?.takeIf { it.isNotBlank() },
+            avatarUrl = initialSession?.avatarUrl,
+            guestQuota = loadGuestQuota(),
             isOnline = checkOnline(),
             lastSyncedAt = prefs.getLong(KEY_LAST_SYNCED, 0L),
         ),
@@ -90,19 +120,46 @@ class CloudSyncManager(
     fun googleOAuthUrl(): String? =
         if (client.isConfigured) client.googleOAuthUrl("ydskelime://auth-callback") else null
 
+    /** Sınırlı erişimli Misafir oturumunu başlatır (önceki kalıcı kota hakları korunur). */
+    fun enterGuestMode() {
+        prefs.edit().putBoolean(KEY_GUEST_ACTIVE, true).apply()
+        _uiState.update {
+            it.copy(
+                sessionMode = SessionMode.GUEST,
+                signedIn = false,
+                guestQuota = loadGuestQuota(),
+                lastError = null,
+                statusNote = "Misafir modundasınız (sınırlı deneme hakları aktif).",
+            )
+        }
+    }
+
+    /** Misafir oturumunda tamamlanan bir çalışmanın/sınavın kalıcı sayacını artırır. */
+    fun recordGuestUsage(category: GuestQuotaCategory) {
+        if (_uiState.value.sessionMode != SessionMode.GUEST) return
+        val next = loadGuestQuota().increment(category)
+        saveGuestQuota(next)
+        _uiState.update { it.copy(guestQuota = next) }
+    }
+
+    suspend fun signInWithGoogleIdToken(idToken: String, rawNonce: String): AuthOutcome {
+        val outcome = client.signInWithGoogleIdToken(idToken, rawNonce)
+        if (outcome is AuthOutcome.Success) {
+            activateAuthenticatedSession(
+                outcome.session,
+                "Google ile giriş yapıldı, yerel veriler bulutla birleştiriliyor…",
+            )
+        }
+        return outcome
+    }
+
     suspend fun signIn(email: String, password: String): AuthOutcome {
         val outcome = client.signIn(email, password)
         if (outcome is AuthOutcome.Success) {
-            saveSession(outcome.session)
-            _uiState.update {
-                it.copy(
-                    signedIn = true,
-                    email = outcome.session.email,
-                    lastError = null,
-                    statusNote = "Giriş yapıldı, yerel veriler bulutla birleştiriliyor…",
-                )
-            }
-            syncNow()
+            activateAuthenticatedSession(
+                outcome.session,
+                "Giriş yapıldı, yerel veriler bulutla birleştiriliyor…",
+            )
         }
         return outcome
     }
@@ -110,18 +167,29 @@ class CloudSyncManager(
     suspend fun signUp(email: String, password: String): AuthOutcome {
         val outcome = client.signUp(email, password)
         if (outcome is AuthOutcome.Success) {
-            saveSession(outcome.session)
-            _uiState.update {
-                it.copy(
-                    signedIn = true,
-                    email = outcome.session.email,
-                    lastError = null,
-                    statusNote = "Hesap oluşturuldu, ilerlemeniz yedekleniyor…",
-                )
-            }
-            syncNow()
+            activateAuthenticatedSession(
+                outcome.session,
+                "Hesap oluşturuldu, ilerlemeniz yedekleniyor…",
+            )
         }
         return outcome
+    }
+
+    private suspend fun activateAuthenticatedSession(session: AuthSession, note: String) {
+        saveSession(session)
+        prefs.edit().putBoolean(KEY_GUEST_ACTIVE, false).apply()
+        _uiState.update {
+            it.copy(
+                sessionMode = SessionMode.AUTHENTICATED,
+                signedIn = true,
+                email = session.email,
+                displayName = session.displayName.takeIf { d -> d.isNotBlank() },
+                avatarUrl = session.avatarUrl,
+                lastError = null,
+                statusNote = note,
+            )
+        }
+        syncNow()
     }
 
     suspend fun resetPassword(email: String): AuthOutcome = client.resetPassword(email)
@@ -130,17 +198,23 @@ class CloudSyncManager(
         prefs.edit()
             .remove(KEY_USER_ID)
             .remove(KEY_EMAIL)
+            .remove(KEY_DISPLAY_NAME)
+            .remove(KEY_AVATAR_URL)
             .remove(KEY_ACCESS)
             .remove(KEY_REFRESH)
+            .putBoolean(KEY_GUEST_ACTIVE, false)
             .apply()
         _uiState.update {
             it.copy(
+                sessionMode = SessionMode.UNAUTHENTICATED,
                 signedIn = false,
                 email = null,
+                displayName = null,
+                avatarUrl = null,
                 syncing = false,
                 pendingChanges = false,
                 lastError = null,
-                statusNote = "Çıkış yapıldı. Yerel verileriniz cihazda güvenle korunuyor.",
+                statusNote = "Çıkış yapıldı. Devam etmek için giriş yapın.",
             )
         }
     }
@@ -586,6 +660,8 @@ class CloudSyncManager(
         prefs.edit()
             .putString(KEY_USER_ID, s.userId)
             .putString(KEY_EMAIL, s.email)
+            .putString(KEY_DISPLAY_NAME, s.displayName)
+            .putString(KEY_AVATAR_URL, s.avatarUrl)
             .putString(KEY_ACCESS, s.accessToken)
             .putString(KEY_REFRESH, s.refreshToken)
             .apply()
@@ -599,14 +675,42 @@ class CloudSyncManager(
             email = prefs.getString(KEY_EMAIL, "").orEmpty(),
             accessToken = access,
             refreshToken = prefs.getString(KEY_REFRESH, "").orEmpty(),
+            displayName = prefs.getString(KEY_DISPLAY_NAME, "").orEmpty(),
+            avatarUrl = prefs.getString(KEY_AVATAR_URL, null)?.takeIf { it.isNotBlank() },
         )
+    }
+
+    private fun loadGuestQuota(): GuestQuotaState = GuestQuotaState(
+        wordStudiesUsed = quotaPrefs.getInt(KEY_Q_WORD, 0),
+        grammarStudiesUsed = quotaPrefs.getInt(KEY_Q_GRAMMAR, 0),
+        miniExamsUsed = quotaPrefs.getInt(KEY_Q_MINI_EXAM, 0),
+        sentenceCompletionsUsed = quotaPrefs.getInt(KEY_Q_SENTENCE, 0),
+        writingListeningUsed = quotaPrefs.getInt(KEY_Q_WRITING, 0),
+    )
+
+    private fun saveGuestQuota(q: GuestQuotaState) {
+        quotaPrefs.edit()
+            .putInt(KEY_Q_WORD, q.wordStudiesUsed)
+            .putInt(KEY_Q_GRAMMAR, q.grammarStudiesUsed)
+            .putInt(KEY_Q_MINI_EXAM, q.miniExamsUsed)
+            .putInt(KEY_Q_SENTENCE, q.sentenceCompletionsUsed)
+            .putInt(KEY_Q_WRITING, q.writingListeningUsed)
+            .apply()
     }
 
     companion object {
         private const val KEY_USER_ID = "user_id"
         private const val KEY_EMAIL = "email"
+        private const val KEY_DISPLAY_NAME = "display_name"
+        private const val KEY_AVATAR_URL = "avatar_url"
         private const val KEY_ACCESS = "access_token"
         private const val KEY_REFRESH = "refresh_token"
         private const val KEY_LAST_SYNCED = "last_synced_at"
+        private const val KEY_GUEST_ACTIVE = "guest_active"
+        private const val KEY_Q_WORD = "q_word_studies"
+        private const val KEY_Q_GRAMMAR = "q_grammar_studies"
+        private const val KEY_Q_MINI_EXAM = "q_mini_exams"
+        private const val KEY_Q_SENTENCE = "q_sentence_completions"
+        private const val KEY_Q_WRITING = "q_writing_listening"
     }
 }

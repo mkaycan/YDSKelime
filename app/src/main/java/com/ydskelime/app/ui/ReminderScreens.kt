@@ -236,11 +236,12 @@ fun ReminderQuestionScreen(reminders: Reminders, onDone: () -> Unit) {
 
 /** Ayarlar'daki "Hatırlatma saatleri" bölümü. Her değişiklik alarmlara hemen yansır. */
 @Composable
-fun ReminderCard(reminders: Reminders) {
+fun ReminderCard(reminders: Reminders, enabled: Boolean = true) {
     val r by remember { reminders.flow }.collectAsState(ReminderSettings(), Dispatchers.Main.immediate)
     val access = rememberReminderAccess(reminders)
     val scope = rememberCoroutineScope()
     fun change(ask: Boolean, f: (ReminderSettings) -> ReminderSettings) {
+        if (!enabled) return
         scope.launch(Dispatchers.Main) {
             reminders.update(f)
             if (ask) access.ask()
@@ -249,27 +250,35 @@ fun ReminderCard(reminders: Reminders) {
     AppCard {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Hatırlatma saatleri", style = MaterialTheme.typography.titleMedium)
-            if (r.times.isEmpty()) Text("Saat seçilmedi, bildirimler kapalı.", style = MaterialTheme.typography.bodyMedium)
-            else Row(
-                Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(
-                    r.enabled, role = Role.Switch, onValueChange = { on -> change(ask = on) { it.turn(on) } },
-                ),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(if (r.enabled) "Bildirimler açık" else "Bildirimler kapalı", Modifier.weight(1f))
-                Switch(r.enabled, onCheckedChange = null)
+            if (!enabled) {
+                Text(
+                    com.ydskelime.app.domain.GuestQuotaState.REGISTERED_ONLY_MESSAGE,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
+                if (r.times.isEmpty()) Text("Saat seçilmedi, bildirimler kapalı.", style = MaterialTheme.typography.bodyMedium)
+                else Row(
+                    Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(
+                        r.enabled, role = Role.Switch, onValueChange = { on -> change(ask = on) { it.turn(on) } },
+                    ),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(if (r.enabled) "Bildirimler açık" else "Bildirimler kapalı", Modifier.weight(1f))
+                    Switch(r.enabled, onCheckedChange = null)
+                }
+                ReminderTimes(
+                    r, onAdd = { t -> change(ask = true) { it.add(t) } },
+                    onReplace = { a, b -> change(ask = false) { it.replace(a, b) } },
+                    onRemove = { t -> change(ask = false) { it.remove(t) } },
+                )
+                if (r.enabled) ReminderNotices(access)
+                Text(
+                    "Pil tasarrufu açıkken ya da telefon uygulamayı kısıtlarsa hatırlatma gecikebilir veya gelmeyebilir. " +
+                        "Böyle olursa telefonun ayarlarında YDS Kelime'nin pil kullanımını \"Kısıtlanmamış\" yap.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
-            ReminderTimes(
-                r, onAdd = { t -> change(ask = true) { it.add(t) } },
-                onReplace = { a, b -> change(ask = false) { it.replace(a, b) } },
-                onRemove = { t -> change(ask = false) { it.remove(t) } },
-            )
-            if (r.enabled) ReminderNotices(access)
-            Text(
-                "Pil tasarrufu açıkken ya da telefon uygulamayı kısıtlarsa hatırlatma gecikebilir veya gelmeyebilir. " +
-                    "Böyle olursa telefonun ayarlarında YDS Kelime'nin pil kullanımını \"Kısıtlanmamış\" yap.",
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
         }
     }
 }

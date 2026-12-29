@@ -48,6 +48,8 @@ import com.ydskelime.app.data.Repository
 import com.ydskelime.app.data.ReviewLists
 import com.ydskelime.app.data.StudyStatus
 import com.ydskelime.app.domain.Grouping
+import com.ydskelime.app.domain.GuestQuotaCategory
+import com.ydskelime.app.domain.GuestQuotaState
 import com.ydskelime.app.domain.QuizKind
 import com.ydskelime.app.domain.StudyGate
 import com.ydskelime.app.domain.StudyProgress
@@ -119,6 +121,9 @@ fun HomeScreen(
     onGrammar: () -> Unit,
     onStats: () -> Unit,
     onSettings: () -> Unit,
+    isGuest: Boolean = false,
+    guestQuota: GuestQuotaState = GuestQuotaState(),
+    onOpenAuth: () -> Unit = {},
 ) {
     val ui by vm.ui.collectAsStateWithLifecycle()
     LifecycleResumeEffect(Unit) {
@@ -146,22 +151,69 @@ fun HomeScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 ProgressCard(p)
-                val locked = gate != StudyGate.OPEN
+                if (isGuest) {
+                    AppCard(color = MaterialTheme.colorScheme.secondaryContainer) {
+                        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Row(
+                                Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    "Misafir Modu (Sınırlı Erişim)",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                )
+                                androidx.compose.material3.TextButton(onClick = onOpenAuth) {
+                                    Text("Giriş Yap →")
+                                }
+                            }
+                            Text(
+                                "Kelime: ${guestQuota.remaining(GuestQuotaCategory.WORD_STUDY)}/3 · " +
+                                    "Gramer: ${guestQuota.remaining(GuestQuotaCategory.GRAMMAR_STUDY)}/3 · " +
+                                    "Mini Deneme: ${guestQuota.remaining(GuestQuotaCategory.MINI_EXAM)}/1",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            )
+                        }
+                    }
+                }
+                val wordQuotaLocked = isGuest && guestQuota.isExhausted(GuestQuotaCategory.WORD_STUDY)
+                val grammarQuotaLocked = isGuest && guestQuota.isExhausted(GuestQuotaCategory.GRAMMAR_STUDY)
+                val locked = gate != StudyGate.OPEN || wordQuotaLocked
+                val wordButtonLabel = if (isGuest) {
+                    "Yeni Kelime Çalışması (${ui.studySize} kelime · ${guestQuota.remainingBadge(GuestQuotaCategory.WORD_STUDY)})"
+                } else {
+                    "Yeni Kelime Çalışması (${ui.studySize} kelime)"
+                }
                 ActionButton(
                     ActionColor.NEW_STUDY,
-                    "Yeni Kelime Çalışması (${ui.studySize} kelime)",
+                    wordButtonLabel,
                     rememberVectorPainter(if (locked) Icons.Filled.Lock else Icons.Filled.PlayArrow),
                     { onStart(QuizKind.STUDY) },
                     Modifier.fillMaxWidth().heightIn(min = 60.dp),
                     enabled = !locked,
                 )
+                if (wordQuotaLocked) {
+                    GuestQuotaLimitCard(onOpenAuth = onOpenAuth)
+                }
+                val grammarButtonLabel = if (isGuest) {
+                    "Yeni Gramer Çalışması (${guestQuota.remainingBadge(GuestQuotaCategory.GRAMMAR_STUDY)})"
+                } else {
+                    "Yeni Gramer Çalışması"
+                }
                 ActionButton(
                     ActionColor.GRAMMAR,
-                    "Yeni Gramer Çalışması",
-                    rememberVectorPainter(Icons.Filled.PlayArrow),
+                    grammarButtonLabel,
+                    rememberVectorPainter(if (grammarQuotaLocked) Icons.Filled.Lock else Icons.Filled.PlayArrow),
                     { onStartGrammarStudy(ui.nextGrammarTopicId) },
                     Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                    enabled = !grammarQuotaLocked,
                 )
+                if (grammarQuotaLocked && !wordQuotaLocked) {
+                    GuestQuotaLimitCard(onOpenAuth = onOpenAuth)
+                }
                 if (ui.grammarTotal > 0 && ui.nextGrammarTitle != null) {
                     Text(
                         "Sıradaki gramer kartı (${ui.grammarDone}/${ui.grammarTotal}): ${ui.nextGrammarTitle}",

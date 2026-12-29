@@ -34,10 +34,11 @@ android {
         applicationId = "com.ydskelime.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 21
-        versionName = "5.2"
+        versionCode = 22
+        versionName = "5.3"
         buildConfigField("String", "SUPABASE_URL", "\"${secretValue("SUPABASE_URL")}\"")
         buildConfigField("String", "SUPABASE_ANON_KEY", "\"${secretValue("SUPABASE_ANON_KEY")}\"")
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"${secretValue("GOOGLE_WEB_CLIENT_ID")}\"")
     }
 
     buildTypes {
@@ -94,6 +95,11 @@ dependencies {
     ksp("androidx.room:room-compiler:2.6.1")
 
     implementation("androidx.datastore:datastore-preferences:1.1.1")
+
+    // Google ile Devam Et (Modern Android Credential Manager + Google ID)
+    implementation("androidx.credentials:credentials:1.3.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.3.0")
+    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
 
     testImplementation("junit:junit:4.13.2")
     // Veritabanı geçişi ve ekran testleri cihaz olmadan JVM'de çalışır.

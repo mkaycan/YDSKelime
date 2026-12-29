@@ -18,6 +18,7 @@ class YdsApp : Application() {
             studySize = settings.studySize,
             settings = settings,
             onLocalMutation = { cloudSync.notifyLocalChange() },
+            onGuestUsage = { cloudSync.recordGuestUsage(it) },
         )
     }
     val reminders: Reminders by lazy { Reminders(this, settings) }

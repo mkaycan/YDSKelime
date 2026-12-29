@@ -62,6 +62,8 @@ import com.ydskelime.app.domain.GrammarEntry
 import com.ydskelime.app.domain.GrammarExample
 import com.ydskelime.app.domain.GrammarPattern
 import com.ydskelime.app.domain.GrammarTopic
+import com.ydskelime.app.domain.GuestQuotaCategory
+import com.ydskelime.app.domain.GuestQuotaState
 import com.ydskelime.app.ui.theme.ActionColor
 import com.ydskelime.app.ui.theme.LocalExtendedColors
 import com.ydskelime.app.ui.theme.correctGreen
@@ -82,6 +84,9 @@ fun GrammarListScreen(
     onBack: () -> Unit,
     onOpenTopic: (String) -> Unit,
     onStartCategoryQuiz: (String) -> Unit = {},
+    isGuest: Boolean = false,
+    guestQuota: GuestQuotaState = GuestQuotaState(),
+    onOpenAuth: () -> Unit = {},
 ) {
     var topics by remember { mutableStateOf<List<GrammarTopic>?>(null) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -147,6 +152,11 @@ fun GrammarListScreen(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                if (isGuest && guestQuota.isExhausted(GuestQuotaCategory.GRAMMAR_STUDY)) {
+                    item(key = "guest_grammar_limit") {
+                        GuestQuotaLimitCard(onOpenAuth = onOpenAuth)
+                    }
+                }
                 item(key = "intro") {
                     AppCard(color = MaterialTheme.colorScheme.secondaryContainer) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -165,7 +175,11 @@ fun GrammarListScreen(
                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                             )
                             Text(
-                                "İlerleme: $completedCount / ${allTopics.size} kart tamamlandı • Dilediğin kartı kısıtlamasız tekrar edebilirsin.",
+                                if (isGuest) {
+                                    "İlerleme: $completedCount / ${allTopics.size} kart tamamlandı • Misafir ${guestQuota.remainingBadge(GuestQuotaCategory.GRAMMAR_STUDY)}"
+                                } else {
+                                    "İlerleme: $completedCount / ${allTopics.size} kart tamamlandı • Dilediğin kartı kısıtlamasız tekrar edebilirsin."
+                                },
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -426,6 +440,9 @@ fun GrammarDetailScreen(
     onBack: () -> Unit,
     onOpenTopic: (String) -> Unit = {},
     onStartCategoryQuiz: (String) -> Unit = {},
+    isGuest: Boolean = false,
+    guestQuota: GuestQuotaState = GuestQuotaState(),
+    onOpenAuth: () -> Unit = {},
 ) {
     var allTopics by remember { mutableStateOf<List<GrammarTopic>?>(null) }
     var flipped by rememberSaveable(topicId) { mutableStateOf(false) }
@@ -564,6 +581,10 @@ fun GrammarDetailScreen(
                             )
                         }
 
+                        val guestGrammarBlocked = isGuest && !isCompleted && guestQuota.isExhausted(GuestQuotaCategory.GRAMMAR_STUDY)
+                        if (guestGrammarBlocked) {
+                            GuestQuotaLimitCard(onOpenAuth = onOpenAuth)
+                        }
                         Row(
                             Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -584,6 +605,7 @@ fun GrammarDetailScreen(
                                         else repo.markGrammarTopicCompleted(t.id, t.category)
                                     }
                                 },
+                                enabled = !guestGrammarBlocked,
                                 modifier = Modifier.weight(1.4f).heightIn(min = 48.dp),
                                 shape = RoundedCornerShape(14.dp),
                                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),

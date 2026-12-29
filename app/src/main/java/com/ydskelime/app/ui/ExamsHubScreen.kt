@@ -40,6 +40,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ydskelime.app.data.Repository
 import com.ydskelime.app.data.YdsExamEntity
+import com.ydskelime.app.domain.GuestQuotaCategory
+import com.ydskelime.app.domain.GuestQuotaState
 import com.ydskelime.app.domain.StudyRules
 import com.ydskelime.app.domain.YdsBank
 import com.ydskelime.app.domain.YdsExamGenerator
@@ -69,6 +71,9 @@ fun ExamsHubScreen(
     onTypingExam: () -> Unit,
     onRetakeGroup: (Int) -> Unit,
     onRetakeUserStudy: (Long) -> Unit,
+    isGuest: Boolean = false,
+    guestQuota: GuestQuotaState = GuestQuotaState(),
+    onOpenAuth: () -> Unit = {},
 ) {
     val stats by remember { repo.statsFlow() }.collectAsState(null, Dispatchers.Main.immediate)
     val studyStatus by remember { repo.statusFlow() }.collectAsState(null, Dispatchers.Main.immediate)
@@ -103,9 +108,13 @@ fun ExamsHubScreen(
             }
             val doneUserStudies = remember(uStudies) { uStudies.filter { it.done > 0 } }
             val ydsReady = st.studied >= YdsExamGenerator.MIN_STUDIED_WORDS
-            val availability = remember(bank, selectedSize, usage) {
-                YdsExamGenerator(bank).availability(selectedSize, usage)
+            val effectiveSize = if (isGuest) YdsExamSize.MINI else selectedSize
+            val availability = remember(bank, effectiveSize, usage) {
+                YdsExamGenerator(bank).availability(effectiveSize, usage)
             }
+            val miniQuotaLocked = isGuest && guestQuota.isExhausted(GuestQuotaCategory.MINI_EXAM)
+            val sentenceQuotaLocked = isGuest && guestQuota.isExhausted(GuestQuotaCategory.SENTENCE_COMPLETION)
+            val writingQuotaLocked = isGuest && guestQuota.isExhausted(GuestQuotaCategory.WRITING_LISTENING)
             val progress = studyStatus?.progress
             val mandatoryExamSize = progress?.let { StudyRules.pendingMandatoryExamSize(it) }
             val nextExamInfo = progress?.let { StudyRules.nextMandatoryExamInfo(it) }
@@ -171,15 +180,37 @@ fun ExamsHubScreen(
                                 verticalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
                                 YdsExamSize.entries.forEach { size ->
+                                    val sizeAllowed = !isGuest || size == YdsExamSize.MINI
                                     FilterChip(
-                                        selected = selectedSize == size,
-                                        onClick = { selectedSize = size },
-                                        enabled = ydsReady,
-                                        label = { Text("${size.label} (${size.approxTotal})") },
+                                        selected = effectiveSize == size,
+                                        onClick = { if (sizeAllowed) selectedSize = size },
+                                        enabled = ydsReady && sizeAllowed,
+                                        label = {
+                                            Text(
+                                                if (!sizeAllowed) "${size.label} (${size.approxTotal}) 🔒"
+                                                else "${size.label} (${size.approxTotal})",
+                                            )
+                                        },
                                     )
                                 }
                             }
-                            if (!ydsReady) {
+                            if (isGuest) {
+                                Text(
+                                    "${guestQuota.remainingBadge(GuestQuotaCategory.MINI_EXAM)} • ${GuestQuotaState.GUEST_EXAM_SIZE_LOCKED_MESSAGE}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                            }
+                            if (miniQuotaLocked) {
+                                ActionButton(
+                                    color = ActionColor.EXAM,
+                                    text = "YDS Denemesini Başlat",
+                                    icon = rememberVectorPainter(Icons.Filled.PlayArrow),
+                                    onClick = {},
+                                    enabled = false,
+                                )
+                                GuestQuotaLimitCard(onOpenAuth = onOpenAuth)
+                            } else if (!ydsReady) {
                                 ActionButton(
                                     color = ActionColor.EXAM,
                                     text = "YDS Denemesini Başlat",
@@ -197,7 +228,7 @@ fun ExamsHubScreen(
                                     color = ActionColor.EXAM,
                                     text = "YDS Denemesini Başlat",
                                     icon = rememberVectorPainter(Icons.Filled.PlayArrow),
-                                    onClick = { onStartYdsExam(selectedSize, false) },
+                                    onClick = { onStartYdsExam(effectiveSize, false) },
                                 )
                             } else {
                                 Surface(
@@ -220,7 +251,7 @@ fun ExamsHubScreen(
                                     color = ActionColor.EXAM,
                                     text = "En Eski / En Az Çözülenlerden Devam Et",
                                     icon = rememberVectorPainter(Icons.Filled.Refresh),
-                                    onClick = { onStartYdsExam(selectedSize, true) },
+                                    onClick = { onStartYdsExam(effectiveSize, true) },
                                 )
                             }
                         }
@@ -259,6 +290,7 @@ fun ExamsHubScreen(
                             exam = exam,
                             onReview = { onReviewYdsExam(exam.id) },
                             onReplay = { onReplayYdsExam(exam.id) },
+                            replayEnabled = !miniQuotaLocked,
                         )
                     }
                 }
@@ -275,12 +307,23 @@ fun ExamsHubScreen(
                                 "Çalıştığın kelimelerin örnek cümlelerindeki boşlukları doğru kelimeyle tamamlayarak bağlam içinde pekiştir.",
                                 style = MaterialTheme.typography.bodyMedium,
                             )
+                            if (isGuest) {
+                                Text(
+                                    guestQuota.remainingBadge(GuestQuotaCategory.SENTENCE_COMPLETION),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                            }
                             ActionButton(
                                 color = ActionColor.GENERAL_REVIEW,
                                 text = "Cümle Tamamlama Sınavı",
                                 icon = rememberVectorPainter(Icons.Filled.PlayArrow),
                                 onClick = onSentenceCompletion,
+                                enabled = !sentenceQuotaLocked,
                             )
+                            if (sentenceQuotaLocked) {
+                                GuestQuotaLimitCard(onOpenAuth = onOpenAuth)
+                            }
                         }
                     }
                 }
@@ -297,12 +340,23 @@ fun ExamsHubScreen(
                                 "Çalıştığın kelimeleri klavyeyle yazarak veya dinleyip yazarak pekiştir.",
                                 style = MaterialTheme.typography.bodyMedium,
                             )
+                            if (isGuest) {
+                                Text(
+                                    guestQuota.remainingBadge(GuestQuotaCategory.WRITING_LISTENING),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                            }
                             ActionButton(
                                 color = ActionColor.BY_TYPE,
                                 text = "Yazma Sınavı",
                                 icon = rememberVectorPainter(Icons.Filled.Create),
                                 onClick = onTypingExam,
+                                enabled = !writingQuotaLocked,
                             )
+                            if (writingQuotaLocked) {
+                                GuestQuotaLimitCard(onOpenAuth = onOpenAuth)
+                            }
                         }
                     }
                 }
@@ -363,6 +417,7 @@ private fun PastYdsExamCard(
     exam: YdsExamEntity,
     onReview: () -> Unit,
     onReplay: () -> Unit,
+    replayEnabled: Boolean = true,
 ) {
     val sizeLabel = remember(exam.sizeName) { YdsExamSize.fromName(exam.sizeName).label }
     val dateText = remember(exam.createdAt) { formatExamDate(exam.createdAt) }
@@ -403,7 +458,7 @@ private fun PastYdsExamCard(
                 OutlinedButton(onClick = onReview, modifier = Modifier.weight(1f)) {
                     Text("İncele")
                 }
-                OutlinedButton(onClick = onReplay, modifier = Modifier.weight(1f)) {
+                OutlinedButton(onClick = onReplay, enabled = replayEnabled, modifier = Modifier.weight(1f)) {
                     Text("Yeniden Çöz")
                 }
             }

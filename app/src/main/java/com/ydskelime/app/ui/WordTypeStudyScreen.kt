@@ -35,6 +35,8 @@ import androidx.compose.ui.unit.dp
 import com.ydskelime.app.data.Repository
 import com.ydskelime.app.data.StudyStatus
 import com.ydskelime.app.domain.Grouping
+import com.ydskelime.app.domain.GuestQuotaCategory
+import com.ydskelime.app.domain.GuestQuotaState
 import com.ydskelime.app.domain.QuizKind
 import com.ydskelime.app.domain.StudyGate
 import com.ydskelime.app.domain.WordType
@@ -58,6 +60,9 @@ fun WordTypeStudyScreen(
     onStartGate: (QuizKind) -> Unit,
     onOpenCard: (Int) -> Unit,
     onStartMandatoryExam: (YdsExamSize) -> Unit = {},
+    isGuest: Boolean = false,
+    guestQuota: GuestQuotaState = GuestQuotaState(),
+    onOpenAuth: () -> Unit = {},
 ) {
     val allWords by remember { repo.allWordsFlow() }.collectAsState(null, Dispatchers.Main.immediate)
     val status by remember { repo.statusFlow() }.collectAsState(StudyStatus(), Dispatchers.Main.immediate)
@@ -83,7 +88,8 @@ fun WordTypeStudyScreen(
                     TypeFilter.STUDIED -> typeWords.filter { it.studied }
                 }
             }
-            val locked = status.userGate != StudyGate.OPEN
+            val wordQuotaLocked = isGuest && guestQuota.isExhausted(GuestQuotaCategory.WORD_STUDY)
+            val locked = status.userGate != StudyGate.OPEN || wordQuotaLocked
 
             Column(
                 Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp),
@@ -120,6 +126,7 @@ fun WordTypeStudyScreen(
                         AppProgress(if (typeWords.isEmpty()) 0f else studiedCount.toFloat() / typeWords.size)
                         val batch = minOf(size, unstudiedCount)
                         val disabledReason = when {
+                            wordQuotaLocked -> GuestQuotaState.LIMIT_REACHED_MESSAGE
                             locked && status.userGate == StudyGate.DAILY_REVIEW ->
                                 "Çalışma kilitli: önce günlük hızlı tekrarı bitir."
                             locked && status.userGate == StudyGate.MANDATORY_EXAM ->
@@ -130,7 +137,14 @@ fun WordTypeStudyScreen(
                                 "Bu türdeki tüm kelimeleri çalıştın."
                             else -> null
                         }
-                        if (disabledReason != null) {
+                        if (isGuest && !wordQuotaLocked) {
+                            Text(
+                                guestQuota.remainingBadge(GuestQuotaCategory.WORD_STUDY),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                        if (disabledReason != null && !wordQuotaLocked) {
                             Text(
                                 disabledReason, style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -143,6 +157,9 @@ fun WordTypeStudyScreen(
                             { onStartType(selected) },
                             enabled = !locked && unstudiedCount > 0,
                         )
+                        if (wordQuotaLocked) {
+                            GuestQuotaLimitCard(onOpenAuth = onOpenAuth)
+                        }
                     }
                 }
                 if (locked) GateCard(status.userGate, status.progress, onStartGate, onStartMandatoryExam)

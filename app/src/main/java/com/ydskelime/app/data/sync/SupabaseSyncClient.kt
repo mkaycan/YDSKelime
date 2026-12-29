@@ -22,6 +22,8 @@ data class AuthSession(
     val email: String,
     val accessToken: String,
     val refreshToken: String,
+    val displayName: String = "",
+    val avatarUrl: String? = null,
 )
 
 data class SyncYdsExamSnapshot(
@@ -85,24 +87,51 @@ class SupabaseSyncClient(
     fun googleOAuthUrl(redirectTo: String): String =
         "$cleanUrl/auth/v1/authorize?provider=google&redirect_to=${URLEncoder.encode(redirectTo, "UTF-8")}"
 
+    suspend fun signInWithGoogleIdToken(idToken: String, rawNonce: String): AuthOutcome = withContext(Dispatchers.IO) {
+        if (!isConfigured) return@withContext AuthOutcome.Failure("Supabase yapılandırması (SUPABASE_URL / SUPABASE_ANON_KEY) tanımlı değil.")
+        val body = JSONObject()
+            .put("provider", "google")
+            .put("id_token", idToken)
+            .apply { if (rawNonce.isNotBlank()) put("nonce", rawNonce) }
+            .toString()
+        val res = runCatching {
+            http("POST", "$cleanUrl/auth/v1/token?grant_type=id_token", body, null)
+        }.getOrElse {
+            return@withContext AuthOutcome.Failure("İnternet bağlantısı kurulamadı. Lütfen bağlantınızı kontrol edip tekrar deneyin.")
+        }
+        parseAuthResponse(res, isSignUp = false)
+    }
+
     suspend fun signIn(email: String, password: String): AuthOutcome = withContext(Dispatchers.IO) {
         if (!isConfigured) return@withContext AuthOutcome.Failure("Supabase yapılandırması (SUPABASE_URL / SUPABASE_ANON_KEY) tanımlı değil.")
         val body = JSONObject().put("email", email.trim()).put("password", password).toString()
-        val res = http("POST", "$cleanUrl/auth/v1/token?grant_type=password", body, null)
+        val res = runCatching {
+            http("POST", "$cleanUrl/auth/v1/token?grant_type=password", body, null)
+        }.getOrElse {
+            return@withContext AuthOutcome.Failure("İnternet bağlantısı kurulamadı. Lütfen bağlantınızı kontrol edin.")
+        }
         parseAuthResponse(res, isSignUp = false)
     }
 
     suspend fun signUp(email: String, password: String): AuthOutcome = withContext(Dispatchers.IO) {
         if (!isConfigured) return@withContext AuthOutcome.Failure("Supabase yapılandırması tanımlı değil.")
         val body = JSONObject().put("email", email.trim()).put("password", password).toString()
-        val res = http("POST", "$cleanUrl/auth/v1/signup", body, null)
+        val res = runCatching {
+            http("POST", "$cleanUrl/auth/v1/signup", body, null)
+        }.getOrElse {
+            return@withContext AuthOutcome.Failure("İnternet bağlantısı kurulamadı. Lütfen bağlantınızı kontrol edin.")
+        }
         parseAuthResponse(res, isSignUp = true)
     }
 
     suspend fun resetPassword(email: String): AuthOutcome = withContext(Dispatchers.IO) {
         if (!isConfigured) return@withContext AuthOutcome.Failure("Supabase yapılandırması tanımlı değil.")
         val body = JSONObject().put("email", email.trim()).toString()
-        val res = http("POST", "$cleanUrl/auth/v1/recover", body, null)
+        val res = runCatching {
+            http("POST", "$cleanUrl/auth/v1/recover", body, null)
+        }.getOrElse {
+            return@withContext AuthOutcome.Failure("İnternet bağlantısı kurulamadı. Lütfen bağlantınızı kontrol edin.")
+        }
         if (res.code in 200..299) {
             AuthOutcome.Info("Şifre sıfırlama bağlantısı e-posta adresinize gönderildi.")
         } else {
@@ -327,6 +356,13 @@ class SupabaseSyncClient(
             val user = obj.optJSONObject("user")
             val uid = user?.optString("id", "").orEmpty()
             val mail = user?.optString("email", "").orEmpty()
+            val meta = user?.optJSONObject("user_metadata")
+            val displayName = meta?.optString("full_name", "")
+                ?.ifBlank { meta.optString("name", "") }
+                .orEmpty()
+            val avatarUrl = meta?.optString("avatar_url", "")
+                ?.ifBlank { meta.optString("picture", "") }
+                ?.takeIf { it.isNotBlank() }
             if (access.isBlank() || uid.isBlank()) {
                 if (isSignUp) {
                     AuthOutcome.Info("Kayıt oluşturuldu! E-posta kutunuzdaki doğrulama bağlantısına tıkladıktan sonra giriş yapabilirsiniz.")
@@ -334,7 +370,7 @@ class SupabaseSyncClient(
                     AuthOutcome.Failure("Oturum belirteci alınamadı.")
                 }
             } else {
-                AuthOutcome.Success(AuthSession(uid, mail, access, refresh))
+                AuthOutcome.Success(AuthSession(uid, mail, access, refresh, displayName, avatarUrl))
             }
         }.getOrElse {
             AuthOutcome.Failure("Sunucu yanıtı okunamadı.")

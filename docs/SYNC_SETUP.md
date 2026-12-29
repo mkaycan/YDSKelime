@@ -53,11 +53,41 @@ Hem Android APK hem Web PWA aynı 6 senkronizasyon tablosunu kullanır (`sync_us
   - `https://<web-alan-adiniz>/**`
   - `ydskelime://auth-callback` *(Android uygulaması için)*
 
-### C. Google ile Giriş (İsteğe Bağlı)
-1. Google Cloud Console'da bir **OAuth 2.0 Client ID (Web application)** oluşturun.
-2. Authorized Redirect URI olarak Supabase'in verdiği callback adresini ekleyin:
-   `https://<proje-kimligi>.supabase.co/auth/v1/callback`
-3. Supabase panelinde **Authentication → Providers → Google** bölümünü açın, **Client ID** ve **Client Secret** değerlerini yapıştırıp kaydedin.
+### C. "Google ile Devam Et" Kurulumu (Google Cloud Console + Supabase + Android SHA-1/SHA-256)
+
+Hem **Android APK** (`Credential Manager` + Google ID) hem de **Web PWA** (`signInWithOAuth`) tek bir Google Cloud projesini ve aynı Supabase projesi üzerinden ortak `userId` kimliğini kullanır:
+
+#### 1. Android SHA-1 ve SHA-256 Parmak İzlerini Alma
+Android Google girişi için debug (ve yayınlayacaksanız release) keystore parmak izlerini alın:
+
+```powershell
+Set-Location "D:\Mustafa Kemal AYCAN\YDSKelime"
+.\gradlew.bat signingReport
+```
+*(Alternatif olarak doğrudan `keytool -list -v -keystore "$env:USERPROFILE\.android\debug.keystore" -alias androiddebugkey -storepass android -keypass android` komutunu kullanabilirsiniz.)*
+
+Çıktıdaki `Variant: debug` altındaki **`SHA1`** ve **`SHA-256`** değerlerini kopyalayın (**asla Git deposuna kaydetmeyin**).
+
+#### 2. Google Cloud Console'da OAuth İstemcilerini Oluşturma
+1. [Google Cloud Console → APIs & Services → Credentials](https://console.cloud.google.com/apis/credentials) ekranını açın ve **OAuth consent screen** (External / Harici) yapılandırmasını tamamlayın (`email`, `profile`, `openid` kapsamları).
+2. **Create Credentials → OAuth client ID → Web application** oluşturun:
+   - **Authorized JavaScript origins:**
+     - `http://localhost:5173`
+     - `https://<canli-web-alan-adiniz>` *(ör. `https://yds-kelime-sepia.vercel.app`)*
+   - **Authorized redirect URIs:**
+     - `https://<proje-kimligi>.supabase.co/auth/v1/callback`
+   - Oluşan **Web Client ID** (`...apps.googleusercontent.com`) ve **Client Secret** değerlerini kopyalayın.
+3. **Create Credentials → OAuth client ID → Android** oluşturun:
+   - **Package name:** `com.ydskelime.app`
+   - **SHA-1 certificate fingerprint:** 1. adımda aldığınız Debug (ve release için ikinci bir istemcide Release) SHA-1 değeri.
+   - *(İsterseniz Google Play App Signing kullanırken Play Console'daki SHA-1/SHA-256 değerini de ayrı bir Android istemcisi olarak ekleyin.)*
+
+#### 3. Supabase Panelinde Google Provider'ı Etkinleştirme
+1. Supabase panelinde **Authentication → Providers → Google** bölümünü açın ve etkinleştirin.
+2. **Client ID** alanına 2. adımda oluşturduğunuz **Web Client ID** değerini, **Client Secret** alanına **Web Client Secret** değerini yapıştırın.
+3. **Authorized Client IDs** alanına hem **Web Client ID** hem de (gerekirse) **Android Client ID** değerlerini virgülle ayırarak ekleyin.
+4. **Skip nonce checks** seçeneğini **kapalı** bırakabilirsiniz (Android `GoogleSignInHelper` standart SHA-256 nonce üretip doğrulama için gönderir).
+5. **Authentication → URL Configuration → Redirect URLs** altında `http://localhost:5173`, `http://localhost:5173/**` ve canlı Web alan adınızın (`https://<alan-adiniz>/**`) tanımlı olduğundan emin olun.
 
 ---
 
@@ -66,14 +96,15 @@ Hem Android APK hem Web PWA aynı 6 senkronizasyon tablosunu kullanır (`sync_us
 > **Güvenlik Kuralı:** Gerçek API anahtarları **asla** Git deposuna eklenmez. `.env`, `.env.*`, `local.properties` ve `google-services.json` dosyaları her iki projenin `.gitignore` dosyasında korunur.
 
 ### A. Android Uygulaması (`D:\Mustafa Kemal AYCAN\YDSKelime`)
-Proje kökündeki `local.properties` dosyasına (veya proje kökündeki `.env` dosyasına) aşağıdaki iki satırı ekleyin:
+Proje kökündeki `local.properties` dosyasına (veya proje kökündeki `.env` dosyasına) aşağıdaki satırları ekleyin:
 
 ```properties
 SUPABASE_URL=https://<proje-kimligi>.supabase.co
 SUPABASE_ANON_KEY=<sb_publishable_veya_anon_key>
+GOOGLE_WEB_CLIENT_ID=<web-oauth-client-id>.apps.googleusercontent.com
 ```
 
-> Referans şablonu: `.env.example` dosyasına bakabilirsiniz.
+> Referans şablonu: `.env.example` dosyasına bakabilirsiniz. `GOOGLE_WEB_CLIENT_ID` **Android** Client ID değil, Google Cloud Console'daki **Web application** Client ID olmalıdır (Credential Manager bu ID üzerinden Supabase'in doğruladığı `id_token` üretir).
 
 Ardından APK'yı yeniden derleyin:
 ```powershell

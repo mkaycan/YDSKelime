@@ -21,7 +21,11 @@ import com.ydskelime.app.data.Repository
 import com.ydskelime.app.data.SettingsStore
 import com.ydskelime.app.data.TranslationViewMode
 import com.ydskelime.app.data.sync.CloudSyncManager
+import com.ydskelime.app.data.sync.SyncUiState
+import com.ydskelime.app.domain.GuestQuotaCategory
+import com.ydskelime.app.domain.GuestQuotaState
 import com.ydskelime.app.domain.QuizKind
+import com.ydskelime.app.domain.SessionMode
 import com.ydskelime.app.domain.WordKeys
 import com.ydskelime.app.domain.WordType
 import com.ydskelime.app.domain.YdsExamSize
@@ -88,12 +92,29 @@ fun AppNav(repo: Repository, settings: SettingsStore, cloudSync: CloudSyncManage
 
 @Composable
 private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: CloudSyncManager?) {
+    val syncState by (cloudSync?.uiState?.collectAsState(SyncUiState(), Dispatchers.Main.immediate)
+        ?: remember { androidx.compose.runtime.mutableStateOf(SyncUiState(sessionMode = SessionMode.AUTHENTICATED)) })
+    val isGuest = cloudSync != null && syncState.isGuest
+    val guestQuota = syncState.guestQuota
+
+    // Zorunlu Giriş Kapısı (Auth Gate): Oturum veya Misafir seçimi yoksa ana ekrana kesinlikle geçilmez.
+    if (cloudSync != null && syncState.sessionMode == SessionMode.UNAUTHENTICATED) {
+        AuthScreen(
+            sync = cloudSync,
+            mandatory = true,
+            onAuthenticated = {},
+            onContinueGuest = { cloudSync.enterGuestMode() },
+        )
+        return
+    }
+
     val animate = LocalAnimationsOn.current
     val context = LocalContext.current.applicationContext
     val reminders = remember { Reminders(context, settings) }
     val nav = rememberNavController()
     val goHome: () -> Unit = { nav.popBackStack(Routes.HOME, inclusive = false) }
     val goBack: () -> Unit = { if (nav.previousBackStackEntry != null) nav.popBackStack() }
+    val openAuth: () -> Unit = { if (cloudSync != null) nav.navigate(Routes.AUTH) { launchSingleTop = true } }
     val openCard: (Int) -> Unit = { id ->
         val curId = nav.currentBackStackEntry?.arguments?.getInt("id")
         if (nav.currentBackStackEntry?.destination?.route != Routes.WORD || curId != id) {
@@ -119,12 +140,29 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: Clo
         study: Long? = null,
         type: WordType? = null,
         group: Int? = null,
-    ) = nav.navigate(Routes.session(kind, limit, study, type, group)) { popUpTo(Routes.HOME) }
+    ) {
+        if (isGuest) {
+            val blocked = when (kind) {
+                QuizKind.STUDY, QuizKind.USER_STUDY, QuizKind.TYPE_STUDY ->
+                    guestQuota.isExhausted(GuestQuotaCategory.WORD_STUDY)
+                QuizKind.SENTENCE_COMPLETION ->
+                    guestQuota.isExhausted(GuestQuotaCategory.SENTENCE_COMPLETION)
+                QuizKind.TYPING_EXAM ->
+                    guestQuota.isExhausted(GuestQuotaCategory.WRITING_LISTENING)
+                else -> false
+            }
+            if (blocked) {
+                openAuth()
+                return
+            }
+        }
+        nav.navigate(Routes.session(kind, limit, study, type, group)) { popUpTo(Routes.HOME) }
+    }
 
-    // Saat sorusu: ilk açılışta ve sıfırlamadan sonra, ana ekrana gelindiğinde.
+    // Saat sorusu: ilk açılışta ve sıfırlamadan sonra, ana ekrana gelindiğinde (misafir modda kapalı).
     val atHome = nav.currentBackStackEntryAsState().value?.destination?.route == Routes.HOME
-    LaunchedEffect(atHome) {
-        if (atHome) withContext(Dispatchers.Main) {
+    LaunchedEffect(atHome, isGuest) {
+        if (atHome && !isGuest) withContext(Dispatchers.Main) {
             settings.reminderAsked.first { asked -> !asked }
             nav.navigate(Routes.REMINDER_QUESTION) { launchSingleTop = true }
         }
@@ -148,6 +186,9 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: Clo
                 onGrammar = { nav.navigate(Routes.GRAMMAR) },
                 onStats = { nav.navigate(Routes.STATS) },
                 onSettings = { nav.navigate(Routes.SETTINGS) },
+                isGuest = isGuest,
+                guestQuota = guestQuota,
+                onOpenAuth = openAuth,
             )
         }
         composable(
@@ -194,13 +235,28 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: Clo
             ExamsHubScreen(
                 repo = repo,
                 onBack = goBack,
-                onStartYdsExam = { size, recycle -> nav.navigate(Routes.ydsExam(size, recycle = recycle)) },
+                onStartYdsExam = { size, recycle ->
+                    if (isGuest && !guestQuota.canTakeYdsExam(size)) openAuth()
+                    else nav.navigate(Routes.ydsExam(size, recycle = recycle))
+                },
                 onReviewYdsExam = { id -> nav.navigate(Routes.ydsReview(id)) },
-                onReplayYdsExam = { id -> nav.navigate(Routes.ydsExam(YdsExamSize.MINI, replayExamId = id)) },
-                onSentenceCompletion = { nav.navigate(Routes.SENTENCE_COMPLETION) },
-                onTypingExam = { nav.navigate(Routes.TYPING) },
+                onReplayYdsExam = { id ->
+                    if (isGuest && guestQuota.isExhausted(GuestQuotaCategory.MINI_EXAM)) openAuth()
+                    else nav.navigate(Routes.ydsExam(YdsExamSize.MINI, replayExamId = id))
+                },
+                onSentenceCompletion = {
+                    if (isGuest && guestQuota.isExhausted(GuestQuotaCategory.SENTENCE_COMPLETION)) openAuth()
+                    else nav.navigate(Routes.SENTENCE_COMPLETION)
+                },
+                onTypingExam = {
+                    if (isGuest && guestQuota.isExhausted(GuestQuotaCategory.WRITING_LISTENING)) openAuth()
+                    else nav.navigate(Routes.TYPING)
+                },
                 onRetakeGroup = { start(QuizKind.STUDY_RETAKE, group = it) },
                 onRetakeUserStudy = { start(QuizKind.STUDY_RETAKE, study = it) },
+                isGuest = isGuest,
+                guestQuota = guestQuota,
+                onOpenAuth = openAuth,
             )
         }
         composable(
@@ -256,6 +312,9 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: Clo
                 onStartGate = { start(it) },
                 onOpenCard = openCard,
                 onStartMandatoryExam = { size -> nav.navigate(Routes.ydsExam(size, recycle = true)) },
+                isGuest = isGuest,
+                guestQuota = guestQuota,
+                onOpenAuth = openAuth,
             )
         }
         composable(Routes.WORD, arguments = listOf(navArgument("id") { type = NavType.IntType })) { entry ->
@@ -329,7 +388,16 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: Clo
         }
         composable(Routes.AUTH) {
             if (cloudSync != null) {
-                AuthScreen(sync = cloudSync, onBack = goBack, onContinueGuest = goHome)
+                AuthScreen(
+                    sync = cloudSync,
+                    mandatory = false,
+                    onBack = goBack,
+                    onAuthenticated = goBack,
+                    onContinueGuest = {
+                        cloudSync.enterGuestMode()
+                        goHome()
+                    },
+                )
             }
         }
         composable(Routes.GRAMMAR) {
@@ -338,6 +406,9 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: Clo
                 onBack = goBack,
                 onOpenTopic = { id -> openGrammar(id) },
                 onStartCategoryQuiz = openGrammarQuiz,
+                isGuest = isGuest,
+                guestQuota = guestQuota,
+                onOpenAuth = openAuth,
             )
         }
         composable(
@@ -355,6 +426,9 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: Clo
                     }
                 },
                 onStartCategoryQuiz = openGrammarQuiz,
+                isGuest = isGuest,
+                guestQuota = guestQuota,
+                onOpenAuth = openAuth,
             )
         }
         composable(

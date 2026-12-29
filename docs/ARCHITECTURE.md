@@ -1,4 +1,4 @@
-# YDS Kelime — Mimari ve veri modeli (uygulama 5.2, Room v9)
+# YDS Kelime — Mimari ve veri modeli (uygulama 5.3, Room v9)
 
 ## Katmanlar (MVVM)
 
@@ -27,6 +27,7 @@ assets/grammar_quizzes.json ─► GrammarQuizImporter (IO önbellekli) ─► R
     WordSearch     : Kelime Bul araması ve süzgeçleri
     ReminderRules  : hatırlatma saatleri, bir sonraki tetik zamanı
     SyncMerger     : Android (Room v9) ve Web (IndexedDB) için ortak ilk-giriş birleştirme ve LWW çakışma çözücü
+    GuestQuota     : Zorunlu giriş kapısı oturum durumları (`UNAUTHENTICATED`/`GUEST`/`AUTHENTICATED`) ve kalıcı 5 kategori misafir kotası (3 kelime, 3 gramer, 1×20 Mini deneme, 1 cümle tamamlama, 1 yazma/dinleme)
                                │
   reminder/Reminders.kt : AlarmManager, bildirim, ReminderReceiver
                                │
@@ -86,8 +87,13 @@ yıkıcı geçiş (destructive) kullanılmaz. Geçişten sonra `contentVersion` 
 **yalnızca çalışılmamış** kelimeler `frequencyRank` sırasıyla `nextGroup`'tan itibaren çalışma boyutuna göre gruplanır.
 Tamamlanmış grupların numaraları ve içerikleri değişmez. `MIGRATION_2_3` `frequencyRank`, `MIGRATION_3_4` `partOfSpeech`, `MIGRATION_4_5` `usageFunction`/`usageReason` sütunlarını; `MIGRATION_5_6` geçmiş YDS denemelerini saklayan `yds_exams` ve `yds_exam_questions` tablolarını (indeksleriyle); `MIGRATION_6_7` `words.synonyms` sütununu; `MIGRATION_7_8` ise `app_state.lastMandatoryExamMilestone` (mevcut kullanıcılara geriye dönük kilit oluşturmamak için `(completedStudies / 7) * 7` olarak başlatılır), `yds_exam_questions` zengin çözüm sütunlarını (`sentenceTr`, `tips`, `grammarTopicIdsCsv`, `wordIdsCsv`) ve `grammar_progress` / `grammar_quiz_results` tablolarını (indeksleriyle); `MIGRATION_8_9` ise isteğe bağlı bulut senkronizasyonu için `updatedAt`, `syncDirty` ve geriye dönük doldurulmuş `clientId` sütunlarını (indeksleriyle) ekler.
 
-### İsteğe Bağlı Bulut Senkronizasyonu (Android ↔ Web)
-* Kurulum ve Supabase RLS detayları: [`docs/SYNC_SETUP.md`](SYNC_SETUP.md) ve `cross-platform/supabase/migrations/0004_unified_sync_schema.sql`.
+### Zorunlu Giriş Kapısı, "Google ile Devam Et" ve Kısıtlı Misafir Modu (v5.3)
+* **Zorunlu Giriş Kapısı (`AppNav.kt` / `App.tsx`):** Geçerli oturum veya seçilmiş misafir oturumu yoksa uygulama doğrudan **Giriş Ekranı**nda açılır; ana ekran ve alt rotalar (Web'de `/words`, `/grammar`, `/exams`, `/settings` vb. Route Guard ile) engellenir.
+* **"Google ile Devam Et":** Android'de modern **Credential Manager** (`androidx.credentials` + `googleid` → `GoogleSignInHelper.kt` → Supabase `grant_type=id_token`), Web'de Supabase `signInWithOAuth({ provider: 'google' })` kullanılır. İptal, ağ yokluğu ve yapılandırma eksikliği durumlarında çökmeden Türkçe uyarı verilir.
+* **Kalıcı Misafir Kotaları (`GuestQuota.kt` / `guestQuota.ts`):** 3 kelime çalışması, 3 gramer çalışması, 1 × 20 soruluk Mini deneme (40 ve 80 kilitli), 1 cümle tamamlama, 1 yazma/dinleme sınavı. Sayaçlar yeniden başlatma veya yenilemeyle sıfırlanmaz.
+* **Misafir Ayarlar Kısıtı:** Yalnızca **Kelime Bul** aktiftir; Kelime Ekle, kelime sayısı, tema, çeviri görünümü, hatırlatmalar, senkronizasyon, yedekleme ve sıfırlama kilitlidir ve her birinde nedeni yazar.
+* **İlk Giriş Aktarımı:** Misafir kullanıcı aynı cihazda Google veya E-posta/Şifre ile giriş yaptığında tüm kısıtlar kalkar ve yerel ilerlemesi silinmeden `SyncMerger` ile bulut hesabına aktarılır.
+* Kurulum ve Google SHA-1 / OAuth / Supabase RLS detayları: [`docs/SYNC_SETUP.md`](SYNC_SETUP.md).
 * Tüm yerel yazmalar önce Room/DataStore'a (Web'de IndexedDB/localStorage) kaydedilir; `CloudSyncManager` oturum ve ağ varsa `Dispatchers.IO` üzerinde 1,5 sn gecikmeli (debounce) çift yönlü birleştirme yapar.
 * Çakışma çözümü (`SyncMerger`): `studied` ve `grammar.completed` → **OR**, sayaçlar (`timesCorrect`, `timesWrong`, `completedStudies`, `lastMandatoryExamMilestone`) → **max**, bayrak/tercihler (`isFavorite`, `inReviewList`, `isStuck`, `theme`, `translationView`, `studySize`, `reminders`) → **`updatedAt` Last-Write-Wins**, geçmiş sınav/quiz kayıtları → **`clientId` tekrarsız birleşim**.
 * Gizlilik: `SUPABASE_URL` ve `SUPABASE_ANON_KEY` yalnızca Git dışındaki `local.properties` / `.env` üzerinden okunur.
@@ -144,6 +150,7 @@ Tamamlanmış grupların numaraları ve içerikleri değişmez. `MIGRATION_2_3` 
 * `Migration7To8Test`: `7.json`'dan kurulan v7 veritabanından `MIGRATION_7_8` geçişini, mevcut kullanıcıya geriye dönük zorunlu sınav kilidi oluşmamasını (`completedStudies = 10 → lastMandatoryExamMilestone = 7`), tüm 2.886 kelimede numaralı anlam kalmamasını (`1) ... 2) ... → xxx, yyy`), `grammar_progress` / `grammar_quiz_results` kalıcılığını, 60 soruluk `grammarQuizQuestions()` havuzunu, 6 Cloze Test paragrafını ve O(1) `wordIdIndex()` eş anlamlı indeksini doğrular.
 * `Migration8To9Test`: `8.json`'dan kurulan v8 veritabanından `MIGRATION_8_9` geçişini, mevcut tüm ilerleme/sınav/gramer verilerinin korunmasını, `clientId` geriye dönük dolumunu ve yerel değişikliklerin `syncDirty`/`updatedAt` işaretlemesini doğrular.
 * `SyncMergerTest`: ilk girişte yerel misafir verisinin bulutla veri kaybetmeden birleşmesini, LWW çakışma çözümünü, `clientId` tekrarsız birleşimini ve misafir/çevrimdışı mod güvenliğini doğrular.
+* `AuthGateAndGuestQuotaTest`: oturum yokken zorunlu giriş kapısını, `GoogleSignInHelper` hata/yapılandırma güvenliğini, 5 kategorilik misafir kotasının yeniden başlatmada sıfırlanmamasını, 40/80 deneme kilidini, Misafir Ayarlar ekranında yalnız Kelime Bul'un aktif olmasını ve misafir → kayıtlı hesap geçişinde kısıtların kalkmasını doğrular.
 * `MandatoryExamCycleTest` & `TurkishMeaningFormatTest` & `GrammarQuizGeneratorTest` (`NewRulesTest.kt`): 7/14/28 zorunlu deneme döngüsünü (20/40/80 soru), virgüllü Türkçe anlam biçimlendirmesini ve 5 şıklı gramer quizi şık karıştırmasını doğrular.
 * `GrammarMatcherTest`: 12 ana gramer kategorisinden notların doğru kart kimliğine eşlenmesini, edat/bağlaç sözcük türü yedeğini ve eşleşmeyen/boş notlarda güvenli `null` dönüşünü doğrular.
 * `YdsExamTest`: 6 bağımsız bölümde (Cloze Test dahil) 20/40/80 soru üretimini, Cloze Test paragrafının 3/4/5 boşluk biçimlendirmesini, zengin inceleme alanlarını (`sentenceTr`, `tips`, `grammarTopicIds`), her seferinde tekrarsız yeni soru seçimini, tükenme bildirimini, dengeli devamı ve yeniden çözmeyi doğrular.

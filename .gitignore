@@ -18,6 +18,8 @@ local.properties
 !.env.example
 google-services.json
 **/google-services.json
+sha1*.txt
+oauth*.json
 
 # İmza anahtarları
 *.jks

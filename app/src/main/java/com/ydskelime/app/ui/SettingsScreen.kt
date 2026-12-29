@@ -54,6 +54,7 @@ import com.ydskelime.app.data.TranslationViewMode
 import com.ydskelime.app.data.sync.CloudSyncManager
 import com.ydskelime.app.data.sync.SyncUiState
 import com.ydskelime.app.domain.Grouping
+import com.ydskelime.app.domain.GuestQuotaState
 import com.ydskelime.app.reminder.Reminders
 import com.ydskelime.app.ui.theme.ActionColor
 import java.text.SimpleDateFormat
@@ -150,14 +151,39 @@ fun SettingsScreen(
         }
     }
 
+    val syncState by (cloudSync?.uiState?.collectAsState(SyncUiState(), Dispatchers.Main.immediate)
+        ?: remember { mutableStateOf(SyncUiState()) })
+    val isGuest = cloudSync != null && syncState.isGuest
+    val settingsUnlocked = !isGuest
+
     Scaffold(topBar = { TopBar("Ayarlar", onBack) }) { pad ->
         ResponsiveBox(Modifier.padding(pad)) {
             Column(
                 Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
+                if (isGuest) {
+                    Surface(
+                        color = MaterialTheme.colorScheme.tertiaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                        shape = MaterialTheme.shapes.medium,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text(
+                                GuestQuotaState.GUEST_SETTINGS_BANNER,
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                            ActionButton(
+                                ActionColor.NEW_STUDY,
+                                "Giriş Yap / Google ile Devam Et",
+                                rememberVectorPainter(Icons.Filled.Add),
+                                onOpenAuth,
+                            )
+                        }
+                    }
+                }
                 if (cloudSync != null) {
-                    val syncState by cloudSync.uiState.collectAsState(SyncUiState(), Dispatchers.Main.immediate)
                     val lastSyncLabel = remember(syncState.lastSyncedAt) {
                         if (syncState.lastSyncedAt > 0L) {
                             SimpleDateFormat("dd.MM.yyyy HH:mm", Locale("tr", "TR")).format(Date(syncState.lastSyncedAt))
@@ -169,6 +195,9 @@ fun SettingsScreen(
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Text("Hesap ve Bulut Senkronizasyonu", style = MaterialTheme.typography.titleMedium)
                             if (syncState.signedIn) {
+                                syncState.displayName?.let { name ->
+                                    Text(name, style = MaterialTheme.typography.titleSmall)
+                                }
                                 Text(
                                     "Aktif hesap: ${syncState.email.orEmpty()}",
                                     style = MaterialTheme.typography.bodyLarge,
@@ -199,12 +228,17 @@ fun SettingsScreen(
                                     enabled = !syncState.syncing,
                                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                                 ) {
-                                    Text("Çıkış Yap (Misafir Moda Geç)")
+                                    Text("Çıkış Yap")
                                 }
                             } else {
                                 Text(
-                                    "Şu an Misafir / Çevrimdışı moddasın. Giriş yaparak telefon ve Web arasında ilerlemeni otomatik eşitleyebilirsin.",
+                                    "Şu an Misafir (Sınırlı Erişim) modundasın. Giriş yaparak tüm ayarları açabilir ve ilerlemeni bulutla eşitleyebilirsin.",
                                     style = MaterialTheme.typography.bodyMedium,
+                                )
+                                Text(
+                                    "Bulut senkronizasyonu: ${GuestQuotaState.REGISTERED_ONLY_MESSAGE}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                                 ActionButton(
                                     ActionColor.NEW_STUDY,
@@ -220,18 +254,44 @@ fun SettingsScreen(
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text("Kelime Yönetimi", style = MaterialTheme.typography.titleMedium)
                         Text(
-                            "Tüm havuzda arama yapabilir, seçtiklerinle çalışma başlatabilir ya da kendi kelimelerini ekleyebilirsin.",
+                            if (isGuest) "Misafir modunda yalnızca Kelime Bul araması açıktır."
+                            else "Tüm havuzda arama yapabilir, seçtiklerinle çalışma başlatabilir ya da kendi kelimelerini ekleyebilirsin.",
                             style = MaterialTheme.typography.bodyMedium,
                         )
                         ActionButton(ActionColor.FIND, "Kelime Bul", rememberVectorPainter(Icons.Filled.Search), onFind)
-                        ActionButton(ActionColor.ADD_WORD, "Kelime Ekle", rememberVectorPainter(Icons.Filled.Add), onAddWord)
+                        ActionButton(
+                            ActionColor.ADD_WORD,
+                            "Kelime Ekle",
+                            rememberVectorPainter(Icons.Filled.Add),
+                            onAddWord,
+                            enabled = settingsUnlocked,
+                        )
+                        if (isGuest) {
+                            Text(
+                                "Kelime Ekle: ${GuestQuotaState.REGISTERED_ONLY_MESSAGE}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
                 }
                 AppCard {
                     Column(Modifier.padding(16.dp).selectableGroup()) {
                         Text("Tema", style = MaterialTheme.typography.titleMedium)
+                        if (isGuest) {
+                            Text(
+                                GuestQuotaState.REGISTERED_ONLY_MESSAGE,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                         ThemeMode.entries.forEach { m ->
-                            RadioRow(m.label, m == mode, { scope.launch(Dispatchers.Main) { settings.setTheme(m) } })
+                            RadioRow(
+                                m.label,
+                                m == mode,
+                                { scope.launch(Dispatchers.Main) { settings.setTheme(m) } },
+                                enabled = settingsUnlocked,
+                            )
                         }
                     }
                 }
@@ -239,14 +299,17 @@ fun SettingsScreen(
                     Column(Modifier.padding(16.dp).selectableGroup()) {
                         Text("Cümle Çeviri Görünümü", style = MaterialTheme.typography.titleMedium)
                         Text(
-                            "Kelime kartlarındaki örnek cümlelerin nasıl gösterileceğini seç. Değişiklik anında uygulanır.",
+                            if (isGuest) GuestQuotaState.REGISTERED_ONLY_MESSAGE
+                            else "Kelime kartlarındaki örnek cümlelerin nasıl gösterileceğini seç. Değişiklik anında uygulanır.",
                             style = MaterialTheme.typography.bodyMedium,
+                            color = if (isGuest) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
                         )
                         TranslationViewMode.entries.forEach { v ->
                             RadioRow(
                                 v.label,
                                 v == translationView,
                                 { scope.launch(Dispatchers.Main) { settings.setTranslationView(v) } },
+                                enabled = settingsUnlocked,
                             )
                         }
                     }
@@ -255,8 +318,10 @@ fun SettingsScreen(
                     Column(Modifier.padding(16.dp).selectableGroup()) {
                         Text("Bir çalışmadaki kelime sayısı", style = MaterialTheme.typography.titleMedium)
                         Text(
-                            "Çalışma sonrası quiz 30 sorudan oluşur (TR→EN, EN→TR, Yazdırma). Değişiklik yeni başlayacak çalışmalarda geçerli olur.",
+                            if (isGuest) GuestQuotaState.REGISTERED_ONLY_MESSAGE
+                            else "Çalışma sonrası quiz 30 sorudan oluşur (TR→EN, EN→TR, Yazdırma). Değişiklik yeni başlayacak çalışmalarda geçerli olur.",
                             style = MaterialTheme.typography.bodyMedium,
+                            color = if (isGuest) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
                         )
                         Grouping.SIZES.forEach { n ->
                             RadioRow(
@@ -267,37 +332,40 @@ fun SettingsScreen(
                                     }
                                 },
                                 tag = if (n == Grouping.DEFAULT_SIZE) "Tavsiye edilen" else null,
+                                enabled = settingsUnlocked,
                             )
                         }
                     }
                 }
-                ReminderCard(reminders)
+                ReminderCard(reminders, enabled = settingsUnlocked)
                 AppCard {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text("Web / Bulut ile Eşitle (JSON)", style = MaterialTheme.typography.titleMedium)
                         Text(
-                            "İlerlemeni ve özel kelimelerini JSON olarak dışa aktarıp Web (Supabase) uygulamasına yükleyebilir ya da Web'den aldığın yedeği buraya aktarabilirsin.",
+                            if (isGuest) GuestQuotaState.REGISTERED_ONLY_MESSAGE
+                            else "İlerlemeni ve özel kelimelerini JSON olarak dışa aktarıp Web (Supabase) uygulamasına yükleyebilir ya da Web'den aldığın yedeği buraya aktarabilirsin.",
                             style = MaterialTheme.typography.bodyMedium,
+                            color = if (isGuest) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
                         )
                         ActionButton(
                             ActionColor.REVIEW,
                             if (syncBusy) "İşleniyor…" else "JSON Yedek Dışa Aktar",
                             rememberVectorPainter(Icons.Filled.Add),
                             { exportLauncher.launch("yds_kelime_yedek.json") },
-                            enabled = !syncBusy,
+                            enabled = settingsUnlocked && !syncBusy,
                         )
                         ActionButton(
                             ActionColor.GENERAL_REVIEW,
                             if (syncBusy) "İşleniyor…" else "Web / JSON Yedeğini İçe Aktar",
                             rememberVectorPainter(Icons.Filled.Refresh),
                             { importLauncher.launch(arrayOf("application/json", "text/plain", "*/*")) },
-                            enabled = !syncBusy,
+                            enabled = settingsUnlocked && !syncBusy,
                         )
                     }
                 }
                 AppCard {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        if (reset == ResetStep.TYPE) TypeToReset(
+                        if (reset == ResetStep.TYPE && settingsUnlocked) TypeToReset(
                             deleteMine, running, onDismiss = { reset = null },
                             onConfirm = {
                                 running = true
@@ -312,10 +380,16 @@ fun SettingsScreen(
                             },
                         ) else {
                             Text("Baştan başla", style = MaterialTheme.typography.titleMedium)
-                            Text("Bütün ilerlemeni siler. Kelime havuzu silinmez.", style = MaterialTheme.typography.bodyMedium)
+                            Text(
+                                if (isGuest) GuestQuotaState.REGISTERED_ONLY_MESSAGE
+                                else "Bütün ilerlemeni siler. Kelime havuzu silinmez.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = if (isGuest) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+                            )
                             ActionButton(
                                 ActionColor.WRONG, "Çalışmaları sıfırla", rememberVectorPainter(Icons.Filled.Refresh),
                                 { deleteMine = false; reset = ResetStep.EXPLAIN },
+                                enabled = settingsUnlocked,
                             )
                         }
                     }
@@ -331,12 +405,22 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun RadioRow(label: String, selected: Boolean, onClick: () -> Unit, tag: String? = null) = Row(
-    Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(selected, role = Role.RadioButton, onClick = onClick),
+private fun RadioRow(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    tag: String? = null,
+    enabled: Boolean = true,
+) = Row(
+    Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(selected, enabled = enabled, role = Role.RadioButton, onClick = onClick),
     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
 ) {
-    RadioButton(selected = selected, onClick = null)
-    Text(label, style = MaterialTheme.typography.bodyLarge)
+    RadioButton(selected = selected, onClick = null, enabled = enabled)
+    Text(
+        label,
+        style = MaterialTheme.typography.bodyLarge,
+        color = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+    )
     if (tag != null) Surface(
         color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.small,
     ) { Text(tag, Modifier.padding(horizontal = 8.dp, vertical = 4.dp), style = MaterialTheme.typography.labelMedium) }

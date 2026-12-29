@@ -3,9 +3,9 @@
 > Her oturum sonunda (veya `git push` öncesinde) bu şablondaki alanlar güncel durumla yenilenir.
 
 ## 1. Güncel Sürüm ve Ortam Özeti
-- **Son güncelleme:** 28.12.2026
-- **Uygulama sürümü:** `5.2` (`versionCode 21`)
-- **Room veritabanı sürümü:** `9` (`app/schemas/com.ydskelime.app.data.AppDatabase/9.json` — `MIGRATION_1_2` … `MIGRATION_8_9`)
+- **Son güncelleme:** 29.12.2026
+- **Uygulama sürümü:** `5.3` (`versionCode 22`)
+- **Room veritabanı sürümü:** `9` (`app/schemas/com.ydskelime.app.data.AppDatabase/9.json` — `MIGRATION_1_2` … `MIGRATION_8_9`; v5.3'te şema değişmedi)
 - **İzinler:** Çevrimdışı öncelikli (offline-first); v5.2 ile isteğe bağlı bulut senkronizasyonu için `INTERNET` ve `ACCESS_NETWORK_STATE` eklendi (+ hatırlatma izinleri: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`)
 - **İçerik sürümü (`WordImporter.CONTENT_VERSION`):** `12` (`assets/words.json` [3.109 kelime] + 175 soruluk `assets/yds_exam.json` + 42 alt başlıklı `assets/grammar_cards.json` + 60 soruluk `assets/grammar_quizzes.json`)
 - **Bağımsız Web PWA (`D:\Mustafa Kemal AYCAN\YDSKelime-Web`):** React 19 + Vite 6 + TypeScript + Tailwind v4 + IndexedDB + `@supabase/supabase-js` ortak kimlik doğrulama ve çift yönlü bulut senkronizasyonu ile tam uyumlu.
@@ -16,7 +16,7 @@
 - **İmza anahtarı:** yerel `~/.android/debug.keystore`
 
 ## 2. Doğrulama ve Test Durumu
-- **`.\gradlew.bat testDebugUnitTest lintDebug assembleDebug`:** Geçti (**154/154** Android birim/geçiş/UI testi — `Migration8To9Test` ve `SyncMergerTest` dahil, `lintDebug` temiz)
+- **`.\gradlew.bat testDebugUnitTest lintDebug assembleDebug`:** Geçti (**159/159** Android birim/geçiş/UI testi — `Migration8To9Test`, `SyncMergerTest` ve `AuthGateAndGuestQuotaTest` dahil, `lintDebug` temiz)
 - **`python tools/test_merge.py`:** Geçti (**2/2**)
 - **`python tools/test_content.py`:** Geçti (**20/20** — 3.109 kelime, `needs_review: 0`, YDS öncelik sıralaması doğrulaması dahil)
 - **Görsel doğrulama:** Yeni parşömen/gece-arduvazı bilimsel tema + tonlu TopBar, **"Yeni Kelime Çalışması" / "Yeni Gramer Çalışması"** ana ekranı, **"Sınav Önizleme / Konu ve Soru Dağılımı"** ekranı ve gerçek sınav modu (`04_ana_acik.png`, `14_ana_koyu.png`, `56_yds_onizleme.png`, `42_yds_deneme.png`, `48_gramer_detay_acik.png`, `55_es_anlamli_tikla.png`) doğrulandı.
@@ -24,6 +24,12 @@
 - **Gerçek cihaz / emülatör doğrulaması:** v5.0 ve v5.1 (`versionCode 20`) APK emülatörde doğrulandı; GitHub `origin/main`'e gönderildi.
 
 ## 3. Son Oturumda Yapılan Değişiklikler
+- **v5.3 (`versionCode 22`, Room v9 korundu — Zorunlu Giriş Kapısı, "Google ile Devam Et" ve Kısıtlı Misafir Modu):**
+  - **Zorunlu Giriş Kapısı (Auth Gate + Web Route Guard):** Oturum veya aktif Misafir oturumu yoksa hem APK (`AppNav.kt`) hem Web (`App.tsx` + `AppContext.tsx` `/login` URL guard) doğrudan **Giriş Ekranı**nda açılır; alt sayfalara geçiş engellenir.
+  - **"Google ile Devam Et" (APK + Web):** Android'de `androidx.credentials` + `googleid` (`GoogleSignInHelper.kt` → Supabase `grant_type=id_token`), Web'de Supabase `signInWithOAuth({ provider: 'google' })` eklendi; standart 4 renkli Google logosu, profil adı/avatar desteği ve iptal/ağ hatası koruması sağlandı.
+  - **5 Kategorilik Kalıcı Misafir Kotaları (`GuestQuota.kt` / `guestQuota.ts`):** 3 kelime çalışması, 3 gramer çalışması, 1×20 Mini deneme (40/80 kilitli), 1 cümle tamamlama, 1 yazma/dinleme sınavı — yeniden başlatma/sayfa yenilemede sıfırlanmaz.
+  - **Misafir Ayarlar Kısıtı (`SettingsScreen.kt` / `SettingsAndToolsScreens.tsx`):** Yalnızca **Kelime Bul** aktif; Kelime Ekle, kelime sayısı, tema, çeviri görünümü, hatırlatma, senkronizasyon, yedekleme ve sıfırlama kilitli.
+  - **Kurulum Rehberi & Testler:** `docs/SYNC_SETUP.md` Android SHA-1/SHA-256 ve Google Cloud Console Web/Android OAuth kurulumuyla güncellendi; `AuthGateAndGuestQuotaTest` eklendi.
 - **v5.2 (`versionCode 21`, Room v8 → v9 `MIGRATION_8_9`, Android + Web Ortak Auth ve Çift Yönlü Bulut Senkronizasyonu):**
   - **Ortak Supabase Şeması ve RLS (`cross-platform/supabase/migrations/0004_unified_sync_schema.sql`, `docs/SYNC_SETUP.md`):** Android APK ve Web PWA'nın birebir aynı şemayla senkronize olduğu 6 tablo (`sync_user_state`, `sync_word_progress`, `sync_grammar_progress`, `sync_grammar_quiz_results`, `sync_yds_exams`, `sync_quiz_results`) ve sıkı `user_id = (select auth.uid())` RLS politikaları eklendi.
   - **Android Room v9 + Çevrimdışı Öncelikli Sync (`Entities.kt`, `Dao.kt`, `AppDatabase.kt`, `SyncMerger.kt`, `SupabaseSyncClient.kt`, `CloudSyncManager.kt`, `Repository.kt`, `AuthScreen.kt`, `SettingsScreen.kt`):**
