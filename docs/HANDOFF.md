@@ -4,13 +4,13 @@
 
 ## 1. Güncel Sürüm ve Ortam Özeti
 - **Son güncelleme:** 29.12.2026
-- **Uygulama sürümü:** `5.3` (`versionCode 22`)
+- **Uygulama sürümü:** `5.3.1` (`versionCode 23`)
 - **Room veritabanı sürümü:** `9` (`app/schemas/com.ydskelime.app.data.AppDatabase/9.json` — `MIGRATION_1_2` … `MIGRATION_8_9`; v5.3'te şema değişmedi)
 - **İzinler:** Çevrimdışı öncelikli (offline-first); v5.2 ile isteğe bağlı bulut senkronizasyonu için `INTERNET` ve `ACCESS_NETWORK_STATE` eklendi (+ hatırlatma izinleri: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`)
 - **İçerik sürümü (`WordImporter.CONTENT_VERSION`):** `12` (`assets/words.json` [3.109 kelime] + 175 soruluk `assets/yds_exam.json` + 42 alt başlıklı `assets/grammar_cards.json` + 60 soruluk `assets/grammar_quizzes.json`)
 - **Bağımsız Web PWA (`D:\Mustafa Kemal AYCAN\YDSKelime-Web` → `https://github.com/mkaycan/YDSKelime-Web`, Private + `ccemdogan44`):** React 19 + Vite 6 + TypeScript + Tailwind v4 + IndexedDB + `@supabase/supabase-js` v5.3. Canlı Vercel yayını (`Mkaycan`): **`https://yds-kelime-web-plum.vercel.app`** (`https://yds-kelime-web-mkaycan.vercel.app`).
 - **Supabase Projesi (`mkaycan's Org`, Frankfurt `eu-central-1`):** `https://pukytlfqrnaxfibsouoa.supabase.co` — 6 ortak senkronizasyon tablosu (`sync_*`) ve katı RLS aktif; yerel `.env` dosyaları Git dışında.
-- **Yedek Dal / Etiketler:** Her iki depoda (`mkaycan/YDSKelime` ve `mkaycan/YDSKelime-Web`) `backup-before-migration-20261229` yedek dalı ve etiketi GitHub'da kayıtlı. Eski `cross-platform/vercel.json` `main` dalından devreden çıkarıldı (`cross-platform/DEPRECATED.md`).
+- **Yedek Dal / Etiketler:** Her iki depoda (`mkaycan/YDSKelime` ve `mkaycan/YDSKelime-Web`) `backup-before-migration-20261229`, `v5.3-live-20261229` ve `backup-v5.3.1-20261229` yedek dal/etiketleri GitHub'da kayıtlı. Eski `cross-platform/vercel.json` `main` dalından devreden çıkarıldı (`cross-platform/DEPRECATED.md`).
 - **Kelime havuzu:** **3.109 kelime** (v5.1'de eş anlamlılarda geçip kartı eksik olan **+223 yüksek değerli YDS kelimesi** eklendi; 4 katmanlı YDS öncelik sıralaması; `needs_review: 0`; 73 edat/bağlaç kullanım ve tercih gerekçesi; 2.927 kelimede tıklanabilir eş anlamlı) + 175 soruluk 6 bölümlü bağımsız YDS bankası + 42 çift yüzlü Gramer kartı + 60 soruluk 5 şıklı Gramer konu quizi
 - **Web / Cross-Platform (`cross-platform/`):** **v5.1 (`5.1.0`, `versionCode 20`, `CONTENT_VERSION 12`) ile tam senkron** — 3.109 kelime, 175 soruluk 6 bölümlü YDS bankası (Cloze Test + zengin çözüm incelemesi + önizleme), 42 çift yüzlü Gramer kartı, 60 soruluk 5 şıklı kategori Gramer quizi, tıklanabilir eş anlamlılar, Yeni Kelime/Gramer Çalışması ana ekran butonları, bilimsel parşömen/gece-arduvazı tema ve `0003_v51_cloze_and_rich_exam.sql` + yenilenmiş Supabase SQL seed dosyaları (`01`, `02`, `03`).
 - **Git / GitHub durumu:** `https://github.com/mkaycan/YDSKelime` (`main` dalı; Android v5.0–v5.1 ve Web/Supabase v5.1 değişiklikleri `origin/main`'e aktarıldı)
@@ -26,6 +26,10 @@
 - **Gerçek cihaz / emülatör doğrulaması:** v5.0 ve v5.1 (`versionCode 20`) APK emülatörde doğrulandı; GitHub `origin/main`'e gönderildi.
 
 ## 3. Son Oturumda Yapılan Değişiklikler
+- **v5.3.1 (`versionCode 23`, Canlı Vercel + Yeni Supabase `mkaycan's Org` + Google Tek Tıkla Giriş + APK ↔ Web Senkron Doğrulaması):**
+  - **Kendi Hesaplarına Tam Geçiş:** `mkaycan's Org` altında `yds-kelime` (`pukytlfqrnaxfibsouoa.supabase.co`, 6 `sync_*` tablosu + RLS) kuruldu; `mkaycan/YDSKelime-Web` (Private + `ccemdogan44`) oluşturuldu ve `Mkaycan` Vercel hesabında `https://yds-kelime-web-plum.vercel.app` canlıya alındı.
+  - **Google ile Tek Tıkla Doğrudan Giriş:** Web'de OAuth geri dönüş URL koruması ve oturum açılınca doğrudan Ana Ekrana geçiş düzeltildi; Google Cloud Web + Android OAuth ve Supabase Google Provider doğrulandı.
+  - **Kesintisiz APK ↔ Web Çift Yönlü Senkronizasyon (`CloudSyncManager.kt`, `MainActivity.kt`, `SettingsScreen.kt`, `AppContext.tsx`):** Giriş anında `AuthScreen` kapansa da iptal olmayan uygulama-ömrü `triggerBackgroundSync()` eklendi, uygulama açılışında (`MainActivity.onStart`) ve Web sekme dönüşünde (`visibilitychange`) otomatik eşitleme ile 999+ kelime için SQLite `chunked(500)` koruması eklendi; gerçek telefonda (`SM-S928B`) ve canlı Web'de doğrulandı.
 - **v5.3 (`versionCode 22`, Room v9 korundu — Zorunlu Giriş Kapısı, "Google ile Devam Et" ve Kısıtlı Misafir Modu):**
   - **Zorunlu Giriş Kapısı (Auth Gate + Web Route Guard):** Oturum veya aktif Misafir oturumu yoksa hem APK (`AppNav.kt`) hem Web (`App.tsx` + `AppContext.tsx` `/login` URL guard) doğrudan **Giriş Ekranı**nda açılır; alt sayfalara geçiş engellenir.
   - **"Google ile Devam Et" (APK + Web):** Android'de `androidx.credentials` + `googleid` (`GoogleSignInHelper.kt` → Supabase `grant_type=id_token`), Web'de Supabase `signInWithOAuth({ provider: 'google' })` eklendi; standart 4 renkli Google logosu, profil adı/avatar desteği ve iptal/ağ hatası koruması sağlandı.
