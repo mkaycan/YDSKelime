@@ -8,7 +8,9 @@
 - **Room veritabanı sürümü:** `9` (`app/schemas/com.ydskelime.app.data.AppDatabase/9.json` — `MIGRATION_1_2` … `MIGRATION_8_9`; v5.3'te şema değişmedi)
 - **İzinler:** Çevrimdışı öncelikli (offline-first); v5.2 ile isteğe bağlı bulut senkronizasyonu için `INTERNET` ve `ACCESS_NETWORK_STATE` eklendi (+ hatırlatma izinleri: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`)
 - **İçerik sürümü (`WordImporter.CONTENT_VERSION`):** `12` (`assets/words.json` [3.109 kelime] + 175 soruluk `assets/yds_exam.json` + 42 alt başlıklı `assets/grammar_cards.json` + 60 soruluk `assets/grammar_quizzes.json`)
-- **Bağımsız Web PWA (`D:\Mustafa Kemal AYCAN\YDSKelime-Web`):** React 19 + Vite 6 + TypeScript + Tailwind v4 + IndexedDB + `@supabase/supabase-js` ortak kimlik doğrulama ve çift yönlü bulut senkronizasyonu ile tam uyumlu.
+- **Bağımsız Web PWA (`D:\Mustafa Kemal AYCAN\YDSKelime-Web` → `https://github.com/mkaycan/YDSKelime-Web`, Private + `ccemdogan44`):** React 19 + Vite 6 + TypeScript + Tailwind v4 + IndexedDB + `@supabase/supabase-js` v5.3. Canlı Vercel yayını (`Mkaycan`): **`https://yds-kelime-web-plum.vercel.app`** (`https://yds-kelime-web-mkaycan.vercel.app`).
+- **Supabase Projesi (`mkaycan's Org`, Frankfurt `eu-central-1`):** `https://pukytlfqrnaxfibsouoa.supabase.co` — 6 ortak senkronizasyon tablosu (`sync_*`) ve katı RLS aktif; yerel `.env` dosyaları Git dışında.
+- **Yedek Dal / Etiketler:** Her iki depoda (`mkaycan/YDSKelime` ve `mkaycan/YDSKelime-Web`) `backup-before-migration-20261229` yedek dalı ve etiketi GitHub'da kayıtlı. Eski `cross-platform/vercel.json` `main` dalından devreden çıkarıldı (`cross-platform/DEPRECATED.md`).
 - **Kelime havuzu:** **3.109 kelime** (v5.1'de eş anlamlılarda geçip kartı eksik olan **+223 yüksek değerli YDS kelimesi** eklendi; 4 katmanlı YDS öncelik sıralaması; `needs_review: 0`; 73 edat/bağlaç kullanım ve tercih gerekçesi; 2.927 kelimede tıklanabilir eş anlamlı) + 175 soruluk 6 bölümlü bağımsız YDS bankası + 42 çift yüzlü Gramer kartı + 60 soruluk 5 şıklı Gramer konu quizi
 - **Web / Cross-Platform (`cross-platform/`):** **v5.1 (`5.1.0`, `versionCode 20`, `CONTENT_VERSION 12`) ile tam senkron** — 3.109 kelime, 175 soruluk 6 bölümlü YDS bankası (Cloze Test + zengin çözüm incelemesi + önizleme), 42 çift yüzlü Gramer kartı, 60 soruluk 5 şıklı kategori Gramer quizi, tıklanabilir eş anlamlılar, Yeni Kelime/Gramer Çalışması ana ekran butonları, bilimsel parşömen/gece-arduvazı tema ve `0003_v51_cloze_and_rich_exam.sql` + yenilenmiş Supabase SQL seed dosyaları (`01`, `02`, `03`).
 - **Git / GitHub durumu:** `https://github.com/mkaycan/YDSKelime` (`main` dalı; Android v5.0–v5.1 ve Web/Supabase v5.1 değişiklikleri `origin/main`'e aktarıldı)
@@ -117,10 +119,9 @@
 3. **Sözlük çapraz kontrolü:** `docs/RAPOR.md` içindeki 70 düzeltilmiş Türkçe karşılık henüz basılı bir sözlükle karşılaştırılmadı.
 
 ## 5. Bir Sonraki Oturumda Yapılacak İlk Adım
-- [ ] `docs/ARCHITECTURE.md`, `docs/HANDOFF.md` ve `docs/SYNC_SETUP.md` dosyalarını oku; `git status` kontrol et (Android `03473a1` + Web `912ba31` yerel commit'leri henüz `git push` yapılmadı).
-- [ ] Supabase SQL Editor'de `cross-platform/supabase/migrations/0004_unified_sync_schema.sql` betiğini çalıştır ve 6 `sync_*` tablosu ile RLS politikalarını doğrula.
-- [ ] Yerel `.env` anahtarları (`YDSKelime/.env` ve `YDSKelime-Web/.env` hazır, Git dışında) ile Android debug APK'yı yeniden derleyip emülatör + Web (`http://localhost:5173`) arasında canlı giriş, ilk-giriş birleştirme (merge) ve çift yönlü senkronizasyonu test et.
-- [ ] Test sonrası kullanıcı onayıyla değişiklikleri GitHub'a (`git push`) gönder.
+- [ ] `docs/ARCHITECTURE.md`, `docs/HANDOFF.md` ve `docs/SYNC_SETUP.md` dosyalarını oku; `git status` kontrol et.
+- [ ] Supabase Dashboard (`pukytlfqrnaxfibsouoa`) → **Authentication → URL Configuration** altına canlı Vercel URL'sini (`https://yds-kelime-web-plum.vercel.app/**`) ekle ve isteğe bağlı **Google ile Devam Et** için Google Cloud Console + Supabase Google Provider + `GOOGLE_WEB_CLIENT_ID` kurulumunu tamamla.
+- [ ] Yeni Supabase projesine bağlı güncel `app-debug.apk` (v5.3) ile canlı Web sitesi (`https://yds-kelime-web-plum.vercel.app`) arasında E-posta/Google girişi ve çift yönlü senkronizasyonu canlı test et.
 - [ ] Gerçek Android telefonda günlük hatırlatma bildirimlerini ve çevrimdışı TTS seslendirmesini test et.
 
 ---
