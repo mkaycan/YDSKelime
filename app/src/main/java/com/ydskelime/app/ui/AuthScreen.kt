@@ -288,6 +288,11 @@ fun AuthScreen(
                                 )
                             }
                         }
+                        Text(
+                            "Ayrı kayıt gerekmez — Google hesabınızla tek tıkla doğrudan giriş yapın.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                         if (state.configured && !state.googleConfigured) {
                             Text(
                                 "Not: Google ile giriş için GOOGLE_WEB_CLIENT_ID eklenmelidir (docs/SYNC_SETUP.md).",
