@@ -78,7 +78,7 @@ class RemindersTest {
         (app.getSystemService(Context.ALARM_SERVICE) as AlarmManager).cancel(alarm.operation!!)
         send(intent) { alarms.scheduledAlarms.isNotEmpty() && notifications.allNotifications.isNotEmpty() }
         val n = notifications.allNotifications.single()
-        assertEquals("YDS Kelime", n.extras.getString("android.title"))
+        assertEquals("YDS Mind", n.extras.getString("android.title"))
         assertEquals("Hadi bakalım YDS için İngilizce zamanı", n.extras.getString("android.text"))
         assertEquals(MainActivity::class.java.name, shadowOf(n.contentIntent).savedIntent.component!!.className)
         val channel = (app.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).getNotificationChannel(n.channelId)

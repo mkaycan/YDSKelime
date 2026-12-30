@@ -86,18 +86,38 @@ fun WordCardScreen(
     val word by rememberWord(repo, wordId, null)
     var wordIdIndex by remember { mutableStateOf<Map<String, Int>>(emptyMap()) }
     LaunchedEffect(repo) { wordIdIndex = repo.wordIdIndex() }
-    Scaffold(topBar = { TopBar("Kelime Kartı", onBack) }) { pad ->
-        AppCard(Modifier.fillMaxSize().padding(pad).padding(16.dp)) {
-            word?.let { w ->
-                CardSide(wordId) {
-                    WordFace(repo, w)
-                    Text(
-                        w.turkish, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center,
-                        color = MaterialTheme.colorScheme.secondary,
-                    )
-                    StuckButton(repo, w)
-                    WordDetails(w, wordIdIndex = wordIdIndex, onOpenGrammar = onOpenGrammar, onOpenWord = onOpenWord)
+    Scaffold(
+        topBar = {
+            TopBar("Kelime Kartı", onBack) {
+                androidx.compose.material3.TextButton(onClick = onBack) {
+                    Text("Geri Dön", fontWeight = FontWeight.SemiBold)
                 }
+            }
+        },
+    ) { pad ->
+        Column(
+            Modifier.fillMaxSize().padding(pad).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            AppCard(Modifier.weight(1f).fillMaxWidth()) {
+                word?.let { w ->
+                    CardSide(wordId) {
+                        WordFace(repo, w)
+                        Text(
+                            w.turkish, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center,
+                            color = MaterialTheme.colorScheme.secondary,
+                        )
+                        StuckButton(repo, w)
+                        WordDetails(w, wordIdIndex = wordIdIndex, onOpenGrammar = onOpenGrammar, onOpenWord = onOpenWord)
+                    }
+                }
+            }
+            OutlinedButton(
+                onClick = onBack,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text("← Geri Dön")
             }
         }
     }

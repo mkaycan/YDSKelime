@@ -158,7 +158,8 @@ class MigrationTest {
         assertEquals(10, batch.size)
         val batchIds = batch.map { it.id }
         repo.finishQuiz(QuizKind.USER_STUDY, null, answers(batchIds), emptyList(), study, batchIds)
-        assertEquals(10 to 12, repo.userStudiesFlow().first().single().let { it.done to it.total })
+        // v5.5: Benim Çalışmam listesi Ayarlar studySize (10) ile sınırlandırılır
+        assertEquals(10 to 10, repo.userStudiesFlow().first().single().let { it.done to it.total })
         // 2 eski çalışma + bu = 3 → kilit kullanıcı çalışmasını da durdurur
         assertEquals(StudyGate.MANDATORY_REVIEW, repo.status().userGate)
         assertNull(repo.nextUserStudyWords(study))
@@ -172,7 +173,7 @@ class MigrationTest {
         assertEquals(ids[0], repo.reviewListsFlow().first().favorite.single().id)
         repo.deleteUserWord(ids[0])
         assertTrue(repo.reviewListsFlow().first().let { it.favorite.isEmpty() && it.stuck.isEmpty() })
-        assertEquals(11, repo.userStudiesFlow().first().single().total)
+        assertEquals(9, repo.userStudiesFlow().first().single().total)
         repo.deleteUserWord(1) // hazır kelime silinemez
         assertEquals(1, repo.byIds(listOf(1)).size)
     }

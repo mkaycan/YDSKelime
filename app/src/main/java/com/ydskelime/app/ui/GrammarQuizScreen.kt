@@ -85,6 +85,8 @@ class GrammarQuizViewModel(
     private var topicTitles: Map<String, String> = emptyMap()
     private val answers = ArrayList<GrammarQuizAnswer>()
     private var currentIdx = 0
+    var activeTitle: String = category
+        private set
 
     init {
         startQuiz()
@@ -103,6 +105,7 @@ class GrammarQuizViewModel(
             }
             questions = loaded.first
             topicTitles = loaded.second
+            activeTitle = preferredTopicId?.let { topicTitles[it] } ?: category
             answers.clear()
             currentIdx = 0
             if (questions.isEmpty()) {
@@ -145,8 +148,8 @@ class GrammarQuizViewModel(
             val snapshot = answers.toList()
             val correctCount = snapshot.count { it.correct }
             viewModelScope.launch {
-                repo.saveGrammarQuizResult(category, snapshot.size, correctCount)
-                _ui.value = GrammarQuizUi.ResultUi(category, snapshot, topicTitles)
+                repo.saveGrammarQuizResult(activeTitle, snapshot.size, correctCount)
+                _ui.value = GrammarQuizUi.ResultUi(activeTitle, snapshot, topicTitles)
             }
         }
     }
@@ -179,14 +182,14 @@ fun GrammarQuizScreen(
         )
     }
 
-    Scaffold(topBar = { TopBar("${vm.category} Bölüm Sınavı", requestBack) }) { pad ->
+    Scaffold(topBar = { TopBar("${vm.activeTitle} Sınavı", requestBack) }) { pad ->
         ResponsiveBox(Modifier.padding(pad)) {
             when (val s = ui) {
                 GrammarQuizUi.Loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         CircularProgressIndicator()
                         Spacer(Modifier.height(12.dp))
-                        Text("10 soruluk karma bölüm sınavı hazırlanıyor…")
+                        Text("Konu sınavı ve paragraf soruları hazırlanıyor…")
                     }
                 }
                 is GrammarQuizUi.Empty -> Column(
@@ -251,6 +254,28 @@ private fun GrammarQuizQuestionBody(
             }
         }
         AppProgress((state.index + 1f) / state.total.coerceAtLeast(1))
+
+        if (q.passageText.isNotBlank()) {
+            Surface(
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                shape = RoundedCornerShape(16.dp),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (q.passageTitle.isNotBlank()) {
+                        Text(
+                            q.passageTitle,
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                    Text(q.passageText, style = MaterialTheme.typography.bodyLarge)
+                }
+            }
+        }
 
         AppCard {
             Text(q.prompt, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(16.dp))
@@ -402,6 +427,25 @@ private fun GrammarQuizResultBody(
                             fontWeight = FontWeight.Bold,
                             color = if (ans.correct) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error,
                         )
+                    }
+                    if (q.passageText.isNotBlank()) {
+                        Surface(
+                            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            shape = RoundedCornerShape(10.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                if (q.passageTitle.isNotBlank()) {
+                                    Text(
+                                        q.passageTitle,
+                                        style = MaterialTheme.typography.labelLarge,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.primary,
+                                    )
+                                }
+                                Text(q.passageText, style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
                     }
                     Text(q.prompt, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
                     Text(

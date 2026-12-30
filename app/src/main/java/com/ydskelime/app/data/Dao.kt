@@ -230,6 +230,21 @@ interface UserStudyDao {
 
     @Query("DELETE FROM user_studies WHERE id = :studyId")
     suspend fun delete(studyId: Long)
+
+    @Query("UPDATE user_studies SET name = :name WHERE id = :studyId")
+    suspend fun rename(studyId: Long, name: String)
+
+    @Query("SELECT wordId FROM user_study_words WHERE studyId = :studyId")
+    suspend fun wordIdsOf(studyId: Long): List<Int>
+
+    @Query("SELECT DISTINCT wordId FROM user_study_words")
+    fun allWordIdsFlow(): Flow<List<Int>>
+
+    @Query("SELECT MAX(position) FROM user_study_words WHERE studyId = :studyId")
+    suspend fun maxPosition(studyId: Long): Int?
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertWord(word: UserStudyWordEntity)
 }
 
 @Dao

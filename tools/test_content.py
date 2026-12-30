@@ -161,10 +161,10 @@ class ContentTest(unittest.TestCase):
         asset = load("app", "src", "main", "assets", "grammar_quizzes.json")
         self.assertEqual(src, asset)
         gq_n, gqc_n = grammar_quizzes.validate(asset, valid_gids, cats, forbidden)
-        self.assertGreaterEqual(gq_n, 120)
+        self.assertGreaterEqual(gq_n, 300)
         self.assertEqual(gqc_n, len(cats))
         types_seen = {q["question_type"] for q in asset["questions"]}
-        self.assertEqual(types_seen, {"FILL_BLANK", "SENTENCE_COMPLETION", "TRANSLATION"})
+        self.assertEqual(types_seen, {"FILL_BLANK", "SENTENCE_COMPLETION", "TRANSLATION", "PARAGRAPH_CLOZE"})
 
         bad = json.loads(json.dumps(src))
         bad["questions"][0]["prompt"] = self.words[0]["example_en"]

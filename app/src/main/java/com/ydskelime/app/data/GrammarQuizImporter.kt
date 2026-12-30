@@ -26,6 +26,8 @@ object GrammarQuizImporter {
                 correctIndex = o.getInt("correct_index"),
                 explanation = o.getString("explanation"),
                 tips = o.optString("tips", ""),
+                passageTitle = o.optString("passage_title", ""),
+                passageText = o.optString("passage_text", ""),
             )
         }
     }

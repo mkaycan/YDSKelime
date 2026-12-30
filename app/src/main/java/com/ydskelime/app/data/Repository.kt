@@ -79,6 +79,13 @@ sealed interface SaveResult {
     data object MissingFields : SaveResult
 }
 
+/** "Türüne Göre Çalış" ve Deneme çözümünden "Benim Çalışmam"a kelime ekleme sonucu. */
+sealed interface AddToMyStudyResult {
+    data class Added(val studyName: String, val currentCount: Int, val limit: Int) : AddToMyStudyResult
+    data class AlreadyInStudy(val studyName: String) : AddToMyStudyResult
+    data class LimitReached(val studyName: String, val limit: Int) : AddToMyStudyResult
+}
+
 /** Room'dan okunan tam geçmiş YDS deneme sınavı kaydı (özet + tüm sorular ve kullanıcı cevapları). */
 data class YdsExamRecord(
     val exam: YdsExamEntity,
@@ -775,21 +782,64 @@ class Repository(
 
     private fun imageDir() = File(context.filesDir, "user_images")
 
+    fun recentQuizResultsFlow(): Flow<List<QuizResultEntity>> = db.results().allFlow()
+
     // ---------------------------------------------------------------- Benim Çalışmam
 
     fun userStudiesFlow(): Flow<List<UserStudySummary>> = studies.summaries()
 
+    fun myStudyWordIdsFlow(): Flow<Set<Int>> = studies.allWordIdsFlow().map { it.toSet() }
+
     suspend fun createUserStudy(name: String, wordIds: List<Int>): Long? {
-        if (wordIds.isEmpty()) return null
+        val unique = wordIds.distinct()
+        if (unique.isEmpty()) return null
+        val limit = studySize.first()
+        val capped = unique.take(limit)
         return db.withTransaction {
             val id = studies.insert(
                 UserStudyEntity(name = name.trim().ifEmpty { "Benim Çalışmam" }, createdAt = System.currentTimeMillis()),
             )
             studies.insertWords(
-                wordIds.distinct().shuffled().mapIndexed { i, w -> UserStudyWordEntity(id, w, position = i) },
+                capped.shuffled().mapIndexed { i, w -> UserStudyWordEntity(id, w, position = i) },
             )
             id
         }
+    }
+
+    suspend fun renameUserStudy(id: Long, newName: String): Boolean {
+        val trimmed = newName.trim()
+        if (trimmed.isEmpty()) return false
+        studies.rename(id, trimmed)
+        onLocalMutation()
+        return true
+    }
+
+    /**
+     * Kelimeyi kullanıcının en güncel açık "Benim Çalışmam" sayfasına ekler (sayfa yoksa oluşturur).
+     * Ayarlar'da seçili çalışma başına kelime sayısı ([studySize]) üst sınır olarak korunur.
+     */
+    suspend fun addWordToMyStudy(wordId: Int): AddToMyStudyResult {
+        val limit = studySize.first()
+        val result = db.withTransaction {
+            val all = studies.allStudies().sortedByDescending { it.id }
+            val target = all.firstOrNull() ?: run {
+                val now = System.currentTimeMillis()
+                val newId = studies.insert(UserStudyEntity(name = "Benim Çalışmam", createdAt = now))
+                UserStudyEntity(id = newId, name = "Benim Çalışmam", createdAt = now)
+            }
+            val existingIds = studies.wordIdsOf(target.id)
+            if (wordId in existingIds) {
+                return@withTransaction AddToMyStudyResult.AlreadyInStudy(target.name)
+            }
+            if (existingIds.size >= limit) {
+                return@withTransaction AddToMyStudyResult.LimitReached(target.name, limit)
+            }
+            val nextPos = (studies.maxPosition(target.id) ?: -1) + 1
+            studies.insertWord(UserStudyWordEntity(studyId = target.id, wordId = wordId, position = nextPos, done = false))
+            AddToMyStudyResult.Added(target.name, existingIds.size + 1, limit)
+        }
+        if (result is AddToMyStudyResult.Added) onLocalMutation()
+        return result
     }
 
     suspend fun deleteUserStudy(id: Long) = db.withTransaction {

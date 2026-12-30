@@ -117,7 +117,10 @@ class StudySizeTest {
         val pool = db.words().openPool().sortedByDescending { it.groupIndex }.take(11).map { it.id }
         val picked = pool + mine + learned                              // 13 kelime
         val groupOfLearned = db.words().byIds(listOf(learned)).single().groupIndex
+        // 13 kelimeyi eklemek için önce üst sınır 15 yapılır, ardından 10'a çekilip mevcut liste korunarak 10+3 çalışılır
+        setSize(15)
         val study = repo.createUserStudy("Seçtiğim 13 kelime", picked)!!
+        setSize(10)
 
         val one = repo.nextUserStudyWords(study)!!.map { it.id }
         assertEquals(10, one.size)

@@ -131,7 +131,7 @@ fun HomeScreen(
         onPauseOrDispose { }
     }
     Scaffold(topBar = {
-        TopBar("YDS Kelime") {
+        BrandTopBar {
             IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, contentDescription = "Ayarlar") }
         }
     }) { pad ->

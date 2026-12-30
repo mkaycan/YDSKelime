@@ -1,14 +1,14 @@
-# YDS Kelime — Oturum Devir Teslim Belgesi (HANDOFF)
+# YDS Mind — Oturum Devir Teslim Belgesi (HANDOFF)
 
 > Her oturum sonunda (veya `git push` öncesinde) bu şablondaki alanlar güncel durumla yenilenir.
 
 ## 1. Güncel Sürüm ve Ortam Özeti
-- **Son güncelleme:** 29.12.2026
-- **Uygulama sürümü:** `5.4` (`versionCode 24`)
-- **Room veritabanı sürümü:** `9` (`app/schemas/com.ydskelime.app.data.AppDatabase/9.json` — `MIGRATION_1_2` … `MIGRATION_8_9`; v5.4'te şema değişmedi)
+- **Son güncelleme:** 30.12.2026
+- **Uygulama sürümü:** `5.5` (`versionCode 25`, yeni marka adı: **YDS Mind**)
+- **Room veritabanı sürümü:** `9` (`app/schemas/com.ydskelime.app.data.AppDatabase/9.json` — `MIGRATION_1_2` … `MIGRATION_8_9`; v5.5'te şema değişmedi)
 - **İzinler:** Çevrimdışı öncelikli (offline-first); v5.2 ile isteğe bağlı bulut senkronizasyonu için `INTERNET` ve `ACCESS_NETWORK_STATE` eklendi (+ hatırlatma izinleri: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`)
-- **İçerik sürümü (`WordImporter.CONTENT_VERSION`):** `13` (`assets/words.json` [3.109 kelime] + 175 soruluk `assets/yds_exam.json` + 42 akıcı konulu ve 84 öge-etiketli `assets/grammar_cards.json` + 132 soruluk 3-türlü `assets/grammar_quizzes.json`)
-- **Bağımsız Web PWA (`D:\Mustafa Kemal AYCAN\YDSKelime-Web` → `https://github.com/mkaycan/YDSKelime-Web`, Private + `ccemdogan44`):** React 19 + Vite 6 + TypeScript + Tailwind v4 + IndexedDB + `@supabase/supabase-js` v5.4.0 (yerel commit hazır; canlıya gönderim için onay bekleniyor). Canlı Vercel yayını (`Mkaycan`): **`https://yds-kelime-web-plum.vercel.app`** (`https://yds-kelime-web-mkaycan.vercel.app`).
+- **İçerik sürümü (`WordImporter.CONTENT_VERSION`):** `14` (`assets/words.json` [3.109 kelime] + 175 soruluk `assets/yds_exam.json` + 42 akıcı konulu ve 84 öge-etiketli `assets/grammar_cards.json` + 322 soruluk [42 kolay paragraf × 4 boşluk + konuya özel tekil sorular] `assets/grammar_quizzes.json`)
+- **Bağımsız Web PWA (`D:\Mustafa Kemal AYCAN\YDSKelime-Web` → `https://github.com/mkaycan/YDSKelime-Web`, Private + `ccemdogan44`):** React 19 + Vite 6 + TypeScript + Tailwind v4 + IndexedDB + `@supabase/supabase-js` v5.5.0 (YDS Mind marka/logo + 8 görev tam uyumlu; yerel commit hazır, canlıya gönderim için onay bekleniyor). Canlı Vercel yayını (`Mkaycan`): **`https://yds-kelime-web-plum.vercel.app`** (`https://yds-kelime-web-mkaycan.vercel.app`).
 - **Supabase Projesi (`mkaycan's Org`, Frankfurt `eu-central-1`):** `https://pukytlfqrnaxfibsouoa.supabase.co` — 6 ortak senkronizasyon tablosu (`sync_*`) ve katı RLS aktif; yerel `.env` dosyaları Git dışında.
 - **Yedek Dal / Etiketler:** Her iki depoda (`mkaycan/YDSKelime` ve `mkaycan/YDSKelime-Web`) `backup-before-migration-20261229`, `v5.3-live-20261229` ve `backup-v5.3.1-20261229` yedek dal/etiketleri GitHub'da kayıtlı. Eski `cross-platform/vercel.json` `main` dalından devreden çıkarıldı (`cross-platform/DEPRECATED.md`).
 - **Kelime havuzu:** **3.109 kelime** (v5.1'de eş anlamlılarda geçip kartı eksik olan **+223 yüksek değerli YDS kelimesi** eklendi; 4 katmanlı YDS öncelik sıralaması; `needs_review: 0`; 73 edat/bağlaç kullanım ve tercih gerekçesi; 2.927 kelimede tıklanabilir eş anlamlı) + 175 soruluk 6 bölümlü bağımsız YDS bankası + 42 çift yüzlü Gramer kartı + 60 soruluk 5 şıklı Gramer konu quizi
@@ -18,15 +18,24 @@
 - **İmza anahtarı:** yerel `~/.android/debug.keystore`
 
 ## 2. Doğrulama ve Test Durumu
-- **`.\gradlew.bat testDebugUnitTest lintDebug assembleDebug`:** Geçti (**164/164** Android birim/geçiş/UI testi — `V54ImprovementsTest`, `Migration8To9Test`, `SyncMergerTest`, `AuthGateAndGuestQuotaTest` ve v5.4 `ScreensTest` dahil; `lintDebug` temiz)
+- **`.\gradlew.bat testDebugUnitTest lintDebug assembleDebug`:** Geçti (**167/167** Android birim/geçiş/UI testi — `V55MindTest`, `V54ImprovementsTest`, `Migration8To9Test`, `SyncMergerTest`, `AuthGateAndGuestQuotaTest` ve v5.5 `ScreensTest` dahil; `lintDebug` temiz)
 - **`python tools/test_merge.py`:** Geçti (**2/2**)
-- **`python tools/test_content.py`:** Geçti (**20/20** — 3.109 kelime, 84 orta düzey öge segmenti bütünlük testi ve 132 soruluk 3-türlü gramer sınav doğrulaması dahil)
-- **Web PWA (`D:\Mustafa Kemal AYCAN\YDSKelime-Web`):** `npm.cmd run build` (`tsc --noEmit && vite build`) hatasız geçti.
+- **`python tools/test_content.py`:** Geçti (**20/20** — 3.109 kelime, 84 orta düzey öge segmenti bütünlük testi ve 42 konu × 4 kolay paragraf boşluğu içeren 322 soruluk gramer sınav doğrulaması dahil)
+- **Web PWA (`D:\Mustafa Kemal AYCAN\YDSKelime-Web`):** `npm.cmd run build` (`tsc --noEmit && vite build`) hatasız geçti (`v5.5.0`).
 - **Görsel doğrulama:** Yeni parşömen/gece-arduvazı bilimsel tema + tonlu TopBar, **"Yeni Kelime Çalışması" / "Yeni Gramer Çalışması"** ana ekranı, **"Sınav Önizleme / Konu ve Soru Dağılımı"** ekranı ve gerçek sınav modu (`04_ana_acik.png`, `14_ana_koyu.png`, `56_yds_onizleme.png`, `42_yds_deneme.png`, `48_gramer_detay_acik.png`, `55_es_anlamli_tikla.png`) doğrulandı.
 - **`npm.cmd run typecheck` (`tsc --noEmit`) ve `npx.cmd expo export --platform web`:** Geçti (0 TS hatası, 25 web bundle temiz üretildi)
 - **Gerçek cihaz / emülatör doğrulaması:** v5.0 ve v5.1 (`versionCode 20`) APK emülatörde doğrulandı; GitHub `origin/main`'e gönderildi.
 
 ## 3. Son Oturumda Yapılan Değişiklikler
+- **v5.5 (`versionCode 25`, `CONTENT_VERSION 14`, Room v9 korundu — "YDS Mind" Markalaşma + 8 Hedefli İyileştirme, Android + Web PWA):**
+  - **1. Cümle Tamamlama Sınavında Türkçe Çeviri Kaldırıldı (`SessionScreen.kt`, Web `SessionScreen.tsx`):** `FILL_BLANK` soru ekranında soru altındaki Türkçe çeviri kaldırıldı; yalnızca cevaplandıktan sonraki geri bildirim alanında gösterilir.
+  - **2. Konuya Özel Gramer Sınavı + 42 Kolay Paragraf Boşluk Doldurma (`data/grammar_quizzes.json`, `tools/grammar_quizzes.py`, `tools/test_content.py`, `GrammarQuiz.kt`, `GrammarQuizImporter.kt`, `GrammarScreen.kt`, `GrammarQuizScreen.kt`, Web `grammar.ts`/`GrammarScreen.tsx`):** Her 42 gramer konusu için o konunun kilit yapılarını doğrudan ölçen **4 boşluklu kolay paragraf** (168 paragraf boşluğu) + konuya özel tekil sorular eklenerek banka **322 özgün 5 şıklı soruya** çıkarıldı; konu bitiminde açılan sınav **yalnızca o konunun** sorularını getirir.
+  - **3. Eş Anlamlı Kartında "← Geri Dön" Akışı (`WordCard.kt`, Web `SecondaryScreens.tsx` & `SessionScreen.tsx`):** Çalışma sırasında eş anlamlıya tıklandığında açılan kartta hem üst çubukta hem altta belirgin **"← Geri Dön"** butonu sunulur; zincirleme eş anlamlılarda yığın (stack) mantığıyla aktif çalışma kartına (Web'de kart konumu önbelleğiyle) kayıpsız dönülür.
+  - **4. İstatistik "Son Quiz Oturumları" İsim Eşleştirmesi (`Models.kt` `QuizKind.displayTitle`/`displayLabel`, `OtherScreens.kt`, `Repository.kt`, Web `types.ts`/`SecondaryScreens.tsx`):** İstatistik ekranındaki son quiz oturumları ham enum adları yerine uygulama içi birebir Türkçe bölüm/sınav adlarıyla listelenir.
+  - **5. "Türüne Göre Çalış" → "Benim Çalışmama Ekle" (`WordTypeStudyScreen.kt`, `Repository.kt`, Web `SecondaryScreens.tsx`):** Her kelime kartına/satırına tek tıkla **"Benim Çalışmama Ekle"** (`"✓ Eklendi"`) butonu eklendi.
+  - **6. "Benim Çalışmam" Yeniden Adlandırma & `studySize` Limiti (`Dao.kt`, `Repository.kt`, `UserWordScreens.kt`, `FindScreen.kt`, Web `AppContext.tsx`/`SettingsAndToolsScreens.tsx`):** Her çalışma listesi kalem simgesi → diyalog kutusu ile yeniden adlandırılabilir; çalışma listelerine eklenebilecek kelime sayısı Ayarlar'daki `studySize` ile sınırlandı ve limit dolunca açık Türkçe uyarı eklendi (mevcut listeler korunur).
+  - **7. Deneme Sınavı Çözümlerinde "+ Çalışma Listesine Ekle" (`YdsExamReviewScreen.kt`, `YdsExamScreen.kt`, Web `YdsExamScreen.tsx`):** Çözüm/inceleme ekranlarındaki her kelime etiketinin hemen yanına `+ Çalışma Listesine Ekle` / `✓ Çalışma Listesinde` aksiyonu eklendi.
+  - **8. Yeni Marka Adı ("YDS Mind") ve `YDS Logo/` Yerleşimi (APK + Web):** `strings.xml`, bildirimler, `AuthScreen`, `BrandTopBar`, `index.html`, `manifest.webmanifest` ve tüm başlıklar **YDS Mind** oldu. Kare logo (`LOGO.jpeg`) → Android adaptive launcher icon (`ic_launcher_foreground_logo.png`, `#0E1424` bg) ve Web favicon/PWA ikonları; yatay logo (`LOGO Yatay.jpeg`) → APK `BrandTopBar` / `AuthScreen` ve Web sol menü / mobil üst çubuk / giriş / yükleme ekranları.
 - **v5.4 (`versionCode 24`, `CONTENT_VERSION 13`, Room v9 korundu — Android + Web PWA 5 UI/UX & İçerik İyileştirmesi):**
   - **1. Satır İçi (Inline) Yazma Sınavı (`SessionScreen.kt`, `TypingRules.kt`, Web `SessionScreen.tsx`):** Ayrı alt `OutlinedTextField`/`<input>` kaldırıldı; kullanıcı doğrudan harf çizgilerinin üstüne (`BasicTextField` + `FlowRow` + `imePadding` + `BringIntoViewRequester`) gerçek zamanlı imleç ve 3-ipucu entegrasyonuyla yazar.
   - **2. Akıcı Gramer Konu Sayfası (`GrammarScreen.kt`, Web `GrammarScreen.tsx`):** Flip kart yapısı kaldırıldı; 42 gramer konusu kesintisiz okuma sayfasında zorunlu 5 bölüm sırasına alındı: (1) Hafızada Kalıcı Özet → (2) Hızlı Formüller ve Kalıplar → (3) Örnek Cümleler (Orta Düzey + YDS) → (4) Detaylı Konu Anlatımı ve Önemli Vurgular (+ 87 tekil bağlaç/edat) → (5) Taktikler ve ÖSYM Tuzakları.

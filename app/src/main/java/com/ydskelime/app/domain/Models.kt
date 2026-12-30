@@ -126,4 +126,26 @@ enum class QuizKind {
     SENTENCE_COMPLETION;
 
     val isStudy: Boolean get() = this == STUDY || this == USER_STUDY || this == TYPE_STUDY
+
+    /** Uygulama genelinde (oturum üst başlığı + İstatistik son oturumları) birebir aynı Türkçe ad. */
+    val displayTitle: String
+        get() = when (this) {
+            STUDY -> "Yeni Kelime Çalışması"
+            MANDATORY_REVIEW -> "Zorunlu Tekrar"
+            REVIEW_LIST -> "Yanlış Cevap Tekrarları"
+            GENERAL_REVIEW -> "Genel Tekrar"
+            DAILY_REVIEW -> "Günlük Hızlı Tekrar"
+            STUCK_LIST -> "Takılan Kelimeler"
+            FAVORITE_LIST -> "Favoriler"
+            TYPING_EXAM -> "Yazma Sınavı"
+            USER_STUDY -> "Benim Çalışmam"
+            TYPE_STUDY -> "Türüne Göre Çalış"
+            STUDY_RETAKE -> "Çalışma Sınavı Tekrarı"
+            SENTENCE_COMPLETION -> "Cümle Tamamlama Sınavı"
+        }
+
+    companion object {
+        fun displayLabel(rawKind: String): String =
+            entries.firstOrNull { it.name.equals(rawKind.trim(), ignoreCase = true) }?.displayTitle ?: rawKind
+    }
 }

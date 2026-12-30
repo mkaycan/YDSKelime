@@ -3,9 +3,17 @@ package com.ydskelime.app.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.HorizontalDivider
+import com.ydskelime.app.domain.QuizKind
+import com.ydskelime.app.ui.theme.correctGreen
+import java.text.SimpleDateFormat
+import java.util.Date
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.MaterialTheme
@@ -61,6 +69,9 @@ fun CountPickerScreen(
 fun StatsScreen(repo: Repository, onBack: () -> Unit) {
     val stats by remember { repo.statsFlow() }.collectAsState(null, Dispatchers.Main.immediate)
     val timeline by remember { repo.statsTimelineFlow() }.collectAsState(null, Dispatchers.Main.immediate)
+    val recentQuizzes by remember { repo.recentQuizResultsFlow() }.collectAsState(emptyList(), Dispatchers.Main.immediate)
+    val grammarQuizzes by remember { repo.grammarQuizResultsFlow() }.collectAsState(emptyList(), Dispatchers.Main.immediate)
+    val dateFmt = remember { SimpleDateFormat("dd.MM.yyyy", Locale("tr", "TR")) }
     Scaffold(topBar = { TopBar("İstatistik", onBack) }) { pad ->
         val s = stats ?: return@Scaffold
         ResponsiveBox(Modifier.padding(pad)) {
@@ -92,6 +103,80 @@ fun StatsScreen(repo: Repository, onBack: () -> Unit) {
                 timeline?.let { t ->
                     item(key = "stat_progress_chart") {
                         ProgressChartSection(t)
+                    }
+                }
+                item(key = "stat_recent_quizzes") {
+                    AppCard {
+                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(
+                                "Son Quiz Oturumları (${recentQuizzes.size})",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                            if (recentQuizzes.isEmpty()) {
+                                Text(
+                                    "Henüz tamamlanmış quiz oturumu yok.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            } else {
+                                recentQuizzes.take(15).forEachIndexed { idx, r ->
+                                    if (idx > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                                    Row(
+                                        Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                    ) {
+                                        Text(
+                                            "${QuizKind.displayLabel(r.kind)} • ${dateFmt.format(Date(r.finishedAt))}",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            fontWeight = FontWeight.SemiBold,
+                                            modifier = Modifier.weight(1f),
+                                        )
+                                        Text(
+                                            "✓${r.correct}  ✗${r.wrong}",
+                                            style = MaterialTheme.typography.labelMedium,
+                                            fontWeight = FontWeight.Bold,
+                                            color = if (r.wrong == 0) correctGreen else MaterialTheme.colorScheme.onSurface,
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                if (grammarQuizzes.isNotEmpty()) {
+                    item(key = "stat_grammar_quizzes") {
+                        AppCard {
+                            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text(
+                                    "Gramer Bölüm Sınavları (${grammarQuizzes.size})",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                                grammarQuizzes.take(10).forEachIndexed { idx, g ->
+                                    if (idx > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                                    Row(
+                                        Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                    ) {
+                                        Text(
+                                            "Gramer Bölüm Sınavı • ${g.category}",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            fontWeight = FontWeight.SemiBold,
+                                            modifier = Modifier.weight(1f),
+                                        )
+                                        Text(
+                                            "%${g.scorePercent} (${g.correctCount}/${g.totalQuestions})",
+                                            style = MaterialTheme.typography.labelMedium,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.primary,
+                                        )
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }

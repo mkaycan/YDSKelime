@@ -37,9 +37,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -51,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.ydskelime.app.data.AddToMyStudyResult
 import com.ydskelime.app.data.Repository
 import com.ydskelime.app.domain.YdsAnswer
 import com.ydskelime.app.domain.YdsAvailability
@@ -126,6 +129,9 @@ class YdsExamViewModel(
 ) : ViewModel() {
     private val _ui = MutableStateFlow<YdsUi>(YdsUi.Loading())
     val ui: StateFlow<YdsUi> = _ui
+    val myStudyWordIds = repo.myStudyWordIdsFlow()
+
+    suspend fun addWordToMyStudy(wordId: Int): AddToMyStudyResult = repo.addWordToMyStudy(wordId)
 
     private var activeSize: YdsExamSize = initialSize
     private var activeSourceExamId: Long? = replayExamId
@@ -433,14 +439,34 @@ fun YdsExamScreen(
                     onNext = vm::next,
                     onFinish = vm::finishExam,
                 )
-                is YdsUi.ResultUi -> YdsResultView(
-                    result = s,
-                    onReviewExam = { onReviewExam(s.examId) },
-                    onRestart = { vm.startNewExam(allowRecycle = false) },
-                    onDone = onDone,
-                    onOpenCard = onOpenCard,
-                    onOpenGrammar = onOpenGrammar,
-                )
+                is YdsUi.ResultUi -> {
+                    val myStudyWordIds by vm.myStudyWordIds.collectAsState(emptySet(), Dispatchers.Main.immediate)
+                    val scope = rememberCoroutineScope()
+                    var studyNotice by remember { mutableStateOf<Pair<String, Boolean>?>(null) }
+                    YdsResultView(
+                        result = s,
+                        myStudyWordIds = myStudyWordIds,
+                        studyNotice = studyNotice,
+                        onReviewExam = { onReviewExam(s.examId) },
+                        onRestart = { vm.startNewExam(allowRecycle = false) },
+                        onDone = onDone,
+                        onOpenCard = onOpenCard,
+                        onOpenGrammar = onOpenGrammar,
+                        onAddToStudyList = { wid ->
+                            val wordLabel = s.wordLabels[wid] ?: "Kelime"
+                            scope.launch {
+                                studyNotice = when (val res = vm.addWordToMyStudy(wid)) {
+                                    is AddToMyStudyResult.Added ->
+                                        "\"$wordLabel\" → ${res.studyName} (${res.currentCount}/${res.limit}) eklendi." to false
+                                    is AddToMyStudyResult.AlreadyInStudy ->
+                                        "\"$wordLabel\" zaten ${res.studyName} listesinde." to false
+                                    is AddToMyStudyResult.LimitReached ->
+                                        "Ayarlarda belirlenen kelime sınırına (${res.limit}) ulaştınız. Sınırı Ayarlar'dan değiştirebilirsiniz." to true
+                                }
+                            }
+                        },
+                    )
+                }
             }
         }
     }
@@ -734,11 +760,14 @@ private enum class ResultFilter(val label: String) {
 @Composable
 private fun YdsResultView(
     result: YdsUi.ResultUi,
+    myStudyWordIds: Set<Int> = emptySet(),
+    studyNotice: Pair<String, Boolean>? = null,
     onReviewExam: () -> Unit,
     onRestart: () -> Unit,
     onDone: () -> Unit,
     onOpenCard: (Int) -> Unit,
     onOpenGrammar: (String?) -> Unit,
+    onAddToStudyList: ((Int) -> Unit)? = null,
 ) {
     val total = result.answers.size
     var filter by rememberSaveable { mutableStateOf(ResultFilter.ALL) }
@@ -869,6 +898,24 @@ private fun YdsResultView(
             }
         }
 
+        studyNotice?.let { (msg, isErr) ->
+            item(key = "result_study_notice") {
+                Surface(
+                    color = if (isErr) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = if (isErr) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSecondaryContainer,
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        msg,
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                    )
+                }
+            }
+        }
+
         itemsIndexed(filtered, key = { _, iv -> "res_${iv.index}_${iv.value.question.id}" }) { _, iv ->
             val qIdx = iv.index
             val ans = iv.value
@@ -938,8 +985,10 @@ private fun YdsResultView(
                         question = q,
                         wordLabels = result.wordLabels,
                         grammarTitles = result.grammarTitles,
+                        myStudyWordIds = myStudyWordIds,
                         onOpenCard = onOpenCard,
                         onOpenGrammar = onOpenGrammar,
+                        onAddToStudyList = onAddToStudyList,
                     )
                 }
             }

@@ -249,10 +249,42 @@ fun MyStudiesScreen(
     val size by repo.studySize.collectAsState(Grouping.DEFAULT_SIZE, Dispatchers.Main.immediate)
     val scope = rememberCoroutineScope()
     var deleting by remember { mutableStateOf<Long?>(null) }
+    var renaming by remember { mutableStateOf<Pair<Long, String>?>(null) }
+    var renameDraft by remember { mutableStateOf("") }
     deleting?.let { id ->
         ConfirmDelete(
             "Çalışma sayfası silinsin mi?", "Yalnızca sayfa silinir; kelimelerin ve ilerlemen kalır.",
             onConfirm = { scope.launch { repo.deleteUserStudy(id) } }, onDismiss = { deleting = null },
+        )
+    }
+    renaming?.let { (id, _) ->
+        AlertDialog(
+            onDismissRequest = { renaming = null },
+            title = { Text("Çalışmayı Yeniden Adlandır") },
+            text = {
+                OutlinedTextField(
+                    value = renameDraft,
+                    onValueChange = { renameDraft = it },
+                    label = { Text("Yeni çalışma adı") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        val trimmed = renameDraft.trim()
+                        if (trimmed.isNotEmpty()) {
+                            scope.launch { repo.renameUserStudy(id, trimmed) }
+                            renaming = null
+                        }
+                    },
+                    enabled = renameDraft.isNotBlank(),
+                ) { Text("Kaydet") }
+            },
+            dismissButton = {
+                TextButton(onClick = { renaming = null }) { Text("Vazgeç") }
+            },
         )
     }
     Scaffold(topBar = { TopBar("Benim Çalışmam", onBack) }) { pad ->
@@ -275,6 +307,10 @@ fun MyStudiesScreen(
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(s.name, Modifier.weight(1f), fontWeight = FontWeight.Bold)
+                            IconButton(onClick = {
+                                renameDraft = s.name
+                                renaming = s.id to s.name
+                            }) { Icon(Icons.Filled.Edit, "${s.name} sayfasını yeniden adlandır") }
                             IconButton(onClick = { deleting = s.id }) { Icon(Icons.Filled.Delete, "${s.name} sayfasını sil") }
                         }
                         AppProgress(if (s.total == 0) 0f else s.done.toFloat() / s.total)
@@ -298,8 +334,10 @@ fun CreateStudyScreen(repo: Repository, onBack: () -> Unit) {
     val size by repo.studySize.collectAsState(Grouping.DEFAULT_SIZE, Dispatchers.Main.immediate)
     var name by remember { mutableStateOf("Benim Çalışmam") }
     var picked by remember { mutableStateOf(emptySet<Int>()) }
+    var limitWarning by remember { mutableStateOf(false) }
     var creating by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+    val maxPick = minOf(size, mine.size)
     Scaffold(topBar = { TopBar("Yeni Çalışma Sayfası", onBack) }) { pad ->
         Column(
             Modifier.fillMaxSize().padding(pad).consumeWindowInsets(pad).imePadding().padding(16.dp),
@@ -307,15 +345,34 @@ fun CreateStudyScreen(repo: Repository, onBack: () -> Unit) {
         ) {
             OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth(), label = { Text("Sayfa adı") }, singleLine = true)
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Seçilen: ${picked.size} kelime ($size kelimelik gruplarla çalışılır)", Modifier.weight(1f))
+                Text("Seçilen: ${picked.size} / $size kelime", Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
                 TextButton(onClick = {
-                    picked = if (picked.size == mine.size) emptySet() else mine.map { it.id }.toSet()
-                }) { Text(if (picked.size == mine.size) "Temizle" else "Tümünü seç") }
+                    limitWarning = false
+                    picked = if (picked.size >= maxPick && maxPick > 0) emptySet()
+                    else mine.take(size).map { it.id }.toSet()
+                }) { Text(if (picked.size >= maxPick && maxPick > 0) "Temizle" else "Tümünü seç") }
+            }
+            if (limitWarning || picked.size >= size) {
+                Text(
+                    "Ayarlarda belirlenen kelime sınırına ($size) ulaştınız. Sınırı Ayarlar'dan değiştirebilirsiniz.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                )
             }
             LazyColumn(Modifier.weight(1f)) {
                 items(mine, key = { it.id }) { w ->
-                    val toggle = { picked = if (w.id in picked) picked - w.id else picked + w.id }
-                    PickWordRow(w, w.id in picked, toggle, toggle, clickLabel = "Seç")
+                    val isSelected = w.id in picked
+                    val toggle = {
+                        if (isSelected) {
+                            picked = picked - w.id
+                            limitWarning = false
+                        } else if (picked.size >= size) {
+                            limitWarning = true
+                        } else {
+                            picked = picked + w.id
+                        }
+                    }
+                    PickWordRow(w, isSelected, toggle, toggle, clickLabel = "Seç")
                 }
             }
             ActionButton(

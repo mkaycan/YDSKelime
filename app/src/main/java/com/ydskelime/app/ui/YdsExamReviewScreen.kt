@@ -24,9 +24,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -38,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.ydskelime.app.data.AddToMyStudyResult
 import com.ydskelime.app.data.Repository
 import com.ydskelime.app.data.YdsExamRecord
 import com.ydskelime.app.domain.YdsAnswer
@@ -75,6 +78,9 @@ class YdsExamReviewViewModel(
 ) : ViewModel() {
     private val _ui = MutableStateFlow<YdsReviewUi>(YdsReviewUi.Loading)
     val ui: StateFlow<YdsReviewUi> = _ui
+    val myStudyWordIds = repo.myStudyWordIdsFlow()
+
+    suspend fun addWordToMyStudy(wordId: Int): AddToMyStudyResult = repo.addWordToMyStudy(wordId)
 
     init {
         viewModelScope.launch {
@@ -117,7 +123,10 @@ fun YdsExamReviewScreen(
     onOpenGrammar: (String?) -> Unit = {},
 ) {
     val ui by vm.ui.collectAsStateWithLifecycle()
+    val myStudyWordIds by vm.myStudyWordIds.collectAsState(emptySet(), Dispatchers.Main.immediate)
     var filter by rememberSaveable { mutableStateOf(ReviewFilter.ALL) }
+    var studyNotice by remember { mutableStateOf<Pair<String, Boolean>?>(null) }
+    val scope = rememberCoroutineScope()
 
     Scaffold(topBar = { TopBar("Deneme İncelemesi", onBack) }) { pad ->
         ResponsiveBox(Modifier.padding(pad)) {
@@ -234,6 +243,24 @@ fun YdsExamReviewScreen(
                             }
                         }
 
+                        studyNotice?.let { (msg, isErr) ->
+                            item(key = "review_study_notice") {
+                                Surface(
+                                    color = if (isErr) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer,
+                                    contentColor = if (isErr) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSecondaryContainer,
+                                    shape = RoundedCornerShape(12.dp),
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) {
+                                    Text(
+                                        msg,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        fontWeight = FontWeight.SemiBold,
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                    )
+                                }
+                            }
+                        }
+
                         if (filtered.isEmpty()) {
                             item(key = "review_filtered_empty") {
                                 AppCard {
@@ -252,8 +279,22 @@ fun YdsExamReviewScreen(
                                     answer = ans,
                                     wordLabels = s.wordLabels,
                                     grammarTitles = s.grammarTitles,
+                                    myStudyWordIds = myStudyWordIds,
                                     onOpenCard = onOpenCard,
                                     onOpenGrammar = onOpenGrammar,
+                                    onAddToStudyList = { wid ->
+                                        val wordLabel = s.wordLabels[wid] ?: "Kelime"
+                                        scope.launch {
+                                            studyNotice = when (val res = vm.addWordToMyStudy(wid)) {
+                                                is AddToMyStudyResult.Added ->
+                                                    "\"$wordLabel\" → ${res.studyName} (${res.currentCount}/${res.limit}) eklendi." to false
+                                                is AddToMyStudyResult.AlreadyInStudy ->
+                                                    "\"$wordLabel\" zaten ${res.studyName} listesinde." to false
+                                                is AddToMyStudyResult.LimitReached ->
+                                                    "Ayarlarda belirlenen kelime sınırına (${res.limit}) ulaştınız. Sınırı Ayarlar'dan değiştirebilirsiniz." to true
+                                            }
+                                        }
+                                    },
                                 )
                             }
                         }
@@ -270,8 +311,10 @@ private fun ReviewQuestionCard(
     answer: YdsAnswer,
     wordLabels: Map<Int, String>,
     grammarTitles: Map<String, String>,
+    myStudyWordIds: Set<Int> = emptySet(),
     onOpenCard: (Int) -> Unit,
     onOpenGrammar: (String?) -> Unit,
+    onAddToStudyList: ((Int) -> Unit)? = null,
 ) {
     val q = answer.question
     val statusText = when {
@@ -375,8 +418,10 @@ private fun ReviewQuestionCard(
                 question = q,
                 wordLabels = wordLabels,
                 grammarTitles = grammarTitles,
+                myStudyWordIds = myStudyWordIds,
                 onOpenCard = onOpenCard,
                 onOpenGrammar = onOpenGrammar,
+                onAddToStudyList = onAddToStudyList,
             )
         }
     }
@@ -394,8 +439,10 @@ internal fun YdsQuestionSolutionBox(
     question: YdsQuestion,
     wordLabels: Map<Int, String>,
     grammarTitles: Map<String, String>,
+    myStudyWordIds: Set<Int> = emptySet(),
     onOpenCard: (Int) -> Unit,
     onOpenGrammar: (String?) -> Unit,
+    onAddToStudyList: ((Int) -> Unit)? = null,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (question.sentenceTr.isNotBlank()) {
@@ -463,19 +510,45 @@ internal fun YdsQuestionSolutionBox(
             ) {
                 wordIds.forEach { wid ->
                     val label = wordLabels[wid]?.let { "Kelime: $it →" } ?: "Kelime Kartı →"
-                    Surface(
-                        onClick = { onOpenCard(wid) },
-                        color = MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)),
-                        shape = RoundedCornerShape(10.dp),
+                    val inList = wid in myStudyWordIds
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(
-                            label,
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                        )
+                        Surface(
+                            onClick = { onOpenCard(wid) },
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)),
+                            shape = RoundedCornerShape(10.dp),
+                        ) {
+                            Text(
+                                label,
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                            )
+                        }
+                        if (onAddToStudyList != null) {
+                            Surface(
+                                onClick = { if (!inList) onAddToStudyList(wid) },
+                                enabled = !inList,
+                                color = if (inList) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
+                                contentColor = if (inList) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.primary,
+                                border = BorderStroke(
+                                    1.dp,
+                                    if (inList) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary.copy(alpha = 0.5f),
+                                ),
+                                shape = RoundedCornerShape(10.dp),
+                            ) {
+                                Text(
+                                    if (inList) "✓ Çalışma Listesinde" else "+ Çalışma Listesine Ekle",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp),
+                                )
+                            }
+                        }
                     }
                 }
                 grammarIds.forEach { gid ->

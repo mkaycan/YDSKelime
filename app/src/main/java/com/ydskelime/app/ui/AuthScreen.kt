@@ -186,7 +186,7 @@ fun AuthScreen(
     Scaffold(
         topBar = {
             if (mandatory) {
-                TopBar("YDS Kelime — Giriş")
+                TopBar("YDS Mind — Giriş")
             } else {
                 TopBar("Hesap ve Bulut Senkronizasyonu", onBack)
             }
@@ -206,9 +206,14 @@ fun AuthScreen(
                     shape = MaterialTheme.shapes.medium,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Column(
+                        Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        YdsMindHorizontalLogo(height = 46.dp)
                         Text(
-                            "YDS Kelime'ye Hoş Geldin",
+                            "YDS Mind'a Hoş Geldin",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,

@@ -109,7 +109,7 @@ private fun ReminderNotices(access: ReminderAccess) {
     val context = LocalContext.current
     if (!access.canNotify) {
         Text(
-            "Bildirim izni kapalı olduğu için hatırlatma gelmez. Açmak için: Ayarlar > Uygulamalar > YDS Kelime > Bildirimler.",
+            "Bildirim izni kapalı olduğu için hatırlatma gelmez. Açmak için: Ayarlar > Uygulamalar > YDS Mind > Bildirimler.",
             color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium,
         )
         OutlinedButton(onClick = { context.openNotificationSettings() }) { Text("Bildirim ayarlarını aç") }
@@ -275,7 +275,7 @@ fun ReminderCard(reminders: Reminders, enabled: Boolean = true) {
                 if (r.enabled) ReminderNotices(access)
                 Text(
                     "Pil tasarrufu açıkken ya da telefon uygulamayı kısıtlarsa hatırlatma gecikebilir veya gelmeyebilir. " +
-                        "Böyle olursa telefonun ayarlarında YDS Kelime'nin pil kullanımını \"Kısıtlanmamış\" yap.",
+                        "Böyle olursa telefonun ayarlarında YDS Mind'ın pil kullanımını \"Kısıtlanmamış\" yap.",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }

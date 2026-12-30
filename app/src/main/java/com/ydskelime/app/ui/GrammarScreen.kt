@@ -508,11 +508,10 @@ fun GrammarDetailScreen(
         if (showSectionQuizPrompt) {
             AlertDialog(
                 onDismissRequest = { showSectionQuizPrompt = false },
-                title = { Text("Bölüm Tamamlandı — 10 Soruluk Sınav") },
+                title = { Text("Konu Tamamlandı — Konu Sınavı") },
                 text = {
                     Text(
-                        "${t.title} konusunu tamamladın! ${t.category} bölümü için Boşluk Doldurma, " +
-                            "Cümle Tamamlama ve Çeviri sorularından oluşan 10 soruluk karma sınava geçmek ister misin?",
+                        "${t.title} konusunu tamamladın! Yalnızca bu konuya özel kolay paragraf boşluk doldurma ve konu sorularından oluşan sınava geçmek ister misin?",
                     )
                 },
                 confirmButton = {
@@ -725,24 +724,24 @@ fun GrammarDetailScreen(
                         TacticsAndOsymTrapsSection(t.tactics, t.commonTraps)
                     }
 
-                    // Bölüm Sonu 10 Soruluk Karma Sınav Geçiş Kartı
+                    // Konuya Özel Paragraf + Tekil Sınav Geçiş Kartı
                     item(key = "section_quiz_cta") {
                         AppCard(color = MaterialTheme.colorScheme.secondaryContainer) {
                             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Text(
-                                    "${t.category} — 10 Soruluk Bölüm Sınavı",
+                                    "${t.title} — Konu Sınavı",
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                                 )
                                 Text(
-                                    "Boşluk Doldurma, Cümle Tamamlama ve Çeviri sorularından oluşan 10 soruluk karma sınavla bu bölümü pekiştir.",
+                                    "Yalnızca bu konuya özel kolay paragraf boşluk doldurma ve konu sorularıyla öğrendiklerini hemen pekiştir.",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                                 )
                                 ActionButton(
                                     color = ActionColor.GRAMMAR,
-                                    text = "Bölüm Sınavına Başla (10 Soru)",
+                                    text = "Bölüm Sınavına Başla",
                                     icon = rememberVectorPainter(Icons.Filled.PlayArrow),
                                     onClick = { onStartSectionQuiz(t.category, t.id) },
                                 )
@@ -775,7 +774,7 @@ fun GrammarDetailScreen(
                                 onClick = { onStartSectionQuiz(t.category, t.id) },
                                 contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
                             ) {
-                                Text("Bölüm Sınavı (10) →", fontWeight = FontWeight.Bold)
+                                Text("Konu Sınavı →", fontWeight = FontWeight.Bold)
                             }
                         }
 

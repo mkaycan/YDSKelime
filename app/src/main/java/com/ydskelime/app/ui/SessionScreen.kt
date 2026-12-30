@@ -112,20 +112,8 @@ import com.ydskelime.app.ui.theme.motion
 import kotlin.math.PI
 import kotlin.math.sin
 
-private fun titleFor(kind: QuizKind, wordType: WordType? = null) = when (kind) {
-    QuizKind.STUDY -> "Çalışma"
-    QuizKind.MANDATORY_REVIEW -> "Zorunlu Tekrar"
-    QuizKind.REVIEW_LIST -> "Yanlış Cevap Tekrarları"
-    QuizKind.GENERAL_REVIEW -> "Genel Tekrar"
-    QuizKind.DAILY_REVIEW -> "Günlük Hızlı Tekrar"
-    QuizKind.STUCK_LIST -> "Takılan Kelimeler"
-    QuizKind.FAVORITE_LIST -> "Favori Kelimeler"
-    QuizKind.TYPING_EXAM -> "Yazma Sınavı"
-    QuizKind.USER_STUDY -> "Benim Çalışmam"
-    QuizKind.TYPE_STUDY -> wordType?.label ?: "Türüne Göre Çalış"
-    QuizKind.STUDY_RETAKE -> "Çalışma Sınavı Tekrarı"
-    QuizKind.SENTENCE_COMPLETION -> "Cümle Tamamlama Sınavı"
-}
+private fun titleFor(kind: QuizKind, wordType: WordType? = null) =
+    if (kind == QuizKind.TYPE_STUDY && wordType != null) wordType.label else kind.displayTitle
 
 @Composable
 fun SessionScreen(

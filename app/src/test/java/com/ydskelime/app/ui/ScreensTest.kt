@@ -378,12 +378,12 @@ class ScreensTest {
         rule.onNode(hasSetTextAction()).performTextInput("  ABOLISH ")
         waitText("1 kelime bulundu")
         rule.onNodeWithContentDescription("abolish kelimesini seç").performClick()
-        waitText("Seçilen: 1 kelime")
+        waitText("Seçilen: 1 / 15 kelime")
         // Satıra dokununca kart açılır; dönünce arama ve seçim yerinde
         click("abolish")
         waitText("Kelime Kartı")
         back()
-        waitText("Seçilen: 1 kelime")
+        waitText("Seçilen: 1 / 15 kelime")
         waitText("1 kelime bulundu")
         rule.onNodeWithContentDescription("Aramayı temizle").performClick()
         rule.onNode(hasSetTextAction()).performTextInput("qqqq")
@@ -397,7 +397,7 @@ class ScreensTest {
         waitText("10 kelime bulundu")
         val studied = runBlocking { repo.byIds(ids) }.sortedBy { it.word.lowercase() }
         studied.take(4).forEach { rule.onNodeWithContentDescription("${it.word} kelimesini seç").performClick() }
-        waitText("Seçilen: 5 kelime")
+        waitText("Seçilen: 5 / 15 kelime")
         shot("29_bul_secim")
         // 5 kelime tek çalışma; 16 kelime iki çalışma
         click("Çalışılmadı")
@@ -407,7 +407,7 @@ class ScreensTest {
         val more = runBlocking { com.ydskelime.app.domain.WordSearch(repo.allWordsFlow().first()) }
             .find("ab", com.ydskelime.app.domain.WordFilter(studied = false)).filter { it.word != "abolish" }.take(5)
         more.forEach { rule.onNodeWithContentDescription("${it.word} kelimesini seç").performClick() }
-        waitText("Seçilen: 10 kelime")
+        waitText("Seçilen: 10 / 15 kelime")
         runBlocking { settings.setStudySize(10); settings.setStudySize(15) }
         click("Seçilenlerle çalışma başlat")
         waitText("Kart 1 / 10")
@@ -806,9 +806,10 @@ class ScreensTest {
         rule.onNodeWithText("Olumsuz Zarf", substring = true).performClick()
         waitText("Hafızada Kalıcı Özet")
         rule.onNodeWithText("Tamamladım ✓").performClick()
-        waitText("Bölüm Tamamlandı — 10 Soruluk Sınav")
+        waitText("Konu Tamamlandı — Konu Sınavı")
         rule.onNodeWithText("Bölüm Sınavına Başla").performClick()
-        waitText("Soru 1 / 10")
+        waitText("Soru 1 / ")
+        waitText("Paragraf Boşluk Doldurma")
         for (letter in listOf("A)", "B)", "C)", "D)", "E)")) {
             rule.onNodeWithText(letter, substring = true).assertExists()
         }

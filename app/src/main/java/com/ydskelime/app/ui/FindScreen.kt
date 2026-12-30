@@ -83,6 +83,7 @@ fun FindScreen(repo: Repository, onBack: () -> Unit, onOpenCard: (Int) -> Unit, 
     var query by rememberSaveable { mutableStateOf("") }
     var filter by rememberSaveable(stateSaver = filterSaver) { mutableStateOf(WordFilter()) }
     var picked by rememberSaveable(stateSaver = idsSaver) { mutableStateOf(emptySet()) }
+    var limitWarning by remember { mutableStateOf(false) }
     var searched by rememberSaveable { mutableStateOf("") }
     var creating by remember { mutableStateOf(false) }
     val listState = rememberLazyListState()
@@ -125,7 +126,14 @@ fun FindScreen(repo: Repository, onBack: () -> Unit, onOpenCard: (Int) -> Unit, 
                             w, w.id in picked,
                             onToggle = {
                                 focus.clearFocus()   // klavye kapanır, başlatma düğmesi görünür
-                                picked = if (w.id in picked) picked - w.id else picked + w.id
+                                if (w.id in picked) {
+                                    picked = picked - w.id
+                                    limitWarning = false
+                                } else if (picked.size >= size) {
+                                    limitWarning = true
+                                } else {
+                                    picked = picked + w.id
+                                }
                             },
                             onClick = { onOpenCard(w.id) }, clickLabel = "Kartı aç",
                         )
@@ -133,7 +141,8 @@ fun FindScreen(repo: Repository, onBack: () -> Unit, onOpenCard: (Int) -> Unit, 
                 }
             }
             SelectionBar(
-                picked.size, size, status.userGate, enabled = !creating, onClear = { picked = emptySet() },
+                picked.size, size, status.userGate, enabled = !creating, limitHit = limitWarning || picked.size >= size,
+                onClear = { picked = emptySet(); limitWarning = false },
                 onStart = {
                     creating = true
                     scope.launch(Dispatchers.Main) {
@@ -166,10 +175,11 @@ private fun FilterRow(f: WordFilter, onChange: (WordFilter) -> Unit) = Row(
 /** Seçili sayısı ve başlatma düğmesi. Düğme kapalıysa nedeni üstünde yazar. */
 @Composable
 private fun SelectionBar(
-    count: Int, size: Int, gate: StudyGate, enabled: Boolean, onClear: () -> Unit, onStart: () -> Unit,
+    count: Int, size: Int, gate: StudyGate, enabled: Boolean, limitHit: Boolean = false,
+    onClear: () -> Unit, onStart: () -> Unit,
 ) = Column(Modifier.padding(bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text("Seçilen: $count kelime", Modifier.weight(1f).padding(vertical = 12.dp), fontWeight = FontWeight.Bold)
+        Text("Seçilen: $count / $size kelime", Modifier.weight(1f).padding(vertical = 12.dp), fontWeight = FontWeight.Bold)
         if (count > 0) TextButton(onClick = onClear) { Text("Seçimi temizle") }
     }
     if (WindowInsets.ime.getBottom(LocalDensity.current) > 0) return@Column   // yazarken yer sonuç listesine kalsın
@@ -177,11 +187,15 @@ private fun SelectionBar(
     val info = when {
         gate == StudyGate.DAILY_REVIEW -> "Çalışma kilitli: önce ana menüden günlük hızlı tekrarı bitir."
         locked -> "Çalışma kilitli: önce ana menüden zorunlu tekrarı bitir."
-        count == 0 -> "Çalışmak istediğin kelimelerin kutusunu işaretle."
-        count > size -> "$size kelimelik gruplarla ${Grouping.sizes(count, size).size} çalışmaya bölünür."
+        count == 0 -> "Çalışmak istediğin kelimelerin kutusunu işaretle (en fazla $size kelime)."
+        limitHit -> "Ayarlarda belirlenen kelime sınırına ($size) ulaştınız. Sınırı Ayarlar'dan değiştirebilirsiniz."
         else -> null
     }
-    if (info != null) Text(info, style = MaterialTheme.typography.bodySmall)
+    if (info != null) Text(
+        info,
+        style = MaterialTheme.typography.bodySmall,
+        color = if (limitHit) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+    )
     ActionButton(
         ActionColor.NEW_STUDY, "Seçilenlerle çalışma başlat",
         rememberVectorPainter(if (locked) Icons.Filled.Lock else Icons.Filled.PlayArrow),

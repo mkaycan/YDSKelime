@@ -46,11 +46,14 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.ydskelime.app.R
 import com.ydskelime.app.domain.Word
 import com.ydskelime.app.ui.theme.ActionColor
 import com.ydskelime.app.ui.theme.motion
@@ -66,6 +69,44 @@ fun TopBar(title: String, onBack: (() -> Unit)? = null, actions: @Composable Row
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Geri")
             }
         },
+        actions = actions,
+        colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            titleContentColor = MaterialTheme.colorScheme.onSurface,
+            navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
+            actionIconContentColor = MaterialTheme.colorScheme.onSurface,
+        ),
+    )
+}
+
+/** YDS Mind yatay marka logosu — aydınlık ve karanlık temada en-boy oranını koruyarak net görünür. */
+@Composable
+fun YdsMindHorizontalLogo(
+    height: Dp = 44.dp,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(12.dp))
+            .background(colorResource(R.color.ic_launcher_background))
+            .padding(horizontal = 10.dp, vertical = 4.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Image(
+            painter = painterResource(R.drawable.logo_yds_mind_horizontal),
+            contentDescription = "YDS Mind",
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.height(height),
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun BrandTopBar(actions: @Composable RowScope.() -> Unit = {}) {
+    CenterAlignedTopAppBar(
+        title = { YdsMindHorizontalLogo(height = 34.dp) },
         actions = actions,
         colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainer,

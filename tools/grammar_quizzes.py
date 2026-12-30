@@ -10,8 +10,8 @@ import re
 SRC_REL = os.path.join("data", "grammar_quizzes.json")
 OUT_REL = os.path.join("app", "src", "main", "assets", "grammar_quizzes.json")
 _WS = re.compile(r"\s+")
-VALID_TYPES = {"FILL_BLANK", "SENTENCE_COMPLETION", "TRANSLATION"}
-MIN_PER_TYPE = {"FILL_BLANK": 4, "SENTENCE_COMPLETION": 3, "TRANSLATION": 3}
+VALID_TYPES = {"FILL_BLANK", "SENTENCE_COMPLETION", "TRANSLATION", "PARAGRAPH_CLOZE"}
+MIN_PER_TYPE = {"FILL_BLANK": 4, "SENTENCE_COMPLETION": 3, "TRANSLATION": 3, "PARAGRAPH_CLOZE": 4}
 
 
 def _norm(text):
@@ -21,12 +21,14 @@ def _norm(text):
 def validate(data, valid_topic_ids, required_categories, forbidden_sentences=None):
     forbidden = {_norm(s) for s in (forbidden_sentences or ()) if _norm(s)}
     qs = data.get("questions")
-    if not isinstance(qs, list) or len(qs) < 120:
-        raise ValueError("grammar_quizzes.json en az 120 soru (her bölümde 10+ karma soru) içermelidir")
+    if not isinstance(qs, list) or len(qs) < 300:
+        raise ValueError("grammar_quizzes.json en az 300 soru (42 konu x kolay paragraf + tekil sorular) içermelidir")
 
     seen_ids = set()
     by_cat = {}
     by_cat_type = {}
+    by_topic_para = {}
+    by_topic_single = {}
     for q in qs:
         qid = str(q.get("id", "")).strip()
         if not qid or qid in seen_ids:
@@ -42,6 +44,15 @@ def validate(data, valid_topic_ids, required_categories, forbidden_sentences=Non
             raise ValueError(f"{qid}: grammar_cards.json içinde olmayan grammar_topic_id: {tid!r}")
         if qtype not in VALID_TYPES:
             raise ValueError(f"{qid}: geçersiz question_type: {qtype!r}")
+
+        if qtype == "PARAGRAPH_CLOZE":
+            pt = str(q.get("passage_title", "")).strip()
+            px = str(q.get("passage_text", "")).strip()
+            if not pt or not px:
+                raise ValueError(f"{qid}: PARAGRAPH_CLOZE sorusunda passage_title ve passage_text zorunludur")
+            by_topic_para[tid] = by_topic_para.get(tid, 0) + 1
+        else:
+            by_topic_single[tid] = by_topic_single.get(tid, 0) + 1
 
         prompt = str(q.get("prompt", "")).strip()
         tr = str(q.get("sentence_tr", "")).strip()
@@ -78,6 +89,12 @@ def validate(data, valid_topic_ids, required_categories, forbidden_sentences=Non
                 raise ValueError(
                     f"grammar_quizzes: {cat} kategorisinde en az {minimum} '{qtype}' sorusu olmalı ({cnt})"
                 )
+
+    for tid in sorted(valid_topic_ids):
+        if by_topic_para.get(tid, 0) < 4:
+            raise ValueError(f"grammar_quizzes: {tid} konusunda en az 4 paragraf boşluğu olmalı ({by_topic_para.get(tid, 0)})")
+        if by_topic_single.get(tid, 0) < 3:
+            raise ValueError(f"grammar_quizzes: {tid} konusunda en az 3 tekil soru olmalı ({by_topic_single.get(tid, 0)})")
 
     return len(qs), len(by_cat)
 
