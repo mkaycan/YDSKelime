@@ -6,8 +6,6 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,7 +14,6 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -32,7 +29,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -273,19 +269,14 @@ fun MyStudiesScreen(
             onDismissRequest = { renaming = null },
             title = { Text("Çalışmayı Yeniden Adlandır") },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(
-                        value = renameDraft,
-                        onValueChange = { renameDraft = it },
-                        label = { Text("Yeni çalışma adı") },
-                        singleLine = true,
-                        keyboardOptions = turkishTextKeyboardOptions(),
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    TurkishCharQuickRow(
-                        onInsert = { ch -> renameDraft = insertAtSelection(renameDraft, ch) },
-                    )
-                }
+                OutlinedTextField(
+                    value = renameDraft,
+                    onValueChange = { renameDraft = it },
+                    label = { Text("Yeni çalışma adı") },
+                    singleLine = true,
+                    keyboardOptions = turkishTextKeyboardOptions(),
+                    modifier = Modifier.fillMaxWidth(),
+                )
             },
             confirmButton = {
                 TextButton(
@@ -368,7 +359,6 @@ fun CreateStudyScreen(repo: Repository, onBack: () -> Unit) {
                 singleLine = true,
                 keyboardOptions = turkishTextKeyboardOptions(),
             )
-            TurkishCharQuickRow(onInsert = { ch -> name = insertAtSelection(name, ch) })
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Seçilen: ${picked.size} / $size kelime", Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
                 TextButton(onClick = {
@@ -419,55 +409,3 @@ private fun turkishTextKeyboardOptions(): KeyboardOptions = KeyboardOptions(
     imeAction = ImeAction.Done,
     hintLocales = LocaleList("tr"),
 )
-
-private fun insertAtSelection(current: TextFieldValue, ch: String): TextFieldValue {
-    val start = minOf(current.selection.start, current.selection.end).coerceIn(0, current.text.length)
-    val end = maxOf(current.selection.start, current.selection.end).coerceIn(0, current.text.length)
-    val nextText = buildString(current.text.length + ch.length) {
-        append(current.text, 0, start)
-        append(ch)
-        append(current.text, end, current.text.length)
-    }
-    return TextFieldValue(nextText, TextRange(start + ch.length))
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun TurkishCharQuickRow(onInsert: (String) -> Unit) {
-    var upper by remember { mutableStateOf(false) }
-    val chars = if (upper) listOf("Ç", "Ğ", "I", "İ", "Ö", "Ş", "Ü") else listOf("ç", "ğ", "ı", "i", "ö", "ş", "ü")
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Surface(
-            onClick = { upper = !upper },
-            shape = RoundedCornerShape(8.dp),
-            color = MaterialTheme.colorScheme.secondaryContainer,
-            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-        ) {
-            Text(
-                if (upper) "a" else "A",
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
-            )
-        }
-        chars.forEach { ch ->
-            Surface(
-                onClick = { onInsert(ch) },
-                shape = RoundedCornerShape(8.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                contentColor = MaterialTheme.colorScheme.onSurface,
-            ) {
-                Text(
-                    ch,
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                )
-            }
-        }
-    }
-}
