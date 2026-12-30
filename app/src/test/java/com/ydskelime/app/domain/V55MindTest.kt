@@ -88,6 +88,10 @@ class V55MindTest {
         assertEquals("Favoriler", QuizKind.displayLabel("FAVORITE_LIST"))
         assertEquals("Yazma Sınavı", QuizKind.displayLabel("TYPING_EXAM"))
         assertEquals("Cümle Tamamlama Sınavı", QuizKind.displayLabel("SENTENCE_COMPLETION"))
+        assertEquals("Deneme Sınavı (20 Soruluk)", QuizKind.displayLabel("YDS_MOCK_EXAM", 20))
+        assertEquals("Deneme Sınavı (40 Soruluk)", QuizKind.displayLabel("YDS_MOCK_EXAM_40"))
+        assertEquals("Deneme Sınavı (80 Soruluk)", QuizKind.displayLabel("YDS_MOCK_EXAM_80"))
+        assertEquals("Deneme Sınavı", QuizKind.displayLabel("YDS_MOCK_EXAM"))
     }
 
     @Test
@@ -102,10 +106,11 @@ class V55MindTest {
         assertEquals("İlk Liste", studies.single().name)
         assertEquals(10, studies.single().total)
 
-        // 2. Yeniden adlandırma
-        val renamed = repo.renameUserStudy(studyId, "YDS Hedef Kelimeler")
+        // 2. Türkçe karakterlerle yeniden adlandırma (ç, ğ, ı, İ, ö, ş, ü)
+        val turkishName = "Bağlaçlar & Öğrenilecekler — Şubât İŞĞÜÖÇ"
+        val renamed = repo.renameUserStudy(studyId, turkishName)
         assertTrue(renamed)
-        assertEquals("YDS Hedef Kelimeler", repo.userStudiesFlow().first().single().name)
+        assertEquals(turkishName, repo.userStudiesFlow().first().single().name)
         assertFalse(repo.renameUserStudy(studyId, "   "))
 
         // 3. Tekli kelime ekleme: halihazırda var -> AlreadyInStudy; dolu çalışmaya yeni -> LimitReached

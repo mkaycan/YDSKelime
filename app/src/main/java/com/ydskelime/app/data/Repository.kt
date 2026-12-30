@@ -536,7 +536,7 @@ class Repository(
             )
             db.results().insert(
                 QuizResultEntity(
-                    kind = "YDS_MOCK_EXAM",
+                    kind = "YDS_MOCK_EXAM_${total}",
                     finishedAt = createdAt,
                     correct = correct,
                     wrong = wrong,

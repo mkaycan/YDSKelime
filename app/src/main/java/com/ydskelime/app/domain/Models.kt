@@ -145,7 +145,17 @@ enum class QuizKind {
         }
 
     companion object {
-        fun displayLabel(rawKind: String): String =
-            entries.firstOrNull { it.name.equals(rawKind.trim(), ignoreCase = true) }?.displayTitle ?: rawKind
+        private val mockExamCountRe = Regex("""(?:YDS_MOCK_EXAM|YDS_EXAM|MOCK_EXAM)(?:_(\d+))?""", RegexOption.IGNORE_CASE)
+
+        fun displayLabel(rawKind: String, totalQuestions: Int? = null): String {
+            val cleaned = rawKind.trim()
+            entries.firstOrNull { it.name.equals(cleaned, ignoreCase = true) }?.let { return it.displayTitle }
+            val mockMatch = mockExamCountRe.matchEntire(cleaned)
+            if (mockMatch != null) {
+                val count = mockMatch.groupValues[1].toIntOrNull() ?: totalQuestions?.takeIf { it > 0 }
+                return if (count != null && count > 0) "Deneme Sınavı ($count Soruluk)" else "Deneme Sınavı"
+            }
+            return cleaned
+        }
     }
 }

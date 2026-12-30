@@ -70,7 +70,9 @@ fun StatsScreen(repo: Repository, onBack: () -> Unit) {
     val stats by remember { repo.statsFlow() }.collectAsState(null, Dispatchers.Main.immediate)
     val timeline by remember { repo.statsTimelineFlow() }.collectAsState(null, Dispatchers.Main.immediate)
     val recentQuizzes by remember { repo.recentQuizResultsFlow() }.collectAsState(emptyList(), Dispatchers.Main.immediate)
+    val ydsExams by remember { repo.ydsExamsFlow() }.collectAsState(emptyList(), Dispatchers.Main.immediate)
     val grammarQuizzes by remember { repo.grammarQuizResultsFlow() }.collectAsState(emptyList(), Dispatchers.Main.immediate)
+    val examTotalByTime = remember(ydsExams) { ydsExams.associate { it.createdAt to it.totalQuestions } }
     val dateFmt = remember { SimpleDateFormat("dd.MM.yyyy", Locale("tr", "TR")) }
     Scaffold(topBar = { TopBar("İstatistik", onBack) }) { pad ->
         val s = stats ?: return@Scaffold
@@ -123,12 +125,13 @@ fun StatsScreen(repo: Repository, onBack: () -> Unit) {
                             } else {
                                 recentQuizzes.take(15).forEachIndexed { idx, r ->
                                     if (idx > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                                    val totalForLabel = examTotalByTime[r.finishedAt] ?: (r.correct + r.wrong)
                                     Row(
                                         Modifier.fillMaxWidth().padding(vertical = 2.dp),
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                     ) {
                                         Text(
-                                            "${QuizKind.displayLabel(r.kind)} • ${dateFmt.format(Date(r.finishedAt))}",
+                                            "${QuizKind.displayLabel(r.kind, totalForLabel)} • ${dateFmt.format(Date(r.finishedAt))}",
                                             style = MaterialTheme.typography.bodySmall,
                                             fontWeight = FontWeight.SemiBold,
                                             modifier = Modifier.weight(1f),

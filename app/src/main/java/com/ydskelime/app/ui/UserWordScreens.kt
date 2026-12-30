@@ -6,6 +6,8 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,6 +16,8 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
@@ -28,6 +32,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -41,7 +46,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -250,7 +261,7 @@ fun MyStudiesScreen(
     val scope = rememberCoroutineScope()
     var deleting by remember { mutableStateOf<Long?>(null) }
     var renaming by remember { mutableStateOf<Pair<Long, String>?>(null) }
-    var renameDraft by remember { mutableStateOf("") }
+    var renameDraft by remember { mutableStateOf(TextFieldValue("")) }
     deleting?.let { id ->
         ConfirmDelete(
             "Çalışma sayfası silinsin mi?", "Yalnızca sayfa silinir; kelimelerin ve ilerlemen kalır.",
@@ -262,24 +273,30 @@ fun MyStudiesScreen(
             onDismissRequest = { renaming = null },
             title = { Text("Çalışmayı Yeniden Adlandır") },
             text = {
-                OutlinedTextField(
-                    value = renameDraft,
-                    onValueChange = { renameDraft = it },
-                    label = { Text("Yeni çalışma adı") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = renameDraft,
+                        onValueChange = { renameDraft = it },
+                        label = { Text("Yeni çalışma adı") },
+                        singleLine = true,
+                        keyboardOptions = turkishTextKeyboardOptions(),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    TurkishCharQuickRow(
+                        onInsert = { ch -> renameDraft = insertAtSelection(renameDraft, ch) },
+                    )
+                }
             },
             confirmButton = {
                 TextButton(
                     onClick = {
-                        val trimmed = renameDraft.trim()
+                        val trimmed = renameDraft.text.trim()
                         if (trimmed.isNotEmpty()) {
                             scope.launch { repo.renameUserStudy(id, trimmed) }
                             renaming = null
                         }
                     },
-                    enabled = renameDraft.isNotBlank(),
+                    enabled = renameDraft.text.isNotBlank(),
                 ) { Text("Kaydet") }
             },
             dismissButton = {
@@ -308,7 +325,7 @@ fun MyStudiesScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(s.name, Modifier.weight(1f), fontWeight = FontWeight.Bold)
                             IconButton(onClick = {
-                                renameDraft = s.name
+                                renameDraft = TextFieldValue(s.name, TextRange(s.name.length))
                                 renaming = s.id to s.name
                             }) { Icon(Icons.Filled.Edit, "${s.name} sayfasını yeniden adlandır") }
                             IconButton(onClick = { deleting = s.id }) { Icon(Icons.Filled.Delete, "${s.name} sayfasını sil") }
@@ -332,7 +349,7 @@ fun MyStudiesScreen(
 fun CreateStudyScreen(repo: Repository, onBack: () -> Unit) {
     val mine by remember { repo.userWordsFlow() }.collectAsState(emptyList(), Dispatchers.Main.immediate)
     val size by repo.studySize.collectAsState(Grouping.DEFAULT_SIZE, Dispatchers.Main.immediate)
-    var name by remember { mutableStateOf("Benim Çalışmam") }
+    var name by remember { mutableStateOf(TextFieldValue("Benim Çalışmam", TextRange("Benim Çalışmam".length))) }
     var picked by remember { mutableStateOf(emptySet<Int>()) }
     var limitWarning by remember { mutableStateOf(false) }
     var creating by remember { mutableStateOf(false) }
@@ -343,7 +360,15 @@ fun CreateStudyScreen(repo: Repository, onBack: () -> Unit) {
             Modifier.fillMaxSize().padding(pad).consumeWindowInsets(pad).imePadding().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth(), label = { Text("Sayfa adı") }, singleLine = true)
+            OutlinedTextField(
+                value = name,
+                onValueChange = { name = it },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text("Sayfa adı") },
+                singleLine = true,
+                keyboardOptions = turkishTextKeyboardOptions(),
+            )
+            TurkishCharQuickRow(onInsert = { ch -> name = insertAtSelection(name, ch) })
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Seçilen: ${picked.size} / $size kelime", Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
                 TextButton(onClick = {
@@ -379,10 +404,70 @@ fun CreateStudyScreen(repo: Repository, onBack: () -> Unit) {
                 ActionColor.NEW_STUDY, "Sayfayı oluştur", rememberVectorPainter(Icons.Filled.Check),
                 {
                     creating = true
-                    scope.launch(Dispatchers.Main) { repo.createUserStudy(name, picked.toList()); onBack() }
+                    scope.launch(Dispatchers.Main) { repo.createUserStudy(name.text, picked.toList()); onBack() }
                 },
                 enabled = picked.isNotEmpty() && !creating,
             )
+        }
+    }
+}
+
+private fun turkishTextKeyboardOptions(): KeyboardOptions = KeyboardOptions(
+    capitalization = KeyboardCapitalization.Sentences,
+    autoCorrectEnabled = true,
+    keyboardType = KeyboardType.Text,
+    imeAction = ImeAction.Done,
+    hintLocales = LocaleList("tr"),
+)
+
+private fun insertAtSelection(current: TextFieldValue, ch: String): TextFieldValue {
+    val start = minOf(current.selection.start, current.selection.end).coerceIn(0, current.text.length)
+    val end = maxOf(current.selection.start, current.selection.end).coerceIn(0, current.text.length)
+    val nextText = buildString(current.text.length + ch.length) {
+        append(current.text, 0, start)
+        append(ch)
+        append(current.text, end, current.text.length)
+    }
+    return TextFieldValue(nextText, TextRange(start + ch.length))
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun TurkishCharQuickRow(onInsert: (String) -> Unit) {
+    var upper by remember { mutableStateOf(false) }
+    val chars = if (upper) listOf("Ç", "Ğ", "I", "İ", "Ö", "Ş", "Ü") else listOf("ç", "ğ", "ı", "i", "ö", "ş", "ü")
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Surface(
+            onClick = { upper = !upper },
+            shape = RoundedCornerShape(8.dp),
+            color = MaterialTheme.colorScheme.secondaryContainer,
+            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+        ) {
+            Text(
+                if (upper) "a" else "A",
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
+            )
+        }
+        chars.forEach { ch ->
+            Surface(
+                onClick = { onInsert(ch) },
+                shape = RoundedCornerShape(8.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+            ) {
+                Text(
+                    ch,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                )
+            }
         }
     }
 }
