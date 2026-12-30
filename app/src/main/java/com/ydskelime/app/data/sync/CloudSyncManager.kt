@@ -14,6 +14,7 @@ import com.ydskelime.app.data.QuizResultEntity
 import com.ydskelime.app.data.SettingsStore
 import com.ydskelime.app.data.ThemeMode
 import com.ydskelime.app.data.TranslationViewMode
+import com.ydskelime.app.data.WordImporter
 import com.ydskelime.app.data.YdsExamEntity
 import com.ydskelime.app.data.YdsExamQuestionEntity
 import com.ydskelime.app.domain.Grouping
@@ -26,6 +27,9 @@ import com.ydskelime.app.domain.SyncMerger
 import com.ydskelime.app.domain.SyncUserStateSnapshot
 import com.ydskelime.app.domain.SyncWordSnapshot
 import com.ydskelime.app.domain.YdsExamSize
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -252,6 +256,106 @@ class CloudSyncManager(
         }
     }
 
+    /**
+     * Kullanıcı "Çalışmaları sıfırla" dediğinde yerel sıfırlamaya ek olarak buluttaki
+     * 6 sync_* tablosunu temizler ve reset_at damgasını kaydeder. Çevrimdışıysa kuyruğa alır.
+     */
+    suspend fun resetCloudProgress(): Result<Unit> = withContext(Dispatchers.IO) {
+        scheduledJob?.cancel()
+        syncMutex.withLock {
+            val now = System.currentTimeMillis()
+            val session = loadSession()
+            if (!client.isConfigured || session == null) {
+                return@withLock Result.success(Unit)
+            }
+            prefs.edit()
+                .putLong(KEY_LAST_RESET_AT, now)
+                .putBoolean(KEY_PENDING_CLOUD_RESET, true)
+                .apply()
+
+            if (!checkOnline()) {
+                _uiState.update {
+                    it.copy(
+                        isOnline = false,
+                        pendingChanges = true,
+                        syncing = false,
+                        statusNote = "Çevrimdışı mod — sıfırlama bağlantı gelince eşitlenecek",
+                    )
+                }
+                return@withLock Result.failure(IllegalStateException("İnternet bağlantısı yok."))
+            }
+
+            _uiState.update { it.copy(syncing = true, lastError = null, isOnline = true) }
+            flushPendingCloudResetLocked(session, now)
+        }
+    }
+
+    private suspend fun flushPendingCloudResetLocked(
+        initialSession: AuthSession,
+        resetAtMs: Long,
+    ): Result<Unit> {
+        var session = initialSession
+        val localTheme = settings.theme.first()
+        val localTrans = settings.translationView.first()
+        val localSize = settings.studySize.first()
+        val localRem = settings.reminders.first()
+        val resetState = SyncUserStateSnapshot(
+            nextGroup = 0,
+            studiesSinceReview = 0,
+            pendingGroups = emptyList(),
+            pendingUserWords = emptyList(),
+            completedStudies = 0,
+            totalAnswered = 0,
+            totalCorrect = 0,
+            lastDailyReview = todayIso(),
+            lastMandatoryExamMilestone = 0,
+            recentExamWords = emptyList(),
+            recentYdsItems = emptyList(),
+            theme = localTheme.name,
+            translationView = localTrans.name,
+            studySize = localSize,
+            dailyGoal = localSize,
+            remindersOn = localRem.enabled,
+            reminderTimes = localRem.times.map { "%02d:%02d".format(it.hour, it.minute) },
+            updatedAt = resetAtMs,
+            resetAt = resetAtMs,
+        )
+
+        var res = client.clearAllUserProgress(session, resetState)
+        if (res.isFailure && res.exceptionOrNull()?.message?.contains("(401)") == true) {
+            val refreshed = client.refreshSession(session.refreshToken)
+            if (refreshed != null) {
+                session = refreshed
+                saveSession(refreshed)
+                res = client.clearAllUserProgress(session, resetState)
+            }
+        }
+
+        if (res.isSuccess) {
+            val doneAt = System.currentTimeMillis()
+            prefs.edit()
+                .putBoolean(KEY_PENDING_CLOUD_RESET, false)
+                .putLong(KEY_LAST_RESET_AT, resetAtMs)
+                .putLong(KEY_LAST_SYNCED, doneAt)
+                .apply()
+            _uiState.update {
+                it.copy(
+                    syncing = false,
+                    pendingChanges = false,
+                    lastSyncedAt = doneAt,
+                    lastError = null,
+                    statusNote = "Çalışmalar bulutla sıfırlandı",
+                )
+            }
+        } else {
+            val msg = res.exceptionOrNull()?.localizedMessage ?: "Bulut sıfırlama tamamlanamadı."
+            _uiState.update {
+                it.copy(syncing = false, pendingChanges = true, lastError = msg)
+            }
+        }
+        return res
+    }
+
     suspend fun syncNow(): Result<Unit> = withContext(Dispatchers.IO) {
         syncMutex.withLock {
             if (!client.isConfigured) {
@@ -274,6 +378,12 @@ class CloudSyncManager(
 
             _uiState.update { it.copy(syncing = true, lastError = null, isOnline = true) }
 
+            // 0. Çevrimdışıyken bekleyen bulut sıfırlaması varsa önce bulutu temizle
+            if (prefs.getBoolean(KEY_PENDING_CLOUD_RESET, false)) {
+                val resetAtMs = prefs.getLong(KEY_LAST_RESET_AT, System.currentTimeMillis())
+                return@withLock flushPendingCloudResetLocked(session, resetAtMs)
+            }
+
             // 1. Buluttan çek (401 olursa refresh token ile yenile)
             var pullResult = client.pullAll(session)
             if (pullResult.isFailure && pullResult.exceptionOrNull()?.message?.contains("(401)") == true) {
@@ -294,6 +404,14 @@ class CloudSyncManager(
                     )
                 }
                 return@withLock Result.failure(err)
+            }
+
+            // 1.5 Başka bir cihazda (ör. Web) sıfırlama yapıldıysa eski yerel verileri diriltmeden temizle
+            val cloudResetAt = cloud.userState?.resetAt ?: 0L
+            val localResetAt = prefs.getLong(KEY_LAST_RESET_AT, 0L)
+            if (cloudResetAt > localResetAt) {
+                runCatching { clearLocalProgressForRemoteReset(cloudResetAt) }
+                prefs.edit().putLong(KEY_LAST_RESET_AT, cloudResetAt).apply()
             }
 
             // 2. Yerel verileri oku ve SyncMerger ile kayıpsız birleştir (ilk giriş merge dahil!)
@@ -364,6 +482,7 @@ class CloudSyncManager(
             remindersOn = localRem.enabled,
             reminderTimes = localRem.times.map { "%02d:%02d".format(it.hour, it.minute) },
             updatedAt = if (localStateEntity.updatedAt > 0L) localStateEntity.updatedAt else now,
+            resetAt = prefs.getLong(KEY_LAST_RESET_AT, 0L),
         )
         val mergedState = SyncMerger.mergeUserState(localStateSnap, cloud.userState)
 
@@ -717,6 +836,44 @@ class CloudSyncManager(
             .apply()
     }
 
+    private suspend fun clearLocalProgressForRemoteReset(resetAtMs: Long) {
+        val size = settings.studySize.first()
+        db.withTransaction {
+            db.words().clearProgress()
+            db.results().deleteAll()
+            db.ydsExams().deleteAllQuestions()
+            db.ydsExams().deleteAllExams()
+            db.grammarProgress().deleteAll()
+            db.grammarQuizResults().deleteAll()
+            db.userStudies().clearDone()
+
+            val pool = db.words().all()
+                .filter { !it.isUser }
+                .sortedWith(compareBy({ it.frequencyRank }, { it.id }))
+            val regrouped = pool.mapIndexed { idx, w ->
+                w.copy(
+                    groupIndex = idx / size,
+                    position = idx % size,
+                    updatedAt = 0L,
+                    syncDirty = false,
+                )
+            }
+            regrouped.chunked(500).forEach { db.words().insertAll(it) }
+            val totalGroups = if (pool.isEmpty()) 0 else (pool.size + size - 1) / size
+            db.state().put(
+                AppStateEntity(
+                    groupCount = totalGroups,
+                    contentVersion = WordImporter.CONTENT_VERSION,
+                    lastDailyReview = todayIso(),
+                    updatedAt = resetAtMs,
+                )
+            )
+        }
+    }
+
+    private fun todayIso(): String =
+        SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+
     companion object {
         private const val KEY_USER_ID = "user_id"
         private const val KEY_EMAIL = "email"
@@ -725,6 +882,8 @@ class CloudSyncManager(
         private const val KEY_ACCESS = "access_token"
         private const val KEY_REFRESH = "refresh_token"
         private const val KEY_LAST_SYNCED = "last_synced_at"
+        private const val KEY_LAST_RESET_AT = "last_reset_at"
+        private const val KEY_PENDING_CLOUD_RESET = "pending_cloud_reset"
         private const val KEY_GUEST_ACTIVE = "guest_active"
         private const val KEY_Q_WORD = "q_word_studies"
         private const val KEY_Q_GRAMMAR = "q_grammar_studies"

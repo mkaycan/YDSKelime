@@ -90,7 +90,8 @@ interface WordDao {
 
     /** Bütün kelimelerin ilerlemesini ve listelerini temizler; kelimelerin kendisi kalır. */
     @Query(
-        "UPDATE words SET studied = 0, inReviewList = 0, isFavorite = 0, isStuck = 0, timesCorrect = 0, timesWrong = 0"
+        "UPDATE words SET studied = 0, inReviewList = 0, isFavorite = 0, isStuck = 0, " +
+            "timesCorrect = 0, timesWrong = 0, updatedAt = 0, syncDirty = 0"
     )
     suspend fun clearProgress()
 

@@ -193,6 +193,7 @@ class SupabaseSyncClient(
                     .put("reminders_on", st.remindersOn)
                     .put("reminder_times", JSONArray(st.reminderTimes))
                     .put("updated_at", toIso(st.updatedAt))
+                if (st.resetAt > 0L) obj.put("reset_at", toIso(st.resetAt))
                 restUpsert("sync_user_state?on_conflict=user_id", JSONArray().put(obj).toString(), session)
             }
 
@@ -293,10 +294,56 @@ class SupabaseSyncClient(
         }
     }
 
+    /**
+     * Kullanıcının buluttaki tüm çalışma, gramer, deneme ve quiz kayıtlarını siler;
+     * sync_user_state satırını reset_at zaman damgasıyla sıfırlanmış duruma çeker.
+     */
+    suspend fun clearAllUserProgress(
+        session: AuthSession,
+        resetState: SyncUserStateSnapshot,
+    ): Result<Unit> = withContext(Dispatchers.IO) {
+        runCatching {
+            val uid = URLEncoder.encode(session.userId, "UTF-8")
+            restDelete("sync_word_progress?user_id=eq.$uid", session)
+            restDelete("sync_grammar_progress?user_id=eq.$uid", session)
+            restDelete("sync_grammar_quiz_results?user_id=eq.$uid", session)
+            restDelete("sync_yds_exams?user_id=eq.$uid", session)
+            restDelete("sync_quiz_results?user_id=eq.$uid", session)
+
+            val obj = JSONObject()
+                .put("user_id", session.userId)
+                .put("next_group", 0)
+                .put("studies_since_review", 0)
+                .put("pending_groups", JSONArray())
+                .put("pending_user_words", JSONArray())
+                .put("completed_studies", 0)
+                .put("total_answered", 0)
+                .put("total_correct", 0)
+                .put("last_daily_review", resetState.lastDailyReview ?: JSONObject.NULL)
+                .put("last_mandatory_exam_milestone", 0)
+                .put("recent_exam_words", JSONArray())
+                .put("recent_yds_items", JSONArray())
+                .put("theme", resetState.theme)
+                .put("translation_view", resetState.translationView)
+                .put("study_size", resetState.studySize)
+                .put("daily_goal", resetState.dailyGoal)
+                .put("reminders_on", resetState.remindersOn)
+                .put("reminder_times", JSONArray(resetState.reminderTimes))
+                .put("updated_at", toIso(resetState.updatedAt))
+                .put("reset_at", toIso(resetState.resetAt))
+            restUpsert("sync_user_state?on_conflict=user_id", JSONArray().put(obj).toString(), session)
+        }
+    }
+
     private fun restGet(path: String, session: AuthSession): JSONArray {
         val res = http("GET", "$cleanUrl/rest/v1/$path", null, session.accessToken)
         if (res.code !in 200..299) error("Bulut okuma hatası (${res.code}): ${res.body}")
         return if (res.body.trim().startsWith("[")) JSONArray(res.body) else JSONArray()
+    }
+
+    private fun restDelete(path: String, session: AuthSession) {
+        val res = http("DELETE", "$cleanUrl/rest/v1/$path", null, session.accessToken)
+        if (res.code !in 200..299) error("Bulut silme hatası (${res.code}): ${res.body}")
     }
 
     private fun restUpsert(path: String, jsonBody: String, session: AuthSession) {
@@ -416,6 +463,7 @@ class SupabaseSyncClient(
             remindersOn = o.optBoolean("reminders_on", false),
             reminderTimes = strArray(o.optJSONArray("reminder_times")),
             updatedAt = parseIso(o.optString("updated_at")),
+            resetAt = parseIso(o.optString("reset_at")),
         )
     }
 

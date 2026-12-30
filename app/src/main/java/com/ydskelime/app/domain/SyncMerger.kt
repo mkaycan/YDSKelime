@@ -46,6 +46,7 @@ data class SyncUserStateSnapshot(
     val remindersOn: Boolean,
     val reminderTimes: List<String>,
     val updatedAt: Long,
+    val resetAt: Long = 0L,
 )
 
 object SyncMerger {
@@ -145,6 +146,7 @@ object SyncMerger {
             remindersOn = prefWinner.remindersOn,
             reminderTimes = prefWinner.reminderTimes,
             updatedAt = maxOf(local.updatedAt, cloud.updatedAt),
+            resetAt = maxOf(local.resetAt, cloud.resetAt),
         )
     }
 

@@ -373,6 +373,7 @@ fun SettingsScreen(
                                     withContext(NonCancellable) {
                                         reminders.reset()
                                         repo.resetProgress(deleteMine)
+                                        cloudSync?.resetCloudProgress()
                                     }
                                     Toast.makeText(context, "Çalışmalar sıfırlandı.", Toast.LENGTH_SHORT).show()
                                     onReset()
@@ -483,7 +484,12 @@ private fun TypeToReset(deleteMine: Boolean, running: Boolean, onConfirm: () -> 
             onClick = onDismiss, enabled = !running, modifier = Modifier.weight(1f).heightIn(min = 52.dp),
         ) { Text("Vazgeç") }
         Button(
-            onClick = onConfirm, enabled = !running && text.trim() == RESET_WORD,
+            onClick = onConfirm,
+            enabled = !running && text.trim()
+                .replace('İ', 'I')
+                .replace('ı', 'I')
+                .replace('i', 'I')
+                .uppercase(Locale.ROOT) == RESET_WORD,
             colors = ButtonDefaults.buttonColors(ActionColor.WRONG.container, ActionColor.WRONG.content),
             modifier = Modifier.weight(1f).heightIn(min = 52.dp),
         ) { Text(if (running) "Sıfırlanıyor…" else "Sıfırla") }
