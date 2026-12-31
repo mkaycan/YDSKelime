@@ -87,7 +87,11 @@ class ScreensTest {
     private fun waitText(text: String) =
         rule.waitUntil(15_000) { rule.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty() }
 
-    private fun click(text: String) = rule.onAllNodesWithText(text).onFirst().performClick()
+    private fun click(text: String) {
+        val node = rule.onAllNodesWithText(text).onFirst()
+        runCatching { node.performScrollTo() }
+        node.performClick()
+    }
     private var theme: ThemeMode? = null
     private fun waitTheme(mode: ThemeMode) = rule.waitUntil(5_000) {
         shadowOf(android.os.Looper.getMainLooper()).idle()
@@ -558,8 +562,8 @@ class ScreensTest {
     @Test @Config(qualifiers = "w375dp-h812dp-xhdpi") fun `ana ekran 375dp dar ekranda tasmasiz gorunur`() {
         launch()
         rule.onAllNodesWithText("Yazma Sınavı").fetchSemanticsNodes().let { assertTrue(it.isEmpty()) }
-        for (label in listOf("Yeni Kelime Çalışması (10 kelime)", "Yeni Gramer Çalışması", "Tekrar", "Türüne Göre Çalış", "Benim Çalışmam", "Sınavlar", "Gramer", "İstatistik")) {
-            rule.onNodeWithText(label).performScrollTo().assertIsDisplayed()
+        for (label in listOf("Yeni Kelime Çalışması (10 kelime)", "Yeni Gramer Çalışması", "Kelimelerim", "Tekrar", "Türüne Göre Çalış", "Benim Çalışmam", "Sınavlar", "Gramer", "İstatistik")) {
+            rule.onAllNodesWithText(label).onFirst().performScrollTo().assertIsDisplayed()
         }
         shot("37_ana_375dp")
         // Yeni Gramer Çalışması butonu doğrudan sıradaki gramer kartını açar
@@ -572,8 +576,8 @@ class ScreensTest {
     @Test @Config(qualifiers = "w720dp-h1280dp-xhdpi") fun `ana ekran 1440px genis ekranda tasmasiz gorunur`() {
         launch()
         rule.onAllNodesWithText("Yazma Sınavı").fetchSemanticsNodes().let { assertTrue(it.isEmpty()) }
-        for (label in listOf("Yeni Kelime Çalışması (10 kelime)", "Yeni Gramer Çalışması", "Tekrar", "Türüne Göre Çalış", "Benim Çalışmam", "Sınavlar", "Gramer", "İstatistik")) {
-            rule.onNodeWithText(label).assertIsDisplayed()
+        for (label in listOf("Yeni Kelime Çalışması (10 kelime)", "Yeni Gramer Çalışması", "Kelimelerim", "Tekrar", "Türüne Göre Çalış", "Benim Çalışmam", "Sınavlar", "Gramer", "İstatistik")) {
+            rule.onAllNodesWithText(label).onFirst().performScrollTo().assertIsDisplayed()
         }
         shot("38_ana_1440px")
     }
@@ -735,7 +739,7 @@ class ScreensTest {
 
     @Test fun `gramer bolumu akici sayfa duzeni, alti cizili ogeler, tekil baglac tanimlari ve 10 soruluk karma sinavla calisir`() {
         launch()
-        rule.onNodeWithText("Gramer").performScrollTo().performClick()
+        click("Gramer")
         waitText("Sınav Odaklı Gramer Konuları")
         waitText("Simple Present Tense (Geniş Zaman)")
         shot("47_gramer_liste")
@@ -930,5 +934,26 @@ class ScreensTest {
         shot("55_es_anlamli_tikla")
         rule.onNodeWithText("eliminate →").performScrollTo().performClick()
         assertEquals(eliminateId, openedWordId)
+    }
+
+    @Test fun `v6 bes sekmeli alt gezinme, kelimelerim ve profil zaman filtreleri calisir`() {
+        launch()
+        waitText("Bugünkü Görevler")
+        shot("58_ana_v6")
+        click("Günün Kelimesi")
+        waitText("Kelime Kartını Aç")
+        // 5 sekmeli alt çubuktan Kelimeler sekmesine geç
+        rule.onAllNodesWithText("Kelimeler").onFirst().performClick()
+        waitText("Kelimelerim")
+        waitText("Türüne Göre Çalış")
+        shot("59_kelimeler_hub")
+        // Profil sekmesine geç ve zaman filtrelerini doğrula
+        rule.onAllNodesWithText("Profil").onFirst().performClick()
+        waitText("Performans Özeti")
+        rule.onNodeWithText("Bugün").assertExists()
+        rule.onNodeWithText("Son 7 Gün").assertExists()
+        rule.onNodeWithText("Son 30 Gün").assertExists()
+        rule.onNodeWithText("Tüm Zamanlar").assertExists()
+        shot("60_profil_hub")
     }
 }

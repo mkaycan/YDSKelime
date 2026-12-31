@@ -25,6 +25,7 @@ import com.ydskelime.app.domain.WordKeys
 import com.ydskelime.app.domain.WordType
 import com.ydskelime.app.domain.YdsAnswer
 import com.ydskelime.app.domain.YdsBank
+import com.ydskelime.app.domain.YdsExamDraft
 import com.ydskelime.app.domain.YdsExamGenerator
 import com.ydskelime.app.domain.YdsExamSize
 import com.ydskelime.app.domain.YdsItemUsage
@@ -117,6 +118,20 @@ class Repository(
     @Volatile private var grammarQuizCache: List<GrammarQuizQuestion>? = null
     private val day = MutableStateFlow(today())
     private val memoryRecentExam = MutableStateFlow<Set<Int>>(emptySet())
+    private val memoryYdsDraft = MutableStateFlow<YdsExamDraft?>(null)
+
+    fun todayDateIso(): String = today()
+
+    fun ydsDraftFlow(): Flow<YdsExamDraft?> =
+        settings?.ydsDraftJson?.map { YdsExamDraft.decode(it) } ?: memoryYdsDraft
+
+    suspend fun currentYdsDraft(): YdsExamDraft? =
+        settings?.ydsDraftJson?.first()?.let { YdsExamDraft.decode(it) } ?: memoryYdsDraft.value
+
+    suspend fun saveYdsDraft(draft: YdsExamDraft?) {
+        memoryYdsDraft.value = draft
+        settings?.setYdsDraftJson(draft?.let { YdsExamDraft.encode(it) })
+    }
 
     /**
      * İlk açılışta words.json'u Room'a aktarır; uygulama güncellendiyse yeni içeriği mevcut

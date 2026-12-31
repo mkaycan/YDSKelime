@@ -194,6 +194,23 @@ fun GrammarListScreen(
                             if (allTopics.isNotEmpty()) {
                                 AppProgress(completedCount.toFloat() / allTopics.size)
                             }
+                            val nextUnfinished = remember(allTopics, progressMap) {
+                                allTopics.firstOrNull { progressMap[it.id]?.completed != true }
+                            }
+                            if (nextUnfinished != null && !(isGuest && guestQuota.isExhausted(GuestQuotaCategory.GRAMMAR_STUDY))) {
+                                Button(
+                                    onClick = { onOpenTopic(nextUnfinished.id) },
+                                    shape = RoundedCornerShape(12.dp),
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) {
+                                    Text(
+                                        "Kaldığın Yerden Devam Et: ${nextUnfinished.title}",
+                                        maxLines = 1,
+                                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                                        fontWeight = FontWeight.Bold,
+                                    )
+                                }
+                            }
                         }
                     }
                 }

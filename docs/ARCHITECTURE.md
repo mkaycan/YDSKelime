@@ -1,4 +1,4 @@
-# YDS Mind — Mimari ve veri modeli (uygulama 5.5, Room v9)
+# YDS Mind — Mimari ve veri modeli (uygulama 6.0, Room v9)
 
 ## Katmanlar (MVVM)
 
@@ -23,6 +23,8 @@ assets/grammar_quizzes.json ─► GrammarQuizImporter (IO önbellekli) ─► R
     GrammarTopic   : akıcı çevrimdışı gramer konu anlatım modeli (`SentenceSegment` yapılandırılmış öge etiketleri, `GrammarEntry` tekil bağlaç/edat tanımları, kademeli orta/YDS örnekleri) + `GrammarMatcher` kelime-kartı eşleştirici
     GrammarQuiz    : 42 gramer konusu için yalnızca o konuya özel 4 boşluklu kolay paragraf + tekil sorulardan oluşan konu sınavı (`generateForTopic`) ve 12 ana başlık genel sınavı (`generateForCategory`) üretici (`GrammarQuizGenerator`: 322 özgün 5 şıklı soru)
     StatsChart     : mevcut Room zaman damgalarından günlük (7 gün) ve haftalık (6 hafta) kelime/gramer hacmi ile başarı eğilimi hesaplayıcı (`StatsChartCalculator`)
+    DashboardMetrics: hedef sınav geri sayımı (`DEFAULT_TARGET_EXAMS`), günlük seri & 5 özgün rozet (`İlk Adım`, `Kararlı`, `Haftalık`, `İstikrarlı`, `YDS Ustası`), günlük 3 hedef görev, deterministik Günün Kelimesi ve zaman filtreli performans özeti (`StatsTimeRange`: Bugün / 7G / 30G / Tümü)
+    YdsExamDraft   : yarım kalan 20/40/80 YDS deneme sınavının DataStore/localStorage JSON taslağı (kaldığın yerden devam et)
     Models         : `TurkishMeaning.format` (numaralı çoklu anlamları `xxx, yyy` biçimine temizler) ve `QuizKind.displayTitle` / `displayLabel` (uygulama içi ve İstatistik son oturum adlarının tek kaynağı)
     WordKeys       : kelime eşleşmesi (küçük harf + kırpma), cümlede kelimeyi bulma
     WordSearch     : Kelime Bul araması ve süzgeçleri
@@ -33,7 +35,9 @@ assets/grammar_quizzes.json ─► GrammarQuizImporter (IO önbellekli) ─► R
   reminder/Reminders.kt : AlarmManager, bildirim, ReminderReceiver
                                │
   ui/ (Jetpack Compose + ViewModel)
-    Home · Session(kart/quiz/sonuç) · ReviewHub · Review(3 sekme) · ExamsHub · YdsExam · YdsExamReview · Grammar(liste/çift yüzlü detay) · GrammarQuiz(5 şıklı) · WordTypeStudy · WordCard · GeneralReview
+    MainTabs (5 sekmeli alt gezinme: Ana Sayfa · Kelimeler · Gramer · Sınavlar · Profil — yalnız 5 kök ekranda görünür)
+    Home (Odak Hero Kartı, hedef sınav geri sayım/puan, seri çizelgesi, Bugünkü Görevler | Günün Kelimesi, 2×2 Kelime İstatistikleri, Kelimelerim) · WordsHub (acil tekrar, Kaldığın Yer, Kelimelerim, Türüne Göre, Benim Çalışmam, Genel Tekrar, Kelime Bul, Kelime Ekle) · ProfileHub (zaman filtreli istatistik, hızlı Karanlık Mod, bulut durumu, Kelimelerim, grafik, son oturumlar)
+    Session(kart/quiz/sonuç) · ReviewHub · Review(3 sekme) · ExamsHub (yarım kalan deneme devam kartı dahil) · YdsExam (otomatik taslak kayıt/devam) · YdsExamReview · Grammar(akıcı liste + Kaldığın Yerden Devam Et) · GrammarQuiz(5 şıklı) · WordTypeStudy · WordCard · GeneralReview
     TypingExam · AddWord · MyStudies · Find · ReminderQuestion · Stats · Settings · Auth       Speaker (çevrimdışı TextToSpeech)
     theme/Theme.kt        : bilimsel ezberleme ilkelerine göre sıcak parşömen açık (#EFECE2) / derin gece arduvazı koyu (#0F141D) yüzey, tonlu TopBar, odak indigosu, adaçayı ikincil, amber taktik ve `LocalExtendedColors` (ui/theme dışında 0 sabit renk)
     theme/ActionColors.kt : menü renklerinin tek kaynağı (iki temada tüm düğmelerde >= 4,5:1 WCAG AA kontrastı)
@@ -79,6 +83,9 @@ Diğer izinler hatırlatma içindir: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLET
 | `reminder_asked` | saat sorusu cevaplandı mı | yeniden sorulur |
 | `recent_exam_words` | ardışık sınavlarda yakın zamanda sorulan kelime kimlikleri | silinir |
 | `recent_yds_items` | ardışık YDS denemelerinde yakın zamanda sorulan banka öğesi/paragraf kimlikleri | silinir |
+| `target_exam_id` | hedef sınav kimliği (`yds_2027_1` vb., geri sayım) | kalır |
+| `target_score` | hedef YDS puanı (60–95, varsayılan 85) | kalır |
+| `yds_exam_draft` | yarım kalan YDS deneme sınavı JSON taslağı (`YdsExamDraft`) | silinir |
 
 ### Geçişler (v1 → v2 → v3 → v4 → v5 → v6 → v7 → v8 → v9)
 
@@ -163,6 +170,7 @@ Tamamlanmış grupların numaraları ve içerikleri değişmez. `MIGRATION_2_3` 
 * `ResetTest`: sıfırlamada neyin silinip neyin kaldığı; tema ve cümle görünümü seçiminin kalıcılığı.
 * `StudySizeTest`: boyut değişimi, değişken boyda kilit, Kelime Bul seçimiyle çalışma, tamamlanan çalışma sınavı tekrarı (`STUDY_RETAKE`).
 * `RemindersTest`: alarm kurma/iptal, alıcılar, izin yokken davranış (gerçek `YdsApp` ve manifest ile).
+* `V60DashboardTest`: hedef sınav geri sayımını, günlük seri & 5 özgün rozeti, günlük 3 görevi, deterministik Günün Kelimesini, zaman filtreli performans özetini (`StatsTimeRange`) ve `YdsExamDraft` JSON gidiş-dönüşünü doğrular.
 * `ScreensTest`: ana akışları, çift yüzlü gramer kartı + 5 şıklı konu quizini, tıklanabilir eş anlamlı kart yönlendirmesini ve zengin YDS inceleme ekranını dolaşır; ekran görüntülerini `app/build/screens` klasörüne yazar.
 * Room akışları ekranlarda `Dispatchers.Main.immediate` ile toplanır; aksi hâlde testte güncelleme kaçabiliyor.
 * Robolectric'te pencere (Dialog) içindeki metin alanı testi kilitliyor; bu yüzden "SIFIRLA" yazma adımı ekranın içindedir.

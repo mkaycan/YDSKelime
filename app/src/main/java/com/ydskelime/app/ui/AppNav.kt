@@ -1,12 +1,15 @@
 package com.ydskelime.app.ui
 
 import android.net.Uri
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
@@ -40,11 +43,13 @@ import kotlinx.coroutines.withContext
 
 object Routes {
     const val HOME = "home"
+    const val WORDS_HUB = "wordsHub"
+    const val PROFILE_HUB = "profileHub"
     const val SESSION = "session/{kind}?limit={limit}&study={study}&type={type}&group={group}"
     const val REVIEW_HUB = "reviewHub"
     const val REVIEW = "review/{tab}"
     const val EXAMS_HUB = "examsHub"
-    const val YDS_EXAM = "ydsExam/{size}?recycle={recycle}&replay={replay}"
+    const val YDS_EXAM = "ydsExam/{size}?recycle={recycle}&replay={replay}&resume={resume}"
     const val YDS_REVIEW = "ydsReview/{examId}"
     const val BY_TYPE = "byType"
     const val WORD = "word/{id}"
@@ -71,8 +76,8 @@ object Routes {
         group: Int? = null,
     ) = "session/${kind.name}?limit=${limit ?: -1}&study=${study ?: -1L}&type=${type?.code.orEmpty()}&group=${group ?: -1}"
     fun review(tab: ReviewTab) = "review/${tab.name}"
-    fun ydsExam(size: YdsExamSize, recycle: Boolean = false, replayExamId: Long? = null) =
-        "ydsExam/${size.name}?recycle=$recycle&replay=${replayExamId ?: -1L}"
+    fun ydsExam(size: YdsExamSize, recycle: Boolean = false, replayExamId: Long? = null, resume: Boolean = false) =
+        "ydsExam/${size.name}?recycle=$recycle&replay=${replayExamId ?: -1L}&resume=$resume"
     fun ydsReview(examId: Long) = "ydsReview/$examId"
     fun word(id: Int) = "word/$id"
     fun wordForm(id: Int? = null) = "wordForm?id=${id ?: -1}"
@@ -164,7 +169,8 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: Clo
     }
 
     // Saat sorusu: ilk açılışta ve sıfırlamadan sonra, ana ekrana gelindiğinde (misafir modda kapalı).
-    val atHome = nav.currentBackStackEntryAsState().value?.destination?.route == Routes.HOME
+    val currentRoute = nav.currentBackStackEntryAsState().value?.destination?.route
+    val atHome = currentRoute == Routes.HOME
     LaunchedEffect(atHome, isGuest) {
         if (atHome && !isGuest) withContext(Dispatchers.Main) {
             settings.reminderAsked.first { asked -> !asked }
@@ -172,29 +178,75 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: Clo
         }
     }
 
-    NavHost(
-        navController = nav, startDestination = Routes.HOME,
-        enterTransition = { enterScreen(animate) }, exitTransition = { exitScreen(animate) },
-    ) {
-        composable(Routes.HOME) {
-            val vm: HomeViewModel = viewModel(factory = viewModelFactory { initializer { HomeViewModel(repo) } })
-            HomeScreen(
-                vm = vm,
-                onStart = { start(it) },
-                onStartMandatoryExam = { size -> nav.navigate(Routes.ydsExam(size, recycle = true)) },
-                onStartGrammarStudy = { topicId -> openGrammar(topicId) },
-                onReviewHub = { nav.navigate(Routes.REVIEW_HUB) },
-                onByType = { nav.navigate(Routes.BY_TYPE) },
-                onMyStudies = { nav.navigate(Routes.MY_STUDIES) },
-                onExams = { nav.navigate(Routes.EXAMS_HUB) },
-                onGrammar = { nav.navigate(Routes.GRAMMAR) },
-                onStats = { nav.navigate(Routes.STATS) },
-                onSettings = { nav.navigate(Routes.SETTINGS) },
-                isGuest = isGuest,
-                guestQuota = guestQuota,
-                onOpenAuth = openAuth,
-            )
-        }
+    Scaffold(
+        bottomBar = {
+            if (currentRoute in MainTab.ROUTES) {
+                YdsBottomBar(
+                    currentRoute = currentRoute,
+                    onSelect = { tab ->
+                        nav.navigate(tab.route) {
+                            popUpTo(Routes.HOME) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
+                )
+            }
+        },
+    ) { innerPad ->
+        NavHost(
+            navController = nav,
+            startDestination = Routes.HOME,
+            modifier = Modifier.padding(bottom = innerPad.calculateBottomPadding()),
+            enterTransition = { enterScreen(animate) },
+            exitTransition = { exitScreen(animate) },
+        ) {
+            composable(Routes.HOME) {
+                val vm: HomeViewModel = viewModel(factory = viewModelFactory { initializer { HomeViewModel(repo, settings) } })
+                HomeScreen(
+                    vm = vm,
+                    onStart = { start(it) },
+                    onStartMandatoryExam = { size -> nav.navigate(Routes.ydsExam(size, recycle = true)) },
+                    onStartGrammarStudy = { topicId -> openGrammar(topicId) },
+                    onOpenWord = openCard,
+                    onReviewHub = { nav.navigate(Routes.REVIEW_HUB) },
+                    onByType = { nav.navigate(Routes.BY_TYPE) },
+                    onMyStudies = { nav.navigate(Routes.MY_STUDIES) },
+                    onExams = { nav.navigate(Routes.EXAMS_HUB) },
+                    onGrammar = { nav.navigate(Routes.GRAMMAR) },
+                    onStats = { nav.navigate(Routes.STATS) },
+                    onSettings = { nav.navigate(Routes.SETTINGS) },
+                    isGuest = isGuest,
+                    guestQuota = guestQuota,
+                    onOpenAuth = openAuth,
+                )
+            }
+            composable(Routes.WORDS_HUB) {
+                WordsHubScreen(
+                    repo = repo,
+                    onStartStudy = { start(it) },
+                    onStartMandatoryExam = { size -> nav.navigate(Routes.ydsExam(size, recycle = true)) },
+                    onOpenReviewHub = { nav.navigate(Routes.REVIEW_HUB) },
+                    onOpenByType = { nav.navigate(Routes.BY_TYPE) },
+                    onOpenMyStudies = { nav.navigate(Routes.MY_STUDIES) },
+                    onOpenGeneralReview = { nav.navigate(Routes.GENERAL) },
+                    onOpenFind = { nav.navigate(Routes.FIND) },
+                    onOpenAddWord = { if (isGuest) openAuth() else nav.navigate(Routes.wordForm()) },
+                    isGuest = isGuest,
+                    guestQuota = guestQuota,
+                    onOpenAuth = openAuth,
+                )
+            }
+            composable(Routes.PROFILE_HUB) {
+                ProfileHubScreen(
+                    repo = repo,
+                    settings = settings,
+                    cloudSync = cloudSync,
+                    onOpenSettings = { nav.navigate(Routes.SETTINGS) },
+                    onOpenReviewHub = { nav.navigate(Routes.REVIEW_HUB) },
+                    onOpenAuth = openAuth,
+                )
+            }
         composable(
             Routes.SESSION,
             arguments = listOf(
@@ -243,6 +295,9 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: Clo
                     if (isGuest && !guestQuota.canTakeYdsExam(size)) openAuth()
                     else nav.navigate(Routes.ydsExam(size, recycle = recycle))
                 },
+                onResumeYdsDraft = {
+                    nav.navigate(Routes.ydsExam(YdsExamSize.MINI, resume = true))
+                },
                 onReviewYdsExam = { id -> nav.navigate(Routes.ydsReview(id)) },
                 onReplayYdsExam = { id ->
                     if (isGuest && guestQuota.isExhausted(GuestQuotaCategory.MINI_EXAM)) openAuth()
@@ -269,13 +324,15 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: Clo
                 navArgument("size") { type = NavType.StringType },
                 navArgument("recycle") { type = NavType.BoolType; defaultValue = false },
                 navArgument("replay") { type = NavType.LongType; defaultValue = -1L },
+                navArgument("resume") { type = NavType.BoolType; defaultValue = false },
             ),
         ) { entry ->
             val size = YdsExamSize.fromName(entry.arguments?.getString("size"))
             val recycle = entry.arguments?.getBoolean("recycle") ?: false
             val replay = entry.arguments?.getLong("replay")?.takeIf { it > 0L }
+            val resume = entry.arguments?.getBoolean("resume") ?: false
             val vm: YdsExamViewModel = viewModel(
-                factory = viewModelFactory { initializer { YdsExamViewModel(repo, size, recycle, replay) } },
+                factory = viewModelFactory { initializer { YdsExamViewModel(repo, size, recycle, replay, resume) } },
             )
             YdsExamScreen(
                 vm = vm,
@@ -455,5 +512,6 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: Clo
             )
         }
         composable(Routes.STATS) { StatsScreen(repo, onBack = goBack) }
+    }
     }
 }

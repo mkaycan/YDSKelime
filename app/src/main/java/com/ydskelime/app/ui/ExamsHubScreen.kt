@@ -31,8 +31,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -65,6 +67,7 @@ fun ExamsHubScreen(
     repo: Repository,
     onBack: () -> Unit,
     onStartYdsExam: (YdsExamSize, Boolean) -> Unit,
+    onResumeYdsDraft: () -> Unit = {},
     onReviewYdsExam: (Long) -> Unit,
     onReplayYdsExam: (Long) -> Unit,
     onSentenceCompletion: () -> Unit,
@@ -81,6 +84,8 @@ fun ExamsHubScreen(
     val userStudies by remember { repo.userStudiesFlow() }.collectAsState(null, Dispatchers.Main.immediate)
     val pastYdsExams by remember { repo.ydsExamsFlow() }.collectAsState(null, Dispatchers.Main.immediate)
     val usageMap by remember { repo.ydsUsageFlow() }.collectAsState(null, Dispatchers.Main.immediate)
+    val activeDraft by remember { repo.ydsDraftFlow() }.collectAsState(null, Dispatchers.Main.immediate)
+    val scope = rememberCoroutineScope()
     var ydsBank by remember { mutableStateOf<YdsBank?>(null) }
     var selectedSize by rememberSaveable { mutableStateOf(YdsExamSize.MINI) }
 
@@ -124,6 +129,40 @@ fun ExamsHubScreen(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                activeDraft?.let { draft ->
+                    item(key = "resume_draft_card") {
+                        AppCard(color = MaterialTheme.colorScheme.primaryContainer) {
+                            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text(
+                                    "Kaldığın Yerden Devam Et",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                                Text(
+                                    "${draft.size.label} (${draft.totalQuestions} soru) • Soru ${draft.currentIndex + 1}/${draft.totalQuestions} • %${draft.progressPercent}",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                )
+                                AppProgress(draft.progressPercent / 100f)
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    androidx.compose.material3.Button(
+                                        onClick = onResumeYdsDraft,
+                                        modifier = Modifier.weight(1f),
+                                    ) {
+                                        Text("Denemeye Devam Et", fontWeight = FontWeight.Bold)
+                                    }
+                                    OutlinedButton(
+                                        onClick = { scope.launch { repo.saveYdsDraft(null) } },
+                                    ) {
+                                        Text("Temizle")
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
                 if (mandatoryExamSize != null && ydsReady) {
                     item(key = "mandatory_exam_banner") {
                         AppCard(color = MaterialTheme.colorScheme.tertiaryContainer) {

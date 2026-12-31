@@ -57,6 +57,7 @@ import com.ydskelime.app.data.AddToMyStudyResult
 import com.ydskelime.app.data.Repository
 import com.ydskelime.app.domain.YdsAnswer
 import com.ydskelime.app.domain.YdsAvailability
+import com.ydskelime.app.domain.YdsExamDraft
 import com.ydskelime.app.domain.YdsExamGenerator
 import com.ydskelime.app.domain.YdsExamSize
 import com.ydskelime.app.domain.YdsQuestion
@@ -126,6 +127,7 @@ class YdsExamViewModel(
     private val initialSize: YdsExamSize,
     private val initialAllowRecycle: Boolean = false,
     private val replayExamId: Long? = null,
+    private val resumeDraft: Boolean = false,
 ) : ViewModel() {
     private val _ui = MutableStateFlow<YdsUi>(YdsUi.Loading())
     val ui: StateFlow<YdsUi> = _ui
@@ -143,10 +145,51 @@ class YdsExamViewModel(
     private var currentIdx = 0
 
     init {
-        if (replayExamId != null) {
-            startReplay(replayExamId)
-        } else {
-            startNewExam(allowRecycle = initialAllowRecycle)
+        when {
+            resumeDraft -> startFromDraft()
+            replayExamId != null -> startReplay(replayExamId)
+            else -> startNewExam(allowRecycle = initialAllowRecycle)
+        }
+    }
+
+    private fun startFromDraft() {
+        _ui.value = YdsUi.Loading("Yarım kalan deneme sınavı yükleniyor…")
+        viewModelScope.launch {
+            val draft = withContext(Dispatchers.IO) {
+                repo.ensureInitialized()
+                repo.currentYdsDraft()
+            }
+            if (draft == null || draft.questions.isEmpty()) {
+                startNewExam(allowRecycle = initialAllowRecycle)
+                return@launch
+            }
+            activeSize = draft.size
+            activeSourceExamId = draft.sourceExamId
+            usedRecycledItems = draft.usedRecycledItems
+            questions = draft.questions
+            preloadMetadata(questions)
+            answersByIndex.clear()
+            draft.selectedByIndex.forEach { (idx, sel) ->
+                questions.getOrNull(idx)?.let { q -> answersByIndex[idx] = YdsAnswer(q, sel) }
+            }
+            currentIdx = draft.currentIndex.coerceIn(0, questions.lastIndex)
+            emitQuestion(currentIdx)
+        }
+    }
+
+    private fun persistDraftAsync() {
+        if (questions.isEmpty()) return
+        val draft = YdsExamDraft(
+            size = activeSize,
+            currentIndex = currentIdx,
+            usedRecycledItems = usedRecycledItems,
+            sourceExamId = activeSourceExamId,
+            questions = questions,
+            selectedByIndex = answersByIndex.mapValues { it.value.selectedIndex },
+            updatedAt = System.currentTimeMillis(),
+        )
+        viewModelScope.launch(Dispatchers.IO) {
+            repo.saveYdsDraft(draft)
         }
     }
 
@@ -267,6 +310,7 @@ class YdsExamViewModel(
         if (questions.isEmpty()) return
         currentIdx = 0
         emitQuestion(0)
+        persistDraftAsync()
     }
 
     private fun answeredOptionCount(): Int =
@@ -287,6 +331,7 @@ class YdsExamViewModel(
         val cur = _ui.value as? YdsUi.QuestionUi ?: return
         answersByIndex[cur.index] = YdsAnswer(cur.question, optionIndex)
         emitQuestion(cur.index)
+        persistDraftAsync()
     }
 
     /** Mevcut soruyu boş bırakır (önceden işaretlenmişse temizler). */
@@ -294,6 +339,7 @@ class YdsExamViewModel(
         val cur = _ui.value as? YdsUi.QuestionUi ?: return
         answersByIndex[cur.index] = YdsAnswer(cur.question, YdsAnswer.BLANK_OPTION)
         emitQuestion(cur.index)
+        persistDraftAsync()
     }
 
     fun previous() {
@@ -301,6 +347,7 @@ class YdsExamViewModel(
         if (cur.index <= 0) return
         currentIdx = cur.index - 1
         emitQuestion(currentIdx)
+        persistDraftAsync()
     }
 
     fun next() {
@@ -309,6 +356,7 @@ class YdsExamViewModel(
         if (nextIdx < questions.size) {
             currentIdx = nextIdx
             emitQuestion(currentIdx)
+            persistDraftAsync()
         } else {
             finishExam()
         }
@@ -335,6 +383,7 @@ class YdsExamViewModel(
                 answers = snapshot,
                 sourceExamId = activeSourceExamId,
             )
+            repo.saveYdsDraft(null)
             _ui.value = YdsUi.ResultUi(
                 examId = savedId,
                 answers = snapshot,
@@ -365,7 +414,7 @@ fun YdsExamScreen(
         AlertDialog(
             onDismissRequest = { confirmExit = false },
             title = { Text("Sınavdan çıkılsın mı?") },
-            text = { Text("Bu YDS deneme sınavı tamamlanmadan çıkarsan kaydedilmeyecek.") },
+            text = { Text("İlerlemen taslak olarak saklandı; Sınavlar ekranındaki 'Kaldığın Yerden Devam Et' kartından devam edebilirsin.") },
             confirmButton = {
                 TextButton(onClick = { confirmExit = false; onDone() }) { Text("Çık") }
             },
