@@ -4,11 +4,11 @@
 
 ## 1. Güncel Sürüm ve Ortam Özeti
 - **Son güncelleme:** 31.12.2026
-- **Uygulama sürümü:** `6.0` (`versionCode 28`, marka adı: **YDS Mind**)
+- **Uygulama sürümü:** `6.0` (`versionCode 29`, marka adı: **YDS Mind**)
 - **Room veritabanı sürümü:** `9` (`app/schemas/com.ydskelime.app.data.AppDatabase/9.json` — `MIGRATION_1_2` … `MIGRATION_8_9`; v6.0'da şema değişmedi)
 - **İzinler:** Çevrimdışı öncelikli (offline-first); v5.2 ile isteğe bağlı bulut senkronizasyonu için `INTERNET` ve `ACCESS_NETWORK_STATE` eklendi (+ hatırlatma izinleri: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`)
 - **İçerik sürümü (`WordImporter.CONTENT_VERSION`):** `14` (`assets/words.json` [3.109 kelime] + 175 soruluk `assets/yds_exam.json` + 42 akıcı konulu ve 84 öge-etiketli `assets/grammar_cards.json` + 322 soruluk [42 kolay paragraf × 4 boşluk + konuya özel tekil sorular] `assets/grammar_quizzes.json`)
-- **Bağımsız Web PWA (`D:\Mustafa Kemal AYCAN\YDSKelime-Web` → `https://github.com/mkaycan/YDSKelime-Web`, Private + `ccemdogan44`):** React 19 + Vite 6 + TypeScript + Tailwind v4 + IndexedDB + `@supabase/supabase-js` v6.0.0 (5 sekmeli alt gezinme + Odak panosu + `Kelimelerim` + `Kelimeler`/`Profil` merkezleri + yarım kalan YDS deneme devamı; yerel commit `5c5a1d7` hazır, canlıya gönderim için onay bekleniyor). Canlı Vercel yayını (`Mkaycan`): **`https://yds-kelime-web-plum.vercel.app`** (`https://yds-kelime-web-mkaycan.vercel.app`).
+- **Bağımsız Web PWA (`D:\Mustafa Kemal AYCAN\YDSKelime-Web` → `https://github.com/mkaycan/YDSKelime-Web`, Private + `ccemdogan44`):** React 19 + Vite 6 + TypeScript + Tailwind v4 + IndexedDB + `@supabase/supabase-js` v6.0.0 (5 sekmeli alt gezinme + üst sol Profil + alt bant Ayarlar + Odak panosu + alt alta ince kompakt Ana Sayfa kutucukları + `Kelimelerim` + yarım kalan YDS deneme devamı; `origin/main` ve canlı Vercel yayını güncel). Canlı Vercel yayını (`Mkaycan`): **`https://yds-kelime-web-plum.vercel.app`** (`https://yds-kelime-web-mkaycan.vercel.app`).
 - **Supabase Projesi (`mkaycan's Org`, Frankfurt `eu-central-1`):** `https://pukytlfqrnaxfibsouoa.supabase.co` — 6 ortak senkronizasyon tablosu (`sync_*`) ve katı RLS aktif; yerel `.env` dosyaları Git dışında.
 - **Yedek Dal / Etiketler:** Her iki depoda (`mkaycan/YDSKelime` ve `mkaycan/YDSKelime-Web`) `backup-before-migration-20261229`, `v5.3-live-20261229` ve `backup-v5.3.1-20261229` yedek dal/etiketleri GitHub'da kayıtlı. Eski `cross-platform/vercel.json` `main` dalından devreden çıkarıldı (`cross-platform/DEPRECATED.md`).
 - **Kelime havuzu:** **3.109 kelime** (v5.1'de eş anlamlılarda geçip kartı eksik olan **+223 yüksek değerli YDS kelimesi** eklendi; 4 katmanlı YDS öncelik sıralaması; `needs_review: 0`; 73 edat/bağlaç kullanım ve tercih gerekçesi; 2.927 kelimede tıklanabilir eş anlamlı) + 175 soruluk 6 bölümlü bağımsız YDS bankası + 42 çift yüzlü Gramer kartı + 60 soruluk 5 şıklı Gramer konu quizi
@@ -18,7 +18,7 @@
 - **İmza anahtarı:** yerel `~/.android/debug.keystore`
 
 ## 2. Doğrulama ve Test Durumu
-- **`.\gradlew.bat testDebugUnitTest lintDebug assembleDebug`:** Geçti (**172/172** Android birim/geçiş/UI testi — `V60DashboardTest`, `V55MindTest`, `V54ImprovementsTest`, `Migration8To9Test`, `SyncMergerTest`, `AuthGateAndGuestQuotaTest` ve v6.0 5-sekme `ScreensTest` dahil; `lintDebug` temiz; `versionCode 28`)
+- **`.\gradlew.bat testDebugUnitTest lintDebug assembleDebug`:** Geçti (**172/172** Android birim/geçiş/UI testi — `V60DashboardTest`, `V55MindTest`, `V54ImprovementsTest`, `Migration8To9Test`, `SyncMergerTest`, `AuthGateAndGuestQuotaTest` ve v6.0 5-sekme `ScreensTest` dahil; `lintDebug` temiz; `versionCode 29`)
 - **`python tools/test_merge.py`:** Geçti (**2/2**)
 - **`python tools/test_content.py`:** Geçti (**20/20** — 3.109 kelime, 84 orta düzey öge segmenti bütünlük testi ve 42 konu × 4 kolay paragraf boşluğu içeren 322 soruluk gramer sınav doğrulaması dahil)
 - **Web PWA (`D:\Mustafa Kemal AYCAN\YDSKelime-Web`):** `npm.cmd run build` (`tsc --noEmit && vite build`) hatasız geçti (`v6.0.0`, 0 TS hatası).
