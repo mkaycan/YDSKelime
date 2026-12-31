@@ -43,6 +43,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -80,21 +81,24 @@ fun TopBar(title: String, onBack: (() -> Unit)? = null, actions: @Composable Row
     )
 }
 
-/** YDS Mind yatay marka logosu — aydınlık ve karanlık temada en-boy oranını koruyarak net görünür. */
+/** YDS Mind yatay marka logosu — aydınlık ve karanlık temaya göre uygun logoyu en-boy oranını koruyarak gösterir. */
 @Composable
 fun YdsMindHorizontalLogo(
     height: Dp = 44.dp,
     modifier: Modifier = Modifier,
 ) {
+    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val pillBg = colorResource(if (isDark) R.color.logo_pill_dark else R.color.logo_pill_light)
+    val logoRes = if (isDark) R.drawable.logo_yds_mind_horizontal_dark else R.drawable.logo_yds_mind_horizontal_light
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(12.dp))
-            .background(colorResource(R.color.ic_launcher_background))
+            .background(pillBg)
             .padding(horizontal = 10.dp, vertical = 4.dp),
         contentAlignment = Alignment.Center,
     ) {
         Image(
-            painter = painterResource(R.drawable.logo_yds_mind_horizontal),
+            painter = painterResource(logoRes),
             contentDescription = "YDS Mind",
             contentScale = ContentScale.Fit,
             modifier = Modifier.height(height),

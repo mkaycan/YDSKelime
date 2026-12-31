@@ -34,8 +34,8 @@ android {
         applicationId = "com.ydskelime.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 26
-        versionName = "5.5.1"
+        versionCode = 27
+        versionName = "5.5.2"
         buildConfigField("String", "SUPABASE_URL", "\"${secretValue("SUPABASE_URL")}\"")
         buildConfigField("String", "SUPABASE_ANON_KEY", "\"${secretValue("SUPABASE_ANON_KEY")}\"")
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"${secretValue("GOOGLE_WEB_CLIENT_ID")}\"")
