@@ -73,6 +73,7 @@ fun ProfileHubScreen(
     repo: Repository,
     settings: SettingsStore,
     cloudSync: CloudSyncManager?,
+    onBack: () -> Unit = {},
     onOpenSettings: () -> Unit,
     onOpenReviewHub: () -> Unit,
     onOpenAuth: () -> Unit,
@@ -112,11 +113,7 @@ fun ProfileHubScreen(
 
     Scaffold(
         topBar = {
-            BrandTopBar {
-                androidx.compose.material3.IconButton(onClick = onOpenSettings) {
-                    Icon(Icons.Filled.Settings, contentDescription = "Ayarlar")
-                }
-            }
+            TopBar("Profil & İstatistik", onBack)
         },
     ) { pad ->
         ResponsiveBox(Modifier.padding(pad)) {

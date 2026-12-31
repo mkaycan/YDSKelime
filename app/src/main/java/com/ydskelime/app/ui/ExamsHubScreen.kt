@@ -74,6 +74,7 @@ fun ExamsHubScreen(
     onTypingExam: () -> Unit,
     onRetakeGroup: (Int) -> Unit,
     onRetakeUserStudy: (Long) -> Unit,
+    onOpenProfile: (() -> Unit)? = null,
     isGuest: Boolean = false,
     guestQuota: GuestQuotaState = GuestQuotaState(),
     onOpenAuth: () -> Unit = {},
@@ -93,7 +94,10 @@ fun ExamsHubScreen(
         ydsBank = repo.ydsBank()
     }
 
-    Scaffold(topBar = { TopBar("Sınavlar", onBack) }) { pad ->
+    Scaffold(topBar = {
+        if (onOpenProfile != null) RootTabTopBar("Sınavlar", onOpenProfile)
+        else TopBar("Sınavlar", onBack)
+    }) { pad ->
         ResponsiveBox(Modifier.padding(pad)) {
             val st = stats
             val groups = completedGroups

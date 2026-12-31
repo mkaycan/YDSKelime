@@ -69,6 +69,7 @@ fun WordsHubScreen(
     onOpenGeneralReview: () -> Unit,
     onOpenFind: () -> Unit,
     onOpenAddWord: () -> Unit,
+    onOpenProfile: () -> Unit = {},
     isGuest: Boolean = false,
     guestQuota: GuestQuotaState = GuestQuotaState(),
     onOpenAuth: () -> Unit = {},
@@ -86,7 +87,7 @@ fun WordsHubScreen(
 
     Scaffold(
         topBar = {
-            BrandTopBar()
+            BrandTopBar(navigationIcon = { ProfileTopBarButton(onOpenProfile) })
         },
     ) { pad ->
         ResponsiveBox(Modifier.padding(pad)) {

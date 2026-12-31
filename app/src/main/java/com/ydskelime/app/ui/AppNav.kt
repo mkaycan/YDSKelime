@@ -120,6 +120,7 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: Clo
     val nav = rememberNavController()
     val goHome: () -> Unit = { nav.popBackStack(Routes.HOME, inclusive = false) }
     val goBack: () -> Unit = { if (nav.previousBackStackEntry != null) nav.popBackStack() }
+    val openProfile: () -> Unit = { nav.navigate(Routes.PROFILE_HUB) { launchSingleTop = true } }
     val openAuth: () -> Unit = { if (cloudSync != null) nav.navigate(Routes.AUTH) { launchSingleTop = true } }
     val openCard: (Int) -> Unit = { id ->
         val curId = nav.currentBackStackEntry?.arguments?.getInt("id")
@@ -216,6 +217,7 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: Clo
                     onGrammar = { nav.navigate(Routes.GRAMMAR) },
                     onStats = { nav.navigate(Routes.STATS) },
                     onSettings = { nav.navigate(Routes.SETTINGS) },
+                    onProfile = openProfile,
                     isGuest = isGuest,
                     guestQuota = guestQuota,
                     onOpenAuth = openAuth,
@@ -232,6 +234,7 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: Clo
                     onOpenGeneralReview = { nav.navigate(Routes.GENERAL) },
                     onOpenFind = { nav.navigate(Routes.FIND) },
                     onOpenAddWord = { if (isGuest) openAuth() else nav.navigate(Routes.wordForm()) },
+                    onOpenProfile = openProfile,
                     isGuest = isGuest,
                     guestQuota = guestQuota,
                     onOpenAuth = openAuth,
@@ -242,6 +245,7 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: Clo
                     repo = repo,
                     settings = settings,
                     cloudSync = cloudSync,
+                    onBack = goBack,
                     onOpenSettings = { nav.navigate(Routes.SETTINGS) },
                     onOpenReviewHub = { nav.navigate(Routes.REVIEW_HUB) },
                     onOpenAuth = openAuth,
@@ -313,6 +317,7 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: Clo
                 },
                 onRetakeGroup = { start(QuizKind.STUDY_RETAKE, group = it) },
                 onRetakeUserStudy = { start(QuizKind.STUDY_RETAKE, study = it) },
+                onOpenProfile = openProfile,
                 isGuest = isGuest,
                 guestQuota = guestQuota,
                 onOpenAuth = openAuth,
@@ -445,6 +450,7 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: Clo
                 onAddWord = { nav.navigate(Routes.wordForm()) },
                 cloudSync = cloudSync,
                 onOpenAuth = { nav.navigate(Routes.AUTH) },
+                onOpenProfile = openProfile,
             )
         }
         composable(Routes.AUTH) {
@@ -467,6 +473,7 @@ private fun AppNavHost(repo: Repository, settings: SettingsStore, cloudSync: Clo
                 onBack = goBack,
                 onOpenTopic = { id -> openGrammar(id) },
                 onStartCategoryQuiz = openGrammarQuiz,
+                onOpenProfile = openProfile,
                 isGuest = isGuest,
                 guestQuota = guestQuota,
                 onOpenAuth = openAuth,

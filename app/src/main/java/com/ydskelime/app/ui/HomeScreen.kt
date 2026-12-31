@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Create
@@ -51,6 +52,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -227,6 +229,7 @@ fun HomeScreen(
     onGrammar: () -> Unit,
     onStats: () -> Unit,
     onSettings: () -> Unit,
+    onProfile: () -> Unit = {},
     isGuest: Boolean = false,
     guestQuota: GuestQuotaState = GuestQuotaState(),
     onOpenAuth: () -> Unit = {},
@@ -252,12 +255,14 @@ fun HomeScreen(
     }
 
     Scaffold(topBar = {
-        BrandTopBar {
+        BrandTopBar(
+            navigationIcon = { ProfileTopBarButton(onProfile) },
+        ) {
             if (ui.ready) {
                 Surface(
                     shape = RoundedCornerShape(999.dp),
                     color = MaterialTheme.colorScheme.secondaryContainer,
-                    modifier = Modifier.padding(end = 4.dp),
+                    modifier = Modifier.padding(end = 8.dp),
                 ) {
                     Text(
                         "${ui.streak.currentStreak} gün",
@@ -268,7 +273,6 @@ fun HomeScreen(
                     )
                 }
             }
-            IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, contentDescription = "Ayarlar") }
         }
     }) { pad ->
         if (!ui.ready) {
@@ -415,30 +419,54 @@ fun HomeScreen(
                     )
                 }
 
-                // 6. Hızlı Çalışma Modülleri
+                // 6. Hızlı Çalışma Modülleri (İnce tek sütunlu kompakt kutucuklar)
                 SectionTitle("Çalış ve Tekrar Et")
-                HubModuleRow(
-                    icon = Icons.Filled.Star,
-                    iconBg = MaterialTheme.colorScheme.secondaryContainer,
-                    iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                    title = "Kelimelerim",
-                    subtitle = "Favori: ${ui.lists.favorite.size} · Takılan: ${ui.lists.stuck.size} · Yanlış: ${ui.lists.wrong.size}",
-                    onClick = onReviewHub,
-                )
-                TileRow {
-                    ActionTile(ActionColor.REVIEW, "Tekrar", rememberVectorPainter(Icons.Filled.Refresh), onReviewHub, it)
-                    ActionTile(
-                        ActionColor.BY_TYPE, "Türüne Göre Çalış",
-                        rememberVectorPainter(Icons.AutoMirrored.Filled.List), onByType, it,
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    CompactActionStrip(
+                        color = ActionColor.FAVORITE,
+                        title = "Kelimelerim",
+                        badge = "${ui.lists.favorite.size + ui.lists.stuck.size + ui.lists.wrong.size}",
+                        icon = rememberVectorPainter(Icons.Filled.Star),
+                        onClick = onReviewHub,
                     )
-                }
-                TileRow {
-                    ActionTile(ActionColor.NEW_STUDY, "Benim Çalışmam", rememberVectorPainter(Icons.Filled.Person), onMyStudies, it)
-                    ActionTile(ActionColor.EXAM, "Sınavlar", rememberVectorPainter(Icons.Filled.Create), onExams, it)
-                }
-                TileRow {
-                    ActionTile(ActionColor.GRAMMAR, "Gramer", rememberVectorPainter(Icons.Filled.Info), onGrammar, it)
-                    ActionTile(ActionColor.STATS, "İstatistik", painterResource(R.drawable.ic_stats), onStats, it)
+                    CompactActionStrip(
+                        color = ActionColor.REVIEW,
+                        title = "Tekrar",
+                        badge = if (ui.lists.wrong.isNotEmpty()) "${ui.lists.wrong.size} yanlış" else null,
+                        icon = rememberVectorPainter(Icons.Filled.Refresh),
+                        onClick = onReviewHub,
+                    )
+                    CompactActionStrip(
+                        color = ActionColor.BY_TYPE,
+                        title = "Türüne Göre Çalış",
+                        icon = rememberVectorPainter(Icons.AutoMirrored.Filled.List),
+                        onClick = onByType,
+                    )
+                    CompactActionStrip(
+                        color = ActionColor.NEW_STUDY,
+                        title = "Benim Çalışmam",
+                        icon = rememberVectorPainter(Icons.Filled.Person),
+                        onClick = onMyStudies,
+                    )
+                    CompactActionStrip(
+                        color = ActionColor.EXAM,
+                        title = "Sınavlar",
+                        icon = rememberVectorPainter(Icons.Filled.Create),
+                        onClick = onExams,
+                    )
+                    CompactActionStrip(
+                        color = ActionColor.GRAMMAR,
+                        title = "Gramer",
+                        badge = if (ui.grammarTotal > 0) "${ui.grammarDone}/${ui.grammarTotal}" else null,
+                        icon = rememberVectorPainter(Icons.Filled.Info),
+                        onClick = onGrammar,
+                    )
+                    CompactActionStrip(
+                        color = ActionColor.STATS,
+                        title = "İstatistik",
+                        icon = painterResource(R.drawable.ic_stats),
+                        onClick = onStats,
+                    )
                 }
             }
         }
@@ -874,6 +902,61 @@ private fun SectionTitle(text: String) = Text(
     text, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
     modifier = Modifier.padding(start = 4.dp, top = 8.dp),
 )
+
+/** Ana ekranda daha az yer kaplayan ince, tek sütunlu çalışma satırı. */
+@Composable
+private fun CompactActionStrip(
+    color: ActionColor,
+    title: String,
+    icon: Painter,
+    onClick: () -> Unit,
+    badge: String? = null,
+) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f)),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Surface(
+                shape = RoundedCornerShape(9.dp),
+                color = color.container,
+                modifier = Modifier.size(30.dp),
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(icon, contentDescription = null, tint = color.content, modifier = Modifier.size(17.dp))
+                }
+            }
+            Text(
+                title,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            if (!badge.isNullOrBlank()) {
+                Text(
+                    badge,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Icon(
+                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(18.dp),
+            )
+        }
+    }
+}
 
 /** Eşit boyda iki kare; biri iki satıra taşarsa öteki de uzar. */
 @Composable

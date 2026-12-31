@@ -942,13 +942,15 @@ class ScreensTest {
         shot("58_ana_v6")
         click("Günün Kelimesi")
         waitText("Kelime Kartını Aç")
-        // 5 sekmeli alt çubuktan Kelimeler sekmesine geç
+        // 5 sekmeli alt çubuktan Kelimeler ve Ayarlar sekmelerini doğrula
         rule.onAllNodesWithText("Kelimeler").onFirst().performClick()
         waitText("Kelimelerim")
         waitText("Türüne Göre Çalış")
         shot("59_kelimeler_hub")
-        // Profil sekmesine geç ve zaman filtrelerini doğrula
-        rule.onAllNodesWithText("Profil").onFirst().performClick()
+        rule.onAllNodesWithText("Ayarlar").onFirst().performClick()
+        waitText("Görünüm")
+        // Üst sol köşedeki Profil butonundan Profil & İstatistik ekranını aç
+        rule.onNodeWithContentDescription("Profil").performClick()
         waitText("Performans Özeti")
         rule.onNodeWithText("Bugün").assertExists()
         rule.onNodeWithText("Son 7 Gün").assertExists()

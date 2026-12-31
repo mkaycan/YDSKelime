@@ -5,7 +5,7 @@ import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Create
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -14,7 +14,10 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -29,7 +32,7 @@ enum class MainTab(
     WORDS(Routes.WORDS_HUB, "Kelimeler", Icons.AutoMirrored.Filled.List),
     GRAMMAR(Routes.GRAMMAR, "Gramer", Icons.Filled.Info),
     EXAMS(Routes.EXAMS_HUB, "Sınavlar", Icons.Filled.Create),
-    PROFILE(Routes.PROFILE_HUB, "Profil", Icons.Filled.Person);
+    SETTINGS(Routes.SETTINGS, "Ayarlar", Icons.Filled.Settings);
 
     companion object {
         val ROUTES: Set<String> = entries.map { it.route }.toSet()
@@ -54,7 +57,8 @@ fun YdsBottomBar(
                 NavigationBarItem(
                     selected = selected,
                     onClick = { if (!selected) onSelect(tab) },
-                    icon = { Icon(tab.icon, contentDescription = tab.label) },
+                    modifier = Modifier.semantics { contentDescription = tab.label },
+                    icon = { Icon(tab.icon, contentDescription = null) },
                     label = {
                         Text(
                             tab.label,

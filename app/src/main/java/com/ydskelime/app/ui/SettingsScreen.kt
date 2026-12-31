@@ -93,6 +93,7 @@ fun SettingsScreen(
     onAddWord: () -> Unit,
     cloudSync: CloudSyncManager? = null,
     onOpenAuth: () -> Unit = {},
+    onOpenProfile: (() -> Unit)? = null,
 ) {
     val mode by remember { settings.theme }.collectAsState(null, Dispatchers.Main.immediate)
     val translationView by remember { settings.translationView }.collectAsState(null, Dispatchers.Main.immediate)
@@ -156,7 +157,10 @@ fun SettingsScreen(
     val isGuest = cloudSync != null && syncState.isGuest
     val settingsUnlocked = !isGuest
 
-    Scaffold(topBar = { TopBar("Ayarlar", onBack) }) { pad ->
+    Scaffold(topBar = {
+        if (onOpenProfile != null) RootTabTopBar("Ayarlar", onOpenProfile)
+        else TopBar("Ayarlar", onBack)
+    }) { pad ->
         ResponsiveBox(Modifier.padding(pad)) {
             Column(
                 Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(16.dp),

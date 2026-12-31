@@ -91,6 +91,7 @@ fun GrammarListScreen(
     onBack: () -> Unit,
     onOpenTopic: (String) -> Unit,
     onStartCategoryQuiz: (String) -> Unit = {},
+    onOpenProfile: (() -> Unit)? = null,
     isGuest: Boolean = false,
     guestQuota: GuestQuotaState = GuestQuotaState(),
     onOpenAuth: () -> Unit = {},
@@ -131,7 +132,10 @@ fun GrammarListScreen(
         }
     }
 
-    Scaffold(topBar = { TopBar("YDS Gramer", onBack) }) { pad ->
+    Scaffold(topBar = {
+        if (onOpenProfile != null) RootTabTopBar("YDS Gramer", onOpenProfile)
+        else TopBar("YDS Gramer", onBack)
+    }) { pad ->
         if (topics == null) {
             Column(
                 Modifier.fillMaxSize().padding(pad),
